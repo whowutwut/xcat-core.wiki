@@ -52,12 +52,12 @@ Here is a summary of the steps required to set up the cluster and what this docu
 
 ## Prepare the Management Node for xCAT Installation
 
-[[include:Prepare_the_Management_Node_for_xCAT_Installation]]
-[[include:Configure_ethernet_switches]]
+[[include:Prepare_the_Management_Node_for_xCAT_Installation.md]]
+[[include:Configure_ethernet_switches.md]]
 
 ## Install xCAT on the Management Node
 
-[[include:Install_xCAT_on_the_Management_Node]] 
+[[include:Install_xCAT_on_the_Management_Node.md]] 
 
 ## **Configure xCAT**
 
@@ -591,7 +591,7 @@ You are now ready to choose an operating system and deployment method for the no
 
 ## Installing Stateful Nodes
 
-[[include:Installing_Stateful_Linux_Nodes]]
+[[include:Installing_Stateful_Linux_Nodes.md]]
 
 ### **Begin Installation**
 
@@ -604,7 +604,7 @@ The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCA
 
 Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
-[[include:Monitor_Installation]] 
+[[include:Monitor_Installation.md]] 
 
   
  
@@ -612,7 +612,7 @@ Tip: when nodeset is run, it processes the kickstart or autoyast template associ
 
 ## Deploying Stateless Nodes
 
-[[include:Using_Provmethod=osimagename]] 
+[[include:Using_Provmethod=osimagename.md]] 
     
 ~~~~
     rsetboot compute net

@@ -66,6 +66,7 @@ We want to hear your requirements and input on the roadmap. New features can be 
   * Add a couple health check scripts for xcat, in the form that hcrun can use. 
     * Checking the attrs for the node and image it is using 
     * The node status check, like nodestat, rpower, pping.. 
+  * Add an argument to syslog postscript to specify keep the local copy of the syslog messages, these local copy could be useful for debugging application problems on specific compute nodes.
 
 ### Priority 3
 
@@ -179,6 +180,7 @@ We want to hear your requirements and input on the roadmap. New features can be 
 ## Candidates for xCAT 2.10 or Later
 
 ## Someday...
+  * Support the configuration that the xCAT node name and the KVM guest name could be different, just like what we did for PowerVM LPARs. See [bug 4544](https://sourceforge.net/p/xcat/bugs/4544/)
   * The code to substitute table attributes in install templates to handle complex attributes such as nicips.ib0, see bug https://sourceforge.net/p/xcat/bugs/4200/
   * Code restrucutre for blade.pm, the blade.pm gets confusing after the Flex support 
   * Simplify the code of xdsh/xdcp 

@@ -1,3 +1,9 @@
+## ** This document is obsolete. Please use the following url for the most up to date document. <http://sourceforge.net/p/xcat/wiki/Granting_Users_xCAT_privileges/> **
+
+
+
+
+
 [TOC]
 
 ## Granting Users xCAT privileges &amp; Setting Up a Remote Client

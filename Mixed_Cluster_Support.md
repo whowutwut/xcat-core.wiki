@@ -2,7 +2,7 @@
 
 **Disclaimers:**
 
-  * The mixed cluster support is not on the priority list of xCAT roadmap, it means that the mixed cluster problmes might not be able to get attention from the xCAT development team if you are not providing strong justification on why it is critical. 
+  * The mixed cluster support is not high on the priority list for xCAT's road map.  This may mean that  mixed cluster problems might not be able to get attention from the xCAT development team if you are not providing strong justification on why it is critical. 
   * Mixed cluster support is a big topic, we could not verify all the configuration scenarios, we are trying to document the scenarios that we have verified using this doc. 
 
 **General rules:**

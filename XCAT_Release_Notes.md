@@ -1,4 +1,11 @@
 [TOC]
+# 2.9 Release Notes
+----
+
+[[include ref=XCAT_2.9_Release_Notes]] 
+
+
+
 # 2.8.5 Release Notes
 ----
 

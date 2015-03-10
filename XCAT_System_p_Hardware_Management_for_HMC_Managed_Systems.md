@@ -365,4 +365,21 @@ Notes:
 
 ## Energy Management
 
-[[include ref=Energy_Management]] 
+IBM Power Servers support the Energy management capabilities like to query and monitor the 
+
+* Power Saving Status
+* Power Capping Status
+* Power Consumption
+* CPU Frequency
+* Ambient temperature
+* Fan Speed
+*  ... 
+
+and to set the 
+
+* Power Saving
+* Power Capping
+* CPU frequency
+
+xCAT offers the command 'renergy' to manipulate the Energy related features for Power Server. Refer to the man page of [renergy](http://xcat.sourceforge.net/man1/renergy.1.html) to get the detail of usage.
+

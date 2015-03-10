@@ -27,23 +27,30 @@ The hardware discovery process will be:
 ### Configure xCAT
 #### configure network table
 Normally, there will be at least two entries for the two subnet on MN in "networks" table after xCAT is installed. If not, pls run the following command to add networks in "networks" table.
+
 ~~~~
 #makenetworks
 ~~~~
+
 To check the networks, use:
+
 ~~~~
 # tabdump networks
 #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable
 "10_1_0_0-255_255_0_0","10.1.0.0","255.255.0.0","eth1","<xcatmaster>",,"10.1.1.1",,,,,,,,,,,,
 "10_2_0_0-255_255_0_0","10.2.0.0","255.255.0.0","eth2","<xcatmaster>",,"10.2.1.1",,,,,,,,,,,,
 ~~~~
+
 #### setup DHCP
 
 Set the correct NIC from which DHCP server provide service:
+
 ~~~~
 #chdef -t site dhcpinterfaces=eth1,eth2
 ~~~~
+
 Update DHCP configuration file:
+
 ~~~~
 #makedhcp -n
 #makedhcp -a
@@ -68,12 +75,14 @@ nameserver 10.1.1.1
 
 #### config passwd table
 To configure default password for FSP/BMCs
+
 ~~~~
 *#tabedit passwd
 *#key,username,password,cryptmethod,authdomain,comments,disable
 "system","root","cluster",,,,
 "ipmi",,"PASSW0RD",,,,
 ~~~~
+
 Note: At present, no username is supported for FSP through IPMI
 #### Check the genesis pkg:
 Genesis pkg can be used to creates a network boot root image, it must be installed before do hardware discovery:
@@ -91,6 +100,7 @@ ii  xcat-genesis-scripts                2.9-xxxx          ppc64el      xCAT gene
 ~~~~
 
 If the two pkgs haven’t installed yet, pls installed them first and then run the following command to create the network boot root image.
+
 ~~~~
 #mknb ppc64
 ~~~~
@@ -99,14 +109,17 @@ If the two pkgs haven’t installed yet, pls installed them first and then run t
 
 #### Declare a dynamic range of addresses for discovery
 The dynamic range are used for assigning temporary IP adddress for FSP/BMCs and hosts:
+
 ~~~~
 #chdef -t network 10_1_0_0-255_255_0_0 dynamicrange="10.1.100.1-10.1.100.100"
 #chdef -t network 10_2_0_0-255_255_0_0 dynamicrange="10.2.100.1-10.2.100.100"
 #makedhcp -n
 #makedhcp -a
 ~~~~
+
 #### Predefine node for discovering
 The attributes for predefined node are scheduled by system admin. He shall make a plan that what ip address, bmc address, bmc password... can be used for the specified hosts with specified MTMS. 
+
 ~~~~
 #nodeadd node[001-100] groups=pkvm,all
 #chdef node001 mgt=ipmi cons=ipmi ip=10.1.101.1 bmc=10.2.101.1 netboot=petitboot bmcpassword=abc123 installnic=mac primarynic=mac
@@ -115,10 +128,13 @@ The attributes for predefined node are scheduled by system admin. He shall make 
 
 #### Setup /etc/hosts and DNS
 After the node and its IP address are defined, the admin need to create /etc/hosts file from node definition:
+
 ~~~~
 #makehosts pkvm
 ~~~~
+
 Add the node/ip mapping into DNS:
+
 ~~~~
 #makedns -n
 #makedns -a
@@ -127,48 +143,62 @@ Add the node/ip mapping into DNS:
 #### Configure conserver
 The xCAT rcons command uses the conserver package to provide support for multiple read-only consoles on a single node and the console logging.
 To add or remove new nodes for conserver support:
+
 ~~~~
 #makeconservercf
 #service conserver stop
 #service conserver start
 ~~~~
 
-### discovery FSP/BMCs
+### Discover node
+
+#### discovery FSP/BMCs
 
 The FSP/BMCs will automatically powered on once the physical machine is  powered on. Currently, we can use SLP to find all the FSPs for the p8 LE host:
+
 ~~~~
 #lsslp –s PBMC -w
 ~~~~
+
 The PBMC node will be like this:
+
 ~~~~
 # lsdef Server-8247-22L-SN01112CA
 Object name: Server-8247-22L-SN01112CA
- groups=pbmc
  bmc=<fsp_ip1>,<fsp_ip2>
+ groups=pbmc,all
+ hidden=0
+ hwtype=pbmc
  mgt=ipmi
  mtm=8247-22L
+ nodetype=mp
  postbootscripts=otherpkgs
  postscripts=syslog,remoteshell,syncfiles
  serial=10112CA
 ~~~~
+
 If you know the special FSP/BMCs doesn't use the default password configured in 'passwd' table, pls use the following command to add special password for the specified PBMC node.
+
 ~~~~
 #chdef Server-8247-22L-SN01112CA bmcpassword=<your_password>
 ~~~~
 
-### power on the hosts
+#### power on the hosts
 ~~~~
 #rpower pbmc on
 ~~~~
 
-### discover the nodes
+#### discover the nodes
 After hosts is powered on, the discover process will start automatically. If you'd like to monitor the discovery process, you can use:
+
 ~~~~
 #chdef pbmc cons=ipmi
 #makeconsercf
 #rcons Server-8247-22L-SN01112CA
 ~~~~
+
 After the discovery finished, the hardware information will be updated to the predefined node
+
 ~~~~
 #lsdef node001
 Object name: node001
@@ -194,8 +224,6 @@ statustime=10-15-2014 01:54:22
 supportedarchs=ppc64
 ~~~~
 
-
-
 ## Firmware updating for P8 LE machine
 
 The firmware updating process can be done during discovery or at a later time. The steps are:
@@ -214,6 +242,7 @@ The firmware updating process can be done during discovery or at a later time. T
     # dpkg -i 01svXXX_XXX_XXX*.deb
     Then, you will find the image file 01SV810_xxx_xxx.img under /tmp/fwupdate/
 ~~~~
+
 3. Put it into a tarball:
     * The firmware img file extracted from rpm pkg.
     * a runme.sh script that you create that runs the executable with appropriate flags
@@ -231,7 +260,7 @@ echo "================Start update"
 /bin/update_flash -f ./01SV810_061_054.img
 ~~~~
         *# chmod +x runme.sh 
-        # tar -zcvf firmware-update.tgz .
+         # tar -zcvf firmware-update.tgz .
 ~~~~
 ./
 ./runme.sh
@@ -243,14 +272,14 @@ tar: .: file changed as we read it
     * Option 1 - update during discovery: 
 If you want to update the firmware during the node discovery process, ensure you have already added a dynamic range to the networks table and run "makedhcp -n". Then update the chain table to do both bmcsetup and the firmware update:
 ~~~~
-*#chdef node001 chain="runcmd=bmcsetup,runimage=http://mgmtnode/install/firmware/firmware-
-~~~~update.tgz,shell"
+*#chdef node001 chain="runcmd=bmcsetup,runimage=http://mgmtnode/install/firmware/firmware-update.tgz,shell"
+~~~~
     * Option 2 - update after node deployment: 
 If you are updating the firmware at a later time (i.e. not during the node discovery process), tell nodeset that you want to do the firmware update, and then set currchain to drop the nodes into a shell when they are done:
 ~~~~
 *#nodeset node001 runimage=http://mgmtnode/install/firmware/firmware-update.tgz,boot
 ~~~~
-    - Option 3 - update with xcat xdsh:
+    * Option 3 - update with xcat xdsh:
 If the machine is up and running, and have OS installed. You can use the following commands to update firmware
 ~~~~
 *#xdcp node001 /tmp/fwupdate/01SV810_061_054.img /tmp/ | xdsh node001 "/usr/sbin/update_flash -f /tmp/01SV810_061_054.img"
@@ -277,49 +306,21 @@ This is the process for setting up PowerKVM with xCAT
 
 #### create the osimage object
 
-Since the powerkvm has not been  released yet, you need to following steps  before copycds:
-
 ~~~~
- mkdir /tmp/pkvm_iso 
-
- mount –o loop /iso/ibm-powerkvm-201403250837.iso /tmp/pkvm_iso
-
- cat /tmp/pkvm_iso/.discinfo
- 1395751343.334203
- IBM_PowerKVM 2.1
- ppc64
- 1
-
- 
-~~~~
- 
-Edit the file: /opt/xcat/lib/perl/xCAT/data/discinfo.pm
- 
-replace the follow line
-
-~~~~
- "1394549807.920540" => "pkvm2.1", # ppc64
- with the num get from /tmp/pkvm_iso/.discinfo.
-~~~~
- 
-The line will be similar to:
- 
-~~~~
-  "1395751343.334203" => "pkvm2.1", # ppc64
-~~~~
- 
-Then run copycds
-
+ copycds /iso/ibm-powerkvm-2.1.1.0-22.0-ppc64-gold-201410191558.iso
 ~~~~
 
- copycds /iso/ibm-powerkvm-201403250837.iso
+Currently, copycds only support PowerKVM Release 2.1.1 Build 22 Gold, for other build, you need to use <-n> option to specify the distroname.
+
+~~~~
+ copycds /iso/ibm-powerkvm-2.1.1.0-18.1-ppc64-gold-201410141637.iso -n pkvm2.1.1
 ~~~~
  
 To check the osimage object created by copycds, run the following:
  
 ~~~~
    lsdef -t osimage
-   pkvm2.1-ppc64-install-compute (osimage)
+   pkvm2.1.1-ppc64-install-compute (osimage)
 ~~~~
 
 ####Define the node object
@@ -327,6 +328,7 @@ To check the osimage object created by copycds, run the following:
 ##### Option 1: use node object updated by hardware discovery process
 
 The hardware discovery process have updated most of attributes for the specified node, you just need modify the following attributes:
+
 ~~~~
    chdef node001 tftpserver=10.1.1.1 conserver=10.1.1.1 nfsserver=10.1.1.1
 ~~~~
@@ -335,6 +337,7 @@ The hardware discovery process have updated most of attributes for the specified
 
 The following steps are needed if you don't have done hardware discovery.
 ###### Define node 
+
 ~~~~
    mkdef node001 groups=all,kvm cons=ipmi mgt=ipmi
    chdef node001 bmc=10.2.101.1 bmcpassword=abc123
@@ -387,8 +390,8 @@ Address: 10.1.101.1
   chdef node001 serialport=0 serialspeed=115200
   makedhcp -n
   makedhcp -a
-  nodeset node001 osimage=pkvm2.1-ppc64-install-compute
-  node001: install pkvm2.1-ppc64-compute
+  nodeset node001 osimage=pkvm2.1.1-ppc64-install-compute
+  node001: install pkvm2.1.1-ppc64-compute
   rsetboot node001 net
 ~~~~
  
@@ -401,6 +404,7 @@ rpower node001 on/reset
 #### Check bridge setting after installation finished
 
 You can get the bridge information like following after pkvm host installation is done: 
+
 ~~~~
 # brctl show
 bridge name     bridge id               STP enabled     interfaces
@@ -408,6 +412,7 @@ br0             8000.000000000000       no              eth0
 ~~~~
 
 If you don't have that, it probably that you didn't use the xCAT post install script. You can hack it together quickly by running: 
+
 ~~~~
     IPADDR=10.1.101.1/16
     brctl addbr br0
@@ -555,10 +560,10 @@ SLES:
 nodeset vm1 osimage=sles12-ppc64le-install-compute
 ~~~~
 
-Power on the VM to start OS installing
+Send a hard reset to cycle the VM to start OS installation
 
 ~~~~
-rpower vm1 on
+rpower vm1 boot
 ~~~~
 
 ####Use console to monitor the installing process
@@ -615,6 +620,7 @@ ubuntu14.04-ppc64el-statelite-compute (osimage)
 ~~~~
 
 And in order to boot from network, you need to download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/trusty/main/installer-ppc64el/current/images/netboot/",(pls use http://ports.ubuntu.com/ubuntu-ports/dists/utopic/main/installer-ppc64el/current/images/netboot/mini.iso for ubuntu 14.10) then mount the mini.iso to a tmp directory:
+
 ~~~~
   mkdir /tmp/iso
   mount -o loop mini.iso /tmp/iso
@@ -702,6 +708,27 @@ rsetboot node001 net
 ~~~~
 rpower node001 on/reset
 ~~~~
+
+## Energy Management
+
+IBM Power Servers support the Energy management capabilities like to query and monitor the 
+
+* Power Saving Status
+* Power Capping Status
+* Power Consumption
+* CPU Frequency
+* Ambient temperature
+* Fan Speed
+*  ... 
+
+and to set the 
+
+* Power Saving
+* Power Capping
+* CPU frequency
+
+xCAT offers the command 'renergy' to manipulate the Energy related features for Power Server. Refer to the man page of [renergy](http://xcat.sourceforge.net/man1/renergy.1.html) to get the detail of usage.
+
 
 ## Appendix A: Installing other packages with Ubuntu official mirror
 

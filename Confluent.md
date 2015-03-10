@@ -7,11 +7,8 @@ Confluent is a codebase with a few goals in mind, servig to augment xCAT 2.x ser
 Proposed milestones
 ====================
 
-xCAT 2.8.5 
---------------------
-* Include confluent plugin in xCAT server, allowing those who undertake explicit effort to use confluent in place of conserver
 
-xCAT 2.9 
+xCAT 2.10
 ----------------------
 * Change Requires to confluent instead of conserver, making confluent the default
         
@@ -24,6 +21,8 @@ xCAT 2.9
 
 Goals
 =====================
+* Implement node 'aliases' for alternate names without creating 1-member groups
+* Easy to write shell script plugins in addition to more structured python plugins
 * Improved server performance (lower memory usage, lower latency), especially for http
 * Provide built in console management and logging [Confluent_consoles]
 * Scrap current XML socket api and RESTful protocol and have a unified structure for socket and http [Confluent_interface]

@@ -940,6 +940,13 @@ IMPORTANT: All the prerequisite software must be copied to the lpp_source resour
 
 You can install additional software in a SPOT at any time using either the xcatchroot command to run the installp command on the SPOT, or you can use the mknimimage -u command. (See the man pages for the commands for details.)
 
+Note: Run **export INUCLIENTS=1** from within xcatchroot environment before you install or update bos.* AIX filesets or any other filesets or rpms that expect an active operating environment or else installp or rpm command may fail.
+
+~~~~
+  xcatchroot -i 61cosi "export INUCLIENTS=1;/usr/sbin/installp  ....."
+~~~~
+
+
 To use the mknimimage command you should first update the NIM installp_bundle resource you are using for your diskless osimage. (ex. xCATaixCN71)
 
 IMPORTANT: All the prerequisite software must be copied to the lpp_source resource used for the compute nodes before attempt to update the SPOT.

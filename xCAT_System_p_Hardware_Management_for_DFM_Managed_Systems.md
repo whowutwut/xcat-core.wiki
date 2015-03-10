@@ -337,6 +337,14 @@ Make sure the pending-power-on side of the CEC's FSPs is set to temp. If not, se
     rspconfig cec pending_power_on_side=temp
 ~~~~ 
 
+Download the Microcode update package(end with rpm) and associated XML file from [Fix Central](http://www-933.ibm.com/support/fixcentral/). 
+The "Product Group" shall be "Power", "Product" shall be the Machine Type/Model of your power machine, and choose suitable entry in "Select from XXX" pulldown list. The files are similar to:
+
+~~~~
+    01SV810_108_081.rpm
+    01SV810_108_081.xml
+~~~~
+
 Use the rflash command to update the firmware levels for the CECs. Then validate that the new firmware is loaded: 
 
 ~~~~     
@@ -998,3 +1006,23 @@ The following command can be used to set up the SSH key for VIOS partition.
     xdsh vios1 -l padmin date
     vios1: Tue May 27 01:51:46 CDT 2014 
 ~~~~ 
+
+## Energy Management
+
+IBM Power Servers support the Energy management capabilities like to query and monitor the 
+
+* Power Saving Status
+* Power Capping Status
+* Power Consumption
+* CPU Frequency
+* Ambient temperature
+* Fan Speed
+*  ... 
+
+and to set the 
+
+* Power Saving
+* Power Capping
+* CPU frequency
+
+xCAT offers the command 'renergy' to manipulate the Energy related features for Power Server. Refer to the man page of [renergy](http://xcat.sourceforge.net/man1/renergy.1.html) to get the detail of usage.

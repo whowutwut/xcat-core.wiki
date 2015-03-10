@@ -117,6 +117,16 @@ unixODBC-2.3.1-4.95*
     mysql-server-core-5*
 ~~~~
 
+**From Ubuntu 14.04.1 LTS:** MariaDB comes as part of the OS.  Ensure that the following packages are installed on the MN:
+
+~~~~
+    libmariadbclient18
+    mariadb-client
+    mariadb-common
+    mariadb-server
+~~~~
+ 
+
 ### Configure and migrate xCAT to MySQL or MariaDB using mysqlsetup script
 
 As of xCAT 2.3.1, you can use mysqlsetup** xCAT script to perform all the operations in the "Configure MySQL manually" and the "Migrate xCAT data to MySQL" sections of the doc. See the manpage for mysqlsetup. Run:
@@ -125,7 +135,7 @@ As of xCAT 2.3.1, you can use mysqlsetup** xCAT script to perform all the operat
     mysqlsetup -i
 ~~~~
 
-As or xCAT 2.8.5,  you can use mysqlsetup to setup MariaDB on Redhat 7.  As of xCAT 2.9, you can use mysqlsetup to setup MariaDB on SLES12. It will recognize if MySQL or MariaDB is installed. Run:
+As or xCAT 2.8.5,  you can use mysqlsetup to setup MariaDB on Redhat 7.  As of xCAT 2.9, you can use mysqlsetup to setup MariaDB on SLES12 and Ubuntu14.04.1 LTS. It will recognize if MySQL or MariaDB is installed. Run:
 
 ~~~~
     mysqlsetup -i

@@ -115,6 +115,17 @@ See the following [Node Group Support](Node_Group_Support),for more details on h
 
 *Make sure that the address used above ( 192.168.0.1) is the address of the Management Node as known by the node. Also make sure site.master has this address.
 
+*Make sure the attributes "netboot" is set correctly according to the OS and hardware platform:
+
+~~~~
+
+"pxe" or "xnba": for X86* platform;
+"yaboot": for IBM Power platform;
+"grub2-tftp" or "grub2-http": for IBM Power LE platform, Redhat7.x and newer Redhat family on Power BE platform. The difference between the 2 is the file transfer protocol of grub2 to fetch the os kernel and initrd;
+"grub2": same as "grub2-tftp" to keep backward compatibility.
+
+~~~~
+
 #### **RHEL 7 Notes** ####
 
 *If you are using RHEL7, "yaboot" is deprecated, the netboot method for system P must be set to "grub2". 

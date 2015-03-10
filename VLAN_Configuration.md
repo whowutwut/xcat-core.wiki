@@ -18,9 +18,22 @@ These VLAN functions are supported for stand-alone nodes as well as virtual mach
 
 
 
-### Getting the Package
+## Install the package
 
-The xCAT-vlan rpm is **not open source**. It is shipped with IBM Platform PCM-AE product. When you purchase that product, you can use its VLAN provisioning features through the web interface, or use xCAT's VLAN configuration feature directly via the mkvlan CLI.
+The xCAT-vlan package is shipped with xcat-core in xCAT 2.9.1 and later. You can install it using the package installation tool for the os. 
+
+For RHEL:
+
+~~~~
+        yum install xCAT-vlan
+~~~~
+
+For SLES:
+
+~~~~
+        zypper install xCAT-vlan
+~~~~
+
 
 ## Prepare the Cluster
 
@@ -286,3 +299,10 @@ For example:
 
 To make the vlan more secure, the root guard and the bpdu guard are enabled for each ports within the vlan by mkvlan and chvlan command. This way it guards the topology changes on the switch by the hackers who hack the STP. However, when the vlan is removed by the rmvlan and the chvlan (-d) commands, the root guard and the bpdu guard are not disabled because the code cannot tell if the guards were enabled by the admin or not. If you want to remove the gurads after the vlan is removed, you need to use the switch command line interface to do so. Please refer to the documents for the switch command line interfaces for details.
 
+## Limitation
+
+Current xCAT-vlan package does not work on the following os distributions. More work will be done in the future releases. 
+
+   * ubuntu
+   * rhel7 and later
+   * sles12 and later

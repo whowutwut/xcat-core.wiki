@@ -3,7 +3,7 @@
 
 ## xCAT on Ubuntu Server
 
-This documentation walk you through a very basic install of xCAT.
+This documentation walk you through a very basic install of xCAT running on Ubuntu Linux.
 
 The following example will configure a single xCAT management node with two compute nodes. 
 
@@ -21,7 +21,7 @@ _xCAT utilizes the /install directory on the management node to store various co
 &nbsp;
 ### Install the Operating System
 
-Install Ubuntu server on the management node (mn01).  
+Obtain Ubuntu Server ISO from the Ubuntu download page and install onto the management node (mn01). 
 
 It is recommended that the management node have connectivity to the internet in order to access various external repositories for package management.  (Refer to Ubuntu's [Repositories/CommandLine](https://help.ubuntu.com/community/Repositories/CommandLine) page for more information).
 
@@ -75,14 +75,22 @@ If the dnsmasq is installed on Ubuntu, it will be started automatically. The dns
 
 ### Obtaining xCAT Software
 
-#### Option 1: Configure the xCAT Software Internet-Hosted Repository
+#### Option 1: Configure the xCAT Software Internet-Hosted Repository (Has Internet Access)
 
 xCAT provides internet hosted software repositories for xcat-core and xcat-dep (dependencies) software packages.  
 
 Create the xcat-core.list and xcat-deps.list files in /etc/apt/sources.list.d/ on your management node in the following format:
 
 ~~~~
+
 xcat-core.list:
+
+Latest Released (Stable) xCAT:
+
+    deb [arch=<arch>] http://sourceforge.net/projects/xcat/files/ubuntu/<xcat-version>/xcat-core <ubuntu-release-name> main
+
+Or Latest Snapshot Build(snapshot build that has not been tested thoroughly):
+
     deb [arch=<arch>] http://sourceforge.net/projects/xcat/files/ubuntu/<xcat-version>/core-snap <ubuntu-release-name> main
 
 xcat-dep.list:
@@ -112,9 +120,36 @@ deb [arch=amd64] http://sourceforge.net/projects/xcat/files/ubuntu/xcat-dep trus
 ~~~~    
 
 &nbsp;
-#### Option 2: Download the xCAT Software
+#### Option 2: Download the xCAT Software (Has not Internet Access on your xCAT Management Node)
 
-Download the xCAT core (Linux - Deb Package) and xCAT Dependency package from the [xCAT Download](Download_xCAT) page and copy the tarballs to the management node.
+Download the xCAT core (Linux - Deb Package) and xCAT Dependency package from the [xCAT Download](Download_xCAT) page:
+
+**xCAT core** 
+
+Latest Released (Stable) xCAT:
+
+~~~~
+
+http://sourceforge.net/projects/xcat/files/xcat/<xcat-version>.x_Ubuntu/xcat-core-<xcat-version>.tar.bz2
+
+~~~~
+
+Latest Snapshot Build(snapshot build that has not been tested thoroughly):
+
+~~~~
+http://sourceforge.net/projects/xcat/files/ubuntu/<xcat-version>/core-debs-snap.tar.bz2
+~~~~
+
+where <xcat-version> is the xCAT numerical major release version or "devel" for development builds.
+
+
+**xCAT dep**
+~~~~
+Download the latest package from:
+
+http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_Ubuntu
+~~~~
+
 
 ~~~~    
 mkdir -p /root/xcat2
@@ -129,7 +164,7 @@ tar jxvf xcat-dep-ubuntu*.tar.bz
 ~~~~    
 
 &nbsp;
-Run the **mklocalrepo.sh** script in EACH of the xcat-core and xcat-dep directories to automatically add configuration files to /etc/apd/sources/list.d.
+Run the **mklocalrepo.sh** script in EACH of the xcat-core and xcat-dep directories to automatically add configuration files to /etc/apt/sources.list.d/
 
 ~~~~    
 cd /root/xcat2/xcat-core
@@ -146,14 +181,23 @@ Regardless of the option chosen above, apt-get is used to easily install xCAT.  
 
 Without the key, running 'apt-get update' will display the following error message:  *The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 20E475A8DA736C68*
 
+**Has Internet Access**
+
 ~~~~    
 wget -O - "http://sourceforge.net/projects/xcat/files/ubuntu/apt.key/download" | apt-key add -
 ~~~~    
+
+**Has NOT Internet Access**
+
+Download the key file from http://sourceforge.net/projects/xcat/files/ubuntu/apt.key/download and copy it to your xCAT MN, then import it with 'apt-key add' command.
+
 
 &nbsp;
 ### Configure Ubuntu Package repositories
 
 The xCAT software has dependencies on various Ubuntu operating system packages and using apt-get will automatically pull in those dependencies.  The main and universe repositories must be configured for this to work well.  The following commands will add the necessary apt-repositories to the management node:
+
+**Has Internet Access**
 
 ~~~~
 # install the add-apt-repository command
@@ -172,6 +216,9 @@ add-apt-repository "deb http://ports.ubuntu.com/ubuntu-ports $(lsb_release -sc) 
 add-apt-repository "deb http://ports.ubuntu.com/ubuntu-ports $(lsb_release -sc)-updates universe"
 ~~~~
 
+**Has NOT Internet Access**
+
+Refer to the doc [installing-other-packages-with-ubuntu-official-mirrors](https://sourceforge.net/p/xcat/wiki/Installing_other_packages_with_Ubuntu_official_mirror) to set up your local mirror.
 
 &nbsp;
 ### Install xCAT
@@ -271,13 +318,15 @@ In addition, default osimages will be added to the osimage table.
 #
 # list out the osimages created
 #
-lsdef -t osimage 
+#lsdef -t osimage 
 ubuntu14.04.1-x86_64-install-compute  (osimage)
 ubuntu14.04.1-x86_64-install-hpc  (osimage)
 ubuntu14.04.1-x86_64-install-kvm  (osimage)
 ubuntu14.04.1-x86_64-netboot-compute  (osimage)
 ubuntu14.04.1-x86_64-statelite-compute  (osimage)
 
+# list the detail information of certain osimage
+#lsdef -t osimage ubuntu14.04.1-x86_64-install-compute
 ~~~~
 
 Repeat the above for each operating system you want to provision using xCAT.  
@@ -362,19 +411,53 @@ makedhcp cn01,cn02
 ~~~~
 
 &nbsp;
+### Use Ubuntu Local Mirror
+For ubuntu, the installation ISO only includes a quite limited subset of the packages in the ubuntu official mirror. To install some essential or latest packages included in the mirrors but not in the ISO during provisioning, you can add certain Internet ubuntu official mirror to the "pkgdir" attribute of osimage.
+ 
+Take ubuntu 14.04.1 LTS for example, this can be done with the following command:
+
+~~~~
+ chdef -t osimage -o ubuntu14.04.1-ppc64el-install-compute -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"
+~~~~
+
+As shown above, the installation with ubuntu official mirror requires the internet access. In the environment without internet access, a local mirror can be used instead of the online ubuntu official mirror. 
+
+If you can NOT access Internet and want to use local mirror, refer to the following steps to enable the local mirror repository.
+
+&nbsp;
+**Prerequisite**
+
+Set up your local mirror first. Refer to doc **[Installing_other_packages_with_Ubuntu_official_mirror](https://sourceforge.net/p/xcat/wiki/Installing_other_packages_with_Ubuntu_official_mirror/)** for the steps to create local ubuntu official mirror.
+
+xCAT ONLY supports the local mirror to be http format. So you must set up your local mirror in a local http server. 
+
+For example: My local http server is 10.3.5.36, I set up a local mirror with URL 'http://10.3.5.36/install/ubuntu-ports/'.
+
+&nbsp;
+**Set local mirror path to osimage.pkgdir**
+
+For the target osimage, you can specify multiple local http mirror to the osimage.pkgdir attribute.
+
+~~~~
+  chdef -t osimage -o ubuntu14.04.1-ppc64el-install-compute -p pkgdir='/install/ubuntu14.04.1/ppc64el,http://10.3.5.36/install/ubuntu-ports/ trusty main,http://10.3.5.36/install/ubuntu-ports/ trusty-updates main'
+~~~~
+
+&nbsp;
+**NOTE for Diskless:** Since we need the **First HTTP Mirror** in osimage.pkgdir to generate Ubuntu osimage bootstraps, the **First HTTP Mirror** must be a full repository instead of a update one like '
+trusty-updates'.
+
+&nbsp;
+**Install Otherpkgs**
+
+There's doc to describe how to use Internet mirror to install otherpkgs. See [installing-other-packages-with-ubuntu-official-mirrors](https://sourceforge.net/p/xcat/wiki/Installing_other_packages_with_Ubuntu_official_mirror)
+
+You can replace the internet mirror with local http mirror to do the ohter packages install.
+
+&nbsp;
 ### Installing Stateful/Diskful Nodes
 
 
-A stateful, or diskful, node is a node where the operating system is installed onto the physical disk (hard drive).  The state of the operating system is saved onto the disks and will persist on subsequent reboots. 
-
-A few default osimages are created when the copycds command is run and the names are in the form:
-
-~~~~
-#
-# xCAT created stateful/diskful osimages have <provmethod>=install
-#
-<releasename>-<arch>-<provmethod>-<profile>
-~~~~
+A stateful or diskful node is a node where the operating system is installed onto the physical disk (hard drive).  The state of the operating system is saved onto the disks and will be persistent on subsequent reboots. 
 
 &nbsp;
 #### Begin Installation
@@ -395,6 +478,28 @@ nodeset cn01 osimage=ubuntu14.04.1-x86_64-install-compute
 ~~~~
 
 &nbsp;
+**Note:** You may encounter an error when running nodeset command where the initrd.gz file is not found for netboot.  This is required for Ubuntu to successfully boot from network.  It's provided by Ubuntu in a mini.iso file at http://cdimage.ubuntu.com/netboot/14.04/  Download and copy the ../install/initrd.gz file to the netboot directory: 
+
+~~~~
+#
+# if the mini.iso is stored in /tmp 
+#
+mkdir /tmp/iso
+mount -o loop /tmp/mini.iso /tmp/iso
+
+#
+# <ubuntu-version> may be "ubuntu14.04.1"
+# <arch> may be "ppc64el"
+#
+mkdir -p /install/<ubuntu-version>/<arch>/install/netboot
+cp /tmp/iso/install/initrd.gz /install/<ubuntu-version>/<arch>/install/netboot/
+umount /tmp/iso
+rmdir /tmp/iso 
+
+~~~~
+
+
+&nbsp;
 Reboot the node to start the install
 
 ~~~~
@@ -405,16 +510,7 @@ rpower cn01 boot
 &nbsp;
 ### Installing Stateless/Diskless Nodes
 
-A stateless, or diskless, node is a node where the operating system is installed into memory.  The state of the machine is held in memory (RAM) and will not persist on subsequent reboots of the node.  The state will return to what has been set in the master image. 
- 
-A few default osimages are created when the copycds command is run and the names are in the form:
-
-~~~~
-#
-# xCAT created stateless/diskless osimages have <provmethod>=netboot
-#
-<releasename>-<arch>-<provmethod>-<profile>
-~~~~
+A stateless or diskless node is a node where the operating system is installed into memory.  The state of the machine is held in memory (RAM) and will not persist on subsequent reboots of the node.  The state will return to what has been set in the master image. 
 
 &nbsp;
 #### Prepare Images
@@ -441,7 +537,7 @@ Object name: ubuntu14.04.1-x86_64-netboot-compute
 
 #### Set up a postinstall script (optional)
 
-Postinstall scripts for diskless images are analogous to postscripts for diskfull installation. The postinstall script is run by genimage near the end of its processing. You can use it to do anything to your image that you want done every time you generate this kind of image. In the script you can install rpms that need special flags, or tweak the image in some way. There are some examples shipped in /opt/xcat/share/xcat/netboot/<distro>. You could create a postinstall script to be used by genimage, then point to it in your osimage definition.
+Postinstall scripts for diskless images are analogous to postscripts for diskful installation. The postinstall script is run by genimage near the end of its processing. You can use it to do anything to your image that you want done every time you generate this kind of image. In the script you can install rpms that need special flags, or tweak the image in some way. There are some examples shipped in /opt/xcat/share/xcat/netboot/<distro>. You could create a postinstall script to be used by genimage, then point to it in your osimage definition.
 
 **Note:** By default, the Ubuntu stateless image does not setup the locales, if the locales settings matters for the applications run on the stateless compute nodes, you could set the postinstall script to setup the locales for the stateless nodes.
 

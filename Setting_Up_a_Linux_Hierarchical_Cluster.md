@@ -102,7 +102,6 @@ By default, xCAT defines the **service** node group to have the "servicenode" po
     chdef -t group -p service postscripts=<mypostscript>
 ~~~~
 
-
 Notes:
 
   * For Red Hat type distros, the postscripts will be run before the reboot of a kickstart install, and the postbootscripts will be run after the reboot.
@@ -282,12 +281,29 @@ For example for the osimage rhels6.4-ppc64-install-service****
 
 ~~~~
 
+For ubuntu14.04.1-ppc64el-install-service ****
+
+~~~~
+mkdir -p /install/post/otherpkgs/ubuntu14.04.1/ppc64el/
+cd /install/post/otherpkgs/ubuntu14.04.1/ppc64el/
+tar jxvf core-rpms-snap.tar.bz2
+tar jxvf xcat-dep-ubuntu*.tar.bz2
+~~~~
+
 Next, add rpm names into your own version of service.&lt;osver&gt;.&lt;arch&gt;.otherpkgs.pkglist file. In most cases, you can find an initial copy of this file under /opt/xcat/share/xcat/install/&lt;platform&gt; . If not, copy one from a similar platform.
 
 ~~~~
     mkdir -p /install/custom/install/rh
     cp /opt/xcat/share/xcat/install/rh/service.rhels6.ppc64.otherpkgs.pkglist /install/custom/install/rh
     vi /install/custom/install/rh/service.rhels6.ppc64.otherpkgs.pkglist
+~~~~
+
+For ubuntu14.04.1-ppc64el-install-service,
+
+~~~~
+    mkdir -p /install/custom/install/ubuntu/
+    cp /opt/xcat/share/xcat/install/ubuntu/service.ubuntu.otherpkgs.pkglist   /install/custom/install/ubuntu/service.ubuntu.otherpkgs.pkglist
+    vi /install/custom/install/ubuntu/service.ubuntu.otherpkgs.pkglist
 ~~~~
 
 
@@ -298,6 +314,30 @@ Add the following, if it is not there. You must include at least one rpm from ea
     xcat/xcat-dep/rh6/x86_64/conserver-xcat
     xcat/xcat-dep/rh6/ppc64/perl-Net-Telnet
     xcat/xcat-dep/rh6/ppc64/perl-Expect
+~~~~
+
+For ubuntu14.04.1-ppc64el-install-service, make sure the following entries are included in the /install/custom/install/ubuntu/service.ubuntu.otherpkgs.pkglist:
+
+~~~~
+    mariadb-client
+    mariadb-common
+    xcatsn
+    conserver-xcat
+~~~~
+
+For ubuntu14.04.1-ppc64el-install-service, the "pkgdir" should include the online/local ubuntu official mirror with the following command:
+
+~~~~
+
+chdef -t osimage -o ubuntu14.04.1-ppc64el-install-service -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main,http://ports.ubuntu.com/ubuntu-ports trusty universe,http://ports.ubuntu.com/ubuntu-ports trusty-updates universe"
+
+~~~~
+
+
+and the "otherpkgdir" should include the mirror under otherpkgdir on MN, this can be done with: 
+
+~~~~
+chdef -t osimage -o ubuntu14.04.1-ppc64el-install-service -p otherpkgdir="http:// < Name or ip of Management Node >/install/post/otherpkgs/ubuntu14.04.1/ppc64el/xcat-core/ trusty main,http://< Name or ip of Management Node >/install/post/otherpkgs/ubuntu14.04.1/ppc64el/xcat-dep/ trusty main"
 ~~~~
 
 
@@ -479,6 +519,8 @@ If you want to update the service nodes later on with a new release of Linux, yo
 
 
 ## Setup the Service Node for Stateless Deployment
+
+**Note:** The stateless service node is not supported in ubuntu hierarchy cluster. For ubuntu, please skip this section.
 
 If you want, your service nodes can be stateless (diskless). The service node must contain not only the OS, but also the xCAT software and its dependencies. In addition, a number of files are added to the service node to support the PostgreSQL, or MySQL database access from the service node to the Management node, and ssh access to the nodes that the service nodes services. (DB2 is not supported on diskless Service Nodes.) The following sections explain how to accomplish this.
 
@@ -1082,4 +1124,3 @@ To allow you to open the rcons from the Management Node running the conserver da
     service conserver stop
     service conserver start
 ~~~~
-

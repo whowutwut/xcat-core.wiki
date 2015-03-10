@@ -238,10 +238,10 @@ For example, to set the root password to "cluster" in the spot so that when the 
 
 See the **xcatchroot** man page for more details. [xcatchroot](http://xcat.sourceforge.net/man1/xcatchroot.1.html)
 
-Note: Run **export INUCLIENTS=1** from within xcatchroot environment before you install or update bos.* AIX filesets or else installp command may fail.
+Note: Run **export INUCLIENTS=1** from within xcatchroot environment before you install or update bos.* AIX filesets or any other filesets or rpms that expect an active operating environment or else installp or rpm command may fail.
 
 ~~~~
-  export INUCLIENTS=1
+  xcatchroot -i 61cosi "export INUCLIENTS=1;/usr/sbin/installp  ....."
 ~~~~
 
 

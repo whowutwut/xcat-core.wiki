@@ -50,9 +50,11 @@ If you don't want to use regular expressions, you can create a stanza file conta
 
 ~~~~    
     cmm01:
+      objtype=node
       mpa=cmm01
       ip=10.0.50.1
     cmm02:
+      objtype=node
       mpa=cmm02
       ip=10.0.50.2
     ...

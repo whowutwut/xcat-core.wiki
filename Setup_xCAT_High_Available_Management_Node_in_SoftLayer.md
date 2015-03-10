@@ -28,23 +28,23 @@ In NFS server 10.2.2.44, execute commands to export fs; If you want to use anoth
 
 3,Install First xCAT MN chefha
 1) configure IP alias in chefha
-#ifconfig eth0:0 10.2.2.250 netmask 255.0.0.0
+]#ifconfig eth0:0 10.2.2.250 netmask 255.0.0.0
 
 2) add alias ip into /etc/resolv.conf 
-#vi /etc/resolv.conf
+]#vi /etc/resolv.conf
 search pok.stglabs.ibm.com
 nameserver 10.2.2.250
 
 rsync /etc/resolv.conf to c902f02x44:/disk1/install/xcat/ 
-#rsync /etc/resolv.conf c902f02x44:/disk1/install/xcat/
+]#rsync /etc/resolv.conf c902f02x44:/disk1/install/xcat/
 add alias ip，cheftest,chefha into /etc/hosts
-#vi /etc/hosts
+]#vi /etc/hosts
 10.2.2.250 chefcnvip chefcnvip.pok.stglabs.ibm.com
 10.2.2.233  cheftest cheftest.pok.stglabs.ibm.com
 10.2.2.235  chefha chefha.pok.stglabs.ibm.com
 
 rsync /etc/hosts to c902f02x44:/disk1/install/xcat/ 
-#rsync /etc/hosts c902f02x44:/disk1/install/xcat/
+]#rsync /etc/hosts c902f02x44:/disk1/install/xcat/
 
 3)install first xcat MN chefha:
 
@@ -67,7 +67,7 @@ change new user hpcpeadmin as sudoers:
 [root@chefha /]# chown hpcpeadmin:hpcpeadmin /home/hpcpeadmin
 
 check the result:
-#su - hpcpeadmin
+]#su - hpcpeadmin
 $ sudo cat /etc/sudoers|grep hpcpeadmin
 hpcpeadmin ALL=(ALL) NOPASSWD:ALL
 $exit
@@ -91,16 +91,16 @@ download xcat-core tar ball and xcat-dep tar ball from sourceforge,and untar the
 [root@chefha ~]chdef -t site master=10.2.2.250 nameservers=10.2.2.250
 [root@chefha ~]# chdef -t network 10_0_0_0-255_0_0_0 tftpserver=10.2.2.250
 [root@chefha ~]#tabdump networks
-#netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable
+]#netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable
 "10_0_0_0-255_0_0_0","10.0.0.0","255.0.0.0","eth0","10.2.0.221",,"10.2.2.250",,,,,,,,,,,,
 
 6) add 2 nodes into policy table
-#tabedit policy
+]#tabedit policy
 "1.2","chefha",,,,,,"trusted",,
 "1.3","cheftest",,,,,,"trusted",,
 
 7) backup xcatDB(optional)
- #dumpxCATdb -p <yourbackupdir>.
+ ]#dumpxCATdb -p <yourbackupdir>.
 
 8) go to doc: https://w3-connections.ibm.com/wikis/home?lang=en-us#!/wiki/Wdaf5241f4aa1_4e22_a538_e47a7a1af08f/page/re-install%20xcat%20management%20nodes%20and%20hypervisors%20with%20software%20RAID-1
 execute Part4;
@@ -121,9 +121,9 @@ Remove the Virtual Alias IP
 
 10)
 Check and hange the policy table to allow the user to run commands:
-# chtab policy.priority=6 policy.name=hpcpeadmin policy.rule=allow
-# tabdump policy
-#priority,name,host,commands,noderange,parameters,time,rule,comments,disable
+]# chtab policy.priority=6 policy.name=hpcpeadmin policy.rule=allow
+]# tabdump policy
+/#priority,name,host,commands,noderange,parameters,time,rule,comments,disable
 "1","root",,,,,,"allow",,
 "1.2","chefha",,,,,,"trusted",,
 "1.3","cheftest",,,,,,"trusted",,
@@ -141,10 +141,10 @@ Check and hange the policy table to allow the user to run commands:
 
 11)
 Make sure xCAT commands are in the user's path
-# su - hpcpeadmin
-$ echo $PATH | grep xcat
+]# su - hpcpeadmin
+]$ echo $PATH | grep xcat
 /opt/xcat/bin:/opt/xcat/sbin:/opt/xcat/share/xcat/tools:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:/home/hpcpeadmin/bin
-$lsdef -t site -l
+]$lsdef -t site -l
 
 12) enable getslnodes can work under non-root user
 $cd /home/hpcpeadmin
@@ -208,7 +208,7 @@ enabled=1
 gpgcheck=0
 
 3) Yum install and generate key
-#yum install -y corosync pacemaker 
+]#yum install -y corosync pacemaker 
 
 
 Generate a Security Key -
@@ -222,10 +222,10 @@ It will look like the command is not doing anything. It is waiting for entropy d
 to be written to /dev/random until it gets 1024 bits. You can speed that process
 up by going to another console for the system and entering -
 
-#cd /tmp
-#wget http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.32.8.tar.bz2
-#tar xvfj linux-2.6.32.8.tar.bz2
-#find .
+]#cd /tmp
+]#wget http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.32.8.tar.bz2
+]#tar xvfj linux-2.6.32.8.tar.bz2
+]#find .
 that should create enough i/o, needed for entropy.
 Then you need to copy that file to all of your nodes and put it in /etc/corosync/
 with user=root, group=root and mode 0400.
@@ -234,8 +234,8 @@ with user=root, group=root and mode 0400.
 ]#scp /etc/corosync/authkey vm2:/etc/corosync/
 
 4) edit corosync.conf
-# cat /etc/corosync/corosync.conf
-# Please read the corosync.conf.5 manual page
+]# cat /etc/corosync/corosync.conf
+]# Please read the corosync.conf.5 manual page
 compatibility: whitetank
 totem {
         version: 2
@@ -275,7 +275,6 @@ amf {
 
 ~]#vi /etc/corosync/service.d/pcmk
 service {
-# Load the Pacemaker Cluster Resource Manager
 name: pacemaker
 ver: 1
 }

@@ -49,9 +49,9 @@ This new command will read the routing info from xCAT's **routes** table and the
        **makeroutes -d [-r routenames]** 
                     delete given routes from the os route table. routenames is a list of comma separated route names defined in the **routes** table. If omitted, all routes defined in the **routes** table will be deleted from the os route table.
        **makeroutes [-n net] [-m mask] [-g gateway]**
-                    add the specified routes into the os rout table.
+                    add the specified routes into the os route table.
        **makeroutes -d [-n net] [-m mask] [-g gateway]**
-                    remove the specified routes from the os rout table.
+                    remove the specified routes from the os route table.
     
 
 #### Modify makedhcp command

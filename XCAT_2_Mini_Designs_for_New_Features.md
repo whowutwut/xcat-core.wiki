@@ -1,9 +1,13 @@
 [TOC]
 
 ## xCAT 2.10 Mini-Designs
+  * [Proposal for docker Support in xCAT] (XiaoPeng)
+  * [xCAT Docker Image] (XiaoPeng)
+  * [Refine the usage of installnic and primarynic attributes] (XiaoPeng)
 
 ## xCAT 2.9.1 Mini-Designs
   * [Add Extra Parameters for confignics Postscript] (Ling)
+  * [Energy Management for Power 8] (XiaoPeng)
 
 ## xCAT 2.9 Mini-Designs
 
@@ -176,8 +180,6 @@
   * [CRHS-like_function] 
   * [getmacs/rnetboot enhancement](Getmacs_and_rnetboot_enhancement) 
   * [OS_Deployment_Monitoring_And_Automatic_Retry] 
-
-
 
 
 

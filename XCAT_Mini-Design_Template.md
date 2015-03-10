@@ -1,4 +1,3 @@
-[[include ref=Design_Warning]] 
 
 &lt;Put the primary new design points here.&gt;
 

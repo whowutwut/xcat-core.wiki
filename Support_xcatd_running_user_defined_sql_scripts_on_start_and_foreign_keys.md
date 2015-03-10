@@ -1,4 +1,3 @@
-[[include ref=Design_Warning]] 
 
 **Support running Customer Defined sql scripts and foreign_keys**
 

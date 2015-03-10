@@ -29,14 +29,12 @@ blade node: blade node refers to a node with the hwtype set to blade and represe
 ## Prepare the Management Node for xCAT Installation
 
 
-[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
 
 **Note:** for Flex hardware, the switch configuration is only needed to discover (really to locate) the CMMs. The location of each blade is determined by the CMMs.
 
 ## Install xCAT on the Management Node
 
 
-[[include ref=Install_xCAT_on_the_Management_Node]]
 
 ## Downloading and Installing DFM
 
@@ -117,11 +115,9 @@ The IP/MAC mappings for the nodes will be added to DHCP automatically as the nod
 
 ## Define the CMMs and Switches
 
-[[include ref=Define_the_CMMs_and_Switches]]
 
 ## CMM Discovery and Configuration
 
-[[include ref=CMM_Discovery_and_Configuration]]
 
 ## Create node object definitions of flex blade servers
 
@@ -570,7 +566,6 @@ And then use rflash to do the update:
 **Note: this section is included from another document. Some of the examples refer to "x86_64". Just substitute "ppc64" instead.**
 
 
-[[include ref=Using_Provmethod=osimagename]]
 
 ~~~~
     rpower blade boot
@@ -582,7 +577,6 @@ And then use rflash to do the update:
 **Note: this section is included from another document. Some of the examples refer to "x86_64". Just substitute "ppc64" instead. Also, the rsetboot command is not necessary with Flex Power 7 blades.**
 
 
-[[include ref=Installing_Stateful_Linux_Nodes]]
 
 ## Appendix 1: IBM Flex Recovery and CMM Redundancy
 

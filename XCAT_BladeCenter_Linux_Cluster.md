@@ -20,12 +20,10 @@ This document provides step-by-step instructions for setting up an example state
 ## Prepare the Management Node for xCAT Installation
 
 
-[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
 
 ## Install xCAT on the Management Node
 
  
-[[include ref=Install_xCAT_on_the_Management_Node]]
 
 ## Configure xCAT
 
@@ -392,7 +390,6 @@ To verify the mac addresses are set in the DB:
 ## Installing Stateful Nodes
 
 
-[[include ref=Installing_Stateful_Linux_Nodes]]
 
 
 ### Begin Installation
@@ -407,12 +404,10 @@ The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCA
 Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
  
-[[include ref=Monitor_Installation]]
 
 ## Deploying Stateless Nodes
 
  
-[[include ref=Using_Provmethod=osimagename]]
  
 ~~~~   
     rpower compute boot

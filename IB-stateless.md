@@ -1,4 +1,3 @@
-[[include ref=Howto_Warning]]
 
 For additional IB information, see also [Managing_the_Infiniband_Network]. 
 

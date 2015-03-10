@@ -1,4 +1,3 @@
-[[include ref=Howto_Warning]]
 
 ## Boot Targets and Customized Installation Methods
 

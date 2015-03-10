@@ -52,16 +52,13 @@ In the examples used throughout in this document, the following networks and nam
 
 ## Prepare the Management Node for xCAT Installation
 
-[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
 
-[[include ref=Configure_ethernet_switches]] 
 
   
 **Note:** for Flex hardware, the switch configuration is only needed to discover (really to locate) the CMMs. The location of each blade is determined by the CMMs. 
 
 ## Install xCAT on the Management Node
 
-[[include ref=Install_xCAT_on_the_Management_Node]] 
 
 ## Use xCAT to Configure Services on the Management Node
 
@@ -113,11 +110,9 @@ Nothing to do here - the TFTP server configuration was done by xCAT when it was 
 
 ## Define the CMMs and Switches
 
-[[include ref=Define_the_CMMs_and_Switches]] 
 
 ## CMM Discovery and Configuration
 
-[[include ref=CMM_Discovery_and_Configuration]] 
 
 ## Create node object definitions of System X flex blade servers
 
@@ -380,7 +375,6 @@ To display the MACs just collected:
 
 ## Deploying Stateless Nodes
 
-[[include ref=Using_Provmethod=osimagename]] 
     
 ~~~~
     rsetboot compute net
@@ -389,7 +383,6 @@ To display the MACs just collected:
 
 ## Installing Stateful Nodes
 
-[[include ref=Installing_Stateful_Linux_Nodes]] 
 
 ### **Begin Installation**
 
@@ -403,7 +396,6 @@ The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCA
 
 Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
-[[include ref=Monitor_Installation]] 
 
   
 

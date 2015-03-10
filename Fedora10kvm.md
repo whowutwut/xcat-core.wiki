@@ -1,4 +1,3 @@
-[[include ref=Howto_Warning]]
 
 Directions for setting up xCAT on a Fedora 10 server, and enabling it to use kvm. 
 

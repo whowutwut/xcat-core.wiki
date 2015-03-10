@@ -1,4 +1,3 @@
-[[include ref=Design_Warning]] 
 
 This document is the current design for Multiple zone support. 
 

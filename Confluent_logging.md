@@ -1,4 +1,3 @@
-[[include ref=Design_Warning]]
 
 Logging in confluent should still use syslog as appropriate, but it will always use it's internal logging facility. 
 

@@ -1,4 +1,3 @@
-[[include ref=Design_Warning]]
 
 **This page is under construction.**
 

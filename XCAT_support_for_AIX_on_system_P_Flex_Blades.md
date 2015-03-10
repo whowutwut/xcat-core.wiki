@@ -6,7 +6,6 @@
 
 ### AIX overview
 
-[[include ref=AIX_Overview]] 
 
 ### Flex overview
 
@@ -82,12 +81,10 @@ Install the hdwr_svr installp packages, and then install the dfm rpm package.
 ## Define the CMMs and Switches
 
 
-[[include ref=Define_the_CMMs_and_Switches]]
 
 ## CMM_Discovery_and_Configuration
 
  
-[[include ref=CMM_Discovery_and_Configuration]]
 
   
 Add the CMM node names into the /etc/hosts, and dns resolution if being used for name resolution. 
@@ -410,9 +407,7 @@ The option '-i' for 'getmacs' can be used to specify the interface whose mac add
 
 (For "getmacs" details see: http://xcat.sourceforge.net/man1/getmacs.1.html ) 
 
-[[include ref=Updating_etc_hosts]] 
 
-[[include ref=Node_Group_Support]] 
 
 ## Using AIX service nodes
 

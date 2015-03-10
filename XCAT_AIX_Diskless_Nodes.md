@@ -24,10 +24,8 @@ Before starting this process it is assumed you have completed the following.
 
 #### Create a diskless image
 
-[[include ref=Create_an_AIX_Diskless_Image]]
 
 #### Update the image - SPOT
-[[include ref=Update_the_image_-_SPOT]]
 
 #### Define xCAT networks
 
@@ -239,7 +237,6 @@ See the mkvm man page for more details.
 
 #### Gather MAC information for the boot adapters
 
-[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
 
 #### Define xCAT groups (optional)
 

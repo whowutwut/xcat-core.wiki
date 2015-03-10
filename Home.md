@@ -1,4 +1,4 @@
-<div style="float:right;margin:0 10px 10px 0" markdown="1">
+
 
 ## News
   * Dec 12, 2014: [xCAT 2.9](XCAT_2.9_Release_Notes) released.

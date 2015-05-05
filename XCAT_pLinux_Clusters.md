@@ -49,12 +49,15 @@ Here is a summary of the steps required to set up the cluster and what this docu
 ## Prepare the Management Node for xCAT Installation
 
 [Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+
 ## Install xCAT on the Management Node
 
 [Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
+
 ## Configure xCAT
 
 [Configuring_xCAT](Configuring_xCAT)
+
 #### **(Optional)Setup the DHCP interfaces in site table**
 
 To set up the site table dhcp interfaces for your system p cluster, identify the correct interfaces that xCAT should listen to on your management node and service nodes:
@@ -259,6 +262,7 @@ For more information on creating and setting up customization scripts: [Postscri
 ## Install Stateful Nodes
 
 [Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
+
 ### Begin Installation
 
 
@@ -283,8 +287,11 @@ The rnetboot is a time consuming process and does not handle the scalability con
 ~~~~
 
 [Monitor_Installation](Monitor_Installation)
+
 [Install_Additional_Packages](Install_Additional_Packages)
+
 [Install_OS_Updates](Install_OS_Updates)
+
 
 ## Stateless Node Deployment
 
@@ -292,6 +299,7 @@ The following section (and its subsections) is the standard xCAT procedure for b
 
 
 [Using_Provmethod=osimagename](Using_Provmethod=osimagename)
+
 
 
 

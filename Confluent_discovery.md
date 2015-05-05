@@ -1,4 +1,5 @@
 [Design_Warning](Design_Warning)
+
 Confluent should expand the discovery facility present in xCAT 2.  The general flow is that things are divided into two pieces:
 
 1. detection.  Something being detected simply causes confluent to take note of it under the /detected/ collection and notify any 'discovery' handles of the new or updated entry

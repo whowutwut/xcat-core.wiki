@@ -93,6 +93,7 @@ If you have newer updates to some of your operating system packages that you wou
  
 ### Install Additional non-OS rpms 
 [Install_Additional_Packages](Install_Additional_Packages)
+
 For the format of the .otherpkg.pklist file, go to 
 [Using_Updatenode#Appendix_A:_File_Format_for_.pkglist_File](Using_Updatenode/#appendix-a-file-format-for-otherpkgspkglist-file)
 
@@ -189,7 +190,8 @@ If you need to, you can also pass arguments to your scripts (this will work in x
 
 As of xCAT 2.8, you can customize what attributes you want made available to the post*script, using the shipped mypostscript.tmpl file. 
 
-[Template_of_mypostscript](Template_of_mypostscript)
+[Template_of_mypostscript](Template_of_mypostscript) 
+
 ## **Update the ssh Keys and Credentials on the Nodes**
 
 If after node deployment, the ssh keys or xCAT ssl credentials become corrupted, xCAT provides a way to quickly fix the keys and credentials on your Service and compute nodes: 
@@ -212,7 +214,8 @@ If after install, you would like to sync files to the nodes, use the instruction
 
 ### Setting up syncfile for updatenode
 
-[The_location_of_synclist_file_for_updatenode_and_install_process](The_location_of_synclist_file_for_updatenode_and_install_process)
+[The_location_of_synclist_file_for_updatenode_and_install_process](The_location_of_synclist_file_for_updatenode_and_install_process) 
+
 ## Appendix A: File Format for otherpkgs.pkglist File
 
 The otherpkgs.pklist file can contain the following types of entries: 

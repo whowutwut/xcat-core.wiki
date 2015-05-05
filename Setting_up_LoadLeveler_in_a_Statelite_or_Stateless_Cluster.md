@@ -124,6 +124,7 @@ See the step below on "(Optional) Synchronize system configuration files" for mo
 ## Set up Loadleveler Central Manager,
 
 [Set_up_LoadlLeveler_DB_access_node_and_Central_Manager](Set_up_LoadlLeveler_DB_access_node_and_Central_Manager)
+
 ## Linux
 
 To continue to set up LoadLeveler in a Linux statelite or stateless cluster, follow these steps:

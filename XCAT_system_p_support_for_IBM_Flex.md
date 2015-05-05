@@ -30,12 +30,14 @@ blade node: blade node refers to a node with the hwtype set to blade and represe
 
 
 [Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+
 **Note:** for Flex hardware, the switch configuration is only needed to discover (really to locate) the CMMs. The location of each blade is determined by the CMMs.
 
 ## Install xCAT on the Management Node
 
 
 [Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
+
 ## Downloading and Installing DFM
 
 This requires the new xCAT Direct FSP Management(dfm) plugin and hardware server(hdwr_svr) plugin, which are not part of the core xCAT open source, but are available as a free download from IBM. You must download this and install them on your xCAT management node (and possibly on your service nodes, depending on your configuration) before proceeding with this document.
@@ -116,9 +118,11 @@ The IP/MAC mappings for the nodes will be added to DHCP automatically as the nod
 ## Define the CMMs and Switches
 
 [Define_the_CMMs_and_Switches](Define_the_CMMs_and_Switches)
+
 ## CMM Discovery and Configuration
 
 [CMM_Discovery_and_Configuration](CMM_Discovery_and_Configuration)
+
 ## Create node object definitions of flex blade servers
 
 There are different methods used to create the flex blade node objects in the xCAT database. One method is to create the predefined node objects, and then update the node objects using ""rscan -u "". The other method is to create ""rscan -z"", and then manually update the flex blade stanza file. The admin can then create the node objects using the stanza file.
@@ -567,6 +571,7 @@ And then use rflash to do the update:
 
 
 [Using_Provmethod=osimagename](Using_Provmethod=osimagename)
+
 ~~~~
     rpower blade boot
 ~~~~
@@ -578,6 +583,7 @@ And then use rflash to do the update:
 
 
 [Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
+
 ## Appendix 1: IBM Flex Recovery and CMM Redundancy
 
 The CMM is the gateway for the hardware management and monitoring communication for the Flex chassis and the Flex P7 blades. If you lose the network communication between the xCAT MN and the primary CMM, you can not execute any hardware management commands to the CMM or blades. If the Flex P7 blades and Ethernet SM are running, the blades should be able to keep running for some time.

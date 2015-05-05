@@ -102,6 +102,7 @@ The hardware discovery should be performed after the Management Node is installe
 ### Initiate a network boot over HFI
 
 [Initiate_a_network_boot_over_HFI_on_Power_775](Initiate_a_network_boot_over_HFI_on_Power_775)
+
 ### **Discovery Overview**
 
 Here is the **summary** of the steps needed to discover the hardware and defined it properly in the database. Each step of the summary is explained in more detail in the subsequent sections.

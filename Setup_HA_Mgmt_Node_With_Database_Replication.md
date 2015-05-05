@@ -34,8 +34,10 @@ failing over to the standby management node.
 
 ## Configuration Requirements
 
-[HAMN_Configuration_Requirements](HAMN_Configuration_Requirements)
-[HAMN_Setup_MNs](HAMN_Setup_MNs)
+[HAMN_Configuration_Requirements](HAMN_Configuration_Requirements) 
+
+[HAMN_Setup_MNs](HAMN_Setup_MNs) 
+
 ## Setup Database Replication
 
 The most important data that needs to be kept synchronized on the primary management node and standby management node is the xCAT database. Most of the commercial database systems and some free database systems such as Postgresql and MySQL provide a database replication feature. The database replication feature can be used for high availability capability. The configuration for database replication is quite different with various database systems, so this documentation can not cover all of the configuration scenarios. This documentation will focus on database replication configuration for DB2, and will also provide some documentation links for the replication setup for some of the other database systems. You can refer to the "Setup DB2 as the xCAT Database" document link at [Setting_Up_DB2_as_the_xCAT_DB] for more details on how to setup DB2 as the xCAT database. 
@@ -433,10 +435,12 @@ Note: You can backup the $HOME/.ssh directory in case some information from the 
 ~~~~     
 
   
-[HAMN_File_Syncronization](HAMN_File_Syncronization)
+[HAMN_File_Syncronization](HAMN_File_Syncronization) 
+
 ## **Cluster Maintenance Considerations**
 
-[HAMN_Cluster_Maintainance](HAMN_Cluster_Maintainance)
+[HAMN_Cluster_Maintainance](HAMN_Cluster_Maintainance) 
+
 ## Failover
 
 When the primary management node fails for whatever reason, the failover process should be started, there are two methods to perform the failover: manual failover and automatic failover. The administrator can start the manual failover process with some manual steps. The following manual procedure should be followed in the event of a failure on the primary management node. Or, the administrators can configure HAMN with IBM Tivoli System Automation(TSA) to achieve automatic failover, see [Configure_HAMN_with_TSA] for more details. 
@@ -521,7 +525,8 @@ Verify xcatdb is usable, via db2
 
 #### Setup os deployment environment
 
-[HAMN_OS_Image](HAMN_OS_Image)
+[HAMN_OS_Image](HAMN_OS_Image) 
+
 ## Failback
 
 When the previous primary management node is back up and running, you may want to failback to the primary management node. Since the xCAT database and related files were not kept up to date on the previous primary management node while it was down, failing back to the the previous primary management node is not an easy action. You must go through all the steps described in this documentation to setup the previous standby management node as the new primary management node and setup the previous primary management node as the new standby management node, and then do a failover from the new primary management node to the new standby management node. 

@@ -1,4 +1,5 @@
 [Design_Warning](Design_Warning)
+
 [TOC]
 
 The goal of this feature is to enable having many mgmt nodes in a single cluster, that are all active at the same time (i.e. can all be used by the admin to manage the cluster), and that share the mgmt load, and if any one of them goes down the cluster continues to run. 

@@ -677,6 +677,7 @@ This step is required only when you want to use this new primary management node
 [HAMN_OS_Image](HAMN_OS_Image)
 
 
+
 **10\. Restart NFS service and re-export the NFS exports**
 
 Because of the Virtual ip configuration and the other network configuration changes on the new primary management node, the NFS service needs to be restarted and the NFS exports need to be re-exported. 

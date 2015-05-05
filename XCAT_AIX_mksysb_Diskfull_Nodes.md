@@ -306,6 +306,7 @@ See the NIM documentation for details on creating additional network and route d
 ### **Gather MAC information for the install adapters**
 
 [Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
+
 ### **Set up customization scripts (optional)**
 
 xCAT supports the running of customization scripts on the nodes when they are installed.

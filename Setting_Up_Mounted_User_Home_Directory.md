@@ -1,4 +1,5 @@
 [Howto_Warning](Howto_Warning)
+
   
 This process is to setup the userid's in order to be able to run xcat commands from the login node. Reference: [http://xcat.wiki.sourceforge.net/Granting+Users+xCAT+privileges.](Granting_Users_xCAT_privileges.) The additional work to be done here is to setup ssh such that the user can run the xcat commands from a login node to the Management Node , and the user home directory is nfs mounted from the login node on the Management Node and nodes.  
 First, the root admin must define the user and it's group and ensure that the uid and gid are the same across the cluster. It is also desirable to assign a password and distribute this across the cluster. We will be using ssh keys, but if the keys are not there, you can always login with a password.  

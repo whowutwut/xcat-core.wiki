@@ -1,4 +1,5 @@
 [Howto_Warning](Howto_Warning)
+
 To enable DHCP to work in environments where the network switches handle DHCP forwarding you need to mark the subnets in the network table with a tag indicating that they are "remote". The way that this is accomplished is by using the management interface name field in the subnet ("mgtifname") designating it as a "**!remote!**" interface. Here is an example of such a subnet definition: 
     
     #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,nodehostname,comments,disable

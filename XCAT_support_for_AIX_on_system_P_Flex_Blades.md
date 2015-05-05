@@ -6,7 +6,8 @@
 
 ### AIX overview
 
-[AIX_Overview](AIX_Overview)
+[AIX_Overview](AIX_Overview) 
+
 ### Flex overview
 
 IBM Flex combines networking, storage and servers in a single offering. It consist of an IBM Flex Chassis, one or two Chassis Management Modules(CMM) and Power 7 and/or x86 compute node servers. The type of the management module for IBM Flex is 'cmm', and the blade servers include the IBM Flex System™ p260, p460, and 24L Power 7 servers as well as the IBM Flex System™ x240 Compute Node which is an x86 Intel-processor based server. **In this document only the management of POWER 7 blade server will be covered.**
@@ -82,10 +83,12 @@ Install the hdwr_svr installp packages, and then install the dfm rpm package.
 
 
 [Define_the_CMMs_and_Switches](Define_the_CMMs_and_Switches)
+
 ## CMM_Discovery_and_Configuration
 
  
 [CMM_Discovery_and_Configuration](CMM_Discovery_and_Configuration)
+
   
 Add the CMM node names into the /etc/hosts, and dns resolution if being used for name resolution. 
 
@@ -407,8 +410,10 @@ The option '-i' for 'getmacs' can be used to specify the interface whose mac add
 
 (For "getmacs" details see: http://xcat.sourceforge.net/man1/getmacs.1.html ) 
 
-[Updating_etc_hosts](Updating_etc_hosts)
-[Node_Group_Support](Node_Group_Support)
+[Updating_etc_hosts](Updating_etc_hosts) 
+
+[Node_Group_Support](Node_Group_Support) 
+
 ## Using AIX service nodes
 
 If you wish to use xCAT service nodes in your cluster environment you must follow the process described in this section to properly install and configure the service nodes. 

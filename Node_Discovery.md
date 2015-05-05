@@ -1,4 +1,5 @@
-[Howto_Warning](Howto_Warning)
+[Howto_Warning](Howto_Warning) 
+
 **Note: Refer to [XCAT_iDataPlex_Cluster_Quick_Start] for a more up to date quick start guide.**
 
 One of the significant features of xCAT 2 is the node discovery approach. It ultimately performs the role of associating node MAC addresses with IP based on some physical cue (ethernet port or Bladecenter slot). It has the same goal as getmacs fulfilled historically, except it is node initiated, has more context to enable accomodation of more complex configurations, and automated. 

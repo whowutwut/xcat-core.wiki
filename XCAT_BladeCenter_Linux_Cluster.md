@@ -21,10 +21,12 @@ This document provides step-by-step instructions for setting up an example state
 
 
 [Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+
 ## Install xCAT on the Management Node
 
  
 [Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
+
 ## Configure xCAT
 
 ### Networks Table
@@ -392,6 +394,7 @@ To verify the mac addresses are set in the DB:
 
 [Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
 
+
 ### Begin Installation
 
 The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html) tells the node hardware to boot from the network for the next boot, and powering on the node using[rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
@@ -405,10 +408,12 @@ Tip: when nodeset is run, it processes the kickstart or autoyast template associ
 
  
 [Monitor_Installation](Monitor_Installation)
+
 ## Deploying Stateless Nodes
 
  
-[Using_Provmethod=osimagename](Using_Provmethod=osimagename) 
+[Using_Provmethod=osimagename](Using_Provmethod=osimagename)
+ 
 ~~~~   
     rpower compute boot
 ~~~~    

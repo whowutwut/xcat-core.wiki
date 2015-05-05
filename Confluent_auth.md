@@ -1,4 +1,5 @@
 [Design_Warning](Design_Warning)
+
 Confluent Authentication model
 ---------------------------------
 This will be a developer toned document for now, going into more detail

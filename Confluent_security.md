@@ -1,4 +1,5 @@
 [Design_Warning](Design_Warning)
+
 Authorization model
 =======================
 In xCAT 2.x, we employ a policy table that implements a rule based authorization scheme.  In confluent, try for something simpler with nodes optionally organized into tenants.  A user is assigned a role which confers a defined set of authority for all nodes in the same tenant.  There is a 'null' tenant meaning users and nodes not defined within a tenant.  The null tenant may be considered special (e.g. administrators in the null tenant can examine all tenants and retrieve stored credentials, but administrators in non-null tenants cannot retrieved stored credential data even for 'their' nodes).  The following roles are expected be defined:

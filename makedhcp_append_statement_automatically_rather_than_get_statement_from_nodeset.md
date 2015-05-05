@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]]
-
+[Design_Warning](Design_Warning)
 ##Background
 
 The command 'makedhcp -a' or 'makedhcp node' can be used to define nodes into DHCP server. It will be run when installing xCAT, or manually by system admin. 

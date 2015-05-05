@@ -1,5 +1,4 @@
-[[include ref=No_Longer_Used_Warning]]
-
+[No_Longer_Used_Warning](No_Longer_Used_Warning)
 [TOC]
 
 ## Build and Boot Stateless Images

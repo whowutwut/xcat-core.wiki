@@ -734,4 +734,4 @@ xCAT offers the command 'renergy' to manipulate the Energy related features for 
 
 ## Appendix A: Installing other packages with Ubuntu official mirror
 
-[[include ref=Installing_other_packages_with_Ubuntu_official_mirror]]
+[Installing_other_packages_with_Ubuntu_official_mirror](Installing_other_packages_with_Ubuntu_official_mirror)

@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]] 
-
+[Design_Warning](Design_Warning)
 ##Overview
 
 xCAT has supported the running of postscripts and postbootscripts for deployment of Linux node. This design is focus on how to support the running of postscripts and postbootscripts during deployment of Windows compute nodes.

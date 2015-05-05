@@ -1,5 +1,4 @@
-[[include ref=Howto_Warning]]
-
+[Howto_Warning](Howto_Warning)
 For more details and complete information, see [XCAT_2_Security].
 
 You can regenerate you xCAT credentials (-c) and ssh keys (-k) by running the following command on the Management Node(MN):  

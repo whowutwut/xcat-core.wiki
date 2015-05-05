@@ -232,8 +232,7 @@ As of xCAT 2.8, the mypostscript file is generated according to the mypostscript
 
 ### Using the mypostscript template
 
-[[include ref=Template_of_mypostscript]] 
-
+[Template_of_mypostscript](Template_of_mypostscript)
 ## Prescripts
 
 The prescript table will allow you to run scripts before the install process. This can be helpful for performing advanced actions such as manipulating system services or configurations before beginning to install a node, or to prepare application servers for the addition of new nodes. Check the man page for more information. 

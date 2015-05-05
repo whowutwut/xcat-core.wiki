@@ -1,5 +1,4 @@
-[[include ref=Howto_Warning]] 
-
+[Howto_Warning](Howto_Warning)
 [TOC]
 
 ## A Brief Introduction to the some commonly used xCAT tables

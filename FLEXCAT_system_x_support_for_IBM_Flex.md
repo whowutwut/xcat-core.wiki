@@ -52,17 +52,14 @@ In the examples used throughout in this document, the following networks and nam
 
 ## Prepare the Management Node for xCAT Installation
 
-[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
-
-[[include ref=Configure_ethernet_switches]] 
-
+[Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+[Configure_ethernet_switches](Configure_ethernet_switches)
   
 **Note:** for Flex hardware, the switch configuration is only needed to discover (really to locate) the CMMs. The location of each blade is determined by the CMMs. 
 
 ## Install xCAT on the Management Node
 
-[[include ref=Install_xCAT_on_the_Management_Node]] 
-
+[Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
 ## Use xCAT to Configure Services on the Management Node
 
 ### Setup DNS
@@ -113,12 +110,10 @@ Nothing to do here - the TFTP server configuration was done by xCAT when it was 
 
 ## Define the CMMs and Switches
 
-[[include ref=Define_the_CMMs_and_Switches]] 
-
+[Define_the_CMMs_and_Switches](Define_the_CMMs_and_Switches)
 ## CMM Discovery and Configuration
 
-[[include ref=CMM_Discovery_and_Configuration]] 
-
+[CMM_Discovery_and_Configuration](CMM_Discovery_and_Configuration)
 ## Create node object definitions of System X flex blade servers
 
 There are multiple options for getting the blades defined in the xCAT database: The first 2 options are to be used for xCAT 2.8 and later releases. The third option is to be used for our System X flex blade support with xCAT 2.7. 
@@ -380,8 +375,7 @@ To display the MACs just collected:
 
 ## Deploying Stateless Nodes
 
-[[include ref=Using_Provmethod=osimagename]] 
-    
+[Using_Provmethod=osimagename](Using_Provmethod=osimagename)    
 ~~~~
     rsetboot compute net
     rpower compute boot
@@ -389,8 +383,7 @@ To display the MACs just collected:
 
 ## Installing Stateful Nodes
 
-[[include ref=Installing_Stateful_Linux_Nodes]] 
-
+[Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
 ### **Begin Installation**
 
 The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html) tells the node hardware to boot from the network for the next boot, and powering on the node using [rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
@@ -403,8 +396,7 @@ The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCA
 
 Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
-[[include ref=Monitor_Installation]] 
-
+[Monitor_Installation](Monitor_Installation)
   
 
 

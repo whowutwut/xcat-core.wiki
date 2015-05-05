@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]] 
-
+[Design_Warning](Design_Warning)
 # Switch Discovery and Switch Management
 
 ## Overview

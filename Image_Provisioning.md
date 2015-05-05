@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]] 
-
+[Design_Warning](Design_Warning)
 NOTE: This page is still under construction. 
 
 [TOC]

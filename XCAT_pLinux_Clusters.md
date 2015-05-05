@@ -2,7 +2,47 @@
 
 **Note: if you are using P775 hardware, do not use this document.**  Use: [XCAT_pLinux_Clusters_775].
 
-[TOC]
+Table of Contents
+=================
+
+    * [Introduction](#introduction)
+      * [Overview of Cluster Setup Process](#overview-of-cluster-setup-process)
+      * [Distro-specific Steps](#distro-specific-steps)
+      * [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+    * [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+    * [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+    * [Configure xCAT](#configure-xcat)
+ * [](#optionalsetup-the-dhcp-interfaces-in-site-table)
+    * [Discover and Define Your System p Hardware](#discover-and-define-your-system-p-hardware)
+    * [Setting up a Linux Hierarchical Cluster](#setting-up-a-linux-hierarchical-cluster)
+    * [Complete the Definition of the Compute Nodes](#complete-the-definition-of-the-compute-nodes)
+      * [Define xCAT groups](#define-xcat-groups)
+      * [Update the attributes of the node](#update-the-attributes-of-the-node)
+ * [](#rhel-7-notes)
+      * [Configure conserver](#configure-conserver)
+ * [](#update-conserver-configuration)
+ * [](#check-rcons)
+      * [Check hardware control setup to the nodes](#check-hardware-control-setup-to-the-nodes)
+      * [Update the mac table with the address of the node(s)](#update-the-mac-table-with-the-address-of-the-nodes)
+ * [](#configure-dhcp)
+      * [(Optional)Set up customization scripts](#optionalset-up-customization-scripts)
+    * [Install Stateful Nodes](#install-stateful-nodes)
+      * [Begin Installation](#begin-installation)
+      * [Use network boot to start the installation](#use-network-boot-to-start-the-installation)
+    * [Stateless Node Deployment](#stateless-node-deployment)
+      * [Use network boot to start the installation for the nodes](#use-network-boot-to-start-the-installation-for-the-nodes)
+      * [Check the installation result](#check-the-installation-result)
+      * [Remove an image](#remove-an-image)
+    * [Statelite Node Deployment](#statelite-node-deployment)
+    * [Advanced features](#advanced-features)
+      * [Use the driver update disk:](#use-the-driver-update-disk)
+      * [Setup Kdump Service over Ethernet/HFI on diskless Linux (for xCAT 2.6 and higher)](#setup-kdump-service-over-ethernethfi-on-diskless-linux-for-xcat-26-and-higher)
+ * [](#generate-rootimage-for-disklessstatelite)
+        * [The Remaining Steps](#the-remaining-steps)
+        * [Additional configuration](#additional-configuration)
+    * [References](#references)
+ * [](#appendix-a-migrate-your-management-node-to-a-new-service-pack-of-linux)
+ * [](#appendix-b-install-your-management-node-to-a-new-release-of-linux)
 
 ## Introduction
 

@@ -62,6 +62,29 @@ Starting from xCAT 2.9, the postscripts could be placed in the subdirectories in
     updatenode node1 -P
 ~~~~
 
+If some of your postscripts will affect the network communication between the management node and compute node, like restarting network or configuring bond, the postscripts execution might not be able to be finished successfully because of the network connection problems, even if we put this postscript be the last postscript in the list, xCAT still may not be able to update the node status to be "booted". The recommendation is to use the Linux "at" mechanism to schedule this network-killing postscript to be run at a later time. Here is an example:
+
+The user needs to add a postscript to customize the nics bonding setup, the nics bonding setup will break the network between the management node and compute node, then we could use "at" to run this nic bonding postscripts after all the postscripts processes have been finished.
+
+We could write a script, say, /install/postscripts/nicbondscript, the nicbondscript simply calls the confignicsbond using "at":
+
+~~~~
+[root@xcatmn ~]#cat /install/postscripts/nicbondscript
+
+#!/bin/bash
+
+at -f ./confignicsbond now + 1 minute
+
+[root@xcatmn ~]#
+
+~~~~
+
+Then 
+
+~~~~
+chdef <nodename> -p postbootscripts=nicbondscript
+~~~~
+  
 #### Recommended Postscript design
 
   * Postscripts that you want to run anywhere, AIX, Linux, should be written in shell. This should be available on all OS's. If only on AIX, they can be written in Perl. If only on the service nodes, you can use Perl whether AIX or Linux. 
@@ -209,7 +232,8 @@ As of xCAT 2.8, the mypostscript file is generated according to the mypostscript
 
 ### Using the mypostscript template
 
-[Template_of_mypostscript](Template_of_mypostscript)
+[[include ref=Template_of_mypostscript]] 
+
 ## Prescripts
 
 The prescript table will allow you to run scripts before the install process. This can be helpful for performing advanced actions such as manipulating system services or configurations before beginning to install a node, or to prepare application servers for the addition of new nodes. Check the man page for more information. 

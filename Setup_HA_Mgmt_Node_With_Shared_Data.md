@@ -674,7 +674,8 @@ conserver: run makeconservercf. This will recreate the /etc/conserver.cf config 
 
 This step is required only when you want to use this new primary management node to perform os deployment tasks. 
 
-[HAMN_OS_Image](HAMN_OS_Image)
+[[include ref=HAMN_OS_Image]]
+
 
 
 **10\. Restart NFS service and re-export the NFS exports**

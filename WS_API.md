@@ -53,6 +53,7 @@ Uninstall httpd.ppc64 and install httpd.ppc:
 
 ~~~~
     sudo a2enmod ssl
+    ln -s ../sites-available/default-ssl.conf  /etc/apache2/sites-enabled/ssl.conf
     sudo service apache2 restart
 ~~~~
     
@@ -84,14 +85,15 @@ Notes: If you had previously generated a certificate for non-root userids to use
 The steps to configure the certificate for https server: 
 
 ~~~~
- export sslcfgfile=/etc/httpd/conf.d/ssl.conf              # rhel
- export sslcfgfile=/etc/apache2/vhosts.d/vhost-ssl.conf    #sles
- sed -i 's/^\(\s*\)SSLCertificateFile .*$/\1SSLCertificateFile \/etc\/xcat\/cert\/server-cred.pem/' $sslcfgfile
+    export sslcfgfile=/etc/httpd/conf.d/ssl.conf              # rhel
+    export sslcfgfile=/etc/apache2/vhosts.d/vhost-ssl.conf    # sles
+    export sslcfgfile=/etc/apache2/sites-enabled/ssl.conf     # ubuntu
+
+    sed -i 's/^\(\s*\)SSLCertificateFile.*$/\1SSLCertificateFile \/etc\/xcat\/cert\/server-cred.pem/' $sslcfgfile    
+    sed -i 's/^\(\s*\)SSLCertificateKeyFile.*$/\1SSLCertificateKeyFile \/etc\/xcat\/cert\/server-cred.pem/' $sslcfgfile
         
- sed -i 's/^\(\s*\)SSLCertificateKeyFile.*$/\1SSLCertificateKeyFile \/etc\/xcat\/cert\/server-cred.pem/' $sslcfgfile
-        
- service httpd restart        # rhel
- service apache2 restart      # sles
+     service httpd restart        # rhel
+     service apache2 restart      # sles/ubuntu
 
 ~~~~
 

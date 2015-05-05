@@ -1,6 +1,7 @@
 <div style="float:right;margin:0 10px 10px 0" markdown="1">
 
 ## News
+  * Mar 20, 2015: [xCAT 2.9.1](XCAT_2.9.1_Release_Notes) released.
   * Dec 12, 2014: [xCAT 2.9](XCAT_2.9_Release_Notes) released.
   * Sep  5, 2014: [xCAT 2.8.5](XCAT_2.8.5_Release_Notes) released.
   * May 23, 2014: [xCAT 2.8.4](XCAT_2.8.4_Release_Notes) released. 

@@ -30,7 +30,7 @@ in xCAT.
   * Linux: [RMC](http://www.ibm.com/services/forms/preLogin.do?lang=en_US&source=stg-rmc) monitoring infrastructure 
 </div>
 
-**xCAT 2.9 is now released!** To run xCAT, you need **both** the xCAT package and the dependencies package. 
+**xCAT 2.9.1 is now released!** To run xCAT, you need **both** the xCAT package and the dependencies package. 
 
 For changes in each release, see the **[Release_Notes]**. 
 
@@ -40,12 +40,12 @@ This is the latest version of xCAT that has been tested thoroughly.
 
 #### Linux - RPM Packages
 
-  * Download: [xcat-core-2.9.tar.bz2](http://sourceforge.net/projects/xcat/files/xcat/2.9.x_Linux/xcat-core-2.9.tar.bz2/download)
+  * Download: [xcat-core-2.9.1.tar.bz2](http://sourceforge.net/projects/xcat/files/xcat/2.9.x_Linux/xcat-core-2.9.1.tar.bz2/download)
   * Online Repository: [xCAT-core.repo](http://sourceforge.net/projects/xcat/files/yum/2.9/xcat-core/xCAT-core.repo) (to install xCAT directly from SourceForge using yum/zypper) 
 
 #### Linux - Deb Packages (Ubuntu)
 
-  * Download: [xcat-core-2.9.tar.bz2](http://sourceforge.net/projects/xcat/files/xcat/2.9.x_Ubuntu/xcat-core-2.9.tar.bz2/download)
+  * Download: [xcat-core-2.9.1.tar.bz2](http://sourceforge.net/projects/xcat/files/xcat/2.9.x_Ubuntu/xcat-core-2.9.1.tar.bz2/download)
   * Online Repository: 
     
     deb http://sourceforge.net/projects/xcat/files/ubuntu/2.9/xcat-core trusty main

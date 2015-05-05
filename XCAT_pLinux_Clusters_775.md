@@ -43,13 +43,16 @@ Here is a summary of the steps required to set up the cluster and what this docu
 
 ## Prepare the Management Node for xCAT Installation
 
-[Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
+
 ## Install xCAT on the Management Node
 
-[Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
+[[include ref=Install_xCAT_on_the_Management_Node]]
+
 ## Configure xCAT
 
-[Configuring_xCAT](Configuring_xCAT)
+[[include ref=Configuring_xCAT]]
+
 #### **(Optional)Setup the DHCP interfaces in site table**
 
 
@@ -495,7 +498,8 @@ For more information on creating and setting up Post*scripts: [Postscripts_and_P
 
 ## Install Stateful Nodes
 
-[Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
+[[include ref=Installing_Stateful_Linux_Nodes]]
+
 ### Begin Installation
 
 ### Use network boot to start the installation
@@ -508,13 +512,16 @@ For more information on creating and setting up Post*scripts: [Postscripts_and_P
 For Power 775 nodes, you can also initiate network boot using the [rbootseq](http://xcat.sourceforge.net/man1/rbootseq.1.html) and [rpower](http://xcat.sourceforge.net/man1/rpower.1.html) commands, but this method is not recommended for diskfull p775 service nodes.
 
 
-[Monitor_Installation](Monitor_Installation)
+[[include ref=Monitor_Installation]]
 
 
 
 
-[Install_Additional_Packages](Install_Additional_Packages)
-[Install_OS_Updates](Install_OS_Updates)
+
+[[include ref=Install_Additional_Packages]]
+
+[[include ref=Install_OS_Updates]]
+
 
 
 
@@ -546,7 +553,8 @@ In addition, to build and deploy  a stateless image on a **p775** cluster, do th
   * Also verify that name resolution will be set up correctly on the nodes. This is necessary for the confighfi postscript to configure the HFI NICs properly. See [Cluster_Name_Resolution] for details about setting up name resolution.
   * When it it comes time to boot the nodes, use rbootseq and rpower.
 
-[Using_Provmethod=osimagename](Using_Provmethod=osimagename)
+[[include ref=Using_Provmethod=osimagename]]
+
 
 
 

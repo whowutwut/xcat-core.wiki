@@ -16,7 +16,8 @@ This is work in progress. It is not ready to be used or reviewed!!!!!!
 
 ### AIX overview
 
-[aix_overview](aix_overview)
+[[include ref=aix_overview]] 
+
 ### Flex overview
 
 IBM Flex combines networking, storage and servers in a single offering. It's consist of an IBM Flex Chassis, one or two Chassis Management Modules(CMM) and Power 7 and x86 compute node servers. The type of the management module for IBM Flex is 'cmm', and the blade servers include the IBM Flex System™ p260, p460, and 24L Power 7 servers as well as the IBM Flex System™ x240 Compute Node which is an x86 Intel-processor based server. **In this document only the management of POWER 7 blade server will be covered.**
@@ -38,7 +39,8 @@ The following terms will be used in this document:
 
 ## Switching databases
 
-[Switching Databases](Switching Databases)
+[[include ref=Switching Databases]] 
+
 ## Setup for a Flex blade cluster
 
 ### Downloading and Installing DFM
@@ -181,7 +183,8 @@ If the CMM user USERID password has expired and you are getting message stating 
 
 ## Defining networks
 
-[Defining Networks](Defining Networks)
+[[include ref=Defining Networks]] 
+
   
 
 
@@ -410,13 +413,16 @@ Set the 'installnic' attribute to specify the mac address for which interface wi
  
 ### Setup etc hosts   
 
-[setup_hosts](setup_hosts)
+[[include ref=setup_hosts]]
+
 ### Using Node Groups
 
-[Node_Group_Support](Node_Group_Support)
+[[include ref=Node_Group_Support]] 
+
 ### AIX Servicenodes
 
-[Using_AIX_service_nodes](Using_AIX_service_nodes)
+[[include ref=Using_AIX_service_nodes]] 
+
 ### Installing AIX Diskfull nodes
 
 [XCAT_AIX_RTE_Diskfull_Nodes]

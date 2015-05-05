@@ -40,14 +40,16 @@ Follow the instructions below to set up your Linux stateful login node in xCAT c
 
 #### Copy the HPC software to your xCAT management node
 
-[Copy_the_HPC_software_to_your_xCAT_management_node](Copy_the_HPC_software_to_your_xCAT_management_node)
+[[include ref=Copy_the_HPC_software_to_your_xCAT_management_node]]
+
 #### Add IBM HPC products to your stateful image definition
 
      Include IBM HPC products in your stateful image definition:
 
   * Add to pkglist:
 
-[Add_to_pkglist](Add_to_pkglist)
+[[include ref=Add_to_pkglist]]
+
   * Add to otherpkgs:
 
 Edit your /install/custom/install/<ostype>/<profile>.otherpkgs.pkglist and add:
@@ -120,13 +122,16 @@ If you already have unique postbootscripts attribute settings for some of your n
 
   * (Optional) Synchronize system configuration files:
 
-[Synchronize_system_configuration_files](Synchronize_system_configuration_files)
+[[include ref=Synchronize_system_configuration_files]]
+
 #### Instructions for adding IBM HPC products to existing xCAT nodes
 
-[Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_Linux](Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_Linux)
+[[include ref=Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_Linux]]
+
 #### Network boot the nodes
 
-[Network_boot_the_nodes_Linux](Network_boot_the_nodes_Linux)
+[[include ref=Network_boot_the_nodes_Linux]]
+
 ### AIX
 
 As stated at the beginning of this page, these instructions assume that you have already created a stateful image with a base AIX operating system and tested a network installation of that image to at least one target node. This will ensure you understand all of the processes, networks are correctly defined, NIM operates well, NFS is correct, xCAT postscripts run, and you can xdsh to the node with proper ssh authorizations. For detailed instructions, see the xCAT document for deploying AIX nodes [XCAT_AIX_RTE_Diskfull_Nodes] .
@@ -139,7 +144,8 @@ Follow the instructions below to set up your AIX stateful login node in an xCAT 
 
   * Install the optional xCAT-IBMhpc rpm on your xCAT management node
 
-[Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node](Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node)
+[[include ref=Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node]]
+
   * Copy all of your IBM HPC product software:
 
 Copy all of your IBM HPC product software to the following locations:
@@ -176,10 +182,12 @@ You can also combine these bundle files into one, for example login-all.bnd. Whi
 
   * Add the HPC packages to the lpp_source used to build your image
 
-[Add_the_HPC_packages_to_the_lpp_source_used_to_build_your_image](Add_the_HPC_packages_to_the_lpp_source_used_to_build_your_image)
+[[include ref=Add_the_HPC_packages_to_the_lpp_source_used_to_build_your_image]]
+
   * Add additional base AIX packages to your lpp_source
 
-[Add_additional_base_AIX_packages_to_your_lpp_source](Add_additional_base_AIX_packages_to_your_lpp_source)
+[[include ref=Add_additional_base_AIX_packages_to_your_lpp_source]]
+
 #### Add IBM HPC products to your stateful image definition
 
 Include all of the HPC software in your stateful image:
@@ -228,7 +236,8 @@ Include all of the HPC software in your stateful image:
 
   * (Optional) Synchronize system configuration files
 
-[Synchronize_system_configuration_files_AIX](Synchronize_system_configuration_files_AIX)
+[[include ref=Synchronize_system_configuration_files_AIX]]
+
   * (Optional) Use xCAT prescript when installing multiple PE releases:
 
      PE provides a root-owned script, pelinks, which allows installers and system administrators to establish symbolic links to the common locations such as /usr/bin and /usr/lib for the production PE version. Refer to [IBM PE Runtime Edition: Operation and Use](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe.doc/pebooks.html) for a description of the pelinks script.
@@ -251,9 +260,11 @@ For example, if you want to establish PE links to PE 1.1.0.1 release, run comman
 
 #### Instructions for adding IBM HPC products to existing xCAT nodes
 
-[Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_AIX](Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_AIX)
+[[include ref=Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_AIX]]
+
 #### Network boot the nodes
 
-[Network_boot_the_nodes_AIX](Network_boot_the_nodes_AIX)
+[[include ref=Network_boot_the_nodes_AIX]]
+
 
 

@@ -38,7 +38,6 @@ xCAT environments.
   * [Setting Up DB2 as the xCAT DB](Setting_Up_DB2_as_the_xCAT_DB) 
   * [Setting Up a Linux Hierarchical Cluster](Setting_Up_a_Linux_Hierarchical_Cluster) 
   * [Hints and Tips for Large Scale Clusters](Hints_and_Tips_for_Large_Scale_Clusters) 
-  * [Rolling Update Support](Rolling_Update_Support) 
 
 ### Advanced Topics
 
@@ -73,5 +72,5 @@ xCAT environments.
   * [Using xCAT in OpenStack Baremetal Node Deployment](Using_xCAT_in_OpenStack_Baremetal_Node_Deployment) 
   * [Using xCAT in SoftLayer](Using_xCAT_in_SoftLayer) 
   * [Setting Up Zones](Setting_Up_Zones) 
-  * [Using xCAT in Docker Image](xCAT Docker Image)
+  * [Using xCAT in Docker Image](xCAT_Docker_Image)
 

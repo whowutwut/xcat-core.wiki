@@ -1,4 +1,5 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]] 
+
   
 
 

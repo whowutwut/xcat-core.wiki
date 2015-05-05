@@ -41,7 +41,8 @@ Follow the instructions below to set up your Linux stateless/statelite login nod
 
 #### Copy the HPC software to your xCAT management node
 
-[Copy_the_HPC_software_to_your_xCAT_management_node](Copy_the_HPC_software_to_your_xCAT_management_node)
+[[include ref=Copy_the_HPC_software_to_your_xCAT_management_node]]
+
 #### Add IBM HPC products to your stateless/statelite image
 
 Include IBM HPC products in your stateless/statelite image:
@@ -241,7 +242,8 @@ Include the HPC products in your image:
 
   * Install the optional xCAT-IBMhpc rpm on your xCAT management node
 
-[Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node](Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node)
+[[include ref=Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node]]
+
   * Copy all of your IBM HPC product software:
 
 Copy all of your IBM HPC product software to the following locations:
@@ -277,7 +279,8 @@ You can also combine these bundle files into one, for example login-all.bnd. Whi
 
   * Add additional base AIX packages to your lpp_source
 
-[Add_additional_base_AIX_packages_to_your_lpp_source](Add_additional_base_AIX_packages_to_your_lpp_source)
+[[include ref=Add_additional_base_AIX_packages_to_your_lpp_source]]
+
 #### Add IBM HPC products to your stateless/statelite image
 
 Include all of the HPC software in your stateful image:

@@ -1,4 +1,5 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]] 
+
 **Note: this design is only for Linux, IPv6 support on AIX will be covered by a separate design.**
 
 [TOC]

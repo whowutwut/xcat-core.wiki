@@ -106,22 +106,66 @@ Alternatively, you could install your nodes with the stock kernel, and update th
 
 #### **Customize the disk partitioning (Optional)**
 
-By default, xCAT will install the operating system on the first disk in the node. However, you may choose to customize the disk partitioning during the install process and define a specific disk layout. You can do this in one of two ways: 
+By default, xCAT will install the operating system on the first disk and with default partitions layout in the node. However, you may choose to customize the disk partitioning during the install process and define a specific disk layout. You can do this in one of two ways: 
 
-1\. Partitioning definition configuration file: Create a custom osimage file that contains the correct disk partitioning definition. The nodeset command will insert the contents of this file directly into the generated autoinst configuration file that will be used by the OS installer (e.g. kickstart for RedHat, AutoYaST for SLES). The file must be formatted for that installer. For example, for a SLES AutoYaST install, you might create a file called /install/custom/my-partitions, containing: 
-    
+##### Partition definition file
+
+You could create a customized osimage partition file, say /install/custom/my-partitions, that contains the disk partitioning definition, then associate the partition file with osimage, the nodeset command will insert the contents of this file directly into the generated autoinst configuration file that will be used by the OS installer. 
+
+###### Create partition file
+
+The partition file must follow the partitioning syntax of the installer(e.g. kickstart for RedHat, AutoYaST for SLES).
+
+Here are examples of the partition file:
+
+**RedHat Standard Partitions for IBM Power machines**
+
+~~~~
+# Uncomment this PReP line for IBM Power servers
+#part None --fstype "PPC PReP Boot" --size 8 --ondisk sda
+# Uncomment this efi line for x86_64 servers
+#part /boot/efi --size 50 --ondisk /dev/sda --fstype efi
+part /boot --size 256 --fstype ext4
+part swap --recommended --ondisk sda
+part / --size 1 --grow --fstype ext4 --ondisk sda
+~~~~
+
+** RedHat LVM Partitions**
+
+~~~~
+# Uncomment this PReP line for IBM Power servers
+#part None --fstype "PPC PReP Boot" --ondisk /dev/sda --size 8
+# Uncomment this efi line for x86_64 servers
+#part /boot/efi --size 50 --ondisk /dev/sda --fstype efi
+part /boot --size 256 --fstype ext4 --ondisk /dev/sda
+part swap --recommended --ondisk /dev/sda
+part pv.01 --size 1 --grow --ondisk /dev/sda
+volgroup system pv.01
+logvol / --vgname=system --name=root --size 1 --grow --fstype ext4
+~~~~
+
+
+** RedHat RAID 1 configuration **
+
+See [Use_RAID1_In_xCAT_Cluster](Use_RAID1_In_xCAT_Cluster/#deploy-diskful-nodes-with-raid1-setup-on-redhat) for more details.
+
+
+
+** x86_64 SLES Standard Partitions**
+
+~~~~    
       <drive>
-         <device>XCATPARTITIONHOOK</device>
+         <device>/dev/sda</device>
          <initialize config:type="boolean">true</initialize>
          <use>all</use>
          <partitions config:type="list">
            <partition>
              <create config:type="boolean">true</create>
-             <filesystem config:type="symbol"<swap>/filesystem>
+             <filesystem config:type="symbol">swap</filesystem>
              <format config:type="boolean">true</format>
              <mount>swap</mount>
-             <mountby config:type="symbol"<path>/mountby>
-             <partition_nr config:type="integer"<1>/partition_nr>
+             <mountby config:type="symbol">path</mountby>
+             <partition_nr config:type="integer">1</partition_nr>
              <partition_type>primary</partition_type>
              <size>32G</size>
            </partition>
@@ -131,37 +175,288 @@ By default, xCAT will install the operating system on the first disk in the node
              <format config:type="boolean">true</format>
              <mount>/</mount>
              <mountby config:type="symbol">path</mountby>
-             <partition_nr config:type="integer"<2>/partition_nr>
+             <partition_nr config:type="integer">2</partition_nr>
              <partition_type>primary</partition_type>
              <size>64G</size>
            </partition>
          </partitions>
        </drive>
-    
+~~~~
 
-    Then use this file in your osimage: 
+** x86_64 SLES LVM Partitions**
+
+~~~~
+<drive>
+  <device>/dev/sda</device>
+  <initialize config:type="boolean">true</initialize>
+  <partitions config:type="list">
+    <partition>
+      <create config:type="boolean">true</create>
+      <crypt_fs config:type="boolean">false</crypt_fs>
+      <filesystem config:type="symbol">ext3</filesystem>
+      <format config:type="boolean">true</format>
+      <loop_fs config:type="boolean">false</loop_fs>
+      <mountby config:type="symbol">device</mountby>
+      <partition_id config:type="integer">65</partition_id>
+      <partition_nr config:type="integer">1</partition_nr>
+      <pool config:type="boolean">false</pool>
+      <raid_options/>
+      <resize config:type="boolean">false</resize>
+      <size>8M</size>
+      <stripes config:type="integer">1</stripes>
+      <stripesize config:type="integer">4</stripesize>
+      <subvolumes config:type="list"/>
+    </partition>
+    <partition>
+      <create config:type="boolean">true</create>
+      <crypt_fs config:type="boolean">false</crypt_fs>
+      <filesystem config:type="symbol">ext3</filesystem>
+      <format config:type="boolean">true</format>
+      <loop_fs config:type="boolean">false</loop_fs>
+      <mount>/boot</mount>
+      <mountby config:type="symbol">device</mountby>
+      <partition_id config:type="integer">131</partition_id>
+      <partition_nr config:type="integer">2</partition_nr>
+      <pool config:type="boolean">false</pool>
+      <raid_options/>
+      <resize config:type="boolean">false</resize>
+      <size>256M</size>
+      <stripes config:type="integer">1</stripes>
+      <stripesize config:type="integer">4</stripesize>
+      <subvolumes config:type="list"/>
+    </partition>
+    <partition>
+      <create config:type="boolean">true</create>
+      <crypt_fs config:type="boolean">false</crypt_fs>
+      <format config:type="boolean">false</format>
+      <loop_fs config:type="boolean">false</loop_fs>
+      <lvm_group>vg0</lvm_group>
+      <mountby config:type="symbol">device</mountby>
+      <partition_id config:type="integer">142</partition_id>
+      <partition_nr config:type="integer">3</partition_nr>
+      <pool config:type="boolean">false</pool>
+      <raid_options/>
+      <resize config:type="boolean">false</resize>
+      <size>max</size>
+      <stripes config:type="integer">1</stripes>
+      <stripesize config:type="integer">4</stripesize>
+      <subvolumes config:type="list"/>
+    </partition>
+  </partitions>
+  <pesize></pesize>
+  <type config:type="symbol">CT_DISK</type>
+  <use>all</use>
+</drive>
+<drive>
+  <device>/dev/vg0</device>
+  <initialize config:type="boolean">true</initialize>
+  <partitions config:type="list">
+    <partition>
+      <create config:type="boolean">true</create>
+      <crypt_fs config:type="boolean">false</crypt_fs>
+      <filesystem config:type="symbol">swap</filesystem>
+      <format config:type="boolean">true</format>
+      <loop_fs config:type="boolean">false</loop_fs>
+      <lv_name>swap</lv_name>
+      <mount>swap</mount>
+      <mountby config:type="symbol">device</mountby>
+      <partition_id config:type="integer">130</partition_id>
+      <partition_nr config:type="integer">5</partition_nr>
+      <pool config:type="boolean">false</pool>
+      <raid_options/>
+      <resize config:type="boolean">false</resize>
+      <size>auto</size>
+      <stripes config:type="integer">1</stripes>
+      <stripesize config:type="integer">4</stripesize>
+      <subvolumes config:type="list"/>
+    </partition>
+    <partition>
+      <create config:type="boolean">true</create>
+      <crypt_fs config:type="boolean">false</crypt_fs>
+      <filesystem config:type="symbol">ext3</filesystem>
+      <format config:type="boolean">true</format>
+      <loop_fs config:type="boolean">false</loop_fs>
+      <lv_name>root</lv_name>
+      <mount>/</mount>
+      <mountby config:type="symbol">device</mountby>
+      <partition_id config:type="integer">131</partition_id>
+      <partition_nr config:type="integer">1</partition_nr>
+      <pool config:type="boolean">false</pool>
+      <raid_options/>
+      <resize config:type="boolean">false</resize>
+      <size>max</size>
+      <stripes config:type="integer">1</stripes>
+      <stripesize config:type="integer">4</stripesize>
+      <subvolumes config:type="list"/>
+    </partition>
+  </partitions>
+  <pesize></pesize>
+  <type config:type="symbol">CT_LVM</type>
+  <use>all</use>
+</drive>
+~~~~    
+
+** ppc64 SLES Standard Partitions**
+
+~~~~
+    <drive>
+      <device>/dev/sda</device>
+      <initialize config:type="boolean">true</initialize>
+      <partitions config:type="list">
+        <partition>
+          <create config:type="boolean">true</create>
+          <crypt_fs config:type="boolean">false</crypt_fs>
+          <filesystem config:type="symbol">ext3</filesystem>
+          <format config:type="boolean">false</format>
+          <loop_fs config:type="boolean">false</loop_fs>
+          <mountby config:type="symbol">device</mountby>
+          <partition_id config:type="integer">65</partition_id>
+          <partition_nr config:type="integer">1</partition_nr>
+          <resize config:type="boolean">false</resize>
+          <size>auto</size>
+        </partition>
+        <partition>
+          <create config:type="boolean">true</create>
+          <crypt_fs config:type="boolean">false</crypt_fs>
+          <filesystem config:type="symbol">swap</filesystem>
+          <format config:type="boolean">true</format>
+          <fstopt>defaults</fstopt>
+          <loop_fs config:type="boolean">false</loop_fs>
+          <mount>swap</mount>
+          <mountby config:type="symbol">id</mountby>
+          <partition_id config:type="integer">130</partition_id>
+          <partition_nr config:type="integer">2</partition_nr>
+          <resize config:type="boolean">false</resize>
+          <size>auto</size>
+        </partition>
+        <partition>
+          <create config:type="boolean">true</create>
+          <crypt_fs config:type="boolean">false</crypt_fs>
+          <filesystem config:type="symbol">ext3</filesystem>
+          <format config:type="boolean">true</format>
+          <fstopt>acl,user_xattr</fstopt>
+          <loop_fs config:type="boolean">false</loop_fs>
+          <mount>/</mount>
+          <mountby config:type="symbol">id</mountby>
+          <partition_id config:type="integer">131</partition_id>
+          <partition_nr config:type="integer">3</partition_nr>
+          <resize config:type="boolean">false</resize>
+          <size>max</size>
+        </partition>
+      </partitions>
+      <pesize></pesize>
+      <type config:type="symbol">CT_DISK</type>
+      <use>all</use>
+    </drive>
+~~~~
+
+** SLES RAID 1 configuration **
+
+See [Use_RAID1_In_xCAT_Cluster](Use_RAID1_In_xCAT_Cluster/#deploy-diskful-nodes-with-raid1-setup-on-sles) for more details.
+
+
+If none of these examples could be used in your cluster, you could refer to the [Kickstart documentation](http://fedoraproject.org/wiki/Anaconda/Kickstart#part_or_partition) or [Autoyast documentation](https://doc.opensuse.org/projects/autoyast/configuration.html#CreateProfile.Partitioning) to write your own partitions layout. Meanwhile, RedHat and SuSE provides some tools that could help generate kickstart/autoyast templates, in which you could refer to the partition section for the partitions layout information:
+
+* RedHat:
+    * The file /root/anaconda-ks.cfg is a sample kickstart file created by RedHat installer during the installation process based on the options that you selected.
+    * system-config-kickstart is a tool with graphical interface for creating kickstart files
+  
+* SLES
+    * Use yast2 autoyast in GUI or CLI mode to customize the installation options and create autoyast file
+    * Use yast2 clone_system to create autoyast configuration file /root/autoinst.xml to clone an existing system
+
+
+###### Associate partition file with osimage 
 
 ~~~~      
 
       chdef -t osimage <osimagename> partitionfile=/install/custom/my-partitions
+      nodeset <nodename> osimage=<osimage>
 ~~~~      
 
-    When nodeset runs and generates the /install/autoinst file for a node, it will replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from your osimage template with the contents of your custom partitionfile. 
+When nodeset runs and generates the /install/autoinst file for a node, it will replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from your osimage template with the contents of your custom partitionfile. 
 
-2\. Partitioning definition script: Create a shell script that will be run on the node during the install process to dynamically create the disk partitioning definition. This script will be run during the OS installer %pre script execution and must write the correct partitioning definition into the file /tmp/partitionfile on the node. For example, for a RedHat kickstart install, you might create a file called /install/custom/my-partitions.sh, containing: 
+##### Partitioning definition script(only for RedHat)
+
+Create a shell script that will be run on the node during the install process to dynamically create the disk partitioning definition. This script will be run during the OS installer %pre script execution and must write the correct partitioning definition into the file /tmp/partitionfile on the node. 
+
+
+###### Create partition script
+
+The purpose of the partition script is to create the /tmp/partionfile that will be inserted into the kickstart/autoyast template, the script could include complex logic like select which disk to install and even configure RAID, etc..
+
+**Note**: the partition script feature is not thoroughly tested on SLES, there might be problems, use this feature on SLES at your own risk.
+
+Here is an example of the partition script, the partitioning script is /install/custom/my-partitions.sh:
  
 ~~~~     
-     echo "part swap --size 1024" > /tmp/partitionfile
-     echo "part / --size 1 --grow --fstype ext3" >> /tmp/partitionfile
+instdisk="/dev/sda"
+
+modprobe ext4 >& /dev/null
+modprobe ext4dev >& /dev/null
+if grep ext4dev /proc/filesystems > /dev/null; then
+        FSTYPE=ext3
+elif grep ext4 /proc/filesystems > /dev/null; then
+        FSTYPE=ext4
+else
+        FSTYPE=ext3
+fi
+BOOTFSTYPE=ext3
+EFIFSTYPE=vfat
+if uname -r|grep ^3.*el7 > /dev/null; then
+    FSTYPE=xfs
+    BOOTFSTYPE=xfs
+    EFIFSTYPE=efi
+fi
+
+if [ `uname -m` = "ppc64" ]; then
+        echo 'part None --fstype "PPC PReP Boot" --ondisk '$instdisk' --size 8' >> /tmp/partitionfile
+fi
+if [ -d /sys/firmware/efi ]; then
+    echo 'bootloader --driveorder='$instdisk >> /tmp/partitionfile
+        echo 'part /boot/efi --size 50 --ondisk '$instdisk' --fstype $EFIFSTYPE' >> /tmp/partitionfile
+else
+    echo 'bootloader' >> /tmp/partitionfile
+fi
+
+echo "part /boot --size 512 --fstype $BOOTFSTYPE --ondisk $instdisk" >> /tmp/partitionfile
+echo "part swap --recommended --ondisk $instdisk" >> /tmp/partitionfile
+echo "part / --size 1 --grow --ondisk $instdisk --fstype $FSTYPE" >> /tmp/partitionfile
 ~~~~ 
      
-Then assign this script to your osimage: 
+###### Associate partition script with osimage: 
 
 ~~~~  
          chdef -t osimage <osimagename> partitionfile='s:/install/custom/my-partitions.sh'
+         nodeset <nodename> osimage=<osimage>
 ~~~~  
 
-    Note the 's:' preceding the filename tells nodeset that this is a script. When nodeset runs and generates the /install/autoinst file for a node, it will add the execution of the contents of this script to the %pre section of that file. The nodeset command will then replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from the osimage template file with "%include /tmp/partitionfile" to dynamically include the tmp definition file your script created. 
+
+Note: the 's:' preceding the filename tells nodeset that this is a script. When nodeset runs and generates the /install/autoinst file for a node, it will add the execution of the contents of this script to the %pre section of that file. The nodeset command will then replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from the osimage template file with "%include /tmp/partitionfile" to dynamically include the tmp definition file your script created.
+ 
+###### Debug partition script
+
+If the partition script has any problem, the os installation will probably hang, to debug the partition script, you could specify sshd in the kernel parameter and then kickstart will start the sshd when Anaconda starts, then you could login the node using ssh to debug the problem
+
+~~~~
+chdef <nodename> addkcmdline="sshd"
+nodeset <nodename> osimage=<osimage>
+~~~~
+
+
+#### ** set the kernel options which will be persistent the installed system(Optional) **
+
+The attributes “linuximage.addkcmdline” and “bootparams.addkcmdline” are the interfaces for the user to specify some additional kernel options to be passed to kernel/installer for node deployment. There are some scenarios that users want to specify some kernel options persistent after installation, that is, the specified kernel options will be effective(can be found in /proc/cmdline) among normal system reboots after installation.  
+
+This can be finished by specifying the persistent kernel options with the prefix "R::", for example, to specify the redhat7 kernel option “net.ifnames=0” persistent:
+
+~~~~
+
+chdef -t osimage -o rhels7-ppc64-install-compute -p addkcmdline="R::net.ifnames=0"
+
+~~~~
+
+**Note**: The persistent kernel options with prefix "R::" won't be passed to the kernel/installer for node deployment.
 
 #### **\[SLES\] set the netwait kernel parameter (Optional)**
 

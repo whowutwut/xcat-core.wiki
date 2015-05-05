@@ -6,6 +6,7 @@
 ## Introduction
 
 This document provides information about initializing, discovering, defining, and managing the **PowerLinux** (IBM Power 7R1/7R2/7R4 and IBM Power 8 S Class servers) hardware. **If not expressly stated, everything described in this document is supported in xCAT 2.7 and above.**
+Currently, xCAT support 3 kind of hardware arch to manage the **PowerLinux** machine, they are ppc64(RH and sles), x86_64(RH and sles) and ppc64le(RH7.1). 
 
 ### Terminology
 
@@ -23,7 +24,7 @@ The following terms will be used in this document:
 
 ### Downloading and Installing DFM
 
-Most of the operations mentioned in this document, are done through DFM, not using the HMC. This requires the **xCAT Direct FSP Management plugin** (xCAT-dfm-*.ppc64.rpm), which is **not** part of the core xCAT open source, but is available as a free download from IBM. You must download this and install it on your xCAT management node (and possibly on your service nodes, depending on your configuration) before proceeding with this document. 
+Most of the operations mentioned in this document, are done through DFM, not using the HMC. This requires the **xCAT Direct FSP Management plugin** (xCAT-dfm-*.*.rpm), which is **not** part of the core xCAT open source, but is available as a free download from IBM. You must download this and install it on your xCAT management node (and possibly on your service nodes, depending on your configuration) before proceeding with this document. 
 
 Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~ClusterSoftware&product=ibm/Other+software/IBM+direct+FSP+management+plug-in+for+xCAT&release=All&platform=All&function=all) and the prerequisite [hardware server](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~ClusterSoftware&product=ibm/Other+software/IBM+High+Performance+Computing+%28HPC%29+Hardware+Server&release=All&platform=All&function=all) package from [Fix Central](http://www-933.ibm.com/support/fixcentral/)&nbsp;: 
     
@@ -34,20 +35,21 @@ Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=
 And 
     
     Product Group:      Cluster Software
-    Product:            HPC Hardware Server
-    
-    
+    Product:            IBM High Performance Computing (HPC) Hardware Server
 
-  * xCAT-dfm RPM 
-  * ISNM-hdwr_svr-RHEL-1.1.0.7 RPM 
+  * xCAT-dfm RPM
+**[RH7.1 ppc64le]:** 
+  * HARDWARESVR-1.2.0.0-powerLE-Linux
+**[RH on ppc64]:**
+  * HARDWARESVR-1.2.0.0-power-Linux
+**[RH on x86_64]:**
+  * HARDWARESVR-1.2.0.0-x86_64-Linux-RHEL6
 
 The downloaded packages contain the installable rpm which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package: 
 
-**[RH]:**
-
-If you followed the xCAT documentation to install xCAT on the mgmt node, you should already have the yum repositories set up to pull in whatever xCAT dependencies and distro RPMs are needed (libstdc++.ppc, libgcc.ppc, openssl.ppc, etc.). 
+If you followed the xCAT documentation to install xCAT on the mgmt node, you should already have the yum repositories set up to pull in whatever xCAT dependencies and distro RPMs are needed (libstdc++, libgcc, openssl, etc.). 
     
-    yum install xCAT-dfm-*.ppc64.rpm ISNM-hdwr_svr-*.ppc64.rpm
+    yum install xCAT-dfm-*.rpm ISNM-hdwr_svr-*.rpm
     
 
 ## Discovering and Defining New PowerLinux Hardware

@@ -501,7 +501,8 @@ You can check the /install/<os>/ppc64el directory have been created. And you can
    sles12-ppc64le-statelite-service  (osimage)
 ~~~~
 
-For Ubuntu, in order to boot from network, you need to download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/$(lsb_release -sc)/main/installer-ppc64el/current/images/netboot/", then mount the mini.iso to a tmp directory:
+For Ubuntu, in order to boot from network, you need to download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/$(lsb_release -sc)/main/installer-ppc64el/current/images/netboot/", then mount the mini.iso to a tmp directory. 
+For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/trusty-updates/main/installer-ppc64el/current/images/utopic-netboot/".
 
 ~~~~
   mkdir /tmp/iso
@@ -619,7 +620,8 @@ ubuntu14.04-ppc64el-netboot-compute (osimage)
 ubuntu14.04-ppc64el-statelite-compute (osimage)
 ~~~~
 
-And in order to boot from network, you need to download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/trusty/main/installer-ppc64el/current/images/netboot/",(pls use http://ports.ubuntu.com/ubuntu-ports/dists/utopic/main/installer-ppc64el/current/images/netboot/mini.iso for ubuntu 14.10) then mount the mini.iso to a tmp directory:
+And in order to boot from network, you need to download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/$(lsb_release -sc)/main/installer-ppc64el/current/images/netboot/", then mount the mini.iso to a tmp directory. 
+For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/ubuntu-ports/dists/trusty-updates/main/installer-ppc64el/current/images/utopic-netboot/".
 
 ~~~~
   mkdir /tmp/iso
@@ -732,4 +734,4 @@ xCAT offers the command 'renergy' to manipulate the Energy related features for 
 
 ## Appendix A: Installing other packages with Ubuntu official mirror
 
-[Installing_other_packages_with_Ubuntu_official_mirror](Installing_other_packages_with_Ubuntu_official_mirror)
+[[include ref=Installing_other_packages_with_Ubuntu_official_mirror]]

@@ -114,7 +114,7 @@ By default, confignics does not configure the install nic. Can use flag "-s" to 
 ~~~~
 
 
-Option "-s" only write the install nic's information into configuration file for persistance. All install nic's data defined in nics table will be ignored.
+Option "-s" write the install nic's information into configuration file for persistance. All install nic's data defined in nics table will be written also.
 
 ## Add network object into the networks table
 

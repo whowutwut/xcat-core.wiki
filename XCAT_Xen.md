@@ -1,4 +1,5 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]]
+
 [TOC]
 
 # xCAT &amp; Xen

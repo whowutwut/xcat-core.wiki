@@ -82,9 +82,18 @@ For rpms from the OS distro, add the new rpm names (without the version number) 
 
 For the format of the .pkglist file, go to [Using_Updatenode#Appendix_B:_File_Format_for_.pkglist_File](Using_Updatenode/#appendix-b-file-format-for-pkglist-file).
 
+If you have newer updates to some of your operating system packages that you would like to apply to your OS image, you can place them in another directory, and add that directory to your osimage pkgdir attribute.  For example, with the osimage defined above, if you have a new openssl package that you need to update for security fixes, you could place it in a directory, create repository data, and add that directory to your pkgdir:
+
+    mkdir -p /install/osupdates/rhels6.3/x86_64 
+    cd /install/osupdates/rhels6.3/x86_64
+    cp <your new openssl rpm>  .
+    createrepo .
+    chdef -t osimage rhels6.3-x86_64-netboot-compute pkgdir=/install/rhels6/x86_64,/install/osupdates/rhels6.3/x86_64 
+
  
 ### Install Additional non-OS rpms 
-[Install_Additional_Packages](Install_Additional_Packages)
+[[include ref=Install_Additional_Packages]]
+
 For the format of the .otherpkg.pklist file, go to 
 [Using_Updatenode#Appendix_A:_File_Format_for_.pkglist_File](Using_Updatenode/#appendix-a-file-format-for-otherpkgspkglist-file)
 
@@ -181,7 +190,8 @@ If you need to, you can also pass arguments to your scripts (this will work in x
 
 As of xCAT 2.8, you can customize what attributes you want made available to the post*script, using the shipped mypostscript.tmpl file. 
 
-[Template_of_mypostscript](Template_of_mypostscript)
+[[include ref=Template_of_mypostscript]] 
+
 ## **Update the ssh Keys and Credentials on the Nodes**
 
 If after node deployment, the ssh keys or xCAT ssl credentials become corrupted, xCAT provides a way to quickly fix the keys and credentials on your Service and compute nodes: 
@@ -204,7 +214,8 @@ If after install, you would like to sync files to the nodes, use the instruction
 
 ### Setting up syncfile for updatenode
 
-[The_location_of_synclist_file_for_updatenode_and_install_process](The_location_of_synclist_file_for_updatenode_and_install_process)
+[[include ref=The_location_of_synclist_file_for_updatenode_and_install_process]] 
+
 ## Appendix A: File Format for otherpkgs.pkglist File
 
 The otherpkgs.pklist file can contain the following types of entries: 

@@ -26,6 +26,24 @@ Obtain Ubuntu Server ISO from the Ubuntu download page and install onto the mana
 It is recommended that the management node have connectivity to the internet in order to access various external repositories for package management.  (Refer to Ubuntu's [Repositories/CommandLine](https://help.ubuntu.com/community/Repositories/CommandLine) page for more information).
 
 &nbsp;
+
+### Configure the system shell
+
+From Ubuntu 6.10 onwards, the default system shell has been changed from /bin/sh to /bin/dash.   (For more information, refer to [DashAsBinSh](https://wiki.ubuntu.com/DashAsBinSh)). xCAT's shell scripts have been tested and developed using bash.  Please switch to /bin/bash using one of the following commands:
+
+~~~~
+    cd /bin/ && ln -fs bash sh
+~~~~
+
+or
+
+~~~~
+    dpkg-reconfigure dash
+~~~~
+
+and select no
+
+&nbsp;
 ### Configure the network interface
 
 In this document, the networking scheme is kept simple and will only consist of a single active network interface.  This interface will be used by xCAT as the provisioning network. Verify that provisioning interface in /etc/network/interfaces is configured with a static IP address.

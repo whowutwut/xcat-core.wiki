@@ -443,6 +443,23 @@ The xCAT genesis boot kernel/initrd has most of the necessary IBM drivers built 
 
   * Genesis is now ready to use for discovery. To use the new genesis for firmware updates or running other utilities on nodes, run nodeset for the nodes again.
 
+
+Note: 
+It's possible to see an error, "module signed with unknown key" either when running mknb or booting the newly rebuilt genesis kernel. If this happens, it is necessary to remove the signature from the kernel module:
+
+~~~~
+    objcopy -R .note.module.sig module.ko new_module.ko
+~~~~
+
+After this, replace the old module with the new one, rerun 'depmod' and 'mknb'. In above Adaptec AACRAID driver example, you can do the following:
+
+~~~~
+    cd /opt/xcat/share/xcat/netboot/genesis/x86_64/fs/lib/modules/2.6.32-431.el6.x86_64/kernel/drivers/scsi/aacraid
+    objcopy -R .note.module.sig aacraid.ko new_ aacraid.ko
+    mv new_ aacraid.ko aacraid.ko
+~~~~
+
+
 ## **Configuring Secondary Adapters**
 
 To configure secondary adapters, see [Configuring_Secondary_Adapters](Configuring_Secondary_Adapters).

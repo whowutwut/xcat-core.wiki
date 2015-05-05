@@ -1,13 +1,17 @@
 [TOC]
 
 ## xCAT 2.10 Mini-Designs
-  * [Proposal for docker Support in xCAT] (XiaoPeng)
-  * [xCAT Docker Image] (XiaoPeng)
-  * [Refine the usage of installnic and primarynic attributes] (XiaoPeng)
+  * [Proposal_for_docker_Support_in_xCAT] (XiaoPeng)
+  * [xCAT_Docker_Image] (XiaoPeng)
+  * [Refine_the_usage_of_installnic_and_primarynic_attributes] (XiaoPeng)
+  * [supporting_partitionfile_for_Ubuntu] (Yang Song)
+  * [supporting_persistent_kernel_cmdline_after_diskful_installation] (Yang Song)
+  * [makedhcp_append_statement_automatically_rather_than_get_statement_from_nodeset] (Er Tao)
+  * [Switch_Discovery_And_Switch_Management] (Ling)
 
 ## xCAT 2.9.1 Mini-Designs
-  * [Add Extra Parameters for confignics Postscript] (Ling)
-  * [Energy Management for Power 8] (XiaoPeng)
+  * [Add_Extra_Parameters_for_confignics_Postscript] (Ling)
+  * [Energy_Management_for_Power_8] (XiaoPeng)
 
 ## xCAT 2.9 Mini-Designs
 

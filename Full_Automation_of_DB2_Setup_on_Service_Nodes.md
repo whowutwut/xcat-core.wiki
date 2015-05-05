@@ -1,4 +1,5 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]] 
+
 ## 1\. Overview
 
 xCAT must provide an automatic install and setup process for bringing up DB2 on the Linux and AIX Service Nodes (SN) during the service node install, so that it is configured to access the DB2 database running on the Management Node when the SN installation is complete. 

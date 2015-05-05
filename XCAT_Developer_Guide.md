@@ -307,7 +307,8 @@ More detail design information can be found at:
 
 ## Man Pages
 
-[Writing_Man_Pages](Writing_Man_Pages)
+[[include ref=Writing_Man_Pages]]
+
 ## Packaging new Code
 
 In most cases it will be obvious where your client code will be checked into GIT ( the xCAT-client path) and the plugin code ( the xCAT-Server path) , but it would be good to review with the xCAT architects any new code that will be packaged with the xCAT code. For the most part, putting the code in the appropriate directory in GIT will automatically have it packaged with xCAT when it is built.

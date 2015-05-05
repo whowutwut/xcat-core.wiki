@@ -124,8 +124,10 @@ Now edit cmm2.stanza and change each "&lt;node&gt;:" line and mpa to have the co
 ### CMM Configuration
 
 For a new CMM the user USERID password is set as expired and you must use the xCAT rspconfig command to change the password to a new password before any other commands can access the CMM. 
-    
-    rspconfig cmm01 USERID=&lt;new password&gt;
+
+~~~~    
+rspconfig cmm01 USERID=<new password>
+~~~~
     
 
 Note: If password for CMM has been changed after discovery, you must make sure the correct password for CMM user USERID is updated into mpa table: chtab mpa=&lt;cmm&gt; mpa.username=USERID mpa.password=&lt;password&gt;; . You can then run the rspconfig command listed above. 

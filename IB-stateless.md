@@ -1,4 +1,5 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]]
+
 For additional IB information, see also [Managing_the_Infiniband_Network]. 
 
 Add IB to a stateless node 

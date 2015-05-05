@@ -567,7 +567,8 @@ For more information about using the xCAT prescript support refer to the followi
 
 ### **Gather MAC information for the install adapters.**
 
-[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
+[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
+
 ### **Create NIM client &amp; group definitions**
 
 You can use the xCAT **xcat2nim** command to automatically create NIM machine and group definitions based on the information contained in the xCAT database. By doing this you synchronize the NIM and xCAT names so that you can use the same target names when running either an xCAT or NIM command.
@@ -613,7 +614,7 @@ For example, to set up all the nodes in the group "aixnodes" to install using th
 
 
 ~~~~
-    nimnodeset -i -V  610image aixnodes
+    nimnodeset -V -i 610image aixnodes
 ~~~~
 
 

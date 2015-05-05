@@ -249,7 +249,8 @@ To configure secondary adapters, see [Configuring_Secondary_Adapters].
 
 [NOTE] you should get the MAC information for the service node firstly. After finishing the OS provision for service node, and create the connections between the hdwr_svr on the service node and the non-sn-CEC, you can get the MAC information for the compute node.
 
-[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
+[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
+
 ## **Configure DHCP**
 
 Add the relevant networks into the DHCP configuration, refer to:
@@ -1105,6 +1106,21 @@ The process for switching nodes back will depend on what must be done to recover
   * **Error finding the database/starting xcatd **\-- If on the Service node when you run tabdump site, you get "Connection failure: IO::Socket::SSL: connect: Connection refused at /opt/xcat/lib/perl/xCAT/Client.pm". Then restart the xcatd daemon and see if it passes by running the command: service xcatd restart. If it fails with the same error, then check to see if /etc/xcat/cfgloc file exists. It should exist and be the same as /etc/xcat/cfgloc on the MN. If it is not there, copy it from the MN to the SN. The run service xcatd restart. This indicates the servicenode postscripts did not complete successfully. Check to see your postscripts table was setup correctly in Add Service Nodes postscripts to the postscripts table.
   * **Error accessing database/starting xcatd credential failure**\-- If you run tabdump site on the servicenode and you get "Connection failure: IO::Socket::SSL: SSL connect attempt failed because of handshake problemserror:14094418:SSL routines:SSL3_READ_BYTES:tlsv1 alert unknown ca at /opt/xcat/lib/perl/xCAT/Client.pm", check /etc/xcat/cert. The directory should contain the files ca.pem and server-cred.pem. These were suppose to transfer from the MN /etc/xcat/cert directory during the install. Also check the /etc/xcat/ca directory. This directory should contain most files from the /etc/xcat/ca directory on the MN. You can manually copy them from the MN to the SN, recursively. This indicates the the servicenode postscripts did not complete successfully. Check to see your postscripts table was setup correctly in Add Service Nodes postscripts to the postscripts table. Again service xcatd restart and try the tabdump site again.
   * **Missing ssh hostkeys --** Check to see if /etc/xcat/hostkeys on the SN, has the same files as /etc/xcat/hostkeys on the MN. These are the ssh keys that will be installed on the compute nodes, so root can ssh between compute nodes without password prompting. If they are not there copy them from the MN to the SN. Again, these should have been setup by the servicenode postscripts.
+  * **Errors running hierarchical commands such as xdsh**  \-- xCAT has a number of commands that run hierarchically.  That is, the commands are sent from xcatd on the management node to the correct service node xcatd, which in turn processes the command and sends the results back to xcatd on the management node.  If a hierarchical command such as xcatd fails with something like "Error: Permission denied for request", check /var/log/messages on the management node for errors.  One error might be "Request matched no policy rule".  This may mean you will need to add policy table entries for your xCAT management node and service node:
+
+~~~~
+
+# tabedit policy
+#priority,name,host,commands,noderange,parameters,time,rule,comments,disable
+"1","root",,,,,,"allow",,
+"1.2","mn1.cluster.com",,,,,,"allow",,
+"1.3","mn1",,,,,,"allow",,
+"1.4","sn1.cluster.com",,,,,,"allow",,
+"1.5","sn1",,,,,,"allow",,
+:
+
+~~~~
+
 
 ## Appendix C: Migrating a Management Node to a Service Node
 

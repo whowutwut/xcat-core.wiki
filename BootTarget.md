@@ -1,4 +1,5 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]]
+
 ## Boot Targets and Customized Installation Methods
 
 Even though xCAT has almost every booting/netbooting/installing method under the sun ready for you to roll, some people just can't have enough. And need to do it "their own way". We fully understand this need and embrace it. Therefore, this howto is on how to set up customized methods of installations. For example, you may already have a nfsroot solution of your own and have the kernel &amp; the ramdisk ready to roll. You can easily integrate this into xCAT with the boottarget table. 

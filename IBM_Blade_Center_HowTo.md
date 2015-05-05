@@ -1,4 +1,5 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]] 
+
 This is a step by step for install xCAT2 and manage IBM Blade Center with examples of related tables for the configuration. 
 
 **_Here is the Hardware configuration in the environment:_**

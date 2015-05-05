@@ -1,6 +1,14 @@
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
-##Supported xCAT cross-distribution installation environments
+##Supported xCAT cross-distribution hardware control and OS installation environments
+
+Notes:
+
+**a.** All the "yes" and "no" statements in the table are referring to hardware control and os provisioning, for the general purpose management like file sync and parallel commands, we do not see any obvious problem with any of the combination.
+
+**b.** The "yes" means should work but may or may not have been verified by the xCAT development/testing team. 
+
+**c.** For diskless node, need another node that has the same os version and arch with the compute nodes to create diskless image, see [Building_a_Stateless_Image_of_a_Different_Architecture_or_OS](Building_a_Stateless_Image_of_a_Different_Architecture_or_OS) for more details
 
 
 <!---
@@ -10,23 +18,30 @@ colwidths=20,20,20,20,20,20,20;
 -->
 
 
-|MN(SN)/CN  | RedHat on POWER | SLES on POWER | RedHat on system x | SLES on system x | Ubuntu on system x| AIX
-------------|-----------------|---------------|--------------------|------------------|-------------------|-----------
-|RedHat on POWER | yes | yes, verified with rh6.5(mn)/sles11.3(cn) and rh7(mn)/sles11.3(cn).<sup>1</sup> | should work but hasn't been verified. <sup>1</sup> | should work but hasn't been verified. <sup>1</sup> | no | no
-|SLES on POWER | yes,verified with sles11.3(mn)/rh6.5(cn). <sup>1</sup> | yes | should work but hasn't been verified. <sup>1</sup> | yes,verified with sles11.1 <sup>1</sup> | no | no
-|RedHat on system x | should work but hasn't been verified. <sup>1</sup> | should work but hasn't been verified. <sup>1</sup> | yes | yes | yes | no
-|SLES on system x | should work but hasn't been verified.<sup>1</sup> | yes,verified with sles11.1 <sup>1</sup> | should work but hasn't been verified. <sup>1</sup> | yes | no | no
-|Ubuntu on system x | should work but hasn't been verified. <sup>1</sup>| should work but hasn't been verified. <sup>1</sup>| should work but hasn't been verified. <sup>1</sup> | should work but hasn't been verified. <sup>1</sup> | yes | no
-|AIX | no | no | no | no | no | yes
+| | RedHat ppc64 CN | SLES ppc64 CN | RedHat x86_64 CN | SLES x86_64 CN | Ubuntu x86_64 CN | RedHat ppc64le CN | SLES ppc64le CN | Ubuntu ppc64el CN | AIX CN
+------------|--------------|------------|---------------|-------------|---------------|-----------|-----------|-----------|-----------
+|RedHat ppc64 MN/SN | yes | yes | yes<sup>1</sup> | yes<sup>1</sup> | yes<sup>1</sup> | yes | yes | yes | no
+|SLES ppc64 MN/SN | yes | yes | yes<sup>1</sup> | yes<sup>1</sup> | yes<sup>1</sup>| yes | yes | yes | no
+|RedHat x86_64 MN/SN | yes<sup>4</sup> | yes<sup>4</sup> | yes | yes | yes | yes | yes | yes | no
+|SLES x86_64 MN/SN | yes<sup>4</sup> | yes<sup>4</sup> | yes | yes | yes | yes | yes | yes | no
+|Ubuntu x86_64 MN/SN | yes<sup>5</sup> | yes<sup>5</sup> | yes | yes | yes | yes | yes | yes | no
+|RedHat ppc64le MN/SN | yes<sup>2<sup>| yes<sup>2<sup>| yes | yes | yes | yes | yes | yes | no
+|SLES ppc64le MN/SN | no| no| yes | yes | yes | yes | yes | yes | no
+|Ubuntu ppc64el MN/SN | yes<sup>3<sup>| yes<sup>3<sup>| yes | yes | yes | yes | yes | yes | no
+|AIX MN/SN | no | no | no | no | no | no | no | no | yes
 
 <!---
 end_xcat_table
 -->
 
-
 Notes:
 
-**1.** For diskless node, need another node to create diskless image
+**1.** To manage x86_64 servers from ppc64/ppc64le nodes, will need to install the packages **xnba-undi** **elilo-xcat** and **syslinux-xcat** manually on the management node. And manually run command "cp /opt/xcat/share/xcat/netboot/syslinux/pxelinux.0 /tftpboot/"
 
-**2.** All the "supported" and "not supported" statements in the table are referring to os provisioning, for the general purpose management like hardware control and parellel commands, we do not see any obvious problem with any of the combination. &nbsp;
+**2.** If the compute nodes are DFM managed systems, will need xCAT 2.9.1 or high versions and the ppc64le DFM and ppc64le hardware server on the management node.
 
+**3.** If the compute nodes are DFM managed systems, will need xCAT 2.10 or high versions and the ppc64le DFM and ppc64le hardware server on the management node.
+
+**4.** If the compute nodes are DFM managed systems, will need the ppc64le DFM and ppc64le hardware server on the management node.
+
+**5.** Does not support DFM managed compute nodes, hardware control does not work.

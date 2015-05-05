@@ -7,3 +7,4 @@
   * [Power_775_AIX_Upgrade_Procedure] 
   * [Power_775_Linux_Upgrade_Procedure] 
   * [Power 775 Cluster Guide](http://www.ibm.com/developerworks/wikis/display/hpccentral/IBM+HPC+Clustering+with+Power+775+-+Cluster+Guide)
+  * [Rolling_Update_Support]

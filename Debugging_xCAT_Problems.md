@@ -559,6 +559,27 @@ DEFAULT xCAT LABEL xCAT
 
 Note: You have to run the 'nodeset' after the above setting.
 
+### Debug grub2 problems
+
+grub2 has a debug option which could be specified in the /tftpboot/boot/grub2/grub.cfg-<mac>, here is an example, the set debug=all enables the grubs debug.
+
+~~~~
+[root@c910f02c01p02 grub2]# cat /tftpboot/boot/grub2/grub.cfg-01-e6-d4-dd-f8-1d-03
+#install rhels7.1-ppc64-compute
+set debug=all
+set timeout=5
+set default="xCAT OS Deployment"
+menuentry "xCAT OS Deployment" {
+    insmod http
+    insmod tftp
+    set root=tftp,10.2.1.2
+    echo Loading Install kernel ...
+    linux /xcat/osimage/rhels7.1-ppc64-install-compute/vmlinuz quiet inst.repo=http://10.2.1.2:80/install/rhels7.1/ppc64 inst.ks=http://10.2.1.2:80/install/autoinst/c910f02c01p03 BOOTIF=e6:d4:dd:f8:1d:03  ip=dhcp 
+    echo Loading initial ramdisk ...
+    initrd /xcat/osimage/rhels7.1-ppc64-install-compute/initrd.img
+}
+[root@c910f02c01p02 grub2]# 
+~~~~
 ### ssh keys setup on Node do not work
 
 Check to make sure SELinux is disable on the node.

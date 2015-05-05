@@ -7,7 +7,9 @@ There are two options to get the installation source of xCAT:
 
 Pick either one, but not both. 
 
-**Note: for CentOS and ScientificLinux, could use the same xcat-dep configuration with RHEL. For example, CentOS 7 could use xcat-dep/rh7/x86_64 as the xcat-dep repo.**
+**Note:
+    1. Due to the packages "net-snmp-libs" and "net-snmp-agent-libs"(required by "net-snmp-perl" in xcat-dep) are updated in Redhat 7.1 iso, a xcat-dep branch for Redhat 7.0 is created. Thus, please use the repo under "xcat-dep/rh7.0" for Redhat 7.0 and use "xcat-dep/rh7" for other Redhat 7 releases.  
+    2. for CentOS and ScientificLinux, could use the same xcat-dep configuration with RHEL. For example, CentOS 7.0 could use xcat-dep/rh7.0/x86_64 as the xcat-dep repo.**
 
 #### **Option 1: Prepare for the Install of xCAT without Internet Access**
 

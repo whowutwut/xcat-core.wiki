@@ -1,3 +1,4 @@
+[[include ref=Design_Warning]]
 
 ==Overview==
 Current code in xCAT only supports to create one partition (UEFI mode will create 3 partitions) on first disk for Windows deployment. This design is used to describe how to support multiple disks and partitions configuration during Windows deployment.

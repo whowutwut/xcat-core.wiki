@@ -1,3 +1,4 @@
+[[include ref=Howto_Warning]]
 
 *****NOTE*** This is a new feature and has been submitted via tracker with ID: 2953727 to be included in v2.4**
 

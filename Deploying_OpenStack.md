@@ -708,6 +708,7 @@ For the Per-tenant Routers with Private Networks, you can refer to the following
 
 We put all the steps for Per-tenant Routers with Private Networks here for reference:
 
+[[include ref=Script_CloudTest_xCAT_Per-tenant_Routers_with_Private_Networks]]
 
 
 Note that standing up the Grizzly OpenStack cluster through xCAT 2.8.3 on RH 6.4 is not fully supported and tested at this time. However, a successful scenario was repeatedly executed for the Per-tenant Routers with Private Networks with some manual configuration steps to overcome some issues. Follow this link for notes and steps taken: [Scenario_for_Deploying_Grizzly_on_RH64]

@@ -24,6 +24,7 @@ To set up all HPC products in a stateful cluster, follow these steps:
 
 #### Copy the HPC software to your xCAT management node
 
+[[include ref=Copy_the_HPC_software_to_your_xCAT_management_node]]
 
 #### Install/Build GPFS
 
@@ -39,6 +40,7 @@ Include all of the HPC software in your stateful image definition:
 
 ##### Add to pkglist:
 
+[[include ref=Add_to_pkglist]]
 
 ##### Add to otherpkgs:
 Edit your /install/custom/install/&lt;ostype&gt;/&lt;profile&gt;.otherpkgs.pkglist and add:
@@ -228,6 +230,7 @@ Step 2
 
 ##### (Optional) Synchronize system configuration files:
 
+[[include ref=Synchronize_system_configuration_files]]
 
 ##### (Optional) Use pelinks script to support multiple PE releases:
 
@@ -366,9 +369,11 @@ Note: The xlf, vacpp, and upc compilers all have a dependency on the xlmass-lib 
 
 #### Instructions for adding HPC Software to existing xCAT nodes
 
+[[include ref=Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_Linux]]
 
 #### Network boot the nodes
 
+[[include ref=Network_boot_the_nodes_Linux]]
 
 ## AIX
 
@@ -380,6 +385,7 @@ Include the HPC products in your image:
 
 ##### Install the optional xCAT-IBMhpc rpm on your xCAT management node
 
+[[include ref=Install_the_optional_xCAT-IBMhpc_rpm_on_your_xCAT_management_node]]
 
 ##### Copy all of your IBM HPC product software
 
@@ -402,9 +408,11 @@ Copy all of your IBM HPC product software to the following locations:
 
 ##### Add the HPC packages to the lpp_source used to build your image:
 
+[[include ref=Add_the_HPC_packages_to_the_lpp_source_used_to_build_your_image]]
 
 ##### Add additional base AIX packages to your lpp_source:
 
+[[include ref=Add_additional_base_AIX_packages_to_your_lpp_source]]
 
 #### Install GPFS (optional)
 
@@ -472,9 +480,11 @@ Include all of the HPC software in your stateful image:
 
 #### Instructions for adding HPC Software to existing xCAT nodes
 
+[[include ref=Instructions_for_adding_IBM_HPC_products_to_existing_xCAT_nodes_AIX]]
 
 #### Network boot the nodes
 
+[[include ref=Network_boot_the_nodes_AIX]]
 
 ## Build and configure your GPFS cluster
 

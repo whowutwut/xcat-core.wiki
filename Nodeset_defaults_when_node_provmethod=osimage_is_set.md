@@ -1,3 +1,4 @@
+[[include ref=Design_Warning]]
 
 
 Today, nodeset can take an osimage name when it is called this way: 

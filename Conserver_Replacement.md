@@ -1,3 +1,4 @@
+[[include ref=Design_Warning]]
 
 Some thoughts from jarrod about our own replacement for conserver: 
 

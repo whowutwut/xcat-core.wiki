@@ -1,3 +1,4 @@
+[[include ref=Design_Warning]]
 
 ==Overview==
 There's no feature in xCAT to support the configuration of network interfaces for Windows compute node. Currently, xCAT only uses the default setting of nics for them to get configuration from dhcp server.

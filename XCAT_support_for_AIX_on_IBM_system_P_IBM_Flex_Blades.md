@@ -413,12 +413,15 @@ Set the 'installnic' attribute to specify the mac address for which interface wi
  
 ### Setup etc hosts   
 
+[[include ref=setup_hosts]]
 
 ### Using Node Groups
 
+[[include ref=Node_Group_Support]] 
 
 ### AIX Servicenodes
 
+[[include ref=Using_AIX_service_nodes]] 
 
 ### Installing AIX Diskfull nodes
 

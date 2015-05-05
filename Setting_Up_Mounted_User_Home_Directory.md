@@ -1,3 +1,4 @@
+[[include ref=Howto_Warning]]
 
   
 This process is to setup the userid's in order to be able to run xcat commands from the login node. Reference: [http://xcat.wiki.sourceforge.net/Granting+Users+xCAT+privileges.](Granting_Users_xCAT_privileges.) The additional work to be done here is to setup ssh such that the user can run the xcat commands from a login node to the Management Node , and the user home directory is nfs mounted from the login node on the Management Node and nodes.  

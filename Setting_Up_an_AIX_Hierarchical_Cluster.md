@@ -68,6 +68,7 @@ The database tar files that are available on the xCAT web site may contain multi
     NOTE: This support will be available in xCAT 2.6 and beyond.
 
 
+[[include ref=Power_775_Cluster_on_MN]]
 
 ## Defining Cluster Nodes
 
@@ -875,6 +876,7 @@ It will run the AIX extendvg, mirrorvg, bosboot, and bootlist commands.
 
 [NOTE] you should get the MAC information for the service node firstly. After finishing the OS provision for service node, and create the connections between the hdwr_svr on the service node and the non-sn-CEC, you can get the MAC information for the compute node.
 
+[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
 
 ### Create NIM client &amp; group definitions
 
@@ -1143,9 +1145,11 @@ xCAT AIX stateless/statelite compute nodes need to mount NFS directories from th
 
 ### Create a diskless image
 
+[[include ref=Create_an_AIX_Diskless_Image]]
 
 ### Update the image - SPOT
 
+[[include ref=Update_the_image_-_SPOT]]
 
 
 
@@ -1222,6 +1226,7 @@ In Power 775 DFM environment, all the hardware control commands are sent to the 
 
 ### Gather MAC information for the node boot adapters
 
+[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
 
 ### Define xCAT groups (optional)
 

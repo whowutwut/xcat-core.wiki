@@ -236,6 +236,7 @@ Note: no order of execution may be assumed by the order that the EXECUTE,EXECUTE
 
 ### The location of synclist file for updatenode and install process
 
+[[include ref=The_location_of_synclist_file_for_updatenode_and_install_process]] 
 
 ## Run xdcp command to perform Syncing File action
 

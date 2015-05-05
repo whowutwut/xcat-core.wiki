@@ -101,6 +101,7 @@ The hardware discovery should be performed after the Management Node is installe
 
 ### Initiate a network boot over HFI
 
+[[include ref=Initiate_a_network_boot_over_HFI_on_Power_775]]
 
 ### **Discovery Overview**
 
@@ -2471,3 +2472,4 @@ For information on Hardware Discover Directly from the xCAT MN.    See
 
 ## Energy Management
 
+[[include ref=Energy_Management]]

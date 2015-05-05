@@ -342,3 +342,4 @@ _(2) When the **\--commit or --recover** two flags is used, the noderange cannot
   
 ## Energy Management
 
+[[include ref=Energy_Management]] 

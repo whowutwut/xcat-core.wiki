@@ -12,8 +12,8 @@ Table of Contents
     - [**Upgrade mysql-connector for LoadLeveler on SLES11 SP3**](#upgrade-mysql-connector-for-loadleveler-on-sles11-sp3)
     - [**Setup the ODBC on the Service Node**](#setup-the-odbc-on-the-service-node)
       - [Test the ODBC connection](#test-the-odbc-connection)
-- [](#)
-- [](#-1)
+- [](#)
+- [](#-1)
 - [**Removing MySQL xcatd database**](#removing-mysql-xcatd-database)
 - [**Rerunning mysqlsetup -i **](#rerunning-mysqlsetup--i-)
 - [**Migrate to AIX 7.1**](#migrate-to-aix-71)

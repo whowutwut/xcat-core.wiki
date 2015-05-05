@@ -34,15 +34,15 @@ Table of Contents
     - [Option 3: Manually Discover Nodes](#option-3-manually-discover-nodes)
     - [**Run the discovery**](#run-the-discovery)
     - [**Monitoring Node Discovery**](#monitoring-node-discovery)
-- [~~~~    ](#)
-- [        n1,n10,n11,n75,n76,n77,n78,n79,n8,n80,n81,n82,n83,n84,n85,n86,n87,n88,n89,n9,n90,n91](#n1n10n11n75n76n77n78n79n8n80n81n82n83n84n85n86n87n88n89n9n90n91)
-- [](#)
-- [ n53,n54,n55,n56,n57,n58,n59,n6,n60,n61,n62,n63,n64,n65,n66,n67,n68,n69,n7,n70,n71,n72,n73,n74](#n53n54n55n56n57n58n59n6n60n61n62n63n64n65n66n67n68n69n7n70n71n72n73n74)
-- [    ](#)
-- [    ipmi](#ipmi)
+- [~~~~    ](#)
+- [        n1,n10,n11,n75,n76,n77,n78,n79,n8,n80,n81,n82,n83,n84,n85,n86,n87,n88,n89,n9,n90,n91](#n1n10n11n75n76n77n78n79n8n80n81n82n83n84n85n86n87n88n89n9n90n91)
+- [](#)
+- [ n53,n54,n55,n56,n57,n58,n59,n6,n60,n61,n62,n63,n64,n65,n66,n67,n68,n69,n7,n70,n71,n72,n73,n74](#n53n54n55n56n57n58n59n6n60n61n62n63n64n65n66n67n68n69n7n70n71n72n73n74)
+- [    ](#)
+- [    ipmi](#ipmi)
     - [Verfiy HW Management Configuration](#verfiy-hw-management-configuration)
-- [](#-1)
-- [    ipmi](#ipmi-1)
+- [](#-1)
+- [    ipmi](#ipmi-1)
     - [HW Settings Necessary for Remote Console](#hw-settings-necessary-for-remote-console)
   - [Deploying Nodes](#deploying-nodes)
   - [Installing Stateful Nodes](#installing-stateful-nodes)

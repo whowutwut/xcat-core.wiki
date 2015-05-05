@@ -9,12 +9,12 @@ Table of Contents
 - [docker pull -a daniceexi/xcat](#docker-pull--a-daniceexixcat)
 - [docker images daniceexi/xcat](#docker-images-daniceexixcat)
 - [docker run -it --privileged daniceexi/xcat:centos6_xcat2.9](#docker-run--it---privileged-daniceexixcatcentos6_xcat29)
-- [....](#)
+- [....](#)
 - [lsdef compute1](#lsdef-compute1)
 - [chdef compute1 bmc=10.1.1.1 bmcusername=m](#chdef-compute1-bmc10111-bmcusernamem)
 - [rpower compute1 stat](#rpower-compute1-stat)
 - [rvitals compute1](#rvitals-compute1)
-- [# rinv compute1](##-rinv-compute1)
+- [# rinv compute1](##-rinv-compute1)
 - [rinv compute1](#rinv-compute1)
 - [lsdef compute1](#lsdef-compute1-1)
   - [Create a xCAT Docker Image](#create-a-xcat-docker-image)

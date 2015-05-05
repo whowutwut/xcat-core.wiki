@@ -2,11 +2,11 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [Intent](#intent)
-- [Proposed milestones](#proposed-milestones)
-  - [xCAT 2.10](#xcat-210)
-  - ['xCAT 3'](#xcat-3)
-- [Goals](#goals)
+- [Intent](#intent)
+- [Proposed milestones](#proposed-milestones)
+  - [xCAT 2.10](#xcat-210)
+  - ['xCAT 3'](#xcat-3)
+- [Goals](#goals)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

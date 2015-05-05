@@ -2,15 +2,15 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [Structure](#structure)
-  - [/nodes/](#nodes)
-  - [/nodegroups/](#nodegroups)
-  - [/users/](#users)
-  - [/usergroups/](#usergroups)
-  - [/noderange/](#noderange)
-  - [/detected/](#detected)
-- [](#)
-- [References to other resources](#references-to-other-resources)
+- [Structure](#structure)
+  - [/nodes/](#nodes)
+  - [/nodegroups/](#nodegroups)
+  - [/users/](#users)
+  - [/usergroups/](#usergroups)
+  - [/noderange/](#noderange)
+  - [/detected/](#detected)
+- [](#)
+- [References to other resources](#references-to-other-resources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

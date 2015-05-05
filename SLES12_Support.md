@@ -2,9 +2,9 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [Lists to be verified and updated](#lists-to-be-verified-and-updated)
-- [tested on X86 KVM system](#tested-on-x86-kvm-system)
-- [Bug lists for SLES12 support](#bug-lists-for-sles12-support)
+- [Lists to be verified and updated](#lists-to-be-verified-and-updated)
+- [tested on X86 KVM system](#tested-on-x86-kvm-system)
+- [Bug lists for SLES12 support](#bug-lists-for-sles12-support)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

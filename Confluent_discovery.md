@@ -2,13 +2,13 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [Detection](#detection)
-  - [PXE detection](#pxe-detection)
-  - [Boot image detection](#boot-image-detection)
-  - [Vendor specific](#vendor-specific)
-- [Discovery](#discovery)
-  - [Methods](#methods)
-  - [Actions](#actions)
+- [Detection](#detection)
+  - [PXE detection](#pxe-detection)
+  - [Boot image detection](#boot-image-detection)
+  - [Vendor specific](#vendor-specific)
+- [Discovery](#discovery)
+  - [Methods](#methods)
+  - [Actions](#actions)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

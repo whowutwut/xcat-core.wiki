@@ -2,9 +2,9 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-  - [](#)
-  - [](#-1)
-  - [](#-2)
+  - [](#)
+  - [](#-1)
+  - [](#-2)
 - [bootloader config](#bootloader-config)
 - [--append <args>](#--append-args)
 - [--useLilo](#--uselilo)

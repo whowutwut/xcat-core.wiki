@@ -567,7 +567,7 @@ For more information about using the xCAT prescript support refer to the followi
 
 ### **Gather MAC information for the install adapters.**
 
-[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
+[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
 
 ### **Create NIM client &amp; group definitions**
 

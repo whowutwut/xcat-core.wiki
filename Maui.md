@@ -1,4 +1,4 @@
-[[include ref=Howto_Warning]]
+[Howto_Warning](Howto_Warning)
 
 Maui Installation 
 

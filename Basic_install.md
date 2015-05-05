@@ -1,4 +1,4 @@
-[[include ref=Howto_Warning]] 
+[Howto_Warning](Howto_Warning) 
 
 This page gives directions for creating an xCAT server that utilizes your networks existing DHCP/DNS server. These directions are specific to CentOS 5.2 x86_64, but could be generalized for other installations 
 

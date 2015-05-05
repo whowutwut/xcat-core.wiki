@@ -1,4 +1,4 @@
-[[include ref=Design_Warning]]
+[Design_Warning](Design_Warning)
 
 
 The xCAT postscripts framework needs the following enhancements: 

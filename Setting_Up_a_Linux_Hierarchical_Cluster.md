@@ -249,7 +249,7 @@ To configure secondary adapters, see [Configuring_Secondary_Adapters].
 
 [NOTE] you should get the MAC information for the service node firstly. After finishing the OS provision for service node, and create the connections between the hdwr_svr on the service node and the non-sn-CEC, you can get the MAC information for the compute node.
 
-[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
+[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
 
 ## **Configure DHCP**
 

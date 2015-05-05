@@ -1,4 +1,4 @@
-[[include ref=Design_Warning]]
+[Design_Warning](Design_Warning)
 
 For various elements, there is a concept of relative health.  To the extent possible, evaluate and summarize the health of things into an understandable enumeration.
 

@@ -16,7 +16,7 @@ This is work in progress. It is not ready to be used or reviewed!!!!!!
 
 ### AIX overview
 
-[[include ref=aix_overview]] 
+[aix_overview](aix_overview) 
 
 ### Flex overview
 
@@ -39,7 +39,7 @@ The following terms will be used in this document:
 
 ## Switching databases
 
-[[include ref=Switching Databases]] 
+[Switching Databases](Switching Databases) 
 
 ## Setup for a Flex blade cluster
 
@@ -183,7 +183,7 @@ If the CMM user USERID password has expired and you are getting message stating 
 
 ## Defining networks
 
-[[include ref=Defining Networks]] 
+[Defining Networks](Defining Networks) 
 
   
 
@@ -413,15 +413,15 @@ Set the 'installnic' attribute to specify the mac address for which interface wi
  
 ### Setup etc hosts   
 
-[[include ref=setup_hosts]]
+[setup_hosts](setup_hosts)
 
 ### Using Node Groups
 
-[[include ref=Node_Group_Support]] 
+[Node_Group_Support](Node_Group_Support) 
 
 ### AIX Servicenodes
 
-[[include ref=Using_AIX_service_nodes]] 
+[Using_AIX_service_nodes](Using_AIX_service_nodes) 
 
 ### Installing AIX Diskfull nodes
 

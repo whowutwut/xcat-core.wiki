@@ -1,4 +1,4 @@
-[[include ref=Design_Warning]] 
+[Design_Warning](Design_Warning) 
 
 Note: this is a very rough strawman for this mini-design. Still needs work. 
 

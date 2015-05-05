@@ -48,15 +48,15 @@ Here is a summary of the steps required to set up the cluster and what this docu
 
 ## Prepare the Management Node for xCAT Installation
 
-[[include ref=Prepare_the_Management_Node_for_xCAT_Installation]]
+[Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
 
 ## Install xCAT on the Management Node
 
-[[include ref=Install_xCAT_on_the_Management_Node]]
+[Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
 
 ## Configure xCAT
 
-[[include ref=Configuring_xCAT]]
+[Configuring_xCAT](Configuring_xCAT)
 
 #### **(Optional)Setup the DHCP interfaces in site table**
 
@@ -261,7 +261,7 @@ For more information on creating and setting up customization scripts: [Postscri
 
 ## Install Stateful Nodes
 
-[[include ref=Installing_Stateful_Linux_Nodes]]
+[Installing_Stateful_Linux_Nodes](Installing_Stateful_Linux_Nodes)
 
 ### Begin Installation
 
@@ -286,11 +286,11 @@ The rnetboot is a time consuming process and does not handle the scalability con
 
 ~~~~
 
-[[include ref=Monitor_Installation]]
+[Monitor_Installation](Monitor_Installation)
 
-[[include ref=Install_Additional_Packages]]
+[Install_Additional_Packages](Install_Additional_Packages)
 
-[[include ref=Install_OS_Updates]]
+[Install_OS_Updates](Install_OS_Updates)
 
 
 ## Stateless Node Deployment
@@ -298,7 +298,7 @@ The rnetboot is a time consuming process and does not handle the scalability con
 The following section (and its subsections) is the standard xCAT procedure for building and deploying a linux stateless image. Some of the example commands refer to the x86_64 architecture, but the procedure is the same on ppc64. Just replace x86_64 with ppc64. Also, when it comes time to boot the nodes, use rnetboot instead of rpower.
 
 
-[[include ref=Using_Provmethod=osimagename]]
+[Using_Provmethod=osimagename](Using_Provmethod=osimagename)
 
 
 

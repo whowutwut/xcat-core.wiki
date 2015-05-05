@@ -1,4 +1,4 @@
-[[include ref=Howto_Warning]] 
+[Howto_Warning](Howto_Warning) 
 
 For current and complete information, refer to [IBM_HPC_Software_Kits].
 

@@ -109,7 +109,7 @@ See the step below on "(Optional) Synchronize system configuration files" for mo
 
 ## Set up LoadLeveler Central Manager
 
-[[include ref=Set_up_LoadlLeveler_DB_access_node_and_Central_Manager]]
+[Set_up_LoadlLeveler_DB_access_node_and_Central_Manager](Set_up_LoadlLeveler_DB_access_node_and_Central_Manager)
 
 ## Linux
 

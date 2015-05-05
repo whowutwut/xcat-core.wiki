@@ -1,4 +1,4 @@
-[[include ref=Design_Warning]]
+[Design_Warning](Design_Warning)
 
 Confluent should expand the discovery facility present in xCAT 2.  The general flow is that things are divided into two pieces:
 

@@ -1,3 +1,45 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Background](#1%5C-background)
+- [2\. Install the vmware sdk](#2%5C-install-the-vmware-sdk)
+  - [2.1. Download the vmware sdk](#21-download-the-vmware-sdk)
+  - [2.2. Uncompress the vmware sdk tar ball](#22-uncompress-the-vmware-sdk-tar-ball)
+  - [2.3. Install the vmware sdk](#23-install-the-vmware-sdk)
+  - [2.4. Check the installation](#24-check-the-installation)
+- [3\. Install the ESXi](#3%5C-install-the-esxi)
+  - [3.1. Download the ESXi iso from vmware web site. (In this document, the ESXi4.1 will be used as an example)](#31-download-the-esxi-iso-from-vmware-web-site-in-this-document-the-esxi41-will-be-used-as-an-example)
+  - [3.2. Run copycds command to copy the ESXi files into the xCAT installation directory](#32-run-copycds-command-to-copy-the-esxi-files-into-the-xcat-installation-directory)
+  - [3.3. Define the node as ESXi host (The node name is esxihost)](#33-define-the-node-as-esxi-host-the-node-name-is-esxihost)
+  - [3.4. Add the vmware entry in the passwd table](#34-add-the-vmware-entry-in-the-passwd-table)
+  - [3.5. Run xCAT command to prepare and install the esxihost node](#35-run-xcat-command-to-prepare-and-install-the-esxihost-node)
+  - [3.6. Check the installation result](#36-check-the-installation-result)
+- [4\. Define the virtual machines base on the ESXi host](#4%5C-define-the-virtual-machines-base-on-the-esxi-host)
+  - [4.1. Define a virtual machine node (The node name is vm1)](#41-define-a-virtual-machine-node-the-node-name-is-vm1)
+  - [4.2. Define the vmstorage attribute for the virtual machine node](#42-define-the-vmstorage-attribute-for-the-virtual-machine-node)
+    - [4.2.1. Use the NFS type of storage](#421-use-the-nfs-type-of-storage)
+    - [4.2.2. Use the VMFS type of storage](#422-use-the-vmfs-type-of-storage)
+  - [4.3. Define the vmnics attribute for a virtual machine node](#43-define-the-vmnics-attribute-for-a-virtual-machine-node)
+  - [4.4. An example of virtual machine node which has been defined correctly](#44-an-example-of-virtual-machine-node-which-has-been-defined-correctly)
+- [5\. Create a virtual machine node](#5%5C-create-a-virtual-machine-node)
+- [6\. Change the definition of a virtual machine node](#6%5C-change-the-definition-of-a-virtual-machine-node)
+  - [6.1. Add another hard disk with 2G size. After the running of chvm, you can find two new .vmdk files were created for the new hard disk.](#61-add-another-hard-disk-with-2g-size-after-the-running-of-chvm-you-can-find-two-new-vmdk-files-were-created-for-the-new-hard-disk)
+  - [6.2. Use the rinv command to display the hard disk that created for a virtual machine node:](#62-use-the-rinv-command-to-display-the-hard-disk-that-created-for-a-virtual-machine-node)
+  - [6.3. Remove a hard disk from a virtual machine node but keep the storage files.](#63-remove-a-hard-disk-from-a-virtual-machine-node-but-keep-the-storage-files)
+  - [6.4. Remove a hard disk permanently from a virtual machine node](#64-remove-a-hard-disk-permanently-from-a-virtual-machine-node)
+  - [6.5. Change the memory size to 1024M for the virtual machine node (The default unit is M)](#65-change-the-memory-size-to-1024m-for-the-virtual-machine-node-the-default-unit-is-m)
+  - [6.6. Change the cpu number to 2 for a virtual machine node](#66-change-the-cpu-number-to-2-for-a-virtual-machine-node)
+- [7\. Remove a virtual machine node](#7%5C-remove-a-virtual-machine-node)
+  - [7.1. Remove the virtual machine vm1 but keep the related files of the vm1](#71-remove-the-virtual-machine-vm1-but-keep-the-related-files-of-the-vm1)
+  - [7.2 Remove a virtual machine node and related files permanently](#72-remove-a-virtual-machine-node-and-related-files-permanently)
+- [8\. Clone a virtual machine node](#8%5C-clone-a-virtual-machine-node)
+  - [8.1 Create a vmmaster](#81-create-a-vmmaster)
+  - [8.2 Clone two new virtual machine nodes from vmmaster vmm1](#82-clone-two-new-virtual-machine-nodes-from-vmmaster-vmm1)
+- [9\. Install a virtual machine node](#9%5C-install-a-virtual-machine-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **This page has been replaced by [XCAT_Virtualization_with_VMWare].**
 
 [TOC]

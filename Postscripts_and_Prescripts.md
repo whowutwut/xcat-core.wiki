@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Customizing Your Nodes Using Post*scripts](#customizing-your-nodes-using-postscripts)
+    - [Types of Post*scripts](#types-of-postscripts)
+    - [Adding your own postscripts](#adding-your-own-postscripts)
+- [!/bin/bash](#binbash)
+      - [Recommended Postscript design](#recommended-postscript-design)
+    - [Post*Script execution](#postscript-execution)
+    - [Using the mypostscript template](#using-the-mypostscript-template)
+  - [Prescripts](#prescripts)
+    - [Format for naming prescripts:](#format-for-naming-prescripts)
+    - [Exit values for prescripts](#exit-values-for-prescripts)
+  - [Suggestions for writing scripts](#suggestions-for-writing-scripts)
+  - [Using Hierarchical Clusters](#using-hierarchical-clusters)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

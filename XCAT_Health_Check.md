@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Interface](#interface)
+  - [xCAT Files for the health check](#xcat-files-for-the-health-check)
+  - [The definition of health check resource](#the-definition-of-health-check-resource)
+  - [Syntax of xhealthcheck](#syntax-of-xhealthcheck)
+  - [The General Interface for dohealthcheck](#the-general-interface-for-dohealthcheck)
+  - [The interface for each healthcheck tool](#the-interface-for-each-healthcheck-tool)
+- [Implementation](#implementation)
+  - [Inside of xhealthcheck](#inside-of-xhealthcheck)
+  - [Inside of dohealthcheck](#inside-of-dohealthcheck)
+- [Check Scenarios](#check-scenarios)
+- [More consideration](#more-consideration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 

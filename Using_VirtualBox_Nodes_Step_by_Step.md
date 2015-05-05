@@ -1,3 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Cookbook: Using VirtualBox Nodes - Step by Step](#cookbook-using-virtualbox-nodes---step-by-step)
+  - [About the VirtualBox Plugin](#about-the-virtualbox-plugin)
+  - [1\. Install and Configure VirtualBox](#1%5C-install-and-configure-virtualbox)
+    - [Example 1: All nodes running in VMs on one server](#example-1-all-nodes-running-in-vms-on-one-server)
+  - [4\. Add each VirtualBox vm as a node:](#4%5C-add-each-virtualbox-vm-as-a-node)
+  - [5\. Define the right hardware management method 'vbox' in the nodehm table:](#5%5C-define-the-right-hardware-management-method-vbox-in-the-nodehm-table)
+  - [6\. Add each vm host as a node:](#6%5C-add-each-vm-host-as-a-node)
+  - [7\. The host machine's node type attribute needs to be set to websrv as well:](#7%5C-the-host-machines-node-type-attribute-needs-to-be-set-to-websrv-as-well)
+  - [8\. Start the VirtualBox Web Service Process on the Virtual Host:](#8%5C-start-the-virtualbox-web-service-process-on-the-virtual-host)
+  - [9\. You are ready to control your virtual machines with rpower - as you know it.](#9%5C-you-are-ready-to-control-your-virtual-machines-with-rpower---as-you-know-it)
+  - [10\. Virtual Machine Console](#10%5C-virtual-machine-console)
+  - [11\. rpower Examples](#11%5C-rpower-examples)
+- [Tips](#tips)
+  - [Serial Console Settings](#serial-console-settings)
+  - [Node name does not equal VirtualBox machine name](#node-name-does-not-equal-virtualbox-machine-name)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # Cookbook: Using VirtualBox Nodes - Step by Step

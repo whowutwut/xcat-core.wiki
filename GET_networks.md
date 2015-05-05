@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Get all defined network object](#get-all-defined-network-object)
+- [Get one network object's detail information](#get-one-network-objects-detail-information)
+- [Get one network object's specified attribute](#get-one-network-objects-specified-attribute)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### Get all defined network object
     
     GET https://127.0.0.1/xcatws/networks/?userName=xxx&password=xxx

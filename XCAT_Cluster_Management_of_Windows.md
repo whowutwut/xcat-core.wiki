@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [Example environment](#example-environment)
+- [Setup the management node](#setup-the-management-node)
+  - [Setup Samba on the management node](#setup-samba-on-the-management-node)
+  - [Make a samba directory](#make-a-samba-directory)
+  - [Get the installation ISO for Windows Server 2008](#get-the-installation-iso-for-windows-server-2008)
+  - [Copy the installation files to management node](#copy-the-installation-files-to-management-node)
+- [Create the windows boot image](#create-the-windows-boot-image)
+  - [Install the windows PE node w1](#install-the-windows-pe-node-w1)
+  - [Download the Automated Install Kit (AIK)](#download-the-automated-install-kit-aik)
+  - [Install the AIK](#install-the-aik)
+  - [Copy the xCAT tools to PE node](#copy-the-xcat-tools-to-pe-node)
+  - [Add the additional device drivers on w1](#add-the-additional-device-drivers-on-w1)
+  - [Generate the PE image on the PE node w1](#generate-the-pe-image-on-the-pe-node-w1)
+  - [Define the compute node](#define-the-compute-node)
+  - [Install the Windows Node](#install-the-windows-node)
+  - [Reference](#reference)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **This page has be replaced by [XCAT_Windows].**
 
 [TOC]

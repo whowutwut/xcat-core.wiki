@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Ganglia Installation Notes](#ganglia-installation-notes)
+- [Install Prereqs](#install-prereqs)
+- [Get and Install RRDTool](#get-and-install-rrdtool)
+- [Get and Install Ganglia](#get-and-install-ganglia)
+- [Configure Ganglia on the Management Node](#configure-ganglia-on-the-management-node)
+- [Compute Nodes (Quick and Dirty method)](#compute-nodes-quick-and-dirty-method)
+- [Compute Nodes (Stateless more permanent method)](#compute-nodes-stateless-more-permanent-method)
+- [Add rvitals to Ganglia monitoring](#add-rvitals-to-ganglia-monitoring)
+- [...](#)
+- [Conclusion](#conclusion)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 [TOC]

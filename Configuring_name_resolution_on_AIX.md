@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Configuring name resolution on AIX**](#configuring-name-resolution-on-aix)
+  - [**Add cluster nodes to the /etc/hosts file**](#add-cluster-nodes-to-the-etchosts-file)
+  - [**Set up a DNS nameserver**](#set-up-a-dns-nameserver)
+    - [**Creating node resolv.conf files**](#creating-node-resolvconf-files)
+      - [**Providing "domain" and "nameservers" values**](#providing-domain-and-nameservers-values)
+      - [**Description of basic options**](#description-of-basic-options)
+  - [Use /etc/hosts, instead of DNS, throughout the cluster](#use-etchosts-instead-of-dns-throughout-the-cluster)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [No_Longer_Used_Warning](No_Longer_Used_Warning) 
 
 

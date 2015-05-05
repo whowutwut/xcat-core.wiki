@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [HOWTO Setup vSMP Foundation using xCAT](#howto-setup-vsmp-foundation-using-xcat)
+- [Booting vSMP Foundation for Cloud from xCAT](#booting-vsmp-foundation-for-cloud-from-xcat)
+- [PXE booting from vSMP Foundation for Cloud](#pxe-booting-from-vsmp-foundation-for-cloud)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 *****NOTE*** This is a new feature and has been submitted via tracker with ID: 2953727 to be included in v2.4**

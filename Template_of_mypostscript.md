@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Using the mypostscript template](#using-the-mypostscript-template)
+  - [site table precreatemypostscripts attribute](#site-table-precreatemypostscripts-attribute)
+  - [Content of the template for mypostscript](#content-of-the-template-for-mypostscript)
+  - [**Kinds of variables in the template**](#kinds-of-variables-in-the-template)
+  - [Edit mypostscript.tmpl](#edit-mypostscripttmpl)
+  - [Test the new template](#test-the-new-template)
+  - [Sample /xcatpost/mypostscript](#sample-xcatpostmypostscript)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### Using the mypostscript template

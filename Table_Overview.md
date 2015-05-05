@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [A Brief Introduction to the most common usage of xCAT tables](#a-brief-introduction-to-the-most-common-usage-of-xcat-tables)
+    - [Common Tables](#common-tables)
+  - [Common Table commands](#common-table-commands)
+  - [site Table](#site-table)
+  - [nodelist Table](#nodelist-table)
+  - [nodehm Table](#nodehm-table)
+  - [ipmi Table](#ipmi-table)
+  - [mpa Table](#mpa-table)
+  - [mp Table](#mp-table)
+  - [Take a breath and look at the big picture...](#take-a-breath-and-look-at-the-big-picture)
+  - [networks Table](#networks-table)
+  - [noderes Table](#noderes-table)
+  - [passwd Table](#passwd-table)
+  - [chain Table](#chain-table)
+  - [switch Table](#switch-table)
+  - [nodetype Table](#nodetype-table)
+  - [iscsi Table](#iscsi-table)
+  - [prodkey Table](#prodkey-table)
+- [Summary](#summary)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # A Brief Introduction to the most common usage of xCAT tables

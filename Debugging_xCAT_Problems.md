@@ -1,3 +1,52 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Debugging general issues](#debugging-general-issues)
+    - [Verify xcatd is running.](#verify-xcatd-is-running)
+    - [xcat plugin fails to load](#xcat-plugin-fails-to-load)
+    - [Verify DB access](#verify-db-access)
+    - [Name resolution](#name-resolution)
+    - [Node deployment problems](#node-deployment-problems)
+      - [Security ssh or xcat keys/certificates problem](#security-ssh-or-xcat-keyscertificates-problem)
+      - [Verify the intended pkgs are being picked up during genimage or node deployment](#verify-the-intended-pkgs-are-being-picked-up-during-genimage-or-node-deployment)
+      - [Service Node specific](#service-node-specific)
+    - [Provide xCAT information for development](#provide-xcat-information-for-development)
+  - [Using xcatdebug to Trace xCAT Code](#using-xcatdebug-to-trace-xcat-code)
+    - [Subroutine calling trace](#subroutine-calling-trace)
+    - [Commented trace log](#commented-trace-log)
+  - [How to debug a general OS deployment process](#how-to-debug-a-general-os-deployment-process)
+    - [Network Related Issues](#network-related-issues)
+    - [Setup Domain Name Resolution DNS](#setup-domain-name-resolution-dns)
+    - [Setup conserver](#setup-conserver)
+    - [DHCP problems](#dhcp-problems)
+    - [postscripts issues](#postscripts-issues)
+    - [syslog setup problems](#syslog-setup-problems)
+    - [ssh key setup problem](#ssh-key-setup-problem)
+    - [Otherpkgs install problems](#otherpkgs-install-problems)
+    - [Syncing  files does not work](#syncing--files-does-not-work)
+    - [Node status incorrect](#node-status-incorrect)
+    - [updatenode problems](#updatenode-problems)
+    - [updateflag.awk failure - port 3002 closed](#updateflagawk-failure---port-3002-closed)
+    - [The service node related issue](#the-service-node-related-issue)
+    - [Compute node booting issue](#compute-node-booting-issue)
+    - [Check dhcp stack working or not](#check-dhcp-stack-working-or-not)
+    - [Kernel panic during the deployment](#kernel-panic-during-the-deployment)
+    - [Debug grub2 problems](#debug-grub2-problems)
+- [install rhels7.1-ppc64-compute](#install-rhels71-ppc64-compute)
+    - [ssh keys setup on Node do not work](#ssh-keys-setup-on-node-do-not-work)
+  - [How to debug a virtual machine management issue](#how-to-debug-a-virtual-machine-management-issue)
+    - [kvm problems](#kvm-problems)
+      - [Change the resource of a vm](#change-the-resource-of-a-vm)
+      - [Reboot the libvirtd to handle the unknown problems](#reboot-the-libvirtd-to-handle-the-unknown-problems)
+  - [How to debug the discovery](#how-to-debug-the-discovery)
+    - [Discovery for system x](#discovery-for-system-x)
+    - [How to perform the discovery](#how-to-perform-the-discovery)
+  - [How to boot up a node with debug kernel for Linux](#how-to-boot-up-a-node-with-debug-kernel-for-linux)
+  - [Enable KDB for AIX Power 775 nodes](#enable-kdb-for-aix-power-775-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

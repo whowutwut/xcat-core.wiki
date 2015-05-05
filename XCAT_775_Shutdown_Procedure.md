@@ -1,3 +1,33 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Terminology](#terminology)
+- [Cluster Shutdown Assumptions](#cluster-shutdown-assumptions)
+- [Cluster Shutdown Process](#cluster-shutdown-process)
+- [User access](#user-access)
+- [Site utility functions](#site-utility-functions)
+- [Preparing to stop Loadleveler](#preparing-to-stop-loadleveler)
+  - [Method 1 - Draining LoadLeveler jobs](#method-1---draining-loadleveler-jobs)
+  - [Method 2 - Stopping LoadLeveler jobs](#method-2---stopping-loadleveler-jobs)
+- [Stopping LoadLeveler](#stopping-loadleveler)
+- [Stop GFPS and unmount the filesystem](#stop-gfps-and-unmount-the-filesystem)
+- [Optional - Capture the HFI link status](#optional---capture-the-hfi-link-status)
+- [Shutdown Compute nodes](#shutdown-compute-nodes)
+- [Other Utility nodes](#other-utility-nodes)
+- [Shutdown the storage nodes](#shutdown-the-storage-nodes)
+- [Shutdown the service nodes](#shutdown-the-service-nodes)
+- [Power off the CECs](#power-off-the-cecs)
+- [Place the frames in rack standby mode](#place-the-frames-in-rack-standby-mode)
+- [Turn off the frames](#turn-off-the-frames)
+- [Shutdown EMS and HMCs](#shutdown-ems-and-hmcs)
+- [Turn off the external disks attached to the EMS](#turn-off-the-external-disks-attached-to-the-ems)
+- [Optional - Turn off breakers or disconnect power](#optional---turn-off-breakers-or-disconnect-power)
+- [Cluster Shutdown Process is now complete](#cluster-shutdown-process-is-now-complete)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

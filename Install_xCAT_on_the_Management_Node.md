@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Get the xCAT Installation Source**](#get-the-xcat-installation-source)
+  - [**Option 1: Prepare for the Install of xCAT without Internet Access**](#option-1-prepare-for-the-install-of-xcat-without-internet-access)
+  - [**Option 2: Use the Internet-hosted xCAT Repository**](#option-2-use-the-internet-hosted-xcat-repository)
+    - [**Internet repo for xCAT-core**](#internet-repo-for-xcat-core)
+    - [**Internet repo for xCAT-dep**](#internet-repo-for-xcat-dep)
+- [**For both Options: Make Required Packages From the Distro Available**](#for-both-options-make-required-packages-from-the-distro-available)
+- [**Install xCAT Packages**](#install-xcat-packages)
+- [(Optional) Install the Packages for sysclone](#optional-install-the-packages-for-sysclone)
+- [**Quick Test of xCAT Installation**](#quick-test-of-xcat-installation)
+- [**Restart or Reload xcatd**](#restart-or-reload-xcatd)
+- [**Updating xCAT Packages Later**](#updating-xcat-packages-later)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### **Get the xCAT Installation Source**
 
 There are two options to get the installation source of xCAT: 

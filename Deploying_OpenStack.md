@@ -1,3 +1,52 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Deploying OpenStack with Chef](#deploying-openstack-with-chef)
+  - [Overview](#overview)
+  - [Terminology](#terminology)
+  - [Example of Networking Planning](#example-of-networking-planning)
+  - [Procedure of Deploy OpenStack Cloud from Bare Metal](#procedure-of-deploy-openstack-cloud-from-bare-metal)
+  - [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+  - [Install xCAT-OpenStack on the Management Node](#install-xcat-openstack-on-the-management-node)
+    - [Prepare to Install xCAT Directly from the Internet-hosted Repository](#prepare-to-install-xcat-directly-from-the-internet-hosted-repository)
+    - [Make Required Packages From the Distro Available](#make-required-packages-from-the-distro-available)
+    - [Install xCAT-OpenStack Packages](#install-xcat-openstack-packages)
+    - [Quick Test of xCAT-OpenStack Installation](#quick-test-of-xcat-openstack-installation)
+  - [Configure xCAT](#configure-xcat)
+    - [Networks Table](#networks-table)
+    - [passwd Table](#passwd-table)
+    - [Setup DNS](#setup-dns)
+    - [Setup DHCP](#setup-dhcp)
+    - [Setup TFTP](#setup-tftp)
+    - [Setup conserver](#setup-conserver)
+  - [Node Definition and Discovery](#node-definition-and-discovery)
+  - [Configure chef-server nodes and cloud nodes](#configure-chef-server-nodes-and-cloud-nodes)
+    - [set the IPs of the network interfaces for the nodes](#set-the-ips-of-the-network-interfaces-for-the-nodes)
+    - [assign the chef-server and roles for the chef-client nodes](#assign-the-chef-server-and-roles-for-the-chef-client-nodes)
+    - [define the cloud and generate the cloud data](#define-the-cloud-and-generate-the-cloud-data)
+    - [add the /etc/hosts and /etc/resolv.conf to the syclist](#add-the-etchosts-and-etcresolvconf-to-the-syclist)
+  - [install the chef-server node](#install-the-chef-server-node)
+  - [prepare the repository for chef-client nodes](#prepare-the-repository-for-chef-client-nodes)
+  - [Deploy OpenStack](#deploy-openstack)
+    - [solution 1: set up the OpenStack during OpenStack nodes provision](#solution-1-set-up-the-openstack-during-openstack-nodes-provision)
+    - [solution 2: set up the OpenStack after OpenStack nodes provision](#solution-2-set-up-the-openstack-after-openstack-nodes-provision)
+  - [Now test OpenStack Cloud](#now-test-openstack-cloud)
+- [Deploying OpenStack with Puppet](#deploying-openstack-with-puppet)
+  - [On Redhat](#on-redhat)
+  - [On Ubuntu](#on-ubuntu)
+  - [Configure the Puppet Server for OpenStack Grizzly](#configure-the-puppet-server-for-openstack-grizzly)
+  - [Configure the Puppet Server for OpenStack Folsom](#configure-the-puppet-server-for-openstack-folsom)
+- [Testing OpenStack Cloud](#testing-openstack-cloud)
+- [Accessing Internet through Proxy Server](#accessing-internet-through-proxy-server)
+  - [On Ubuntu/Debian](#on-ubuntudebian)
+  - [On Redhat/Fedora/CentOS](#on-redhatfedoracentos)
+- [Appendix](#appendix)
+  - [Demo of Deploying OpenStack with Chef](#demo-of-deploying-openstack-with-chef)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

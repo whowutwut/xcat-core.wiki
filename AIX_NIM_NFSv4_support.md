@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Overview](#1%5C-overview)
+- [2\. NFSv3 and NFSv4 coexistence?](#2%5C-nfsv3-and-nfsv4-coexistence)
+- [3\. External Interface](#3%5C-external-interface)
+  - [3.1 Migrate NFSv3 NIM resources to NFSv4](#31-migrate-nfsv3-nim-resources-to-nfsv4)
+  - [3.2 Create new NFSv4 NIM resources](#32-create-new-nfsv4-nim-resources)
+- [4\. Internal Logic](#4%5C-internal-logic)
+  - [4.1 NFSv4 global settings](#41-nfsv4-global-settings)
+  - [4.2 Migrate NFSv3 NIM resources to NFSv4](#42-migrate-nfsv3-nim-resources-to-nfsv4)
+  - [4.3 Create new NFSv4 NIM resources](#43-create-new-nfsv4-nim-resources)
+- [5\. Documentation updates](#5%5C-documentation-updates)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

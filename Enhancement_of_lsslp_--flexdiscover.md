@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Modification of rscan](#modification-of-rscan)
+- [Modification of rspconfig](#modification-of-rspconfig)
+- [Modification of lsslp](#modification-of-lsslp)
+- [Removal of slpdiscover.pm](#removal-of-slpdiscoverpm)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

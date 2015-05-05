@@ -1,3 +1,49 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Terminology](#terminology)
+  - [Overview of Cluster Setup Process](#overview-of-cluster-setup-process)
+  - [Example Networks and Naming Conventions Used in This Document](#example-networks-and-naming-conventions-used-in-this-document)
+  - [Distro-specific Steps](#distro-specific-steps)
+  - [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+- [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+- [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+- [Use xCAT to Configure Services on the Management Node](#use-xcat-to-configure-services-on-the-management-node)
+  - [Setup DNS](#setup-dns)
+  - [Setup DHCP](#setup-dhcp)
+  - [Setup TFTP](#setup-tftp)
+  - [Setup conserver](#setup-conserver)
+- [Define the CMMs and Switches](#define-the-cmms-and-switches)
+- [CMM Discovery and Configuration](#cmm-discovery-and-configuration)
+- [Create node object definitions of System X flex blade servers](#create-node-object-definitions-of-system-x-flex-blade-servers)
+  - [Option 1: Pre-define Nodes and Run rscan -u](#option-1-pre-define-nodes-and-run-rscan--u)
+  - [Option 2: Run rscan -z to Generate a Node Stanza File](#option-2-run-rscan--z-to-generate-a-node-stanza-file)
+  - [Option 3: Pre-define Nodes and Run slpdiscover for xCAT 2.7](#option-3-pre-define-nodes-and-run-slpdiscover-for-xcat-27)
+  - [Setup /etc/hosts File](#setup-etchosts-file)
+  - [Configure the Blades](#configure-the-blades)
+    - [Set the network configuration for the IMM](#set-the-network-configuration-for-the-imm)
+    - [Set the password for the IMM](#set-the-password-for-the-imm)
+    - [Modify blade server device names](#modify-blade-server-device-names)
+    - [Using ASU to Update Hardware Settings on the Nodes](#using-asu-to-update-hardware-settings-on-the-nodes)
+- [Collect the MAC Addresses in Preparation for Deployment](#collect-the-mac-addresses-in-preparation-for-deployment)
+- [Deploying an OS on the Blades](#deploying-an-os-on-the-blades)
+- [Deploying Stateless Nodes](#deploying-stateless-nodes)
+- [Installing Stateful Nodes](#installing-stateful-nodes)
+  - [**Begin Installation**](#begin-installation)
+- [Where Do I Go From Here?](#where-do-i-go-from-here)
+- [Appendix 1: Update the CMM firmware](#appendix-1-update-the-cmm-firmware)
+- [Appendix 2: Update the Blade Node Firmware](#appendix-2-update-the-blade-node-firmware)
+- [Appendix 3: Updating Firmware on Flex Ethernet and IB Switch Modules](#appendix-3-updating-firmware-on-flex-ethernet-and-ib-switch-modules)
+    - [Firmware Update using CLI](#firmware-update-using-cli)
+- [Appendix 4: Run Discovery](#appendix-4-run-discovery)
+  - [Checking the Result of the slpdiscover or lsslp --flexdiscover Command](#checking-the-result-of-the-slpdiscover-or-lsslp---flexdiscover-command)
+- [**Appendix 5: Migrate your Management Node to a new Service Pack of Linux**](#appendix-5-migrate-your-management-node-to-a-new-service-pack-of-linux)
+- [**Appendix 6: Install your Management Node to a new Release of Linux**](#appendix-6-install-your-management-node-to-a-new-release-of-linux)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

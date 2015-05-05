@@ -1,3 +1,41 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node)
+    - [Install/Build GPFS](#installbuild-gpfs)
+    - [Install Your LoadLeveler Central Manager(optional)](#install-your-loadleveler-central-manageroptional)
+    - [Add the HPC software to your stateful image definition](#add-the-hpc-software-to-your-stateful-image-definition)
+      - [Add to pkglist:](#add-to-pkglist)
+      - [Add to otherpkgs:](#add-to-otherpkgs)
+      - [Add to postscripts:](#add-to-postscripts)
+      - [Add to postbootscripts:](#add-to-postbootscripts)
+      - [(Optional) Enable checkpoint and restart function in PE:](#optional-enable-checkpoint-and-restart-function-in-pe)
+      - [(Optional) Synchronize system configuration files:](#optional-synchronize-system-configuration-files)
+      - [(Optional) Use pelinks script to support multiple PE releases:](#optional-use-pelinks-script-to-support-multiple-pe-releases)
+      - [(Optional, Power 775 cluster only) Enable BSR support for PE RTE:](#optional-power-775-cluster-only-enable-bsr-support-for-pe-rte)
+      - [(Optional, Power 775 cluster only) Enable UPC compiler](#optional-power-775-cluster-only-enable-upc-compiler)
+    - [Instructions for adding HPC Software to existing xCAT nodes](#instructions-for-adding-hpc-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+- [AIX](#aix)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node-1)
+      - [Install the optional xCAT-IBMhpc rpm on your xCAT management node](#install-the-optional-xcat-ibmhpc-rpm-on-your-xcat-management-node)
+      - [Copy all of your IBM HPC product software](#copy-all-of-your-ibm-hpc-product-software)
+      - [Add the HPC packages to the lpp_source used to build your image:](#add-the-hpc-packages-to-the-lpp_source-used-to-build-your-image)
+      - [Add additional base AIX packages to your lpp_source:](#add-additional-base-aix-packages-to-your-lpp_source)
+    - [Install GPFS (optional)](#install-gpfs-optional)
+    - [Install Your LoadLeveler Central Manager (optional)](#install-your-loadleveler-central-manager-optional)
+    - [Use LoadLeveler Database Configuration Option](#use-loadleveler-database-configuration-option)
+    - [Add the HPC software to your stateful image](#add-the-hpc-software-to-your-stateful-image)
+    - [Instructions for adding HPC Software to existing xCAT nodes](#instructions-for-adding-hpc-software-to-existing-xcat-nodes-1)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+- [Build and configure your GPFS cluster](#build-and-configure-your-gpfs-cluster)
+- [Starting HPC software on cluster nodes](#starting-hpc-software-on-cluster-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

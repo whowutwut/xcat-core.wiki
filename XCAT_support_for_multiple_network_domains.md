@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Requirements**](#requirements)
+  - [Source of requirements](#source-of-requirements)
+- [**Current support**](#current-support)
+- [**Documentation Changes**](#documentation-changes)
+  - [man pages](#man-pages)
+    - [makehosts](#makehosts)
+    - [makedhcp](#makedhcp)
+    - [mkdsklsnode/nimnodeset](#mkdsklsnodenimnodeset)
+  - [xCAT documentation](#xcat-documentation)
+    - [Cluster Name Resolution](#cluster-name-resolution)
+    - [XCAT AIX Cluster Overview and Mgmt Node](#xcat-aix-cluster-overview-and-mgmt-node)
+  - [Release Notes](#release-notes)
+  - [Limitations](#limitations)
+- [**Required testing**](#required-testing)
+  - [Notes](#notes)
+    - [resolv.conf req](#resolvconf-req)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 [TOC]

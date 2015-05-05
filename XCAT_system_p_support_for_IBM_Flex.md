@@ -1,3 +1,52 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Terminology](#terminology)
+  - [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+- [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+- [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+- [Downloading and Installing DFM](#downloading-and-installing-dfm)
+- [Use xCAT to Configure Services on the Management Node](#use-xcat-to-configure-services-on-the-management-node)
+  - [Setup /etc/hosts File](#setup-etchosts-file)
+  - [Setup DNS](#setup-dns)
+  - [Setup DHCP](#setup-dhcp)
+- [Define the CMMs and Switches](#define-the-cmms-and-switches)
+- [CMM Discovery and Configuration](#cmm-discovery-and-configuration)
+- [Create node object definitions of flex blade servers](#create-node-object-definitions-of-flex-blade-servers)
+  - [Create predefined nodes in the Database first and run rscan -u to Discovery](#create-predefined-nodes-in-the-database-first-and-run-rscan--u-to-discovery)
+    - [Run rscan -u to discover all the compute node servers.](#run-rscan--u-to-discover-all-the-compute-node-servers)
+  - [Create object definition of flex blades by discovery using stanza files](#create-object-definition-of-flex-blades-by-discovery-using-stanza-files)
+  - [Set the network configuration for the fsp](#set-the-network-configuration-for-the-fsp)
+  - [Modify blade server device names](#modify-blade-server-device-names)
+- [Create the hardware server connection for the IBM Flex power 7 server](#create-the-hardware-server-connection-for-the-ibm-flex-power-7-server)
+  - [Update the FSP firmware (optional)](#update-the-fsp-firmware-optional)
+- [Prepare for Node Deployment](#prepare-for-node-deployment)
+- [Update the IBM Flex Power 7 Server firmware](#update-the-ibm-flex-power-7-server-firmware)
+- [Deploying an OS on the Blades](#deploying-an-os-on-the-blades)
+- [Deploying Stateless Nodes](#deploying-stateless-nodes)
+- [Installing Stateful Nodes](#installing-stateful-nodes)
+- [Appendix 1: IBM Flex Recovery and CMM Redundancy](#appendix-1-ibm-flex-recovery-and-cmm-redundancy)
+  - [Replacement of CMM](#replacement-of-cmm)
+  - [CMM Redundancy](#cmm-redundancy)
+    - [Fail over software reset from CMM GUI](#fail-over-software-reset-from-cmm-gui)
+    - [Fail over software reset from CMM CLI](#fail-over-software-reset-from-cmm-cli)
+    - [Fail over hardware reset of CMM](#fail-over-hardware-reset-of-cmm)
+- [Appendix 2: CMM and Flexible Service Processor(FSP) password](#appendix-2-cmm-and-flexible-service-processorfsp-password)
+  - [Errors caused by an FSP authentication problem](#errors-caused-by-an-fsp-authentication-problem)
+- [Appendix 3: Updating Firmware on Flex Ethernet and IB Switch Modules](#appendix-3-updating-firmware-on-flex-ethernet-and-ib-switch-modules)
+    - [Firmware Update using CLI](#firmware-update-using-cli)
+- [**Appendix 4 Perform Deferred Firmware upgrades for Flex blade CEC **](#appendix-4-perform-deferred-firmware-upgrades-for-flex-blade-cec-)
+    - [**Deferred firmware update Background**](#deferred-firmware-update-background)
+    - [**temp/perm side, pending_power_on_side attributes in Deferred firmware update**](#tempperm-side-pending_power_on_side-attributes-in-deferred-firmware-update)
+    - [**The procedure of the deferred firmware update **](#the-procedure-of-the-deferred-firmware-update-)
+- [Appendix 5 lshwconn LINE DOWN after power outage](#appendix-5-lshwconn-line-down-after-power-outage)
+- [**Appendix 6: Migrate your Management Node to a new Service Pack of Linux**](#appendix-6-migrate-your-management-node-to-a-new-service-pack-of-linux)
+- [**Appendix 7: Install your Management Node to a new Release of Linux**](#appendix-7-install-your-management-node-to-a-new-release-of-linux)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

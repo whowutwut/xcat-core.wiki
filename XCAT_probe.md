@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [External interface:](#external-interface)
+- [Internal implementation:](#internal-implementation)
+  - [xcatprobe noderange](#xcatprobe-noderange)
+  - [xcatprobe -i osimage](#xcatprobe--i-osimage)
+  - [xcatprobe -x](#xcatprobe--x)
+  - [xcatprobe -s](#xcatprobe--s)
+- [Performance consideration:](#performance-consideration)
+  - [The format of the output:](#the-format-of-the-output)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 For a long time, I noticed that xCAT was not easy to use for a new hand or even a person who has used it for a while. They might encounter issues that were caused by the MN configuration, installation of xCAT, node definition, services needed for provision (tftp,http,dns), image resource, network ... and mostly it was not easy for them to figure out what was the problem. This was a problem even for the xCAT FVT and DEV when they tried to use/test the xCAT functions that were not familiar for them, for example to manage a system x or blade node for one who was working for system p. Then I had an strong intention to implement a xCAT command to probe potential issues of xCAT, it also can be used to debug xCAT issues. 

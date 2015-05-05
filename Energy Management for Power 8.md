@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Overview](#overview)
+  - [Interface](#interface)
+    - [For Query](#for-query)
+    - [For Setting](#for-setting)
+    - [The Node Definition](#the-node-definition)
+      - [For PowerBE](#for-powerbe)
+- [lsdef Server-8247-22L-SN10121BA](#lsdef-server-8247-22l-sn10121ba)
+- [lsdef 50.3.3.1 -S](#lsdef-50331--s)
+      - [For PowerLE](#for-powerle)
+- [lsdef test_ppcle](#lsdef-test_ppcle)
+  - [Implementation](#implementation)
+    - [A Common CIM Utils](#a-common-cim-utils)
+    - [A CIM specific plugin for energy](#a-cim-specific-plugin-for-energy)
+    - [To make renergy command for P8 node can route to energy.pm](#to-make-renergy-command-for-p8-node-can-route-to-energypm)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

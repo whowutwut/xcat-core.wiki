@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Setup of GPFS I/O Server nodes](#setup-of-gpfs-io-server-nodes)
+- [Creation of Power 775 Octants in xCAT DB](#creation-of-power-775-octants-in-xcat-db)
+- [Creation of System P LPARs using HMC](#creation-of-system-p-lpars-using-hmc)
+  - [**Define the HMCs as xCAT nodes**](#define-the-hmcs-as-xcat-nodes)
+  - [**Discover the LPARs managed by the HMCs**](#discover-the-lpars-managed-by-the-hmcs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### Setup of GPFS I/O Server nodes

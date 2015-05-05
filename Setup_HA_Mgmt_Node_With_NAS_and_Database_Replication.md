@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration Requirements](#configuration-requirements)
+- [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
+- [Setup xCAT on the Standby Management Node](#setup-xcat-on-the-standby-management-node)
+- [Additional configuration steps for HAMN](#additional-configuration-steps-for-hamn)
+- [Setup PostgreSQL replication between the two management nodes](#setup-postgresql-replication-between-the-two-management-nodes)
+  - [On primary management node](#on-primary-management-node)
+  - [On the standby management node](#on-the-standby-management-node)
+  - [Verify the database replication configuration](#verify-the-database-replication-configuration)
+- [File syncoronization](#file-syncoronization)
+  - [**SSL Credentials and SSH Keys**](#ssl-credentials-and-ssh-keys)
+  - [**Network Services Configuration Files**](#network-services-configuration-files)
+  - [**Additional Customization Files and Production files**](#additional-customization-files-and-production-files)
+- [**Cluster Maintenance Considerations**](#cluster-maintenance-considerations)
+- [Failover](#failover)
+  - [Take down the current primary management node](#take-down-the-current-primary-management-node)
+  - [Bring up the new primary management node](#bring-up-the-new-primary-management-node)
+  - [After the failed management node is back up and running](#after-the-failed-management-node-is-back-up-and-running)
+- [Setup the Cluster](#setup-the-cluster)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note: The procedure in this documentation is not thoroughly tested, use this doc at your own risk.**
 
 ** This documentation only works for Linux configuration working with PostgreSQL. For DB2 configuratin with shared disks, use [Setup_HA_Mgmt_Node_With_Shared_Disks](Setup_HA_Mgmt_Node_With_Shared_Disks) instead. **

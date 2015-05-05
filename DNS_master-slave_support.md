@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Background](#background)
+- [Basic Idea](#basic-idea)
+- [External User Interface](#external-user-interface)
+- [Internal Implementation](#internal-implementation)
+  - [ddns.pm](#ddnspm)
+- [Documentation Change](#documentation-change)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Background

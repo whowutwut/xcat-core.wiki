@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Get the Requisite Packages From the Distro**](#get-the-requisite-packages-from-the-distro)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## **Get the Requisite Packages From the Distro**
 
 xCAT depends on several packages that come from the Linux distro. Follow this section to create the repository of the OS on the Management Node. 

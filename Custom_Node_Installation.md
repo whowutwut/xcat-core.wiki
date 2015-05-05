@@ -1,3 +1,40 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installation Methods](#installation-methods)
+- [xCAT Installation Process](#xcat-installation-process)
+  - [Network Boot](#network-boot)
+    - [PXE](#pxe)
+    - [Etherboot/GRUB](#etherbootgrub)
+    - [PXE64](#pxe64)
+    - [CHRP](#chrp)
+    - [User Defined](#user-defined)
+  - [Bootloader](#bootloader)
+    - [PXE](#pxe-1)
+    - [Etherboot/GRUB](#etherbootgrub-1)
+    - [PXE64](#pxe64-1)
+    - [CHRP](#chrp-1)
+    - [User Defined](#user-defined-1)
+    - [PXE](#pxe-2)
+    - [Etherboot/GRUB](#etherbootgrub-2)
+    - [PXE64](#pxe64-2)
+    - [CHRP](#chrp-2)
+  - [Installer](#installer)
+  - [Post Install](#post-install)
+  - [Reboot](#reboot)
+- [How to Install a Node](#how-to-install-a-node)
+  - [Determining what to install on each node](#determining-what-to-install-on-each-node)
+  - [Kickstart and Autoyast Templates](#kickstart-and-autoyast-templates)
+  - [Variable Substitution](#variable-substitution)
+    - [XCATVAR](#xcatvar)
+    - [ENV](#env)
+    - [Table defined variable](#table-defined-variable)
+    - [COMMAND](#command)
+- [Support](#support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 

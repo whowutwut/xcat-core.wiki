@@ -1,3 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Distro-specific Steps](#distro-specific-steps)
+  - [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+- [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+- [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+- [Configure xCAT](#configure-xcat)
+  - [Networks Table](#networks-table)
+  - [passwd Table](#passwd-table)
+  - [Setup DNS](#setup-dns)
+  - [Setup DHCP](#setup-dhcp)
+  - [Setup TFTP](#setup-tftp)
+  - [Setup conserver](#setup-conserver)
+- [Define and Configure the AMMs](#define-and-configure-the-amms)
+  - [Set Up AMMs](#set-up-amms)
+  - [Change AMM password](#change-amm-password)
+  - [Update the AMM Firmware, If Necessary](#update-the-amm-firmware-if-necessary)
+- [Define Compute Nodes in the Database](#define-compute-nodes-in-the-database)
+  - [Get MAC Addresses for the Blades](#get-mac-addresses-for-the-blades)
+  - [Add Compute Nodes to DHCP](#add-compute-nodes-to-dhcp)
+  - [Setup Blade for net boot](#setup-blade-for-net-boot)
+- [Deploying Nodes](#deploying-nodes)
+- [Installing Stateful Nodes](#installing-stateful-nodes)
+  - [Begin Installation](#begin-installation)
+- [Deploying Stateless Nodes](#deploying-stateless-nodes)
+- [Where Do I Go From Here?](#where-do-i-go-from-here)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
  
 

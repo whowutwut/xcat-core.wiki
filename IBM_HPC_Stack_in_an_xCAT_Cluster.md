@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview of the xCAT Support](#overview-of-the-xcat-support)
+- [Installing all IBM HPC products](#installing-all-ibm-hpc-products)
+- [Product-Specific Information](#product-specific-information)
+- [Updating IBM HPC product software](#updating-ibm-hpc-product-software)
+- [Updating xCAT software](#updating-xcat-software)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 _**For all xCAT AIX Releases and for xCAT 2.7.x and older Linux Releases**_

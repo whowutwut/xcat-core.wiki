@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [List of Supported Arch and OS](#list-of-supported-arch-and-os)
+- [Using Sysclone to Install Nodes](#using-sysclone-to-install-nodes)
+  - [Prepare the xCAT Management Node for Support Sysclone](#prepare-the-xcat-management-node-for-support-sysclone)
+  - [Install and Configure the Golden Client](#install-and-configure-the-golden-client)
+  - [Capture Image from Golden Client](#capture-image-from-golden-client)
+  - [Install the target nodes with the image from the golden-client](#install-the-target-nodes-with-the-image-from-the-golden-client)
+- [Update Nodes Later On](#update-nodes-later-on)
+- [Known Issue](#known-issue)
+  - [Can not install systemimager RPMs in centos6.5 by yum](#can-not-install-systemimager-rpms-in-centos65-by-yum)
+  - [Kernel panic at times when install target node with rhels7.0 in power 7 server](#kernel-panic-at-times-when-install-target-node-with-rhels70-in-power-7-server)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

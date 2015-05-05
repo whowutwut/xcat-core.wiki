@@ -1,3 +1,40 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Use the driver update disk**](#use-the-driver-update-disk)
+- [**DB Table Regular Expression Example**](#db-table-regular-expression-example)
+- [Understanding the chain table](#understanding-the-chain-table)
+  - [Task Type](#task-type)
+  - [Run Task List During Discovery](#run-task-list-during-discovery)
+  - [Run Task List to Configure a Node](#run-task-list-to-configure-a-node)
+- [Automatically Deploying Nodes After Discovery](#automatically-deploying-nodes-after-discovery)
+- [**Manually setup the node attributes instead of using the templates or switch discovery**](#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery)
+- [Updating Node Firmware](#updating-node-firmware)
+- [Using ASU to Update CMOS, uEFI, or BIOS Settings on the Nodes](#using-asu-to-update-cmos-uefi-or-bios-settings-on-the-nodes)
+  - [Download ASU](#download-asu)
+  - [Determine CMOS Settings for Your Server Model](#determine-cmos-settings-for-your-server-model)
+  - [Run ASU Out-of-Band](#run-asu-out-of-band)
+  - [Manually Install ASU on the Nodes](#manually-install-asu-on-the-nodes)
+  - [Add ASU to Your Node Image](#add-asu-to-your-node-image)
+  - [Run ASU Via the Genesis Boot Kernel](#run-asu-via-the-genesis-boot-kernel)
+- [Adding Drivers to the Genesis Boot Kernel](#adding-drivers-to-the-genesis-boot-kernel)
+- [**Configuring Secondary Adapters**](#configuring-secondary-adapters)
+- [Build a Compressed Image](#build-a-compressed-image)
+  - [**Build aufs on Your Sample Node**](#build-aufs-on-your-sample-node)
+  - [**Check Memory Usage**](#check-memory-usage)
+- [Network Boot Flows](#network-boot-flows)
+  - [Network Installation of a x86_64 Stateful Node Using Kickstart](#network-installation-of-a-x86_64-stateful-node-using-kickstart)
+  - [Network Installation of a x86_64 Stateful Node using Autoyast](#network-installation-of-a-x86_64-stateful-node-using-autoyast)
+  - [Network Boot of a x86_64 Stateless (RAMdisk) Node](#network-boot-of-a-x86_64-stateless-ramdisk-node)
+  - [Network Boot of a Statelite (NFS root) Node](#network-boot-of-a-statelite-nfs-root-node)
+  - [Network Deployment Diskful Windows Compute Node Using WinPE](#network-deployment-diskful-windows-compute-node-using-winpe)
+- [**Appendix A: Network Table Setup Example**](#appendix-a-network-table-setup-example)
+- [**Appendix B: Migrate your Management Node to a new Service Pack of Linux**](#appendix-b-migrate-your-management-node-to-a-new-service-pack-of-linux)
+- [**Appendix C: Install your Management Node to a new Release of Linux**](#appendix-c-install-your-management-node-to-a-new-release-of-linux)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

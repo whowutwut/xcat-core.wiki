@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Changes in xCAT 2.1.1 Compared to xCAT 2.1](#changes-in-xcat-211-compared-to-xcat-21)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Changes in xCAT 2.1.1 Compared to xCAT 2.1
 
 Feature changes: 

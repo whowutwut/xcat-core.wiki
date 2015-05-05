@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Overview**](#overview)
+  - [**Enable the subroutine calling trace**](#enable-the-subroutine-calling-trace)
+  - [**Enable the commented debug trace in debug mode**](#enable-the-commented-debug-trace-in-debug-mode)
+- [**External Interface**](#external-interface)
+  - [**The trace format**](#the-trace-format)
+  - [**The location of trace log**](#the-location-of-trace-log)
+- [**Internal implementation**](#internal-implementation)
+  - [**Enable the subroutine calling trace**](#enable-the-subroutine-calling-trace-1)
+  - [**Enable the debug trace only in debug mode**](#enable-the-debug-trace-only-in-debug-mode)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 Mini-design of Trace Facility for xCAT 

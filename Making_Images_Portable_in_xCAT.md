@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Exporting an image](#exporting-an-image)
+- [Importing an image](#importing-an-image)
+  - [Copy an image to a new image name on the MN](#copy-an-image-to-a-new-image-name-on-the-mn)
+- [Modify an image (optional)](#modify-an-image-optional)
+- [Deploying nodes](#deploying-nodes)
+- [Appendix](#appendix)
+  - [**manifest.xml**](#manifestxml)
+  - [**Exported files**](#exported-files)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

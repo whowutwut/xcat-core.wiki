@@ -1,3 +1,40 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Save important xCAT and system data](#save-important-xcat-and-system-data)
+- [Stop all user services across the cluster](#stop-all-user-services-across-the-cluster)
+  - [Stop monitoring (if it is on)](#stop-monitoring-if-it-is-on)
+  - [you must stop all applications that are accessing the database on the Service Nodes and the EMS.](#you-must-stop-all-applications-that-are-accessing-the-database-on-the-service-nodes-and-the-ems)
+  - [Shut down GPFS across the cluster](#shut-down-gpfs-across-the-cluster)
+  - [Lockout user logins](#lockout-user-logins)
+  - [Stop xcatd on the service nodes](#stop-xcatd-on-the-service-nodes)
+  - [Power off all the service nodes, compute nodes and other nodes](#power-off-all-the-service-nodes-compute-nodes-and-other-nodes)
+- [Upgrade DB2 (Optional)](#upgrade-db2-optional)
+  - [Install DB2 Fix Pack on EMS](#install-db2-fix-pack-on-ems)
+  - [Install DB2 Fix Pack on Service Node (no need)](#install-db2-fix-pack-on-service-node-no-need)
+- [Upgrade OS on EMS (Optional)](#upgrade-os-on-ems-optional)
+- [Upgrade xCAT on EMS](#upgrade-xcat-on-ems)
+  - [start DB2](#start-db2)
+  - [untar the xcat-core and xcat-deps tar balls](#untar-the-xcat-core-and-xcat-deps-tar-balls)
+  - [add the repo files in yum repository if not done before](#add-the-repo-files-in-yum-repository-if-not-done-before)
+  - [upgrade xCAT](#upgrade-xcat)
+- [Upgrade the DFM and hardware server](#upgrade-the-dfm-and-hardware-server)
+- [Upgrade firmware](#upgrade-firmware)
+- [Upgrade HPC Software on the EMS](#upgrade-hpc-software-on-the-ems)
+  - [Upgrade Loadleveler](#upgrade-loadleveler)
+  - [Upgrade TEAL](#upgrade-teal)
+  - [Upgrade ISNM](#upgrade-isnm)
+- [Prepare EMS to support new installs](#prepare-ems-to-support-new-installs)
+- [Reinstall service nodes](#reinstall-service-nodes)
+- [Reboot nodes](#reboot-nodes)
+- [Start the user services across the cluster](#start-the-user-services-across-the-cluster)
+  - [Start LoadLeveler (LL), GPFS, allow user logins, etc.](#start-loadleveler-ll-gpfs-allow-user-logins-etc)
+  - [Restart monitoring](#restart-monitoring)
+- [Upgrade the backup EMS](#upgrade-the-backup-ems)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 **!!! This documentation is still under construction&nbsp;!!!**

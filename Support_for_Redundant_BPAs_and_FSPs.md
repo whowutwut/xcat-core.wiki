@@ -1,3 +1,37 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [**MiniDesign For Redundant FSP/BPA**](#minidesign-for-redundant-fspbpa)
+- [Definitions, Terms](#definitions-terms)
+- [Planning](#planning)
+  - [Planning for hostnames and ip addresses](#planning-for-hostnames-and-ip-addresses)
+  - [Planning for mapping between the hostnames and physical hardware components](#planning-for-mapping-between-the-hostnames-and-physical-hardware-components)
+- [xCAT DB desgin:](#xcat-db-desgin)
+  - [nodelist table](#nodelist-table)
+  - [ppc table](#ppc-table)
+  - [vpd table](#vpd-table)
+  - [mac table](#mac-table)
+- [Hardware discovery.](#hardware-discovery)
+  - [Setup dhcp server on MN](#setup-dhcp-server-on-mn)
+- [netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,](#netnamenetmaskmgtifnamegatewaydhcpservertftpservernameservers)
+  - [Power on all the frames and CECs](#power-on-all-the-frames-and-cecs)
+  - [Update mapping between hostnames and physical hardware components](#update-mapping-between-hostnames-and-physical-hardware-components)
+- [node,serial,mtm,side,asset,comments,disable](#nodeserialmtmsideassetcommentsdisable)
+  - [Discover HMCs/frame/CECs in order, and define them in xCAT DB.](#discover-hmcsframececs-in-order-and-define-them-in-xcat-db)
+- [Connect FSPS and BPAs to HMC](#connect-fsps-and-bpas-to-hmc)
+- [Changes from hardware control commands:](#changes-from-hardware-control-commands)
+- [Changes from lsdef/nodels commands:](#changes-from-lsdefnodels-commands)
+- [nodels bpa](#nodels-bpa)
+- [lsdef -z Server-9A01-100-SN0P1P056:](#lsdef--z-server-9a01-100-sn0p1p056)
+- [nodels -S bpa](#nodels--s-bpa)
+- [lsdef -z -S Server-9A01-100-SN0P1P056,192.168.200.48](#lsdef--z--s-server-9a01-100-sn0p1p05619216820048)
+  - [Migration in hardware discovery:](#migration-in-hardware-discovery)
+  - [Migration in making hardware connections:](#migration-in-making-hardware-connections)
+  - [Migration in other hardware control commands:](#migration-in-other-hardware-control-commands)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

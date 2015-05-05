@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Roadmap](#xcat-roadmap)
+- [Candidates for xCAT 2.10](#candidates-for-xcat-210)
+  - [Priority 1](#priority-1)
+  - [Priority 2](#priority-2)
+  - [Priority 3](#priority-3)
+- [Candidates for xCAT 2.10 or Later](#candidates-for-xcat-210-or-later)
+- [Someday...](#someday)
+    - [Jarrod Johnson:](#jarrod-johnson)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## xCAT Roadmap

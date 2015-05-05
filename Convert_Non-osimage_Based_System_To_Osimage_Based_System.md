@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview and Background](#overview-and-background)
+- [What is osimage?](#what-is-osimage)
+- [Why do I want to convert to osimage based configuration?](#why-do-i-want-to-convert-to-osimage-based-configuration)
+- [Procedure for using osimage](#procedure-for-using-osimage)
+- [Convert to osimage based configuration](#convert-to-osimage-based-configuration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note: This documentation is written for xCAT 2.8.1 and newer releases. For earlier xCAT versions, see [Convert_Non-osimage_Based_System_To_Osimage_Based_System_Old]**
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)

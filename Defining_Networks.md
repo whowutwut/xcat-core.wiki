@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Define xCAT networks**](#define-xcat-networks)
+- [**Create additional NIM network definitions**](#create-additional-nim-network-definitions)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 You will need both an xCAT and a NIM network definition for each subnet containing cluster nodes. 
 
 ### **Define xCAT networks**

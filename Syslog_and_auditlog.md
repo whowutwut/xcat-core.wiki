@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [syslog](#syslog)
+  - [Override sending logs to the Management node from the servicenodes and nodes](#override-sending-logs-to-the-management-node-from-the-servicenodes-and-nodes)
+  - [Leave default syslog configuration on the nodes](#leave-default-syslog-configuration-on-the-nodes)
+  - [Extracting xCAT messages](#extracting-xcat-messages)
+  - [Tailor your own syslog configuration](#tailor-your-own-syslog-configuration)
+  - [important logging for auditing](#important-logging-for-auditing)
+  - [Sample xCAT setup](#sample-xcat-setup)
+- [auditlog](#auditlog)
+  - [Maintaining auditlog](#maintaining-auditlog)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

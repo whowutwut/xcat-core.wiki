@@ -1,3 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Changing the Management Node Hostname/ip/ipalias address](#changing-the-management-node-hostnameipipalias-address)
+  - [Backup your xCAT data](#backup-your-xcat-data)
+  - [Stop xCAT](#stop-xcat)
+  - [Stop the database](#stop-the-database)
+  - [Change the Management Host name](#change-the-management-host-name)
+- [Changing the Management Node Cluster facing IP address](#changing-the-management-node-cluster-facing-ip-address)
+  - [Update Database  files](#update-database--files)
+    - [SQLite](#sqlite)
+    - [Postgresql](#postgresql)
+    - [MySQL](#mysql)
+    - [DB2](#db2)
+  - [Start the  database](#start-the--database)
+  - [Start xCAT](#start-xcat)
+  - [Change  the xCAT database](#change--the-xcat-database)
+    - [Change the site table master attribute](#change-the-site-table-master-attribute)
+    - [Change all occurrences to the new cluster facing ip address](#change-all-occurrences-to-the-new-cluster-facing-ip-address)
+    - [Change your networks table](#change-your-networks-table)
+  - [Change the Management Node defined in the database](#change-the-management-node-defined-in-the-database)
+  - [Generate SSL credentials](#generate-ssl-credentials)
+- [External DNS Server Changed](#external-dns-server-changed)
+- [Domain Name Changed](#domain-name-changed)
+  - [Change xCAT database](#change-xcat-database)
+  - [makedns](#makedns)
+  - [makedhcp](#makedhcp)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

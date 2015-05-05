@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Trying out the confluent beta in RedHat 6:](#trying-out-the-confluent-beta-in-redhat-6)
+  - [Using the web interface:](#using-the-web-interface)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Trying out the confluent beta in RedHat 6:
 ==============================
 1.  Select a server with access to the BMC IP addresses (does not need to be any particular existing system or can be xCAT node)

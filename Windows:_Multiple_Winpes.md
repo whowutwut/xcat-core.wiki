@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Technical Details](#technical-details)
+  - [WinPE booting procedures for different scenarios](#winpe-booting-procedures-for-different-scenarios)
+- [Interface](#interface)
+  - [Create WinPE](#create-winpe)
+  - [Specify WinPE for osimage](#specify-winpe-for-osimage)
+  - [Enable the Proxydhcp Service on xCAT MN/SN](#enable-the-proxydhcp-service-on-xcat-mnsn)
+  - [Disable the Proxydhcp Support for Specific Node](#disable-the-proxydhcp-support-for-specific-node)
+- [Implementation](#implementation)
+  - [How to create multiple Winpe?](#how-to-create-multiple-winpe)
+  - [Where to store the path of winpe?](#where-to-store-the-path-of-winpe)
+  - [How to make proxydhcp to know the correct location of winpe for a specific node?](#how-to-make-proxydhcp-to-know-the-correct-location-of-winpe-for-a-specific-node)
+  - [proxydhcp daemon](#proxydhcp-daemon)
+  - [How to generate the dhcp configuration file](#how-to-generate-the-dhcp-configuration-file)
+  - [How to start proxydhcp daemon](#how-to-start-proxydhcp-daemon)
+  - [How to ship proxydhcp binary](#how-to-ship-proxydhcp-binary)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

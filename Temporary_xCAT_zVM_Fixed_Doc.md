@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Document Abstract](#document-abstract)
+- [Terminology](#terminology)
+- [Support on z/VM and Linux on System z](#support-on-zvm-and-linux-on-system-z)
+- [Design Architecture](#design-architecture)
+- [Prerequisite](#prerequisite)
+  - [xCAT Management Node](#xcat-management-node)
+  - [System z Hardware Control Point](#system-z-hardware-control-point)
+- [Planning](#planning)
+- [Installation of xCAT](#installation-of-xcat)
+  - [Red Hat Enterprise Linux](#red-hat-enterprise-linux)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server)
+  - [Finalizing Installation](#finalizing-installation)
+- [Installation of xCAT UI](#installation-of-xcat-ui)
+  - [Red Hat Enterprise Linux](#red-hat-enterprise-linux-1)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server-1)
+  - [SSL Configuration](#ssl-configuration)
+    - [Red Hat Enterprise Linux](#red-hat-enterprise-linux-2)
+    - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server-2)
+- [Installation of zHCP](#installation-of-zhcp)
+  - [Configuring z/VM, SMAPI, and DirMaint](#configuring-zvm-smapi-and-dirmaint)
+  - [Configuring zHCP](#configuring-zhcp)
+- [Initializing Database](#initializing-database)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [[img src=Official-xcat-doc.png]] 
 
 [TOC]

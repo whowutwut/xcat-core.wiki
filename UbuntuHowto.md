@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [List of OSs that work as MN](#list-of-oss-that-work-as-mn)
+  - [List of OSs that work as clients](#list-of-oss-that-work-as-clients)
+- [Scope](#scope)
+  - [KVM host](#kvm-host)
+  - [xCAT management node](#xcat-management-node)
+  - [Provisioned nodes](#provisioned-nodes)
+  - [Recommended minimum disk requirements](#recommended-minimum-disk-requirements)
+  - [Ubuntu ISO media](#ubuntu-iso-media)
+- [How to read the instructions](#how-to-read-the-instructions)
+- [[Instructions] Build xCAT core and dependency ("dep") debian packages](#instructions-build-xcat-core-and-dependency-dep-debian-packages)
+- [[Instructions] Setting up xcat-core and xcat-dep repositories](#instructions-setting-up-xcat-core-and-xcat-dep-repositories)
+- [[Instructions] Installing an Ubuntu management node](#instructions-installing-an-ubuntu-management-node)
+- [[Instructions] Defining and provisioning stateful compute nodes](#instructions-defining-and-provisioning-stateful-compute-nodes)
+  - [Notes](#notes)
+- [Known bugs](#known-bugs)
+  - [Bug List/Known Issues](#bug-listknown-issues)
+  - [Stateless provisioning](#stateless-provisioning)
+- [Appendix](#appendix)
+  - [Console-related bugs](#console-related-bugs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **This doc is deprecated. See [Ubuntu_Quick_Start].**
 
 Ubuntu support has been enhanced. 

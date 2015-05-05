@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Main Procedure of using xCAT/OpenStack-chef-Cookbook to Setup clouds](#main-procedure-of-using-xcatopenstack-chef-cookbook-to-setup-clouds)
+- [Internal Implementation](#internal-implementation)
+- [controller -- The controller of the OpenStack cloud](#controller----the-controller-of-the-openstack-cloud)
+- [hostip  -- The host IP is in openstack management network on the controller node. It's always the rabbitmq's host IP and nova_metadata_ip.](#hostip-----the-host-ip-is-in-openstack-management-network-on-the-controller-node-its-always-the-rabbitmqs-host-ip-and-nova_metadata_ip)
+- [pubinterface -- Interface to use for external bridge. The default value is eth1. (external_network_bridge_interface in the environment template. )](#pubinterface----interface-to-use-for-external-bridge-the-default-value-is-eth1-external_network_bridge_interface-in-the-environment-template-)
+- [mgtinterface -- Interface to use for openstack management. It's supposed that the mgtinterface for all the nodes are the same, and in the same network.](#mgtinterface----interface-to-use-for-openstack-management-its-supposed-that-the-mgtinterface-for-all-the-nodes-are-the-same-and-in-the-same-network)
+- [datainterface -- Interface to use for OpenStack nova vm communication. It's supposed that the datainterface for all the nodes are the same, and in the same network.](#datainterface----interface-to-use-for-openstack-nova-vm-communication-its-supposed-that-the-datainterface-for-all-the-nodes-are-the-same-and-in-the-same-network)
+- [virttype --  What hypervisor software layer to use with libvirt (e.g., kvm, qemu).](#virttype-----what-hypervisor-software-layer-to-use-with-libvirt-eg-kvm-qemu)
+- [template  -- Every cloud should be related to one environment template file. The absolute path is required.](#template-----every-cloud-should-be-related-to-one-environment-template-file-the-absolute-path-is-required)
+- [repository -- Every cloud should be related to the openstack-chef-cookbooks. The absolute path is required. In the repository, there are  cookbooks/, environments/, roles and on on.](#repository----every-cloud-should-be-related-to-the-openstack-chef-cookbooks-the-absolute-path-is-required-in-the-repository-there-are--cookbooks-environments-roles-and-on-on)
+- [tenant_network_type -- (It's not using now and default in the template files.)  Type of network to allocate for tenant networks.The default value 'local' is useful only for single-box testing and provides no connectivity between hosts. You MUST either change this to 'vlan' and configure network_vlan_ranges below or change this to 'gre' and configure tunnel_id_ranges below in order for tenant networks to provide connectivity between hosts.](#tenant_network_type----its-not-using-now-and-default-in-the-template-files--type-of-network-to-allocate-for-tenant-networksthe-default-value-local-is-useful-only-for-single-box-testing-and-provides-no-connectivity-between-hosts-you-must-either-change-this-to-vlan-and-configure-network_vlan_ranges-below-or-change-this-to-gre-and-configure-tunnel_id_ranges-below-in-order-for-tenant-networks-to-provide-connectivity-between-hosts)
+- [bridge_mappings -- (In the first step, I would not add it into clouds table, but it's important. Do it later.) -- not using.](#bridge_mappings----in-the-first-step-i-would-not-add-it-into-clouds-table-but-its-important-do-it-later----not-using)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

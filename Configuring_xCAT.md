@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Networks Table**](#networks-table)
+- [**passwd Table**](#passwd-table)
+- [**Setup DNS**](#setup-dns)
+- [**Setup TFTP**](#setup-tftp)
+- [**Setup conserver**](#setup-conserver)
+- [**Setup DHCP**](#setup-dhcp)
+  - [**(Optional)Setup the DHCP interfaces in site table**](#optionalsetup-the-dhcp-interfaces-in-site-table)
+  - [**Initialize DHCP service**](#initialize-dhcp-service)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### **Networks Table**

@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Configure postinstall files for Power 775 (Optional)](#configure-postinstall-files-for-power-775-optional)
+- [Generate/Pack your image for Power 775](#generatepack-your-image-for-power-775)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ##### Configure postinstall files for Power 775 (Optional)
 
 IF not using Power 775 hardware, skip this section. **** The HFI kernel can be installed by xCAT automatically. Other packages, such as hfi_util and nettools, require the rpm options --nodeps or --force respectively, which xCAT cannot handle automatically. We need to modify the postinstall file to install those packages during the diskless image generation. 

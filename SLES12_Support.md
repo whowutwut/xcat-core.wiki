@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Lists to be verified and updated](#lists-to-be-verified-and-updated)
+- [tested on X86 KVM system](#tested-on-x86-kvm-system)
+- [Bug lists for SLES12 support](#bug-lists-for-sles12-support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note: this is an xCAT , not an xCAT user document. If you are an xCAT user, you are welcome to glean information from this design, but be aware that it may not have complete or up to date procedures.**
 
 

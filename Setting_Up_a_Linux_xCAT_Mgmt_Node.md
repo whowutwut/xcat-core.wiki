@@ -1,3 +1,31 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Hardware features required**](#hardware-features-required)
+  - [**[SLES] Setup Zypper**](#sles-setup-zypper)
+- [**Prepare For the Download and Install of xCAT For an MN That Does _Not Have_ Direct Internet Access**](#prepare-for-the-download-and-install-of-xcat-for-an-mn-that-does-_not-have_-direct-internet-access)
+  - [Download and Unpack the Tarballs](#download-and-unpack-the-tarballs)
+  - [Setup YUM or zypper repositories for xCAT and Dependencies](#setup-yum-or-zypper-repositories-for-xcat-and-dependencies)
+- [**Get the Requisite Packages From the Distro**](#get-the-requisite-packages-from-the-distro)
+- [**Install xCAT and Dependencies on the MN (yum/zypper)**](#install-xcat-and-dependencies-on-the-mn-yumzypper)
+  - [**Additional Steps**](#additional-steps)
+- [**Install xCAT and Deps on the MN ( without yum/zypper)**](#install-xcat-and-deps-on-the-mn--without-yumzypper)
+- [**Test xCAT Installation**](#test-xcat-installation)
+- [**Update xCAT Software at a Later Time**](#update-xcat-software-at-a-later-time)
+  - [Without Yum/Zypper](#without-yumzypper)
+  - [With Yum/Zypper](#with-yumzypper)
+- [**Appendix A: Network Table Setup Example**](#appendix-a-network-table-setup-example)
+- [**Appendix B: Migrate your Management Node to a new Service Pack of Linux**](#appendix-b-migrate-your-management-node-to-a-new-service-pack-of-linux)
+- [**Appendix C: Install your Management Node to a new Release of Linux**](#appendix-c-install-your-management-node-to-a-new-release-of-linux)
+- [**Appendix D: Upgrade your Management Node to a new Service Pack of Linux**](#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
+  - [**D.1. Prior to the upgrade**](#d1-prior-to-the-upgrade)
+  - [**D.2 Upgrade from DVD**](#d2-upgrade-from-dvd)
+  - [**D.3 Upgrade using installer (good only for minor upgrade)**](#d3-upgrade-using-installer-good-only-for-minor-upgrade)
+  - [**D.4 After the upgrade**](#d4-after-the-upgrade)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 **Note: this document is no longer maintained, the same information is available in the [XCAT_iDataPlex_Cluster_Quick_Start] and the [XCAT_iDataPlex_Advanced_Setup] documents. They can be used to setup the Linux Management node, even if your cluster is not iDataPlex.**

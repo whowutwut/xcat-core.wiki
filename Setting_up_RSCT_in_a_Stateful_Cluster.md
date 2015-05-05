@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+    - [Add RSCT to your stateful image definition](#add-rsct-to-your-stateful-image-definition)
+    - [Instructions for adding RSCT Software to existing xCAT nodes](#instructions-for-adding-rsct-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

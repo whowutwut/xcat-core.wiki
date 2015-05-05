@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Adding the Management Node to the Service Node table](#adding-the-management-node-to-the-service-node-table)
+    - [Changes to xcatconfig](#changes-to-xcatconfig)
+    - [AAsn.pm](#aasnpm)
+  - [Check current code accessing the servicenode table](#check-current-code-accessing-the-servicenode-table)
+    - [ServiceNodeUtils.pm](#servicenodeutilspm)
+    - [Utils.pm](#utilspm)
+    - [Service Node table reads](#service-node-table-reads)
+- [Future](#future)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

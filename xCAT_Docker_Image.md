@@ -1,3 +1,46 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Overview](#overview)
+- [apt-get install docker.io](#apt-get-install-dockerio)
+  - [Get xCAT Docker Image From Docker Hub](#get-xcat-docker-image-from-docker-hub)
+- [docker search xcat](#docker-search-xcat)
+- [docker pull -a daniceexi/xcat](#docker-pull--a-daniceexixcat)
+- [docker images daniceexi/xcat](#docker-images-daniceexixcat)
+- [docker run -it --privileged daniceexi/xcat:centos6_xcat2.9](#docker-run--it---privileged-daniceexixcatcentos6_xcat29)
+- [....](#)
+- [lsdef compute1](#lsdef-compute1)
+- [chdef compute1 bmc=10.1.1.1 bmcusername=m](#chdef-compute1-bmc10111-bmcusernamem)
+- [rpower compute1 stat](#rpower-compute1-stat)
+- [rvitals compute1](#rvitals-compute1)
+- [# rinv compute1](##-rinv-compute1)
+- [rinv compute1](#rinv-compute1)
+- [lsdef compute1](#lsdef-compute1-1)
+  - [Create a xCAT Docker Image](#create-a-xcat-docker-image)
+- [vi xCAT-core.repo](#vi-xcat-corerepo)
+- [vi xCAT-dep.repo](#vi-xcat-deprepo)
+- [! /bin/bash](#-binbash)
+- [This script will be run as the ENTRYPOINT of xCAT docker image](#this-script-will-be-run-as-the-entrypoint-of-xcat-docker-image)
+- [to start xcatd and depended services](#to-start-xcatd-and-depended-services)
+- [Start the rsyslog service](#start-the-rsyslog-service)
+- [Start the sshd service](#start-the-sshd-service)
+- [Start the httpd service](#start-the-httpd-service)
+- [remove the network entries so that it will be recreated later](#remove-the-network-entries-so-that-it-will-be-recreated-later)
+- [Start the xCAT service](#start-the-xcat-service)
+- [find the current IP of eth0 and set it as xCAT master ip](#find-the-current-ip-of-eth0-and-set-it-as-xcat-master-ip)
+- [recreate networks object](#recreate-networks-object)
+- [Create a test node](#create-a-test-node)
+- [cat Dockerfile](#cat-dockerfile)
+  - [Configure xCAT Container to Enable OS Deployment Function](#configure-xcat-container-to-enable-os-deployment-function)
+    - [Create my Customized Bridge](#create-my-customized-bridge)
+    - [Configure a static IP for the container](#configure-a-static-ip-for-the-container)
+    - [Enable /etc/hosts and /etc/resolv.conf](#enable-etchosts-and-etcresolvconf)
+    - [Confgiure xCAT Service](#confgiure-xcat-service)
+    - [Run OS deployment](#run-os-deployment)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ##Overview
 Docker image is an easy and hot way to manage application deployment on Linux. This document describes how to create and use docker image for xCAT application, you also can download the released xCAT docker image from docker hub.
 

@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Database Commands and Tables](#database-commands-and-tables)
+- [**xCAT Database Tables and Object Defs**](#xcat-database-tables-and-object-defs)
+  - [**Object definitions**](#object-definitions)
+- [Node Group Support in the xCAT Tables](#node-group-support-in-the-xcat-tables)
+    - [**Searching precedence**](#searching-precedence)
+- [Using Regular Expressions in the xCAT Tables](#using-regular-expressions-in-the-xcat-tables)
+    - [Easy Regular expressions](#easy-regular-expressions)
+    - [Verify your regular expression](#verify-your-regular-expression)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

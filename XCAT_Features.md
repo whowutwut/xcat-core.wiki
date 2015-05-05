@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2 Features and Supported HW/OS](#xcat-2-features-and-supported-hwos)
+  - [Highlights](#highlights)
+  - [OS Support](#os-support)
+  - [Hardware Support](#hardware-support)
+  - [Hardware Control Features](#hardware-control-features)
+  - [Additional Features](#additional-features)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [[img src=Official-xcat-doc.png]] 
 
 [TOC]

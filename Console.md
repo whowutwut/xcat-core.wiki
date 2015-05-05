@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Serial Console Settings](#serial-console-settings)
+  - [IBM iDataPlex dx360](#ibm-idataplex-dx360)
+  - [IBM iDataPlex dx360 M2](#ibm-idataplex-dx360-m2)
+  - [KVM](#kvm)
+  - [IBM BladeCenter HS21xM/LS22/HS22](#ibm-bladecenter-hs21xmls22hs22)
+  - [IBM x3650](#ibm-x3650)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 [TOC]

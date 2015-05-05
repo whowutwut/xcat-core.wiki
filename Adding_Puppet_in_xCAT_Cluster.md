@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Install Puppet on Ubuntu](#install-puppet-on-ubuntu)
+- [Install Puppet On Redhat](#install-puppet-on-redhat)
+- [Using Puppet](#using-puppet)
+- [Appendix](#appendix)
+  - [Assign OS Image to a Node](#assign-os-image-to-a-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 **Note: This page is under construction**

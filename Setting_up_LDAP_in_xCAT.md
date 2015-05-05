@@ -1,3 +1,45 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction: Scalable User Authentication with LDAP](#introduction-scalable-user-authentication-with-ldap)
+  - [LDAP Installation Requirements](#ldap-installation-requirements)
+- [Setup LDAP on Primary Server](#setup-ldap-on-primary-server)
+  - [Install LDAP](#install-ldap)
+  - [**Configure LDAP on the Primary Server**](#configure-ldap-on-the-primary-server)
+    - [**Edit /etc/openldap/ldap.conf**](#edit-etcopenldapldapconf)
+    - [**Setup LDAP tuning options**](#setup-ldap-tuning-options)
+    - [Start LDAP on the Primary Server](#start-ldap-on-the-primary-server)
+    - [**Migrate Users on the Master Node into LDAP**](#migrate-users-on-the-master-node-into-ldap)
+    - [Add a User to LDAP](#add-a-user-to-ldap)
+    - [**Modify a User in LDAP**](#modify-a-user-in-ldap)
+    - [Set LDAP Userid Password](#set-ldap-userid-password)
+- [Setup Hierarchical LDAP](#setup-hierarchical-ldap)
+  - [**Setup Service node(s) as LDAP Shadow Server**](#setup-service-nodes-as-ldap-shadow-server)
+    - [**Install required LDAP rpms and dependencies**](#install-required-ldap-rpms-and-dependencies)
+    - [**Update the LDAP Configuration in Service Node image**](#update-the-ldap-configuration-in-service-node-image)
+      - [**Edit /etc/openldap/ldap.conf**](#edit-etcopenldapldapconf-1)
+      - [**Edit slapd configuration file**](#edit-slapd-configuration-file)
+      - [**Edit /etc/ldap.conf**](#edit-etcldapconf)
+      - [**Edit /etc/nsswitch**](#edit-etcnsswitch)
+      - [**Setup user password authentication**](#setup-user-password-authentication)
+      - [**Setup LDAP tuning options**](#setup-ldap-tuning-options-1)
+    - [**Build the Service Node diskless image and install**](#build-the-service-node-diskless-image-and-install)
+    - [**Install the Service Node diskfull**](#install-the-service-node-diskfull)
+    - [**Test the Shadow Server**](#test-the-shadow-server)
+- [Setup LDAP Client](#setup-ldap-client)
+    - [Setup LDAP on the Compute Nodes](#setup-ldap-on-the-compute-nodes)
+    - [Update the LDAP Configuration](#update-the-ldap-configuration)
+      - [Update /etc/openldap/ldap.conf](#update-etcopenldapldapconf)
+      - [Update /etc/ldap.conf](#update-etcldapconf)
+      - [Update /etc/nsswitch](#update-etcnsswitch)
+      - [Setup user password authentication with LDAP](#setup-user-password-authentication-with-ldap)
+  - [Install and test](#install-and-test)
+    - [Test LDAP Client](#test-ldap-client)
+- [Other Documentation Available](#other-documentation-available)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Warning: This doc is out of date and needs to be updated. Any help would be appreciated.**
 
 [TOC]

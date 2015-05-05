@@ -1,3 +1,64 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [xCAT Installation on an iDataplex Configuration](#xcat-installation-on-an-idataplex-configuration)
+    - [Example Configuration Used in This Document](#example-configuration-used-in-this-document)
+    - [Overview of Cluster Setup Process](#overview-of-cluster-setup-process)
+    - [Distro-specific Steps](#distro-specific-steps)
+    - [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+  - [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+  - [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+  - [**Configure xCAT**](#configure-xcat)
+    - [**Networks Table**](#networks-table)
+    - [**passwd Table**](#passwd-table)
+    - [**Setup DNS**](#setup-dns)
+    - [**Setup DHCP**](#setup-dhcp)
+    - [**Setup TFTP**](#setup-tftp)
+    - [**Setup conserver**](#setup-conserver)
+  - [Node Definition and Discovery](#node-definition-and-discovery)
+    - [Declare a dynamic range of addresses for discovery](#declare-a-dynamic-range-of-addresses-for-discovery)
+    - [**Load the e1350 Templates**](#load-the-e1350-templates)
+    - [**Add Nodes to the nodelist Table**](#add-nodes-to-the-nodelist-table)
+    - [Configure conserver](#configure-conserver)
+      - [**Update conserver configuration**](#update-conserver-configuration)
+    - [**Declare use of SOL**](#declare-use-of-sol)
+    - [**Setup /etc/hosts and DNS**](#setup-etchosts-and-dns)
+    - [Discover the Nodes](#discover-the-nodes)
+    - [Option 1: Sequential Discovery](#option-1-sequential-discovery)
+      - [**Initialize the discovery process**](#initialize-the-discovery-process)
+      - [**Power on the nodes sequentially**](#power-on-the-nodes-sequentially)
+      - [**Display information about the discovery process**](#display-information-about-the-discovery-process)
+    - [Option 2: Switch Discovery](#option-2-switch-discovery)
+      - [**Switch-related Tables**](#switch-related-tables)
+    - [Option 3: Manually Discover Nodes](#option-3-manually-discover-nodes)
+    - [**Run the discovery**](#run-the-discovery)
+    - [**Monitoring Node Discovery**](#monitoring-node-discovery)
+- [~~~~    ](#)
+- [        n1,n10,n11,n75,n76,n77,n78,n79,n8,n80,n81,n82,n83,n84,n85,n86,n87,n88,n89,n9,n90,n91](#n1n10n11n75n76n77n78n79n8n80n81n82n83n84n85n86n87n88n89n9n90n91)
+- [](#)
+- [ n53,n54,n55,n56,n57,n58,n59,n6,n60,n61,n62,n63,n64,n65,n66,n67,n68,n69,n7,n70,n71,n72,n73,n74](#n53n54n55n56n57n58n59n6n60n61n62n63n64n65n66n67n68n69n7n70n71n72n73n74)
+- [    ](#)
+- [    ipmi](#ipmi)
+    - [Verfiy HW Management Configuration](#verfiy-hw-management-configuration)
+- [](#-1)
+- [    ipmi](#ipmi-1)
+    - [HW Settings Necessary for Remote Console](#hw-settings-necessary-for-remote-console)
+  - [Deploying Nodes](#deploying-nodes)
+  - [Installing Stateful Nodes](#installing-stateful-nodes)
+    - [**Begin Installation**](#begin-installation)
+  - [Deploying Stateless Nodes](#deploying-stateless-nodes)
+  - [**Useful Applications of xCAT commands**](#useful-applications-of-xcat-commands)
+    - [**Adding groups to a set of nodes**](#adding-groups-to-a-set-of-nodes)
+    - [**Listing attributes**](#listing-attributes)
+    - [**Verifying consistency and version of firmware**](#verifying-consistency-and-version-of-firmware)
+    - [Verifying or Setting ASU Settings](#verifying-or-setting-asu-settings)
+    - [Managing the IB Network](#managing-the-ib-network)
+    - [**Reading and interpreting sensor readings**](#reading-and-interpreting-sensor-readings)
+  - [Where Do I Go From Here?](#where-do-i-go-from-here)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 

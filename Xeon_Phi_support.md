@@ -1,3 +1,33 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configure Host Node](#configure-host-node)
+  - [Install Software for MIC Support](#install-software-for-mic-support)
+  - [Configure Network Bridge](#configure-network-bridge)
+- [MIC System Management](#mic-system-management)
+  - [Discover the 'mic nodes' from the 'host node'](#discover-the-mic-nodes-from-the-host-node)
+  - [How to Store the MIC Node in the xCAT DB](#how-to-store-the-mic-node-in-the-xcat-db)
+  - [Get the Inventory Information for MIC](#get-the-inventory-information-for-mic)
+  - [Get the Vitals Information](#get-the-vitals-information)
+  - [Flash the Firmware](#flash-the-firmware)
+  - [Network Configuration for MIC](#network-configuration-for-mic)
+  - [Do the Remote Hardware Control](#do-the-remote-hardware-control)
+  - [Check the Health for MIC](#check-the-health-for-mic)
+  - [Remote Console for MIC](#remote-console-for-mic)
+  - [Enable the Log for MIC](#enable-the-log-for-mic)
+  - [Enable the Kernel Dump for MIC](#enable-the-kernel-dump-for-mic)
+- [Boot the MIC with a Linux OS](#boot-the-mic-with-a-linux-os)
+  - [The steps to manage the osimage](#the-steps-to-manage-the-osimage)
+- [Install HPC Software for MIC node](#install-hpc-software-for-mic-node)
+  - [Use PE Software as an Example:](#use-pe-software-as-an-example)
+  - [The Rules for Packaging HPC Software as an RPM for Xeon Phi](#the-rules-for-packaging-hpc-software-as-an-rpm-for-xeon-phi)
+  - [Internal Consideration of How to Install HPC Software in an xCAT Diskless Image](#internal-consideration-of-how-to-install-hpc-software-in-an-xcat-diskless-image)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

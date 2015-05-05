@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Prerequisite](#prerequisite)
+- [Connect to xcatd Through IPv6](#connect-to-xcatd-through-ipv6)
+- [Configure IPv6 Addresses and Gateway on the Compute Nodes for Ethernet Adapters](#configure-ipv6-addresses-and-gateway-on-the-compute-nodes-for-ethernet-adapters)
+- [Configure IPv6 Addresses on the Compute Nodes for InfiniBand Adapters](#configure-ipv6-addresses-on-the-compute-nodes-for-infiniband-adapters)
+- [Configure IPv6 Routing on the Compute Nodes](#configure-ipv6-routing-on-the-compute-nodes)
+- [Setup the Ipforward for IPv6 on MN](#setup-the-ipforward-for-ipv6-on-mn)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

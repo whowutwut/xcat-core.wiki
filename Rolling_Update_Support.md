@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [THE xCAT ROLLING UPDATE SUPPORT IS OBSOLETE](#the-xcat-rolling-update-support-is-obsolete)
+- [Overview](#overview)
+- [Prerequisites for Rolling Update Support](#prerequisites-for-rolling-update-support)
+- [rollupdate Input Stanza File](#rollupdate-input-stanza-file)
+- [**LoadLeveler Settings**](#loadleveler-settings)
+- [**Rolling Update Process Flow**](#rolling-update-process-flow)
+- [**Updating xCAT**](#updating-xcat)
+- [**Rolling Updates in a Hierarchical Cluster**](#rolling-updates-in-a-hierarchical-cluster)
+- [**Updating IBM HPC Infrastructure Nodes**](#updating-ibm-hpc-infrastructure-nodes)
+  - [GPFS](#gpfs)
+  - [LoadLeveler](#loadleveler)
+  - [CEC Updates](#cec-updates)
+- [Hints &amp; Tips](#hints-&amp-tips)
+  - [Are things really working?](#are-things-really-working)
+  - [LoadLeveler Flexible Reservations](#loadleveler-flexible-reservations)
+  - [Running LL jobs on "old" and "new" nodes](#running-ll-jobs-on-old-and-new-nodes)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## THE xCAT ROLLING UPDATE SUPPORT IS OBSOLETE ##
 The xCAT Rolling Update support requires the Tivoli Workload Scheduler LoadLeveler to schedule the nodes for update.  LoadLeveler has been superseded by LSF in the IBM HPC Software stack, so this xCAT function is no longer supported.  
 

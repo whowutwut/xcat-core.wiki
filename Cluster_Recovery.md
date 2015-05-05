@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Overview](#overview)
+    - [P775 Cluster Overview](#p775-cluster-overview)
+  - [P775 Fail in Place (FIP)](#p775-fail-in-place-fip)
+    - [P775 Octant Failures](#p775-octant-failures)
+  - [P775 Recovery Commands and Tasks](#p775-recovery-commands-and-tasks)
+  - [P775 FIP xCAT Administrator scenarios](#p775-fip-xcat-administrator-scenarios)
+    - [P775 FIP xCAT Administrator Scenario](#p775-fip-xcat-administrator-scenario)
+  - [P775 FIP Compute Node Implementation](#p775-fip-compute-node-implementation)
+    - [Hot and Warm compute node scenario](#hot-and-warm-compute-node-scenario)
+    - [Cold compute node scenario](#cold-compute-node-scenario)
+  - [P775 FIP Login Node Implementation](#p775-fip-login-node-implementation)
+    - [Login node Replace Ethernet/HFI scenario](#login-node-replace-ethernethfi-scenario)
+  - [P775 FIP xCAT Service Node Implementation](#p775-fip-xcat-service-node-implementation)
+    - [xCAT SN Ethernet/HFI scenario in same CEC](#xcat-sn-ethernethfi-scenario-in-same-cec)
+    - [xCAT SN Disk replacement scenario on a Different CEC](#xcat-sn-disk-replacement-scenario-on-a-different-cec)
+  - [FIP GPFS Node Implementation](#fip-gpfs-node-implementation)
+    - [GPFS FC/SAS scenario](#gpfs-fcsas-scenario)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # Introduction

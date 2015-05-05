@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2.0.2 Release Notes](#xcat-202-release-notes)
+    - [Behavior Change](#behavior-change)
+    - [Feature enhancements](#feature-enhancements)
+    - [Bug fixes:](#bug-fixes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # xCAT 2.0.2 Release Notes

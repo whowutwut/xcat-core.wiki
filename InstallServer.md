@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Intro](#intro)
+- [Make A diskless Install Server Image](#make-a-diskless-install-server-image)
+- [Edit xCAT Tabs](#edit-xcat-tabs)
+  - [postscripts](#postscripts)
+  - [noderes](#noderes)
+  - [servicenode](#servicenode)
+  - [nodetype](#nodetype)
+- [Installing](#installing)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Intro

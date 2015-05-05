@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The following changes are in xCAT 2.1 compared to xCAT 2.0:](#the-following-changes-are-in-xcat-21-compared-to-xcat-20)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## The following changes are in xCAT 2.1 compared to xCAT 2.0:
 
   * All major xCAT functions now supported on AIX and system p hardware (see [AIX Cookbook](http://xcat.svn.sourceforge.net/svnroot/xcat/xcat-core/trunk/xCAT-client/share/doc/xCAT2onAIX.pdf)): 

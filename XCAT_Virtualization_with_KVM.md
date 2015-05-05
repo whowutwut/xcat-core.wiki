@@ -1,3 +1,48 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [The Example Used Thoughout This Document](#the-example-used-thoughout-this-document)
+- [Set Up the Management Server for KVM](#set-up-the-management-server-for-kvm)
+  - [**Check the ability of the kvm hypervisor node**](#check-the-ability-of-the-kvm-hypervisor-node)
+  - [**Set Up the kvm storage directory on the management node**](#set-up-the-kvm-storage-directory-on-the-management-node)
+  - [**Export the storage directory**](#export-the-storage-directory)
+  - [**Install the kvm related packages**](#install-the-kvm-related-packages)
+- [**Install the kvm hypervisor**](#install-the-kvm-hypervisor)
+  - [**Add the kvm related packages**](#add-the-kvm-related-packages)
+  - [**Add a postscript to create network bridge on the kvm host**](#add-a-postscript-to-create-network-bridge-on-the-kvm-host)
+  - [**Export shared directory (Optional, you can work around it if you create the images by yourself)**](#export-shared-directory-optional-you-can-work-around-it-if-you-create-the-images-by-yourself)
+  - [**Install the kvm hypervisor node**](#install-the-kvm-hypervisor-node)
+- [Enable the kvm hypervisor on an existed node. (e.g. on redhat 6 node)](#enable-the-kvm-hypervisor-on-an-existed-node-eg-on-redhat-6-node)
+  - [**Install the perl-Sys-Virt on the management node mn**1](#install-the-perl-sys-virt-on-the-management-node-mn1)
+  - [**Install the libvirt and qemu-kvm on the target node kvmhost**1](#install-the-libvirt-and-qemu-kvm-on-the-target-node-kvmhost1)
+  - [**Rerun the postscript mkhyperv from the management node to setup the kvm host**](#rerun-the-postscript-mkhyperv-from-the-management-node-to-setup-the-kvm-host)
+- [Create and Install Virtual Machines](#create-and-install-virtual-machines)
+  - [**Define virtual machines**](#define-virtual-machines)
+  - [**Define the attributes of virtual machine**](#define-the-attributes-of-virtual-machine)
+  - [**Define the console attributes for the virtual machine**](#define-the-console-attributes-for-the-virtual-machine)
+- [In the end, the definition of kvm1 should look (more or less) like this](#in-the-end-the-definition-of-kvm1-should-look-more-or-less-like-this)
+  - [**Create the virtual machine**](#create-the-virtual-machine)
+  - [**Try to power on the kvm1**](#try-to-power-on-the-kvm1)
+  - [**Remove a virtual machine (Optional)**](#remove-a-virtual-machine-optional)
+  - [**You are able to look at the node in rcons/wcons**](#you-are-able-to-look-at-the-node-in-rconswcons)
+- [**Installing the virtual machine kvm1**](#installing-the-virtual-machine-kvm1)
+- [**Connecting to the virtual machine's vnc console**](#connecting-to-the-virtual-machines-vnc-console)
+- [**Setting up a network bridge**](#setting-up-a-network-bridge)
+- [**Clone a kvm node**](#clone-a-kvm-node)
+  - [**In attaching mode**](#in-attaching-mode)
+  - [**In detaching mode**](#in-detaching-mode)
+- [FAQ](#faq)
+  - [**libvirtd run into problem**](#libvirtd-run-into-problem)
+  - [**Virtual disk has problem**](#virtual-disk-has-problem)
+  - [**VNC client complains the credentials are not valid**](#vnc-client-complains-the-credentials-are-not-valid)
+  - [**rpower fails with "qemu: could not open disk image /var/lib/xcat/pools/2e66895a-e09a-53d5-74d3-eccdd9746eb5/vmXYZ.hda.qcow2: Permission denied" error message**](#rpower-fails-with-qemu-could-not-open-disk-image-varlibxcatpools2e66895a-e09a-53d5-74d3-eccdd9746eb5vmxyzhdaqcow2-permission-denied-error-message)
+  - [** Error: Cannot communicate via libvirt to &lt;host&gt; **](#-error-cannot-communicate-via-libvirt-to-&lthost&gt-)
+  - [Cannot ping to the vm after the first boot of stateful install](#cannot-ping-to-the-vm-after-the-first-boot-of-stateful-install)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

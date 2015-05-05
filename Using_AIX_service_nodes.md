@@ -1,3 +1,38 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Using AIX Service Nodes](#using-aix-service-nodes)
+- [Update node definitions](#update-node-definitions)
+  - [Specify the services provided by the service nodes](#specify-the-services-provided-by-the-service-nodes)
+  - [Create a Service Node operating system image](#create-a-service-node-operating-system-image)
+  - [Create an image_data resource (optional)](#create-an-image_data-resource-optional)
+  - [Add required service node software](#add-required-service-node-software)
+    - [XCAT and prerequisite software](#xcat-and-prerequisite-software)
+    - [Using NIM installp_bundle resources](#using-nim-installp_bundle-resources)
+    - [Check the osimage (optional)](#check-the-osimage-optional)
+  - [Define an xCAT "service" group](#define-an-xcat-service-group)
+  - [Set Server Attributes (optional)](#set-server-attributes-optional)
+  - [Include customization scripts](#include-customization-scripts)
+    - [Add "servicenode" script for service nodes](#add-servicenode-script-for-service-nodes)
+    - [Add NTP setup script (optional)](#add-ntp-setup-script-optional)
+    - [Add additional adapters configuration script (optional)](#add-additional-adapters-configuration-script-optional)
+        - [Configuring Secondary Adapter](#configuring-secondary-adapter)
+    - [Add disk mirroring script (optional)](#add-disk-mirroring-script-optional)
+  - [Create NIM client, network, &amp; group definitions](#create-nim-client-network-&amp-group-definitions)
+    - [Define NIM standalone clients](#define-nim-standalone-clients)
+    - [Define NIM machine groups (optional)](#define-nim-machine-groups-optional)
+    - [Define NIM networks](#define-nim-networks)
+  - [Create prescripts (optional)](#create-prescripts-optional)
+  - [Initialize the AIX/NIM nodes](#initialize-the-aixnim-nodes)
+  - [Initiate a network boot](#initiate-a-network-boot)
+  - [Verify the deployment](#verify-the-deployment)
+    - [Retry and troubleshooting tips](#retry-and-troubleshooting-tips)
+  - [Configure additional adapters on the service nodes (optional)](#configure-additional-adapters-on-the-service-nodes-optional)
+  - [Verify Service Node configuration](#verify-service-node-configuration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Using AIX Service Nodes

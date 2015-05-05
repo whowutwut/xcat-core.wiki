@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Create the Distro Repository on the MN](#create-the-distro-repository-on-the-mn)
+- [Using an osimage Definition](#using-an-osimage-definition)
+- [Select or Create an osimage Definition](#select-or-create-an-osimage-definition)
+- [Set up pkglists](#set-up-pkglists)
+- [Set up a postinstall script (optional)](#set-up-a-postinstall-script-optional)
+- [Set up Files to be synchronized on the nodes](#set-up-files-to-be-synchronized-on-the-nodes)
+- [Configure the nodes to use your osimage](#configure-the-nodes-to-use-your-osimage)
+- [Generate and pack your image](#generate-and-pack-your-image)
+  - [**Building an Image for a Different OS or Architecture**](#building-an-image-for-a-different-os-or-architecture)
+  - [**Building an Image for the Same OS and Architecture as the MN**](#building-an-image-for-the-same-os-and-architecture-as-the-mn)
+  - [**Installing a New Kernel in the Stateless Image**](#installing-a-new-kernel-in-the-stateless-image)
+  - [**Installing New Kernel Drivers to Stateless Initrd**](#installing-new-kernel-drivers-to-stateless-initrd)
+- [Boot the nodes](#boot-the-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Note: this section describes how to create a stateless image using the genimage command to install a list of rpms into the image. As an alternative, you can also capture an image from a running node and create a stateless image out of it. See [Capture_Linux_Image] for details. 
 
 [TOC]

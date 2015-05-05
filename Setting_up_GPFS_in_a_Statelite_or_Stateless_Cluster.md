@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Linux](#linux)
+    - [Install/Build GPFS](#installbuild-gpfs)
+    - [Add GPFS to your diskless image](#add-gpfs-to-your-diskless-image)
+    - [Network boot the nodes](#network-boot-the-nodes)
+  - [AIX](#aix)
+    - [Add GPFS to your diskless image](#add-gpfs-to-your-diskless-image-1)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+  - [Build your GPFS cluster](#build-your-gpfs-cluster)
+    - [GPFS cluster definition file mmsdrfs](#gpfs-cluster-definition-file-mmsdrfs)
+    - [Starting GPFS on cluster nodes](#starting-gpfs-on-cluster-nodes)
+      - [Manually start GPFS](#manually-start-gpfs)
+      - [GPFS autoload option](#gpfs-autoload-option)
+      - [TEAL GPFS Connector Feature (optional)](#teal-gpfs-connector-feature-optional)
+      - [Use an xCAT postscript](#use-an-xcat-postscript)
+    - [Previous xCAT autogpfs support](#previous-xcat-autogpfs-support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

@@ -1,3 +1,39 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Document Abstract](#document-abstract)
+- [Terminology](#terminology)
+- [Support on z/VM and Linux on System z](#support-on-zvm-and-linux-on-system-z)
+- [Design Architecture](#design-architecture)
+- [xCAT Setup](#xcat-setup)
+- [xCAT Commands](#xcat-commands)
+- [Installing Linux Using AutoYast or Kickstart](#installing-linux-using-autoyast-or-kickstart)
+- [Installing Linux Using SCSI/FCP](#installing-linux-using-scsifcp)
+- [Adding Software Packages](#adding-software-packages)
+- [Cloning Virtual Servers](#cloning-virtual-servers)
+- [Setting Up Ganglia on xCAT](#setting-up-ganglia-on-xcat)
+  - [Red Hat Enterprise Linux](#red-hat-enterprise-linux)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server)
+- [Ganglia Monitoring on xCAT](#ganglia-monitoring-on-xcat)
+- [Statelite](#statelite)
+  - [Red Hat Enterprise Linux](#red-hat-enterprise-linux-1)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server-1)
+- [Updating Linux](#updating-linux)
+- [Limitations](#limitations)
+- [Appendix A: Setting Up a Second Network](#appendix-a-setting-up-a-second-network)
+  - [Red Hat Enterprise Linux](#red-hat-enterprise-linux-2)
+  - [SUSE Linux Enterprise Server 10](#suse-linux-enterprise-server-10)
+  - [SUSE Linux Enterprise Server 11](#suse-linux-enterprise-server-11)
+- [Appendix B: Customizing Autoyast and Kickstart](#appendix-b-customizing-autoyast-and-kickstart)
+  - [Red Hat Enterprise Server](#red-hat-enterprise-server)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server-2)
+- [Appendix C: Setting up Network Address Translation](#appendix-c-setting-up-network-address-translation)
+  - [Red Hat Enterprise Server](#red-hat-enterprise-server-1)
+  - [SUSE Linux Enterprise Server](#suse-linux-enterprise-server-3)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

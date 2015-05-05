@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Removing xCAT](#removing-xcat)
+  - [**Backup your xCAT database** ( if you want to keep it)](#backup-your-xcat-database--if-you-want-to-keep-it)
+  - [Save your node information](#save-your-node-information)
+  - [Save your networks information](#save-your-networks-information)
+  - [Clean up tftpboot](#clean-up-tftpboot)
+  - [Cleanup dhcp](#cleanup-dhcp)
+  - [Clean up /etc/hosts](#clean-up-etchosts)
+  - [Remove nodes from DNS](#remove-nodes-from-dns)
+  - [**Stop xcatd and clean up network services**](#stop-xcatd-and-clean-up-network-services)
+    - [**Stop xcatd**](#stop-xcatd)
+    - [**Clean up network services(Optional)**](#clean-up-network-servicesoptional)
+- [Remove xCAT rpms](#remove-xcat-rpms)
+  - [**Remove OSS prerequisites installed for xCAT(Optional)**](#remove-oss-prerequisites-installed-for-xcatoptional)
+  - [**Remove root ssh keys(Optional)**](#remove-root-ssh-keysoptional)
+  - [**Remove xCAT credentials**](#remove-xcat-credentials)
+  - [**Remove xCAT data directories**](#remove-xcat-data-directories)
+  - [**Remove Extraneous files**](#remove-extraneous-files)
+  - [**Clean up system files that were updated by xCAT (optional)**](#clean-up-system-files-that-were-updated-by-xcat-optional)
+- [Remove Databases](#remove-databases)
+- [Document Test Record](#document-test-record)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

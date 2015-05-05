@@ -1,3 +1,49 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Terminology](#terminology)
+  - [Windows Deployment process](#windows-deployment-process)
+  - [The Supported Windows OS](#the-supported-windows-os)
+  - [AIK and ADK](#aik-and-adk)
+  - [Example Environment](#example-environment)
+- [Setup xCAT Management Node](#setup-xcat-management-node)
+  - [Setup Samba on xCAT Management Node](#setup-samba-on-xcat-management-node)
+- [Create WinPE](#create-winpe)
+  - [Install the Technician Computer](#install-the-technician-computer)
+  - [Install AIK (Automated Install Kit)](#install-aik-automated-install-kit)
+  - [Install ADK (Microsoft Assessment and Deployment Kit)](#install-adk-microsoft-assessment-and-deployment-kit)
+  - [Copy the xCAT Tools to technode](#copy-the-xcat-tools-to-technode)
+  - [Add Device Drivers for WinPE](#add-device-drivers-for-winpe)
+  - [Create WinPE on technode](#create-winpe-on-technode)
+- [Create Windows osimage](#create-windows-osimage)
+  - [Download the Installation ISO of Windows Server 2008](#download-the-installation-iso-of-windows-server-2008)
+  - [Generate Windows osimage](#generate-windows-osimage)
+  - [Install Additional Drivers for Compute Node](#install-additional-drivers-for-compute-node)
+- [Run Post and Postboot Scripts after Deployment](#run-post-and-postboot-scripts-after-deployment)
+  - [Customize the mypostscript.tmpl (Optional)](#customize-the-mypostscripttmpl-optional)
+  - [Create post scripts and post boot scripts](#create-post-scripts-and-post-boot-scripts)
+  - [Copy all the scripts to /install/winpostscripts](#copy-all-the-scripts-to-installwinpostscripts)
+  - [Set the Scripts for Node or Osimage](#set-the-scripts-for-node-or-osimage)
+  - [Enable the precreatemypostscripts](#enable-the-precreatemypostscripts)
+- [Support Multiple WinPE (Optional)](#support-multiple-winpe-optional)
+  - [Specify WinPE for osimage](#specify-winpe-for-osimage)
+  - [Enable the Proxydhcp Service on xCAT MN/SN](#enable-the-proxydhcp-service-on-xcat-mnsn)
+  - [Disable the Proxydhcp Support for Specific Node](#disable-the-proxydhcp-support-for-specific-node)
+- [Configure Disk Partition (Optional)](#configure-disk-partition-optional)
+  - [The format of osimage.partitionfile](#the-format-of-osimagepartitionfile)
+  - [Change the setting](#change-the-setting)
+- [Configure Secondary Nics (Optional)](#configure-secondary-nics-optional)
+  - [Set Installnic](#set-installnic)
+  - [Set Gateway Attribute](#set-gateway-attribute)
+- [Define and Deploy Windows Compute Node](#define-and-deploy-windows-compute-node)
+  - [Define a Windows Compute Node](#define-a-windows-compute-node)
+  - [Deploy the Windows Node node1](#deploy-the-windows-node-node1)
+- [**Reference**](#reference)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration considerations](#configuration-considerations)
+  - [Data synchronization mechanism](#data-synchronization-mechanism)
+  - [Manual failover VS automatic failover](#manual-failover-vs-automatic-failover)
+- [Configuration Options](#configuration-options)
+- [Obsolete Documents](#obsolete-documents)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

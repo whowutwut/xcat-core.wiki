@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Build and Boot Stateless Images](#build-and-boot-stateless-images)
+  - [Select or Create an osimage Definition](#select-or-create-an-osimage-definition)
+  - [Build the Stateless Image on the MN](#build-the-stateless-image-on-the-mn)
+    - [Build the stateless image off the MN](#build-the-stateless-image-off-the-mn)
+  - [**Test Boot the Stateless Image**](#test-boot-the-stateless-image)
+  - [**Update the Stateless Image**](#update-the-stateless-image)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [No_Longer_Used_Warning](No_Longer_Used_Warning)
 
 [TOC]

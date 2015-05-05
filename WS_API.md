@@ -1,3 +1,41 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Set Up the WEB Service for REST API](#set-up-the-web-service-for-rest-api)
+  - [Enable the HTTPS service for REST API](#enable-the-https-service-for-rest-api)
+    - [RHEL 6 (x86_64/ppc64) and RHEL 5 (x86_64)](#rhel-6-x86_64ppc64-and-rhel-5-x86_64)
+    - [RHEL 5 (ppc64)](#rhel-5-ppc64)
+    - [SLES 10/11 (x86_64/ppc64)](#sles-1011-x86_64ppc64)
+    - [Ubuntu](#ubuntu)
+  - [Enable the Certificate of HTTPs Server (Optional)](#enable-the-certificate-of-https-server-optional)
+  - [Extend the Timeout of Web Server](#extend-the-timeout-of-web-server)
+  - [Set Up an Account for Web Service Access](#set-up-an-account-for-web-service-access)
+    - [Use root Account](#use-root-account)
+    - [Use non-root Account](#use-non-root-account)
+- [Overview of the xCAT REST API](#overview-of-the-xcat-rest-api)
+  - [The Resource Categories](#the-resource-categories)
+  - [The Authentication Methods for REST API](#the-authentication-methods-for-rest-api)
+    - [**User Account**](#user-account)
+    - [**Access Token**](#access-token)
+  - [The Common Parameters for Resource URI](#the-common-parameters-for-resource-uri)
+  - [The Output of REST API request](#the-output-of-rest-api-request)
+    - [**When an Error occurs during the operation**](#when-an-error-occurs-during-the-operation)
+    - [When NO Error occurs during the operation](#when-no-error-occurs-during-the-operation)
+      - [For the GET method](#for-the-get-method)
+      - [For the PUT/DELETE methods](#for-the-putdelete-methods)
+      - [For POST methods](#for-post-methods)
+  - [Testing the API](#testing-the-api)
+    - [An Example of How to Use xCAT REST API from PERL](#an-example-of-how-to-use-xcat-rest-api-from-perl)
+    - [An Example Script of How to Use curl to Test Your xCAT REST API Service](#an-example-script-of-how-to-use-curl-to-test-your-xcat-rest-api-service)
+    - [Examples of making an API call using curl:](#examples-of-making-an-api-call-using-curl)
+- [REST API Resources](#rest-api-resources)
+- [Web Service Status Codes](#web-service-status-codes)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

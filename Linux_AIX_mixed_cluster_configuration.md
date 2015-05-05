@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [What is Supported and What is Not](#what-is-supported-and-what-is-not)
+- [Install a Linux Management Node](#install-a-linux-management-node)
+- [Setup xCAT database on the MN](#setup-xcat-database-on-the-mn)
+- [Install an AIX Service Node(s)](#install-an-aix-service-nodes)
+- [Define the  AIX Service Node(s) as xCAT nodes](#define-the--aix-service-nodes-as-xcat-nodes)
+- [Setup the remoteshell from management node to service node(s)](#setup-the-remoteshell-from-management-node-to-service-nodes)
+- [Set nimprime attribute in the site table](#set-nimprime-attribute-in-the-site-table)
+- [Install xCAT Service Node packages on Service Node(s)](#install-xcat-service-node-packages-on-service-nodes)
+- [Setup the AIX Service Node](#setup-the-aix-service-node)
+- [Make the AIX images available on the Service Node](#make-the-aix-images-available-on-the-service-node)
+- [Install or diskless boot the AIX compute nodes](#install-or-diskless-boot-the-aix-compute-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

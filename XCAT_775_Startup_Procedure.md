@@ -1,3 +1,38 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Terminology](#terminology)
+- [Overview](#overview)
+  - [Hardware roles](#hardware-roles)
+  - [Ethernet Network Switch](#ethernet-network-switch)
+  - [EMS](#ems)
+  - [HMCs](#hmcs)
+  - [SN](#sn)
+  - [IO node](#io-node)
+- [Start-up Assumptions](#start-up-assumptions)
+- [Dependencies](#dependencies)
+- [Start-up Procedure](#start-up-procedure)
+- [Optional - Power on Hardware](#optional---power-on-hardware)
+- [Power on external disks attached to the EMS](#power-on-external-disks-attached-to-the-ems)
+- [Power on the EMS and HMCs](#power-on-the-ems-and-hmcs)
+- [Primary EMS start-up process](#primary-ems-start-up-process)
+- [HMC verification](#hmc-verification)
+- [Power on Frames](#power-on-frames)
+- [Power on the CEC FSPs](#power-on-the-cec-fsps)
+- [CEC power on to standby](#cec-power-on-to-standby)
+- [CEC power on monitoring and verification](#cec-power-on-monitoring-and-verification)
+- [Power on Service Nodes](#power-on-service-nodes)
+- [Power on storage nodes](#power-on-storage-nodes)
+- [Optional - Utility node startup](#optional---utility-node-startup)
+- [Compute Node power on](#compute-node-power-on)
+- [Start LoadLeveler](#start-loadleveler)
+- [Verify P775 hardware stability](#verify-p775-hardware-stability)
+- [Optional site specific steps](#optional-site-specific-steps)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

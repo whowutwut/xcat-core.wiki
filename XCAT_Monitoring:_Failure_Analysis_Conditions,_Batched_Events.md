@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Integrate xCAT with event logging software](#integrate-xcat-with-event-logging-software)
+- [HW service events collected from HMCs to EMS](#hw-service-events-collected-from-hmcs-to-ems)
+- [Predefined conditions to support Failure analysis](#predefined-conditions-to-support-failure-analysis)
+- [Exploitation of batched event hierarchical support](#exploitation-of-batched-event-hierarchical-support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

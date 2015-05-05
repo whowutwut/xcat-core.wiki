@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Step A: (Prep Work)](#step-a-prep-work)
+  - [On the Backup EMS](#on-the-backup-ems)
+  - [On the Primary EMS](#on-the-primary-ems)
+- [Step B: U**pdate All Service Nodes (Maintenance window #1)**](#step-b-update-all-service-nodes-maintenance-window-#1)
+- [**Step C: Build and distribute new images**](#step-c-build-and-distribute-new-images)
+- [**Step D: Reboot Cluster (Maintenance window #2)**](#step-d-reboot-cluster-maintenance-window-#2)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

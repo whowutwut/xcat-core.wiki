@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Install the Management Node OS**](#install-the-management-node-os)
+- [**Supported OS and Hardware**](#supported-os-and-hardware)
+- [**\[RH\] Ensure that SELinux is Disabled**](#%5Crh%5C-ensure-that-selinux-is-disabled)
+- [**Disable the Firewall**](#disable-the-firewall)
+- [**Set Up the Networks**](#set-up-the-networks)
+- [**Configure NICS**](#configure-nics)
+- [**Prevent DHCP client from overwriting DNS configuration (Optional)**](#prevent-dhcp-client-from-overwriting-dns-configuration-optional)
+- [**Configure hostname**](#configure-hostname)
+- [**Setup basic hosts file**](#setup-basic-hosts-file)
+- [**Setup the TimeZone**](#setup-the-timezone)
+- [**Create a Separate File system for /install (optional)**](#create-a-separate-file-system-for-install-optional)
+- [**Restart Management Node**](#restart-management-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 These steps prepare the Management Node for xCAT Installation.
 
 [TOC]

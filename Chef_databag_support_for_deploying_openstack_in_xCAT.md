@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Terminology](#terminology)
+- [External](#external)
+- [Internal](#internal)
+  - [Databags in OpenStack-Chef-Cookbooks](#databags-in-openstack-chef-cookbooks)
+  - [loadclouddata enhancement](#loadclouddata-enhancement)
+  - [Templates improvement for Databag](#templates-improvement-for-databag)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
   

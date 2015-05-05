@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Pre-install](#pre-install)
+  - [Network wiring](#network-wiring)
+- [Install the operating system](#install-the-operating-system)
+- [Install xCAT](#install-xcat)
+- [Setup Networking](#setup-networking)
+- [Setup the xCAT tables](#setup-the-xcat-tables)
+- [Advanced features](#advanced-features)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 Directions for setting up xCAT on a Fedora 10 server, and enabling it to use kvm. 

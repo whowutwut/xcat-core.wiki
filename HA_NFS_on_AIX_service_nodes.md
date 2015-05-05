@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Overview](#1%5C-overview)
+- [2\. Dependencies on AIX Features](#2%5C-dependencies-on-aix-features)
+- [3\. Assumptions](#3%5C-assumptions)
+- [4 Services provided for the compute nodes](#4-services-provided-for-the-compute-nodes)
+  - [Default Gateway](#default-gateway)
+  - [Nameserver](#nameserver)
+  - [tftp and bootp](#tftp-and-bootp)
+  - [Conserver](#conserver)
+  - [Monserver](#monserver)
+  - [ntp service](#ntp-service)
+  - [hierarchichal hwctrl](#hierarchichal-hwctrl)
+  - [xdsh](#xdsh)
+- [5\. Architectural Diagram](#5%5C-architectural-diagram)
+- [6\. External Interface](#6%5C-external-interface)
+- [7\. Internal Design](#7%5C-internal-design)
+  - [mkdsklsnode --setuphanfs flag](#mkdsklsnode---setuphanfs-flag)
+  - [Postscript setupnfsv4replication](#postscript-setupnfsv4replication)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 **High Availability NFS on AIX service nodes**

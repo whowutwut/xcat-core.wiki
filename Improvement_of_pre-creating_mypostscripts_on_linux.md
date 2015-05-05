@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Required Reviewers](#required-reviewers)
+  - [Required Approvers](#required-approvers)
+- [Background](#background)
+- [Design](#design)
+  - [updatenode](#updatenode)
+  - [xCAT::Postage::create_mypostscript_or_not](#xcatpostagecreate_mypostscript_or_not)
+  - [nodeset](#nodeset)
+  - [template.pm/postage.pm](#templatepmpostagepm)
+  - [xcatdsklspost](#xcatdsklspost)
+  - [getpostscript.pm](#getpostscriptpm)
+  - [getpostscript.pm changes](#getpostscriptpm-changes)
+  - [Other considerations](#other-considerations)
+- [Alternate Design Considered](#alternate-design-considered)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 

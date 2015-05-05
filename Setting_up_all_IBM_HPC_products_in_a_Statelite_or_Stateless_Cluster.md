@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node)
+    - [Install/Build GPFS](#installbuild-gpfs)
+    - [Install Your LoadLeveler Central Manager (optional)](#install-your-loadleveler-central-manager-optional)
+    - [Add the HPC software to your diskless image](#add-the-hpc-software-to-your-diskless-image)
+    - [Network boot the nodes](#network-boot-the-nodes)
+- [AIX](#aix)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node-1)
+    - [Install GPFS (optional)](#install-gpfs-optional)
+    - [Install Your LoadLeveler Central Manager (optional)](#install-your-loadleveler-central-manager-optional-1)
+    - [Use LoadLeveler Database Configuration Option](#use-loadleveler-database-configuration-option)
+    - [Add the HPC software to your diskless image](#add-the-hpc-software-to-your-diskless-image-1)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+- [Build and configure your GPFS cluster](#build-and-configure-your-gpfs-cluster)
+- [Starting HPC software on cluster nodes](#starting-hpc-software-on-cluster-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

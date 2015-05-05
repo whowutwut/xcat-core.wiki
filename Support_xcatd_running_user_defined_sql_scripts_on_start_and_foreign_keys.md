@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Overview](#1%5C-overview)
+- [2\. Adding Tables, SQL script to xCAT](#2%5C-adding-tables-sql-script-to-xcat)
+- [2.1 runsqlcmd](#21-runsqlcmd)
+- [3\. Support for Foreign Keys](#3%5C-support-for-foreign-keys)
+- [4\. Change to update schema design](#4%5C-change-to-update-schema-design)
+- [5\. Support for MySQL engines](#5%5C-support-for-mysql-engines)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 **Support running Customer Defined sql scripts and foreign_keys**

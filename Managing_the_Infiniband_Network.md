@@ -1,3 +1,41 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [IB Interface Configuration](#ib-interface-configuration)
+  - [Prepare IB drivers/libraries](#prepare-ib-driverslibraries)
+  - [Configure IB interfaces during Node installation](#configure-ib-interfaces-during-node-installation)
+- [xdsh support for QLogic IB Switch](#xdsh-support-for-qlogic-ib-switch)
+  - [Create IB switch configuration file](#create-ib-switch-configuration-file)
+  - [Set xCAT to use ssh on AIX](#set-xcat-to-use-ssh-on-aix)
+  - [Define IB switch as a node](#define-ib-switch-as-a-node)
+  - [Setup ssh connection](#setup-ssh-connection)
+  - [Run the test commands](#run-the-test-commands)
+- [Sample Scripts](#sample-scripts)
+  - [**Annotatelog**](#annotatelog)
+    - [**Log file**](#log-file)
+  - [**syntax**](#syntax)
+    - [Examples](#examples)
+  - [**getGuids**](#getguids)
+    - [**Syntax**](#syntax)
+    - [Examples](#examples-1)
+  - [configCEC](#configcec)
+    - [**Syntax**](#syntax-1)
+    - [Examples](#examples-2)
+  - [**HealthCheck**](#healthcheck)
+    - [Syntax](#syntax)
+    - [Examples](#examples-3)
+- [IB Monitoring](#ib-monitoring)
+  - [Install RMC and xCAT-rmc packages on mn](#install-rmc-and-xcat-rmc-packages-on-mn)
+  - [Install predefined conditions, sensors and responses](#install-predefined-conditions-sensors-and-responses)
+  - [Enable remote logging](#enable-remote-logging)
+  - [Start the monitoring](#start-the-monitoring)
+- [Appendix](#appendix)
+  - [The Mellanox QDR IB Driver/Library from rhels6.1 iso(currently, not used)](#the-mellanox-qdr-ib-driverlibrary-from-rhels61-isocurrently-not-used)
+  - [The Mellanox QDR IB Driver/Library for sles11 sp1(currently, not used)](#the-mellanox-qdr-ib-driverlibrary-for-sles11-sp1currently-not-used)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 This document provides information and utilities to help you manage a **QLogic** IB network. If you have a Mellanox IB network, see [Managing_the_Mellanox_Infiniband_Network] instead.

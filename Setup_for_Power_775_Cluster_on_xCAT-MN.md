@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Switch to the DB2 database](#switch-to-the-db2-database)
+- [Cluster Hardware Setup and Discovery](#cluster-hardware-setup-and-discovery)
+- [Firmware updates for System P Hardware](#firmware-updates-for-system-p-hardware)
+- [Install and Configure LoadLeveler Resource manager on the Management Node](#install-and-configure-loadleveler-resource-manager-on-the-management-node)
+  - [**Install LoadLeveler on your xCAT Management Node**](#install-loadleveler-on-your-xcat-management-node)
+- [Implementation with TEAL on xCAT MN for Power 775 cluster](#implementation-with-teal-on-xcat-mn-for-power-775-cluster)
+  - [**Install Teal on your xCAT Linux Management Node**](#install-teal-on-your-xcat-linux-management-node)
+  - [**Install Teal on your xCAT AIX Management Node**](#install-teal-on-your-xcat-aix-management-node)
+- [Implementation with ISNM and HFI for Power 775 Cluster](#implementation-with-isnm-and-hfi-for-power-775-cluster)
+  - [**Check that your xCAT Tables are populated before installing ISNM**](#check-that-your-xcat-tables-are-populated-before-installing-isnm)
+  - [**Install and configure ISNM on your Linux Management Node**](#install-and-configure-isnm-on-your-linux-management-node)
+  - [**Install and configure ISNM on your AIX Management Node**](#install-and-configure-isnm-on-your-aix-management-node)
+- [Setup of GPFS I/O Server nodes](#setup-of-gpfs-io-server-nodes)
+- [Creation of Power 775 Octants in xCAT DB](#creation-of-power-775-octants-in-xcat-db)
+- [Creation of System P LPARs using HMC](#creation-of-system-p-lpars-using-hmc)
+  - [**Define the HMCs as xCAT nodes**](#define-the-hmcs-as-xcat-nodes)
+  - [**Discover the LPARs managed by the HMCs**](#discover-the-lpars-managed-by-the-hmcs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 If not using Power 775 Clusters, skip this section. 
 
 This section describes the additional setup required for the Power 775 support. This includes the installation of Teal, ISNM, and LoadL on the xCAT management node. 

@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Current nics attribute syntax](#current-nics-attribute-syntax)
+- [External Interface](#external-interface)
+  - [New support Overview](#new-support-overview)
+  - [New extended format for the nics attributes](#new-extended-format-for-the-nics-attributes)
+  - [New xCAT stanza file format](#new-xcat-stanza-file-format)
+  - [Add new "--nics" flag to the lsdef command](#add-new---nics-flag-to-the-lsdef-command)
+- [Implementation Details](#implementation-details)
+  - [lsdef](#lsdef)
+  - [mkdef](#mkdef)
+  - [chdef](#chdef)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

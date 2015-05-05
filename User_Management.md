@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [** This document is obsolete. Please use the following url for the most up to date document. <http://sourceforge.net/p/xcat/wiki/Granting_Users_xCAT_privileges/> **](#-this-document-is-obsolete-please-use-the-following-url-for-the-most-up-to-date-document-httpsourceforgenetpxcatwikigranting_users_xcat_privileges-)
+- [Granting Users xCAT privileges &amp; Setting Up a Remote Client](#granting-users-xcat-privileges-&amp-setting-up-a-remote-client)
+- [Create SSL certificate so that user can be authenticated to xCAT](#create-ssl-certificate-so-that-user-can-be-authenticated-to-xcat)
+  - [Change the policy table to allow the user to run commands](#change-the-policy-table-to-allow-the-user-to-run-commands)
+- [Setup remote commands for user](#setup-remote-commands-for-user)
+- [Setup Login Node (remote client)](#setup-login-node-remote-client)
+- [Setting Up Mounted User Home Directory](#setting-up-mounted-user-home-directory)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## ** This document is obsolete. Please use the following url for the most up to date document. <http://sourceforge.net/p/xcat/wiki/Granting_Users_xCAT_privileges/> **
 
 

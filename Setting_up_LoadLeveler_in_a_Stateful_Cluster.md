@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Prepare for the LoadLeveler Installation](#prepare-for-the-loadleveler-installation)
+- [Set up LoadLeveler Central Manager](#set-up-loadleveler-central-manager)
+- [Linux](#linux)
+  - [Add LoadLeveler to your stateful image definition](#add-loadleveler-to-your-stateful-image-definition)
+  - [Instructions for adding LoadLeveler Software to existing xCAT nodes](#instructions-for-adding-loadleveler-software-to-existing-xcat-nodes)
+  - [Network boot the nodes](#network-boot-the-nodes)
+- [AIX](#aix)
+  - [Add LoadLeveler to your stateful image](#add-loadleveler-to-your-stateful-image)
+  - [Instructions for adding LoadLeveler Software to existing xCAT nodes](#instructions-for-adding-loadleveler-software-to-existing-xcat-nodes-1)
+  - [Network boot the nodes](#network-boot-the-nodes-1)
+- [Starting LoadLeveler on cluster nodes](#starting-loadleveler-on-cluster-nodes)
+  - [Manually start LoadLeveler](#manually-start-loadleveler)
+  - [Automatic start at node boot](#automatic-start-at-node-boot)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

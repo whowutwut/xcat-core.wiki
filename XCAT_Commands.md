@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Commands and Database Tables](#xcat-commands-and-database-tables)
+  - [Database support](#database-support)
+  - [Hardware Control](#hardware-control)
+  - [Monitoring](#monitoring)
+  - [Inventory](#inventory)
+  - [Parallel Commands](#parallel-commands)
+  - [Deployment](#deployment)
+  - [csm to xCAT migration tools](#csm-to-xcat-migration-tools)
+  - [Kit commands](#kit-commands)
+  - [Others](#others)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

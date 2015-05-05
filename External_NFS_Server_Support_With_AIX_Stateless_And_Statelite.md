@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Overview](#overview)
+  - [Procedure To Use External NFS Server](#procedure-to-use-external-nfs-server)
+    - [**AIX non-shared_root stateless**](#aix-non-shared_root-stateless)
+    - [**AIX shared_root stateless**](#aix-shared_root-stateless)
+- [rsync -az --delete /install/nim/spot/71Bsharedrootcosi/usr <external_nfs_server>:/install/nim/spot/71Bsharedrootcosi/](#rsync--az---delete-installnimspot71bsharedrootcosiusr-external_nfs_serverinstallnimspot71bsharedrootcosi)
+- [rsync -az /install/nim/paging/71Bcosi_paging <external_nfs_server>:/install/nim/paging/](#rsync--az-installnimpaging71bcosi_paging-external_nfs_serverinstallnimpaging)
+    - [**AIX statelite**](#aix-statelite)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

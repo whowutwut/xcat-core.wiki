@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Defining Cluster Nodes**](#defining-cluster-nodes)
+  - [**Using the mkdef command**](#using-the-mkdef-command)
+  - [**Using an xCAT stanza file**](#using-an-xcat-stanza-file)
+  - [**Discovering and defining pre-existing LPARs**](#discovering-and-defining-pre-existing-lpars)
+    - [**Using rscan to discover LPARs**](#using-rscan-to-discover-lpars)
+    - [**Using mkdef after rscan**](#using-mkdef-after-rscan)
+  - [**Creating new LPARs and node definitions**](#creating-new-lpars-and-node-definitions)
+    - [**Define the nodes**](#define-the-nodes)
+    - [**Create new LPARs using mkvm**](#create-new-lpars-using-mkvm)
+  - [**Using a cluster configuration file.**](#using-a-cluster-configuration-file)
+  - [**Discover HMCs/frame/CECs, and define them in xCAT DB**](#discover-hmcsframececs-and-define-them-in-xcat-db)
+    - [**Using the lsslp command**](#using-the-lsslp-command)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## **Defining Cluster Nodes**

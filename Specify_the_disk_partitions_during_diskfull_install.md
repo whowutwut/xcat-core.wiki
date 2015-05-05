@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [overview](#overview)
+- [External Interface](#external-interface)
+  - [use partition definition file](#use-partition-definition-file)
+  - [use script to create partition definition](#use-script-to-create-partition-definition)
+- [Internal implementation](#internal-implementation)
+- [Limitation](#limitation)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

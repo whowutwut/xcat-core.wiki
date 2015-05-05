@@ -1,3 +1,31 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Switching to PostgreSQL Database on Management Node](#switching-to-postgresql-database-on-management-node)
+  - [Installing PostgreSQL](#installing-postgresql)
+    - [**Install Postgresql on Linux**](#install-postgresql-on-linux)
+    - [**Install PostgreSQL on AIX MN ( xCAT 2.5 release or later)**](#install-postgresql-on-aix-mn--xcat-25-release-or-later)
+  - [Setup PostgreSQL on AIX and Linux](#setup-postgresql-on-aix-and-linux)
+    - [Using the pgsqlsetup script (xCAT 2.5 or later)](#using-the-pgsqlsetup-script-xcat-25-or-later)
+    - [**Setting up the Service Nodes (Hierarchy)**](#setting-up-the-service-nodes-hierarchy)
+    - [**Manually setup PostgreSQL**](#manually-setup-postgresql)
+  - [**Migrate your database to PostgreSQL**](#migrate-your-database-to-postgresql)
+- [**Using Postgresql ( psql command line interface)**](#using-postgresql--psql-command-line-interface)
+- [**Migrate to AIX 7.1**](#migrate-to-aix-71)
+- [_Useful Postgresql Commands_](#_useful-postgresql-commands_)
+- [Command references:](#command-references)
+- [**Setup ODBC**](#setup-odbc)
+  - [Automatic setup of ODBC](#automatic-setup-of-odbc)
+  - [Manually setup ODBC](#manually-setup-odbc)
+    - [Create odbc setup files](#create-odbc-setup-files)
+  - [create root role](#create-root-role)
+  - [Test ODBC](#test-odbc)
+- [Removing  Postgresql  Database](#removing--postgresql--database)
+- [Document Test Record](#document-test-record)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
+  - [All Environments](#all-environments)
+  - [x86_64 Hardware](#x86_64-hardware)
+  - [Linux](#linux)
+  - [AIX](#aix)
+- [Key Bugs Fixed](#key-bugs-fixed)
+- [Restrictions and Known Problems](#restrictions-and-known-problems)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This is the summary of what's new in this release. Or you can go straight to [Download_xCAT]. 
 
 [TOC]

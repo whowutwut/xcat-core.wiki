@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Postscripts Performance and Scaling Enhancement](#postscripts-performance-and-scaling-enhancement)
+  - [Put /install/postscripts in diskless images as /xcatpost](#put-installpostscripts-in-diskless-images-as-xcatpost)
+  - [Add Option to Create mypostscripts Ahead of Time](#add-option-to-create-mypostscripts-ahead-of-time)
+  - [Add a Template for mypostscript](#add-a-template-for-mypostscript)
+    - [The Template for mypostscript](#the-template-for-mypostscript)
+  - [Remove first sleep in postscript process](#remove-first-sleep-in-postscript-process)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

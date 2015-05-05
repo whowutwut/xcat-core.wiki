@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [vim:set syntax=pcmk](#vimset-syntaxpcmk)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 XCAT MN HA Configuration using Corosync/Pacemaker
 
 In this example, we will be configuring a 2 xCAT MN  cluster using share-data NFS mount; We use SQLlite as DB;We use static IP to provision nodes, so we do not use dhcp service;There is no service node in this example.

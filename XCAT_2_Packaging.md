@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2 Packaging and Download Structure](#xcat-2-packaging-and-download-structure)
+  - [xcat.sf.net:](#xcatsfnet)
+  - [FRS:](#frs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # xCAT 2 Packaging and Download Structure
 
 The organization of the xCAT download areas is more complicated than one would like because we have 2 download areas, niether of which satisfy all of our requirements: 

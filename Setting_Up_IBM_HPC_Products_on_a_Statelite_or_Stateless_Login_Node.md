@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Set up stateless/statelite login node](#set-up-statelessstatelite-login-node)
+  - [Linux](#linux)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node)
+    - [Add IBM HPC products to your stateless/statelite image](#add-ibm-hpc-products-to-your-statelessstatelite-image)
+    - [Network boot the login node](#network-boot-the-login-node)
+- [AIX](#aix)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node-1)
+    - [Add IBM HPC products to your stateless/statelite image](#add-ibm-hpc-products-to-your-statelessstatelite-image-1)
+    - [Network boot the node](#network-boot-the-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Background](#background)
+- [Tables (in 2.8.2)](#tables-in-282)
+  - [cfgmgt Table](#cfgmgt-table)
+  - [clouds Table](#clouds-table)
+  - [cloud Table](#cloud-table)
+- [xCAT-openstack rpm (in 2.8.2)](#xcat-openstack-rpm-in-282)
+- [Use of the Table Data](#use-of-the-table-data)
+  - [Workflow of Deploy Openstack with Chef (implemented in xCAT 2.8.3&nbsp;?)](#workflow-of-deploy-openstack-with-chef-implemented-in-xcat-283&nbsp)
+  - [Workflow of Deploy Openstack with Puppet (in xCAT 2.8.3&nbsp;?)](#workflow-of-deploy-openstack-with-puppet-in-xcat-283&nbsp)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 Note: this is a very rough strawman for this mini-design. Still needs work. 

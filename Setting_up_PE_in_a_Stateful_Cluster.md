@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+    - [Add Compilers and PE to your stateful image definition](#add-compilers-and-pe-to-your-stateful-image-definition)
+    - [Instructions for adding Compiler and PE Software to existing xCAT nodes](#instructions-for-adding-compiler-and-pe-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+- [AIX](#aix)
+    - [Add Compilers and PE to your stateful image](#add-compilers-and-pe-to-your-stateful-image)
+    - [Instructions for adding PE Software to existing xCAT nodes](#instructions-for-adding-pe-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+- [Starting PE on cluster nodes](#starting-pe-on-cluster-nodes)
+- [POE hostlist files](#poe-hostlist-files)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

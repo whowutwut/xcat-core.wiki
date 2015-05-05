@@ -1,3 +1,37 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration Requirements](#configuration-requirements)
+- [Examples in this doc](#examples-in-this-doc)
+- [Get the RPM packages](#get-the-rpm-packages)
+  - [DRBD](#drbd)
+  - [drbdlinks](#drbdlinks)
+  - [Pacemaker](#pacemaker)
+  - [Corosync](#corosync)
+- [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
+- [Setup xCAT on the Standby Management Node](#setup-xcat-on-the-standby-management-node)
+- [Install DRBD, drbdlinks, Pacemaker and Corosync on both management nodes](#install-drbd-drbdlinks-pacemaker-and-corosync-on-both-management-nodes)
+- [Turn off init scripts for HA managed services](#turn-off-init-scripts-for-ha-managed-services)
+- [Configure DRBD](#configure-drbd)
+- [Configure drbdlinks](#configure-drbdlinks)
+- [Configure Corosync](#configure-corosync)
+- [Configure Pacemaker](#configure-pacemaker)
+- [Cluster Maintenance Considerations](#cluster-maintenance-considerations)
+- [Failover](#failover)
+- [Backup working Pacemaker configuration (Optional)](#backup-working-pacemaker-configuration-optional)
+- [Correcting DRBD Differences (Optional)](#correcting-drbd-differences-optional)
+  - [Add a crontab entry to check the differences](#add-a-crontab-entry-to-check-the-differences)
+  - [Correcting the differences automatically](#correcting-the-differences-automatically)
+- [Setup the Cluster](#setup-the-cluster)
+- [Trouble shooting and debug tips](#trouble-shooting-and-debug-tips)
+- [Disable HA MN](#disable-ha-mn)
+- [Appendix A](#appendix-a)
+- [Appendix B](#appendix-b)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

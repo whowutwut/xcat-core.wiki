@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Dependencies 2.1 Release Notes](#xcat-dependencies-21-release-notes)
+    - [Additional Changes:](#additional-changes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # xCAT Dependencies 2.1 Release Notes
 
 Contains other open source packages that xCAT uses/requires. 

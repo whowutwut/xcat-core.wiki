@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Interface](#interface)
+  - [Configure that how to partition the local disk](#configure-that-how-to-partition-the-local-disk)
+  - [Configure the files in the litefile table](#configure-the-files-in-the-litefile-table)
+- [Implementation details](#implementation-details)
+  - [Create the script 'localdisk' to perform the partitioning](#create-the-script-localdisk-to-perform-the-partitioning)
+  - [Add the handling of 'getpartition' command in xcatd and 'getpartition.pm' plugin](#add-the-handling-of-getpartition-command-in-xcatd-and-getpartitionpm-plugin)
+  - [Add the binaries which are needed to perform the script 'localdisk'](#add-the-binaries-which-are-needed-to-perform-the-script-localdisk)
+  - [Perform the script 'localdisk'](#perform-the-script-localdisk)
+  - [Handle the litefile with option 'localdisk'](#handle-the-litefile-with-option-localdisk)
+- [Limitation](#limitation)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{: Design Warning}} 
 
 [TOC]

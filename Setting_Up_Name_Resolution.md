@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Setting Up Name Resolution](#setting-up-name-resolution)
+  - [Populating the /etc/hosts File](#populating-the-etchosts-file)
+  - [Add the Cluster Networks to the Networks Table](#add-the-cluster-networks-to-the-networks-table)
+  - [Name Resolution Choices](#name-resolution-choices)
+  - [Option 1: All Nodes Use Management Node DNS](#option-1-all-nodes-use-management-node-dns)
+  - [Option 2: All Nodes Use a DNS Outside of the Cluster](#option-2-all-nodes-use-a-dns-outside-of-the-cluster)
+  - [Option 3: In a Hierarchical Cluster, Point All Nodes to Their Service Node](#option-3-in-a-hierarchical-cluster-point-all-nodes-to-their-service-node)
+  - [Option 4: Use /etc/hosts, Instead of DNS, Throughout the Cluster](#option-4-use-etchosts-instead-of-dns-throughout-the-cluster)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [No_Longer_Used_Warning](No_Longer_Used_Warning) 
 
 

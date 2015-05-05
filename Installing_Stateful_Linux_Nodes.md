@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+    - [Option 1: Installing Stateful Nodes Using ISOs or DVDs](#option-1-installing-stateful-nodes-using-isos-or-dvds)
+      - [**Create the Distro Repository on the MN**](#create-the-distro-repository-on-the-mn)
+      - [**Select or Create an osimage Definition**](#select-or-create-an-osimage-definition)
+      - [**Install a New Kernel on the Nodes (Optional)**](#install-a-new-kernel-on-the-nodes-optional)
+      - [**Customize the disk partitioning (Optional)**](#customize-the-disk-partitioning-optional)
+        - [Partition definition file](#partition-definition-file)
+          - [Create partition file](#create-partition-file)
+- [Uncomment this PReP line for IBM Power servers](#uncomment-this-prep-line-for-ibm-power-servers)
+- [part None --fstype "PPC PReP Boot" --size 8 --ondisk sda](#part-none---fstype-ppc-prep-boot---size-8---ondisk-sda)
+- [Uncomment this efi line for x86_64 servers](#uncomment-this-efi-line-for-x86_64-servers)
+- [part /boot/efi --size 50 --ondisk /dev/sda --fstype efi](#part-bootefi---size-50---ondisk-devsda---fstype-efi)
+- [Uncomment this PReP line for IBM Power servers](#uncomment-this-prep-line-for-ibm-power-servers-1)
+- [part None --fstype "PPC PReP Boot" --ondisk /dev/sda --size 8](#part-none---fstype-ppc-prep-boot---ondisk-devsda---size-8)
+- [Uncomment this efi line for x86_64 servers](#uncomment-this-efi-line-for-x86_64-servers-1)
+- [part /boot/efi --size 50 --ondisk /dev/sda --fstype efi](#part-bootefi---size-50---ondisk-devsda---fstype-efi-1)
+          - [Associate partition file with osimage](#associate-partition-file-with-osimage)
+        - [Partitioning definition script(only for RedHat)](#partitioning-definition-scriptonly-for-redhat)
+          - [Create partition script](#create-partition-script)
+          - [Associate partition script with osimage:](#associate-partition-script-with-osimage)
+          - [Debug partition script](#debug-partition-script)
+      - [** set the kernel options which will be persistent the installed system(Optional) **](#-set-the-kernel-options-which-will-be-persistent-the-installed-systemoptional-)
+      - [**\[SLES\] set the netwait kernel parameter (Optional)**](#%5Csles%5C-set-the-netwait-kernel-parameter-optional)
+      - [**Update the Distro at a Later Time**](#update-the-distro-at-a-later-time)
+    - [Option 2: Installing Stateful Nodes Using Sysclone](#option-2-installing-stateful-nodes-using-sysclone)
+      - [**Install or Configure the Golden Client**](#install-or-configure-the-golden-client)
+      - [**Capture image from the Golden Client **](#capture-image-from-the-golden-client-)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This section describes deploying stateful nodes.
 There are two options to install your nodes as stateful (diskful) nodes: 
 

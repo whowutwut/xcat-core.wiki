@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2 User Tips and Tricks](#xcat-2-user-tips-and-tricks)
+  - [Setting the Time Zone of a Diskless Image](#setting-the-time-zone-of-a-diskless-image)
+  - [Wiping Node Hard Drives](#wiping-node-hard-drives)
+  - [Use "nodeset &lt;nr&gt; shell" Instead of a Recovery CD](#use-nodeset-&ltnr&gt-shell-instead-of-a-recovery-cd)
+  - [Use lsdef to list node attributes](#use-lsdef-to-list-node-attributes)
+  - [Database Documentation](#database-documentation)
+  - [Use Regular Expressions in Your Tables to Greatly Reduce the Size of the Tables](#use-regular-expressions-in-your-tables-to-greatly-reduce-the-size-of-the-tables)
+  - [Install ESX 3.5](#install-esx-35)
+  - [Install Server Notes](#install-server-notes)
+  - [What to do if RHELS 6.x install fails with "cleardisksel" error](#what-to-do-if-rhels-6x-install-fails-with-cleardisksel-error)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # xCAT 2 User Tips and Tricks

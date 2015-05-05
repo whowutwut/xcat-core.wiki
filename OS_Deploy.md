@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [OS Deployment](#os-deployment)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## OS Deployment
 
 Here are notes for deploying specific operating systems. Most of them (Like RH5) are well documented. Please update this list as needed with notes for things you run into while installing newer or different operating systems. 

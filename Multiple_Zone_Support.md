@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Required Reviewers](#required-reviewers)
+  - [Required Approvers](#required-approvers)
+- [Overview](#overview)
+- [Multiple zone support](#multiple-zone-support)
+  - [root ssh keys](#root-ssh-keys)
+    - [compute nodes](#compute-nodes)
+    - [service nodes](#service-nodes)
+    - [**switches, hardware control**](#switches-hardware-control)
+  - [xCAT changes](#xcat-changes)
+    - [**Table Changes**](#table-changes)
+    - [**New Commands**](#new-commands)
+      - [**mkzone**](#mkzone)
+      - [**mkzone Implementation**](#mkzone-implementation)
+      - [**rmzone**](#rmzone)
+      - [**chzone**](#chzone)
+      - [**chzone implemenation**](#chzone-implemenation)
+      - [**lszone**](#lszone)
+  - [Code changes](#code-changes)
+  - [Rules for handling zone](#rules-for-handling-zone)
+  - [Issues](#issues)
+  - [Migration](#migration)
+  - [Documentation](#documentation)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
   

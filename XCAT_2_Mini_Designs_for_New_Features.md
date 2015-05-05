@@ -1,3 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2.10 Mini-Designs](#xcat-210-mini-designs)
+- [xCAT 2.9.1 Mini-Designs](#xcat-291-mini-designs)
+- [xCAT 2.9 Mini-Designs](#xcat-29-mini-designs)
+- [xCAT 2.8.5 Mini-Designs](#xcat-285-mini-designs)
+- [xCAT 2.8.4 Mini-Designs](#xcat-284-mini-designs)
+- [xCAT 2.8.3 Mini-Designs](#xcat-283-mini-designs)
+- [xCAT 2.8.2 Mini-Designs](#xcat-282-mini-designs)
+- [xCAT 2.8.1 Mini-Designs](#xcat-281-mini-designs)
+- [xCAT 2.8 Mini-Designs](#xcat-28-mini-designs)
+- [xCAT 2.7 Mini-Designs](#xcat-27-mini-designs)
+- [xCAT 2.6.9 Mini-Designs](#xcat-269-mini-designs)
+- [xCAT 2.6 Mini-Designs](#xcat-26-mini-designs)
+- [xCAT 2.5 Mini-Designs](#xcat-25-mini-designs)
+- [xCAT 2.4 Mini-Designs](#xcat-24-mini-designs)
+- [xCAT 2.3 Mini-Designs](#xcat-23-mini-designs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## xCAT 2.10 Mini-Designs

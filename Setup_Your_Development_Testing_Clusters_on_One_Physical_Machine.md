@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Note: This documentation is not tested, use it at your own risk!!!](#note-this-documentation-is-not-tested-use-it-at-your-own-risk)
+- [Setup your development/testing clusters on one physical machine](#setup-your-developmenttesting-clusters-on-one-physical-machine)
+  - [1\. Find a physical machine with two disks and enough memory, and at least three network adapters. Will use one disk for the virtual machines.](#1%5C-find-a-physical-machine-with-two-disks-and-enough-memory-and-at-least-three-network-adapters-will-use-one-disk-for-the-virtual-machines)
+  - [2\. Install the KVM hypervisor from another MN.](#2%5C-install-the-kvm-hypervisor-from-another-mn)
+  - [3\. After the KVM hypervisor node is installed successfully](#3%5C-after-the-kvm-hypervisor-node-is-installed-successfully)
+  - [4\. Install xCAT on the KVM hypervisor:](#4%5C-install-xcat-on-the-kvm-hypervisor)
+  - [5\. Configure NAT on the KVM host:](#5%5C-configure-nat-on-the-kvm-host)
+  - [6\. Create disk partitions on /dev/sdb](#6%5C-create-disk-partitions-on-devsdb)
+  - [7\. Define the virtual machines:](#7%5C-define-the-virtual-machines)
+  - [8\. Configure the password-less ssh for the KVM host to itself](#8%5C-configure-the-password-less-ssh-for-the-kvm-host-to-itself)
+  - [9\. Generate the virtual machines:](#9%5C-generate-the-virtual-machines)
+  - [10\. Install xCAT on the new MN](#10%5C-install-xcat-on-the-new-mn)
+  - [11\. define and manage the vms on the new MN](#11%5C-define-and-manage-the-vms-on-the-new-mn)
+  - [12\. To add new machines](#12%5C-to-add-new-machines)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Note: This documentation is not tested, use it at your own risk!!!

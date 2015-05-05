@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The minidesign of supporting persistent kernel cmdline after diskful installation](#the-minidesign-of-supporting-persistent-kernel-cmdline-after-diskful-installation)
+  - [Overview](#overview)
+  - [The interface](#the-interface)
+  - [The implementation](#the-implementation)
+- [bootloader config](#bootloader-config)
+- [--append <args>](#--append-args)
+- [--useLilo](#--uselilo)
+- [--md5pass <crypted MD5 password for GRUB>](#--md5pass-crypted-md5-password-for-grub)
+- [Use the following option to add additional boot parameters for the](#use-the-following-option-to-add-additional-boot-parameters-for-the)
+- [installed system (if supported by the bootloader installer).](#installed-system-if-supported-by-the-bootloader-installer)
+- [Note: options passed to the installer will be added automatically.](#note-options-passed-to-the-installer-will-be-added-automatically)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The minidesign of supporting persistent kernel cmdline after diskful installation
 =================================================================================
 

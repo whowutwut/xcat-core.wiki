@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Add Additional Software (Linux Only)](#add-additional-software-linux-only)
+  - [Installing Additional OS Distro Packages](#installing-additional-os-distro-packages)
+  - [Install Additional non-OS rpms](#install-additional-non-os-rpms)
+  - [Update Stateful Nodes](#update-stateful-nodes)
+  - [Update Stateless Nodes](#update-stateless-nodes)
+  - [Update the delta changes in Sysclone environment](#update-the-delta-changes-in-sysclone-environment)
+- [Rerun Postscripts or Run Additional Postcripts with the updatenode Command](#rerun-postscripts-or-run-additional-postcripts-with-the-updatenode-command)
+- [mypostscript template for updatenode](#mypostscript-template-for-updatenode)
+- [**Update the ssh Keys and Credentials on the Nodes**](#update-the-ssh-keys-and-credentials-on-the-nodes)
+- [**syncfiles to the nodes**](#syncfiles-to-the-nodes)
+  - [Setting up syncfile for updatenode](#setting-up-syncfile-for-updatenode)
+- [Appendix A: File Format for otherpkgs.pkglist File](#appendix-a-file-format-for-otherpkgspkglist-file)
+  - [RPM Names](#rpm-names)
+  - [RPM Names with otherpkgs Subdirectories](#rpm-names-with-otherpkgs-subdirectories)
+  - [Include Other pkglist Files](#include-other-pkglist-files)
+  - [Multiple Install Lists](#multiple-install-lists)
+  - [Environment Variable List](#environment-variable-list)
+  - [Remove RPMs Before Installing](#remove-rpms-before-installing)
+  - [Remove RPMs After Installing](#remove-rpms-after-installing)
+- [Appendix B: File Format for .pkglist File](#appendix-b-file-format-for-pkglist-file)
+  - [RPM Names](#rpm-names-1)
+  - [Include pkglist Files](#include-pkglist-files)
+  - [Group/Pattern Names](#grouppattern-names)
+  - [Remove RPMs After Installing](#remove-rpms-after-installing-1)
+- [Appendix C: Debugging Tips](#appendix-c-debugging-tips)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

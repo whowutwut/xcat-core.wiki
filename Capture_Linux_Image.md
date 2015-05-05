@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [How To Capture Image from the Running Diskful Linux Node](#how-to-capture-image-from-the-running-diskful-linux-node)
+  - [Prepare one diskful Linux node](#prepare-one-diskful-linux-node)
+  - [Prepare the configuration files](#prepare-the-configuration-files)
+    - [The .pkglist, .exlist and .postinstall files](#the-pkglist-exlist-and-postinstall-files)
+    - [The exlist file](#the-exlist-file)
+- [Define the osimage object (Optional)](#define-the-osimage-object-optional)
+- [Run imgcapture](#run-imgcapture)
+- [The usage of imgcapture and examples](#the-usage-of-imgcapture-and-examples)
+- [Generate stateless/statelite images](#generate-statelessstatelite-images)
+  - [Generate stateless images](#generate-stateless-images)
+  - [Generate statelite images](#generate-statelite-images)
+- [Set the node status ready for network boot](#set-the-node-status-ready-for-network-boot)
+- [Notes](#notes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## How To Capture Image from the Running Diskful Linux Node

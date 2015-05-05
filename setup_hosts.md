@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Update /etc/hosts](#update-etchosts)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Update /etc/hosts 
 
 All of the cluster nodes should be added to the /etc/hosts file on the xCAT management node.  You can either edit the /etc/hosts file by hand, or use makehosts.  http://xcat.sourceforge.net/man8/makehosts.8.html. 

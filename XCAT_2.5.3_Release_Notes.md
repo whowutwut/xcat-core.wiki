@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function in 2.5.3 Since 2.5.2](#new-function-in-253-since-252)
+- [Bugs Fixed in 2.5.3](#bugs-fixed-in-253)
+- [Known Issues and Work Arounds](#known-issues-and-work-arounds)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 These are changes since the [2.5.2 release](XCAT_2.5.2_Release_Notes). 
 
 ## New Function in 2.5.3 Since 2.5.2

@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Configure Ethernet Switches**](#configure-ethernet-switches)
+- [SNMP V3 Configuration Example:](#snmp-v3-configuration-example)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### **Configure Ethernet Switches**
 
 It is recommended that spanning tree be set in the switches to portfast or edge-port for faster boot performance. Please see the relevant switch documentation as to how to configure this item. 

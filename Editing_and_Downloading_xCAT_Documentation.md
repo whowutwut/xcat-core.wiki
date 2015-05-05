@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Documentation Goals](#xcat-documentation-goals)
+- [Comment on the Existing Documentation](#comment-on-the-existing-documentation)
+- [Request Editor Access to the Wiki](#request-editor-access-to-the-wiki)
+- [Edit xCAT Documentation Pages](#edit-xcat-documentation-pages)
+  - [Consistent Format and Style in xCAT Documentation](#consistent-format-and-style-in-xcat-documentation)
+- [SourceForge Markdown syntax](#sourceforge-markdown-syntax)
+- [Tips for Converting MediaWiki docs to SourceForge Markdown](#tips-for-converting-mediawiki-docs-to-sourceforge-markdown)
+- [Bugs Opened to Souceforge Site-support Team](#bugs-opened-to-souceforge-site-support-team)
+- [Including Pages/Sections Into Other Pages using MarkDown wiki](#including-pagessections-into-other-pages-using-markdown-wiki)
+  - [HPC Integration Related:](#hpc-integration-related)
+- [Experimenting With Documentation](#experimenting-with-documentation)
+- [Organizing the Documentation](#organizing-the-documentation)
+- [Converting Existing Cookbooks](#converting-existing-cookbooks)
+- [Converting Wiki Pages to HTML and PDFs](#converting-wiki-pages-to-html-and-pdfs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 Help us make the xCAT documentation better! Here's some tips on how to edit the documentation. 

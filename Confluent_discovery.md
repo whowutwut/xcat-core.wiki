@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Detection](#detection)
+  - [PXE detection](#pxe-detection)
+  - [Boot image detection](#boot-image-detection)
+  - [Vendor specific](#vendor-specific)
+- [Discovery](#discovery)
+  - [Methods](#methods)
+  - [Actions](#actions)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 Confluent should expand the discovery facility present in xCAT 2.  The general flow is that things are divided into two pieces:

@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration Requirements](#configuration-requirements)
+- [Setup Database Replication](#setup-database-replication)
+  - [**DB2 High Availability Disaster Recovery (HADR) Setup**](#db2-high-availability-disaster-recovery-hadr-setup)
+    - [**Disconnect all the DB2 Clients**](#disconnect-all-the-db2-clients)
+    - [**Setup configuration parameters for xcatdb**](#setup-configuration-parameters-for-xcatdb)
+    - [**Backup xcatdb on Primary Management Node**](#backup-xcatdb-on-primary-management-node)
+    - [**Restore xcatdb on Standby Management Node**](#restore-xcatdb-on-standby-management-node)
+    - [**Configure HADR services ports**](#configure-hadr-services-ports)
+    - [**Configure the HADR Parameters**](#configure-the-hadr-parameters)
+    - [**Start HADR**](#start-hadr)
+    - [**Verify HADR Status**](#verify-hadr-status)
+    - [**Test Database Synchronization**](#test-database-synchronization)
+    - [**Some useful HADR commands**](#some-useful-hadr-commands)
+  - [**Database Replication for Postgresql**](#database-replication-for-postgresql)
+  - [**Database Replication for Other Database Systems**](#database-replication-for-other-database-systems)
+- [File Synchronization](#file-synchronization)
+  - [**SSL Credentials and SSH Keys**](#ssl-credentials-and-ssh-keys)
+- [**Cluster Maintenance Considerations**](#cluster-maintenance-considerations)
+- [Failover](#failover)
+    - [*Setup the network services and conserver:](#setup-the-network-services-and-conserver)
+    - [Setup os deployment environment](#setup-os-deployment-environment)
+- [Failback](#failback)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note:**
 
   * **The procedure in this documentation is not thoroughly tested, use this doc at your own risk.**

@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Terminology](#terminology)
+- [Example of Networking Planning](#example-of-networking-planning)
+- [Main Procedure of using xCAT/OpenStack-chef-Cookbook to Setup clouds](#main-procedure-of-using-xcatopenstack-chef-cookbook-to-setup-clouds)
+  - [Prepare the Management Node for xCAT-OpenStack Installation](#prepare-the-management-node-for-xcat-openstack-installation)
+  - [Install xCAT-OpenStack on the Management Node](#install-xcat-openstack-on-the-management-node)
+  - [node definition](#node-definition)
+  - [Configure xCAT](#configure-xcat)
+    - [set the IPs of the network interfaces for the nodes](#set-the-ips-of-the-network-interfaces-for-the-nodes)
+    - [assign the chef-server for the chef-client nodes](#assign-the-chef-server-for-the-chef-client-nodes)
+    - [define the cloud and generate the cloud data](#define-the-cloud-and-generate-the-cloud-data)
+  - [Set the node's roles in the cfgmgt table](#set-the-nodes-roles-in-the-cfgmgt-table)
+  - [install the chef-server node](#install-the-chef-server-node)
+  - [prepare the repository for chef-client nodes](#prepare-the-repository-for-chef-client-nodes)
+  - [Deploy OpenStack](#deploy-openstack)
+    - [solution 1: set up the OpenStack during OpenStack nodes provision](#solution-1-set-up-the-openstack-during-openstack-nodes-provision)
+    - [solution 2: set up the OpenStack after OpenStack nodes provision](#solution-2-set-up-the-openstack-after-openstack-nodes-provision)
+  - [Testing OpenStack Cloud](#testing-openstack-cloud)
+- [Internal](#internal)
+  - [install_chef_client Script Enhancement](#install_chef_client-script-enhancement)
+  - [Add New Attributes to clouds Table](#add-new-attributes-to-clouds-table)
+  - [About the enviornment files Generation](#about-the-enviornment-files-generation)
+  - [Add one new postscript to &nbsp;: /install/postscripts/loadclouddata](#add-one-new-postscript-to-&nbsp-installpostscriptsloadclouddata)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
   

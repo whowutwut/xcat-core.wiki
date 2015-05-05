@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Background](#background)
+- [Main Points](#main-points)
+- [osimage definition and enhancement in ospkgs](#osimage-definition-and-enhancement-in-ospkgs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 The Mini-design of the item ospkgs enhancements to install/upgrade OS packages from Updates is as following: 

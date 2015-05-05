@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Quick Starts](#quick-starts)
+- [OS/Image Deployment](#osimage-deployment)
+- [Subsystem Deployment Notes](#subsystem-deployment-notes)
+- [Security](#security)
+- [User Management](#user-management)
+- [Virtual Clusters](#virtual-clusters)
+- [Advanced xCAT Notes](#advanced-xcat-notes)
+- [HPC Integration](#hpc-integration)
+- [Web Service API](#web-service-api)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Note: this page contains user-contributed information about using xCAT. While these howtos contain some very useful information, they are not always updated for new versions of xCAT and therefore are, in some cases, out of date. Use the howtos with that in mind. See the [XCAT_Documentation] page for information that is tested and updated with each xCAT release (to the best of our ability).
 
 [TOC]

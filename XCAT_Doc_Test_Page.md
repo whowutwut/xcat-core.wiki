@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [First section](#first-section)
+  - [Common xCAT Features](#common-xcat-features)
+- [Second section](#second-section)
+- [Fifth section](#fifth-section)
+- [Linda Test Section](#linda-test-section)
+- [Introduction](#introduction)
+  - [Downloading and Installing DFM](#downloading-and-installing-dfm)
+  - [Terminology](#terminology)
+  - [Another Section](#another-section)
+- [Discovering and Defining New Power 775 Hardware](#discovering-and-defining-new-power-775-hardware)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Note: this documentation is obsolete.   xCAT is now on MarkDown wiki, not mediawiki.
 
 

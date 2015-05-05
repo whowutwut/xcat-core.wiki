@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [How To Use External NFS Server](#how-to-use-external-nfs-server)
+  - [**Data synchronization between the management node and the external NFS server**](#data-synchronization-between-the-management-node-and-the-external-nfs-server)
+  - [**Setup tables statelite, litefile and litetree**](#setup-tables-statelite-litefile-and-litetree)
+    - [statelite table](#statelite-table)
+    - [litefile table](#litefile-table)
+    - [litetree table](#litetree-table)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

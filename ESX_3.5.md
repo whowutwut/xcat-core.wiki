@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT &amp; ESX](#xcat-&amp-esx)
+- [1\. Install ESX Hypervisor](#1%5C-install-esx-hypervisor)
+  - [1.1. Copycds](#11-copycds)
+  - [1.2. Set up kickstart file stuff](#12-set-up-kickstart-file-stuff)
+    - [**1.2.1 esx.tmpl**](#121-esxtmpl)
+    - [**1.2.2 post.esx**](#122-postesx)
+    - [**1.2.3 setupesx**](#123-setupesx)
+  - [1.3 More management node setup](#13-more-management-node-setup)
+  - [1.4. Table Setup and install](#14-table-setup-and-install)
+- [VMware Image Setup](#vmware-image-setup)
+- [Miscellanious Fun](#miscellanious-fun)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 # xCAT &amp; ESX

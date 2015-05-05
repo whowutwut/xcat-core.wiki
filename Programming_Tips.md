@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Always Use strict and warnings](#always-use-strict-and-warnings)
+- [Use "defined" Function in "if" Statements](#use-defined-function-in-if-statements)
+- ["Require" Instead of "Use"](#require-instead-of-use)
+- [Plugin exit code](#plugin-exit-code)
+- [Client/server response structure](#clientserver-response-structure)
+- [GetOptions()](#getoptions)
+- [Adding To/Subtracting From a Comma-Separated List in the DB](#adding-tosubtracting-from-a-comma-separated-list-in-the-db)
+- [Do not use the Perl Switch.pm library](#do-not-use-the-perl-switchpm-library)
+- [Performance considerations](#performance-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Always Use strict and warnings

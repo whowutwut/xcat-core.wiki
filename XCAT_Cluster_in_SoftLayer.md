@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT in SoftLayer](#xcat-in-softlayer)
+  - [Use SoftLayer's Bare Metal OS Provisioning](#use-softlayers-bare-metal-os-provisioning)
+  - [Have xCAT Provision the OS](#have-xcat-provision-the-os)
+  - [Use xCAT to Provision the OS via the Out-of-Band Network](#use-xcat-to-provision-the-os-via-the-out-of-band-network)
+- [Hybrid xCAT SoftLayer Cluster](#hybrid-xcat-softlayer-cluster)
+- [Staging](#staging)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 The purpose of this feature is to support xCAT clusters with a SoftLayer cloud. This request is from GTS to provide opensource HPC Cloud offerings to their customers. 

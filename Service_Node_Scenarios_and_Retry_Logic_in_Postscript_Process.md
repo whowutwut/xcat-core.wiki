@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Current postscript process on Linux](#current-postscript-process-on-linux)
+  - [Problem](#problem)
+  - [New design for postscript process](#new-design-for-postscript-process)
+  - [Details of the different scenarios](#details-of-the-different-scenarios)
+- [Postscript process for AIX](#postscript-process-for-aix)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

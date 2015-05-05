@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+    - [Add Compilers, PE, and ESSL/PESSL to your stateful image definition](#add-compilers-pe-and-esslpessl-to-your-stateful-image-definition)
+    - [Instructions for adding Compilers,PE, and ESSL/PESSL Software to existing xCAT nodes](#instructions-for-adding-compilerspe-and-esslpessl-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+- [AIX](#aix)
+    - [Add Compilers,PE, and ESSL/PESSL to your stateful image](#add-compilerspe-and-esslpessl-to-your-stateful-image)
+    - [Instructions for adding Compilers,PE, ESSL, and PESSL Software to existing xCAT nodes](#instructions-for-adding-compilerspe-essl-and-pessl-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

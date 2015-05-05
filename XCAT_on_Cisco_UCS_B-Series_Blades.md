@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Install xCAT-cisco RPM](#install-xcat-cisco-rpm)
+  - [Install from latest binary builds](#install-from-latest-binary-builds)
+  - [build latest xCAT-cisco RPM from github](#build-latest-xcat-cisco-rpm-from-github)
+  - [Verify that xCAT-cisco RPM was installed correctly](#verify-that-xcat-cisco-rpm-was-installed-correctly)
+- [Configure UCS Manager in xCAT](#configure-ucs-manager-in-xcat)
+  - [Add UCS Manager To /etc/hosts](#add-ucs-manager-to-etchosts)
+  - [Add UCS Manager to nodelist](#add-ucs-manager-to-nodelist)
+  - [Update nodehm table for UCS Manager](#update-nodehm-table-for-ucs-manager)
+  - [Update mpa table for UCS Manager](#update-mpa-table-for-ucs-manager)
+  - [Verify that UCS manager connection works](#verify-that-ucs-manager-connection-works)
+- [Configure UCS Blades in xCAT](#configure-ucs-blades-in-xcat)
+  - [Add nodes to /etc/hosts and resolve DNS](#add-nodes-to-etchosts-and-resolve-dns)
+  - [Add nodes to nodelist](#add-nodes-to-nodelist)
+  - [Update nodehm table for UCS Blades](#update-nodehm-table-for-ucs-blades)
+  - [Update mp table for UCS Blades](#update-mp-table-for-ucs-blades)
+  - [Test it out](#test-it-out)
+  - [Update noderes table](#update-noderes-table)
+  - [Get MAC addresses](#get-mac-addresses)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 
 
 [TOC]

@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Attribute Summary](#attribute-summary)
+- [New servicenode Table](#new-servicenode-table)
+- [Environments to Support](#environments-to-support)
+- [Makedhcp](#makedhcp)
+- [Nodeset](#nodeset)
+- [Makedns](#makedns)
+- [Makenetworks](#makenetworks)
+- [Conserver](#conserver)
+- [Distributing Commands Run by the Admin on the MN](#distributing-commands-run-by-the-admin-on-the-mn)
+- [HW Ctrl Cmds](#hw-ctrl-cmds)
+- [Scaling and HA Considerations](#scaling-and-ha-considerations)
+- [Database Access](#database-access)
+- [Setting Up the Service Nodes](#setting-up-the-service-nodes)
+- [Details for Specific Commands](#details-for-specific-commands)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 A few rules about how xCAT should behave in a hierarchical cluster (i.e. a cluster w/service nodes). 

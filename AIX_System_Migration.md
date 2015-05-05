@@ -1,3 +1,46 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Back up the NIM and xCAT databases](#back-up-the-nim-and-xcat-databases)
+  - [**NIM**](#nim)
+  - [**XCAT**](#xcat)
+- [Shut down any diskless nodes that are being served by the management node](#shut-down-any-diskless-nodes-that-are-being-served-by-the-management-node)
+- [Upgrade xCAT](#upgrade-xcat)
+  - [**Upgrade xCAT on the management node**](#upgrade-xcat-on-the-management-node)
+    - [**Shut down xCAT**](#shut-down-xcat)
+    - [**Download and install the latest xCAT dependency software**](#download-and-install-the-latest-xcat-dependency-software)
+    - [**Download and install the latest xCAT database software**](#download-and-install-the-latest-xcat-database-software)
+    - [**Install the latest xCAT packages**](#install-the-latest-xcat-packages)
+    - [**Restart and verify xCAT**](#restart-and-verify-xcat)
+  - [**Upgrade xCAT on service nodes**](#upgrade-xcat-on-service-nodes)
+    - [**Copy the new rpms to the NIM lpp_source directories**](#copy-the-new-rpms-to-the-nim-lpp_source-directories)
+    - [**Update the NIM installp_bundle resources**](#update-the-nim-installp_bundle-resources)
+    - [**Check the osimage (optional)**](#check-the-osimage-optional)
+    - [**Run the updatenode command to install the softwar**e](#run-the-updatenode-command-to-install-the-software)
+    - [**Verify xCAT on the service nodes**](#verify-xcat-on-the-service-nodes)
+- [Migrate the management node to a new version of AIX](#migrate-the-management-node-to-a-new-version-of-aix)
+  - [**Verify xCAT and NIM on the management node**](#verify-xcat-and-nim-on-the-management-node)
+- [Upgrade the xCAT service nodes to the new OS version](#upgrade-the-xcat-service-nodes-to-the-new-os-version)
+  - [**Create a new xCAT osimage for the service nodes**](#create-a-new-xcat-osimage-for-the-service-nodes)
+  - [**Modify the bosinst_data resource to do a migration instal**l](#modify-the-bosinst_data-resource-to-do-a-migration-install)
+  - [**Copy new rpms to the NIM lpp_source**](#copy-new-rpms-to-the-nim-lpp_source)
+  - [**Update the service node bundles**](#update-the-service-node-bundles)
+  - [**Verify the osimage**](#verify-the-osimage)
+  - [**Shut down the diskless clients of the service nodes**](#shut-down-the-diskless-clients-of-the-service-nodes)
+  - [**Initialize the service nodes**](#initialize-the-service-nodes)
+  - [**Initiate a network install**](#initiate-a-network-install)
+  - [**Verify the service node**](#verify-the-service-node)
+- [Phase two of xCAT upgrade](#phase-two-of-xcat-upgrade)
+- [Upgrade the xCAT compute nodes](#upgrade-the-xcat-compute-nodes)
+  - [**Installing AIX standalone nodes (using NIM rte method)**](#installing-aix-standalone-nodes-using-nim-rte-method)
+  - [**Booting AIX diskless nodes (using stateless method)**](#booting-aix-diskless-nodes-using-stateless-method)
+  - [**Cloning AIX nodes ( using AIX mksysb images**)](#cloning-aix-nodes--using-aix-mksysb-images)
+  - [**Using xCAT Service Nodes with AIX**](#using-xcat-service-nodes-with-aix)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

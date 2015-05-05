@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Internal Code Changes of xCAT](#internal-code-changes-of-xcat)
+  - [Schema.pm](#schemapm)
+  - ["genimage" command](#genimage-command)
+  - [anaconda.pm / sles.pm](#anacondapm--slespm)
+  - [Postscript **enablekdump**](#postscript-enablekdump)
+    - [Workaround for RHEL6](#workaround-for-rhel6)
+    - [Workaround for SLES11](#workaround-for-sles11)
+    - [Questions](#questions)
+  - [Source Files involved](#source-files-involved)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

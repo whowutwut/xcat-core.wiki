@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing Additional Packages Using an Otherpkgs Pkglist](#installing-additional-packages-using-an-otherpkgs-pkglist)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### Installing Additional Packages Using an Otherpkgs Pkglist
 
 If you have additional rpms (rpms **not** in the distro) that you also want installed, make a directory to hold them, create a list of the rpms you want installed, and add that information to the osimage definition: 

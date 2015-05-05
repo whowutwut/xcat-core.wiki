@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT &amp; Xen](#xcat-&amp-xen)
+  - [Requirements](#requirements)
+  - [Terms used](#terms-used)
+  - [Notes](#notes)
+- [Installation](#installation)
+  - [Install Xen support **on the Headnode**](#install-xen-support-on-the-headnode)
+  - [**Install Xen Hypervisor nodes**](#install-xen-hypervisor-nodes)
+  - [Create Xen Guests](#create-xen-guests)
+- [Advanced options](#advanced-options)
+  - [Create a Hypervisor Image](#create-a-hypervisor-image)
+  - [Setup Live migration](#setup-live-migration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 [TOC]

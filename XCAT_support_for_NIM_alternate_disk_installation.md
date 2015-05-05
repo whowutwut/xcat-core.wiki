@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Install AIX on alternate disk/disks](#install-aix-on-alternate-diskdisks)
+  - [Install the prerequisites on NIM client](#install-the-prerequisites-on-nim-client)
+  - [Install AIX using NIM alternate disk installation](#install-aix-using-nim-alternate-disk-installation)
+    - [**Install AIX mksysb image on alternate disk**](#install-aix-mksysb-image-on-alternate-disk)
+    - [**Clone the current disk onto alternate disks and apply updates**](#clone-the-current-disk-onto-alternate-disks-and-apply-updates)
+    - [**Alternate disk migration via nimadm command**](#alternate-disk-migration-via-nimadm-command)
+      - [**nimadm migration operation**](#nimadm-migration-operation)
+      - [**nimadm cleanup operation**](#nimadm-cleanup-operation)
+      - [**nimadm wake-up and sleep**](#nimadm-wake-up-and-sleep)
+- [**Reboot the NIM client**](#reboot-the-nim-client)
+- [**Important Notice**](#important-notice)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

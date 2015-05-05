@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Node status](#1%5C-node-status)
+- [2\. Application status](#2%5C-application-status)
+- [3\. nodestate](#3%5C-nodestate)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 xCAT nodelist table holds node reachability status (status) and application status (appstatus). To turn on the status monitoring, run the following commands: 

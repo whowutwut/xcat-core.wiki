@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Mini-design for External NFS Support with AIX stateless/statelite and Linux statelite](#mini-design-for-external-nfs-support-with-aix-statelessstatelite-and-linux-statelite)
+- [1\. Architectural Diagram](#1%5C-architectural-diagram)
+- [2\. External Interface](#2%5C-external-interface)
+- [2.1 AIX non-shared_root stateless](#21-aix-non-shared_root-stateless)
+- [2.2 AIX shared_root stateless](#22-aix-shared_root-stateless)
+- [2.3 AIX statelite](#23-aix-statelite)
+- [2.4 Linux statelite](#24-linux-statelite)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

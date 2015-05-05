@@ -1,3 +1,31 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Overview**](#overview)
+- [Mellanox Switch SSH, syslog and SNMP Configuration](#mellanox-switch-ssh-syslog-and-snmp-configuration)
+  - [Define Mellanox Switch in Database](#define-mellanox-switch-in-database)
+    - [switches Table](#switches-table)
+    - [nodehm table](#nodehm-table)
+    - [nodetype table](#nodetype-table)
+    - [passwd table](#passwd-table)
+  - [** setup ssh keys **](#-setup-ssh-keys-)
+  - [xdsh and the Mellanox Switch](#xdsh-and-the-mellanox-switch)
+    - [xdsh Mellanox config file](#xdsh-mellanox-config-file)
+    - [Return codes from Mellanox](#return-codes-from-mellanox)
+  - [Consolidate syslog to MN/SN](#consolidate-syslog-to-mnsn)
+  - [Trap SNMP alerts on MN/SN](#trap-snmp-alerts-on-mnsn)
+  - [Commands Supported](#commands-supported)
+- [UFM xdsh, syslog and SNMP Configuration](#ufm-xdsh-syslog-and-snmp-configuration)
+  - [set up xdsh to UFM and backup](#set-up-xdsh-to-ufm-and-backup)
+  - [consolidate syslogs](#consolidate-syslogs)
+  - [get SNMP traps to xCAT mn](#get-snmp-traps-to-xcat-mn)
+  - [consolidate all UFM logs](#consolidate-all-ufm-logs)
+  - [feed node names to UFM](#feed-node-names-to-ufm)
+- [Docs](#docs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

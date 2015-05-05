@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Update the xCAT postscripts table](#update-the-xcat-postscripts-table)
+- [Update permission for modeprobe.conf and sysctl.conf](#update-permission-for-modeprobeconf-and-sysctlconf)
+- [Add perl packages](#add-perl-packages)
+  - [Add perl packages(Only for xCAT version below 2.6.6)](#add-perl-packagesonly-for-xcat-version-below-266)
+  - [Add perl packages(Only for xCAT 2.6.6 later version )](#add-perl-packagesonly-for-xcat-266-later-version-)
+- [Start to install the nodes or update the nodes for IB configuration](#start-to-install-the-nodes-or-update-the-nodes-for-ib-configuration)
+- [Check the result of IB configuration](#check-the-result-of-ib-configuration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### Update the xCAT postscripts table

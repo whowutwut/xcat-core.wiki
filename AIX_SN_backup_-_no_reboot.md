@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Service node takeover - no node reboot**](#service-node-takeover---no-node-reboot)
+  - [**Set up an external NFS server**](#set-up-an-external-nfs-server)
+  - [**Switch to the backup service node**](#switch-to-the-backup-service-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### **Service node takeover - no node reboot**
     
     **TBD - work in progress - not yet fully supported!**

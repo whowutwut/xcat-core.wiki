@@ -1,3 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [1\. Planning](#1%5C-planning)
+  - [1.1 Information About the Example Used in This Design](#11-information-about-the-example-used-in-this-design)
+  - [1.2 Planning for hostnames and ip addresses](#12-planning-for-hostnames-and-ip-addresses)
+  - [1.3 Planning for mapping between the hostnames and physical hardware components](#13-planning-for-mapping-between-the-hostnames-and-physical-hardware-components)
+- [2\. Setup DHCP server on MN](#2%5C-setup-dhcp-server-on-mn)
+- [3\. Power on all the frames and CECs](#3%5C-power-on-all-the-frames-and-cecs)
+- [4\. Update xCAT tables](#4%5C-update-xcat-tables)
+  - [4.1 Update the mapping between hostnames and ip addresses](#41-update-the-mapping-between-hostnames-and-ip-addresses)
+    - [4.1.1 Update nodelist table](#411-update-nodelist-table)
+    - [4.1.2 Update hosts table(optional)](#412-update-hosts-tableoptional)
+  - [4.2 Update the mapping between the hostnames and the physical hardware components](#42-update-the-mapping-between-the-hostnames-and-the-physical-hardware-components)
+    - [4.2.1 Use switch port information](#421-use-switch-port-information)
+    - [4.2.2 Use vpd information](#422-use-vpd-information)
+- [5\. Discover the HMCs, FSPs and BPAs](#5%5C-discover-the-hmcs-fsps-and-bpas)
+  - [5.1 Random ip address](#51-random-ip-address)
+    - [5.1.1 Use stanza file](#511-use-stanza-file)
+    - [5.1.2 Update xCAT database directly](#512-update-xcat-database-directly)
+  - [5.2 Permanent ip addresses](#52-permanent-ip-addresses)
+    - [5.2.1 Use stanza file](#521-use-stanza-file)
+    - [5.2.2 Update xCAT database directly](#522-update-xcat-database-directly)
+- [6\. Connect FSPS and BPAs to HMC](#6%5C-connect-fsps-and-bpas-to-hmc)
+- [7\. Set initial password for FSP/BPA if they are brand new machines](#7%5C-set-initial-password-for-fspbpa-if-they-are-brand-new-machines)
+- [8\. Run rspconfig to setup the frame numbers](#8%5C-run-rspconfig-to-setup-the-frame-numbers)
+- [9\. Run rspconfig to setup hostnames on the FSPs and BPAs](#9%5C-run-rspconfig-to-setup-hostnames-on-the-fsps-and-bpas)
+- [10\. Others](#10%5C-others)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function in 2.4.1 Since 2.4](#new-function-in-241-since-24)
+- [Bugs Fixed in 2.4.1](#bugs-fixed-in-241)
+- [Known Issues and Work Around](#known-issues-and-work-around)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 These are changes since the 2.4 release. Also see the [XCAT_2.4_Release_Notes]. 
 
 ## New Function in 2.4.1 Since 2.4

@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Changing the Hosthame/IP address on the Linux nodes managed by xCAT](#changing-the-hosthameip-address-on-the-linux-nodes-managed-by-xcat)
+  - [Changing nodes that are Service Nodes](#changing-nodes-that-are-service-nodes)
+    - [Database Changes for Service Nodes](#database-changes-for-service-nodes)
+- [Changing domain names](#changing-domain-names)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

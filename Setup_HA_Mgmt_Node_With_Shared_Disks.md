@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration Requirements](#configuration-requirements)
+- [Configuring Shared Disks](#configuring-shared-disks)
+  - [Configuring Shared Disks on AIX](#configuring-shared-disks-on-aix)
+  - [Configuring Shared Disks on Linux](#configuring-shared-disks-on-linux)
+- [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
+- [Setup xCAT on the Standby Management Node](#setup-xcat-on-the-standby-management-node)
+- [File Synchronization](#file-synchronization)
+  - [**SSL Credentials and SSH Keys**](#ssl-credentials-and-ssh-keys)
+  - [**Network Services Configuration Files**](#network-services-configuration-files)
+  - [**Additional Customization Files and Production files**](#additional-customization-files-and-production-files)
+- [Cluster Maintenance Considerations](#cluster-maintenance-considerations)
+- [Failover](#failover)
+  - [Take down the Current Primary EMS](#take-down-the-current-primary-ems)
+  - [Bring up the New Primary EMS](#bring-up-the-new-primary-ems)
+- [Setup the Cluster](#setup-the-cluster)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

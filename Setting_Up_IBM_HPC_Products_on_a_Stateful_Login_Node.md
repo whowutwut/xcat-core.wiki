@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Set up stateful login node](#set-up-stateful-login-node)
+  - [Linux](#linux)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node)
+    - [Add IBM HPC products to your stateful image definition](#add-ibm-hpc-products-to-your-stateful-image-definition)
+    - [Instructions for adding IBM HPC products to existing xCAT nodes](#instructions-for-adding-ibm-hpc-products-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+  - [AIX](#aix)
+    - [Copy the HPC software to your xCAT management node](#copy-the-hpc-software-to-your-xcat-management-node-1)
+    - [Add IBM HPC products to your stateful image definition](#add-ibm-hpc-products-to-your-stateful-image-definition-1)
+    - [Instructions for adding IBM HPC products to existing xCAT nodes](#instructions-for-adding-ibm-hpc-products-to-existing-xcat-nodes-1)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

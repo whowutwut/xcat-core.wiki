@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction to Software Kits on Ubuntu](#introduction-to-software-kits-on-ubuntu)
+  - [Kit documentation](#kit-documentation)
+  - [Contents of a Software Kit](#contents-of-a-software-kit)
+  - [Kit frameworks](#kit-frameworks)
+- [Adding a Kit to xCAT](#adding-a-kit-to-xcat)
+  - [Completing a partial kit](#completing-a-partial-kit)
+    - [Using partial Kits with newer software versions](#using-partial-kits-with-newer-software-versions)
+  - [Adding a complete Kit to xCAT](#adding-a-complete-kit-to-xcat)
+    - [Listing a kit](#listing-a-kit)
+  - [Adding Kit Components to an OS Image Definition](#adding-kit-components-to-an-os-image-definition)
+    - [Listing kit components](#listing-kit-components)
+  - [Adding Multiple Versions of the Same Kit Component to an OS Image Definition](#adding-multiple-versions-of-the-same-kit-component-to-an-os-image-definition)
+  - [Modifying Kit Deployment Parameters for an OS Image Definition](#modifying-kit-deployment-parameters-for-an-os-image-definition)
+- [Complete the software update](#complete-the-software-update)
+    - [updating diskless images](#updating-diskless-images)
+    - [installing diskful (stateful) nodes](#installing-diskful-stateful-nodes)
+    - [updating diskful (stateful) nodes](#updating-diskful-stateful-nodes)
+- [Kit Cleanup](#kit-cleanup)
+  - [Removing Kit Components from an OS Image Definition](#removing-kit-components-from-an-os-image-definition)
+  - [Removing a Kit from the xCAT Management Node](#removing-a-kit-from-the-xcat-management-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Introduction to Software Kits on Ubuntu

@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The requirements for the xCAT web interface](#the-requirements-for-the-xcat-web-interface)
+  - [**Install the IBM HTTP Server (only for AIX)**](#install-the-ibm-http-server-only-for-aix)
+  - [**Install the xCAT-web-dep rpm package (only for AIX)**](#install-the-xcat-web-dep-rpm-package-only-for-aix)
+  - [**Install the php-related rpm package (only on Linux)**](#install-the-php-related-rpm-package-only-on-linux)
+    - [**Install "php" on RHELS5.x**](#install-php-on-rhels5x)
+    - [**Install "apache2-mod_php5", "php5-openssl" and "php5" on SLES11**](#install-apache2-mod_php5-php5-openssl-and-php5-on-sles11)
+  - [**Install the xCAT-UI-deps rpm package**](#install-the-xcat-ui-deps-rpm-package)
+  - [**Install the xCAT-UI rpm package**](#install-the-xcat-ui-rpm-package)
+  - [**The default account for xCAT web interface**](#the-default-account-for-xcat-web-interface)
+  - [**Enable "https" protocol for xCAT web interface**](#enable-https-protocol-for-xcat-web-interface)
+    - [**Redhat**](#redhat)
+    - [**SuSE**](#suse)
+    - [**AIX**](#aix)
+    - [**Make sure "https://" works for your browser**](#make-sure-https-works-for-your-browser)
+  - [**Preferred Internet Browsers**](#preferred-internet-browsers)
+- [Quick Manual](#quick-manual)
+    - [**Nodes Page**](#nodes-page)
+    - [**Configure Page**](#configure-page)
+    - [**Provision Page**](#provision-page)
+    - [**Monitor Page**](#monitor-page)
+- [Adding non-root users](#adding-non-root-users)
+- [The future](#the-future)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 **Note: this function is no longer supported with 2.7 release of  xCAT or later**.

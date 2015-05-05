@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Background](#background)
+- [Main thoughts](#main-thoughts)
+- [External](#external)
+- [Internal](#internal)
+  - [**Code changes in linux os image template files**](#code-changes-in-linux-os-image-template-files)
+  - [**Code changes in anaconda.pm/sles.pm/Template.pm**](#code-changes-in-anacondapmslespmtemplatepm)
+  - [**Updates for the description of linuximage.pkgdir in the Schema.pm **](#updates-for-the-description-of-linuximagepkgdir-in-the-schemapm-)
+- [support os](#support-os)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 [TOC]

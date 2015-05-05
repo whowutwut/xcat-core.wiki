@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Cluster Name Resolution](#cluster-name-resolution)
+  - [**Set the site domain Attribute**](#set-the-site-domain-attribute)
+  - [**Create xCAT Network Definitions**](#create-xcat-network-definitions)
+  - [**Populate the /etc/hosts File**](#populate-the-etchosts-file)
+  - [**Preparing for Using a DNS**](#preparing-for-using-a-dns)
+  - [**Option #1: Running DNS on Your Management Node**](#option-#1-running-dns-on-your-management-node)
+  - [**Option #2: Use a DNS That is Outside of the Cluster**](#option-#2-use-a-dns-that-is-outside-of-the-cluster)
+  - [**Option #3: Run DNS on Management Node and Service Nodes**](#option-#3-run-dns-on-management-node-and-service-nodes)
+  - [**Creating node resolv.conf files on AIX - Overview**](#creating-node-resolvconf-files-on-aix---overview)
+    - [**Providing "domain" and "nameservers" values - AIX**](#providing-domain-and-nameservers-values---aix)
+  - [**Option #4: Using /etc/hosts Throughout the Cluster**](#option-#4-using-etchosts-throughout-the-cluster)
+- [Specifying additional network interfaces for cluster nodes](#specifying-additional-network-interfaces-for-cluster-nodes)
+  - [**Managing additional interface information using the xCAT *defs commands**](#managing-additional-interface-information-using-the-xcat-defs-commands)
+    - [**Expanded format for nic* attributes**](#expanded-format-for-nic-attributes)
+    - [**Setting individual nic attribute values**](#setting-individual-nic-attribute-values)
+    - [Add additional NIC information for a single cluster node](#add-additional-nic-information-for-a-single-cluster-node)
+    - [Add additional NIC information for a group of nodes](#add-additional-nic-information-for-a-group-of-nodes)
+    - [**Using expanded stanza file format**](#using-expanded-stanza-file-format)
+    - [**Using lsdef to display nic* attributes**](#using-lsdef-to-display-nic-attributes)
+  - [**"otherinterfaces" vs. nic* attributes**](#otherinterfaces-vs-nic-attributes)
+  - [**Setting addition interface information using the xCAT tabedit command.**](#setting-addition-interface-information-using-the-xcat-tabedit-command)
+- [Limited support for user application networks](#limited-support-for-user-application-networks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

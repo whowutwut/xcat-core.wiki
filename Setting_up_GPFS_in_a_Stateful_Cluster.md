@@ -1,3 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Overview](#overview)
+  - [Linux](#linux)
+    - [Install/Build GPFS](#installbuild-gpfs)
+    - [Add GPFS to your stateful image definition](#add-gpfs-to-your-stateful-image-definition)
+    - [Instructions for adding GPFS Software to existing xCAT nodes](#instructions-for-adding-gpfs-software-to-existing-xcat-nodes)
+    - [Network boot the nodes](#network-boot-the-nodes)
+  - [AIX](#aix)
+    - [Add GPFS to your stateful image](#add-gpfs-to-your-stateful-image)
+    - [Instructions for adding GPFS Software to existing xCAT nodes](#instructions-for-adding-gpfs-software-to-existing-xcat-nodes-1)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+- [Build your GPFS cluster](#build-your-gpfs-cluster)
+  - [Starting GPFS on cluster nodes](#starting-gpfs-on-cluster-nodes)
+      - [Manually start GPFS](#manually-start-gpfs)
+      - [GPFS autoload option](#gpfs-autoload-option)
+      - [TEAL GPFS Connector Feature (optional)](#teal-gpfs-connector-feature-optional)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

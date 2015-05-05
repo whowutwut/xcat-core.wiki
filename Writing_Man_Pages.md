@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Writing Man Pages](#writing-man-pages)
+  - [Testing Man Pages](#testing-man-pages)
+  - [Debugging pod Errors](#debugging-pod-errors)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Writing Man Pages
 
 A man page must be created for every new xCAT command that is written. xCAT automatically creates man pages out of pod files during the build process. To create a man page for a new command, a pod file must be created and checked into SVN under xCAT-client/pods and one of the man* subdirectories. Here's some guidance about which man directory to put your man page in: 

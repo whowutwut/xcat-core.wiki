@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Update options**](#update-options)
+  - [**Add or update software**](#add-or-update-software)
+  - [**Update system configuration files**](#update-system-configuration-files)
+  - [**Run commands in the SPOT using xcatchroot**](#run-commands-in-the-spot-using-xcatchroot)
+    - [**Run the AIX "trustchk" command (optional)**](#run-the-aix-trustchk-command-optional)
+- [**Adding required software**](#adding-required-software)
+  - [**Copy the software**](#copy-the-software)
+  - [**Create NIM installp_bundle resources**](#create-nim-installp_bundle-resources)
+  - [**Check the osimage (optional)**](#check-the-osimage-optional)
+  - [**Install the software into the SPOT**](#install-the-software-into-the-spot)
+- [**Adding Power 775 required software for Diskless Images**](#adding-power-775-required-software-for-diskless-images)
+  - [**Include additional files for Power 775 support**](#include-additional-files-for-power-775-support)
+  - [**Install the Power 775 software into the SPOT**](#install-the-power-775-software-into-the-spot)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The SPOT created in the previous step should be considered the basic minimal diskless AIX operating system image. It does not contain all the software that would normally be installed as part of AIX, if you were installing a standalone system from the AIX product media. (The "nim -o showres ..." command mentioned above will display what software is contained in the SPOT.) 
 
 You must install any additional software you need and make any customizations to the image before you boot the nodes. 

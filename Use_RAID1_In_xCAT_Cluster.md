@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Deploy Diskful Nodes with RAID1 Setup on RedHat](#deploy-diskful-nodes-with-raid1-setup-on-redhat)
+- [Deploy Diskful Nodes with RAID1 Setup on SLES](#deploy-diskful-nodes-with-raid1-setup-on-sles)
+- [Disk Replacement Procedure](#disk-replacement-procedure)
+  - [Remove the failed disk from RAID arrary](#remove-the-failed-disk-from-raid-arrary)
+  - [Replace the disk](#replace-the-disk)
+  - [Create partitions on the new disk](#create-partitions-on-the-new-disk)
+  - [Add the new disk into the RAID1 array](#add-the-new-disk-into-the-raid1-array)
+  - [Make the new disk bootable](#make-the-new-disk-bootable)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

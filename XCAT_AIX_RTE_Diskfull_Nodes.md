@@ -1,3 +1,39 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Installing AIX nodes (using standard NIM rte method)](#installing-aix-nodes-using-standard-nim-rte-method)
+  - [**Create an operating system image**](#create-an-operating-system-image)
+  - [**Create an image_data resource (optional)**](#create-an-image_data-resource-optional)
+  - [**Add additional software**](#add-additional-software)
+    - [**Create NIM installp_bundle resources**](#create-nim-installp_bundle-resources)
+    - [**Copy the software to the lpp_source resource**](#copy-the-software-to-the-lpp_source-resource)
+    - [**Check the osimage**](#check-the-osimage)
+  - [**Define xCAT networks**](#define-xcat-networks)
+  - [**Create additional NIM network definitions (optional)**](#create-additional-nim-network-definitions-optional)
+  - [**Define the HMC as an xCAT node**](#define-the-hmc-as-an-xcat-node)
+  - [**Discover the LPARs managed by the HMC**](#discover-the-lpars-managed-by-the-hmc)
+  - [**Define xCAT cluster nodes**](#define-xcat-cluster-nodes)
+  - [**Add IP addresses and hostnames to /etc/hosts**](#add-ip-addresses-and-hostnames-to-etchosts)
+  - [**Define xCAT groups (optional)**](#define-xcat-groups-optional)
+  - [**Set up customization scripts (optional)**](#set-up-customization-scripts-optional)
+    - [**Add NTP setup script**](#add-ntp-setup-script)
+    - [**Add secondary adapter configuration script**](#add-secondary-adapter-configuration-script)
+    - [**Configure NIM to use nimsh and SSL.**](#configure-nim-to-use-nimsh-and-ssl)
+  - [**Create prescripts (optional)**](#create-prescripts-optional)
+  - [**Gather MAC information for the install adapters.**](#gather-mac-information-for-the-install-adapters)
+  - [**Create NIM client &amp; group definitions**](#create-nim-client-&amp-group-definitions)
+  - [**Initialize the AIX/NIM nodes**](#initialize-the-aixnim-nodes)
+  - [**Open a remote console (optional)**](#open-a-remote-console-optional)
+  - [**Initiate a network boot**](#initiate-a-network-boot)
+  - [**Verify the deployment**](#verify-the-deployment)
+- [Cleanup](#cleanup)
+  - [**Removing NIM machine definitions**](#removing-nim-machine-definitions)
+  - [**Removing NIM resources**](#removing-nim-resources)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

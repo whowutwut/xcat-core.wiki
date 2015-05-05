@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [CRHS-like function](#crhs-like-function)
+  - [1\. Overview (or external design)](#1%5C-overview-or-external-design)
+    - [1.1 What is xCAT CRHS-like functions](#11-what-is-xcat-crhs-like-functions)
+    - [1.2 Prerequisites](#12-prerequisites)
+    - [1.3 How to perform xCAT CRHS-like functions](#13-how-to-perform-xcat-crhs-like-functions)
+  - [2\. Function flow](#2%5C-function-flow)
+  - [3\. New commands](#3%5C-new-commands)
+    - [3.1 mkconn](#31-mkconn)
+    - [3.2 rmconn](#32-rmconn)
+    - [3.3 lsconn](#33-lsconn)
+  - [](#)
+  - [4\. Commands to be changed](#4%5C-commands-to-be-changed)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

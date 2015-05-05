@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Changes of xCAT Interface](#changes-of-xcat-interface)
+  - [Modify the pkglist file](#modify-the-pkglist-file)
+  - [Download the dracut, dracut-network, dracut-kernel and kexec-tools](#download-the-dracut-dracut-network-dracut-kernel-and-kexec-tools)
+  - [Modify the other package list file](#modify-the-other-package-list-file)
+  - [The exclude file](#the-exclude-file)
+  - [Define dump attribute](#define-dump-attribute)
+  - [The _crashkernelsize_ attribute](#the-_crashkernelsize_-attribute)
+  - [The enablekdump postscript](#the-enablekdump-postscript)
+  - [Provision](#provision)
+  - [Notes](#notes)
+  - [Testing](#testing)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This document illustrates how to configure and use fadump on the RHEL6 diskless nodes on power 775 by xCAT. 
 
 [TOC]

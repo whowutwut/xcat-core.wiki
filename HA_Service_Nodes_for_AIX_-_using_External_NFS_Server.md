@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [xCAT High Availability Service Nodes](#xcat-high-availability-service-nodes)
+- [Process Example](#process-example)
+  - [Install the Service Nodes](#install-the-service-nodes)
+  - [Define xCAT compute nodes](#define-xcat-compute-nodes)
+    - [Set “nfsserver”](#set-%E2%80%9Cnfsserver%E2%80%9D)
+    - [Set "servicenode" and "xcatmaster"](#set-servicenode-and-xcatmaster)
+  - [Define xCAT Groups (optional)](#define-xcat-groups-optional)
+  - [Setup the node prescripts to sync files to the external NFS server](#setup-the-node-prescripts-to-sync-files-to-the-external-nfs-server)
+  - [Set up statelite support](#set-up-statelite-support)
+  - [Create a diskless osimage](#create-a-diskless-osimage)
+    - [Required resources](#required-resources)
+    - [Handling paging resource](#handling-paging-resource)
+    - [Dump resource (optional)](#dump-resource-optional)
+  - [Set up post boot scripts for compute nodes](#set-up-post-boot-scripts-for-compute-nodes)
+    - [backupgateway(?) postscript](#backupgateway-postscript)
+  - [Monitoring the service nodes](#monitoring-the-service-nodes)
+  - [Initialize the AIX/NIM diskless nodes](#initialize-the-aixnim-diskless-nodes)
+  - [Initiate a network boot](#initiate-a-network-boot)
+- [When a service node crashes](#when-a-service-node-crashes)
+  - [detecting a failover](#detecting-a-failover)
+  - [completing the failover](#completing-the-failover)
+    - [using snmove](#using-snmove)
+  - [Recover the failed service node =](#recover-the-failed-service-node-)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 HA Service Nodes for AIX - using External NFS Server 

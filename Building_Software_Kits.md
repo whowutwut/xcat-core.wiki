@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Kit framework](#kit-framework)
+  - [Kit documentation](#kit-documentation)
+- [Building a Kit](#building-a-kit)
+  - [Install the xCAT-buildkit RPM](#install-the-xcat-buildkit-rpm)
+  - [Create a Kit directory structure](#create-a-kit-directory-structure)
+  - [Edit the kit configuration file.](#edit-the-kit-configuration-file)
+    - [buildkit.conf stanzas](#buildkitconf-stanzas)
+    - [buildkit.conf substitution directives](#buildkitconf-substitution-directives)
+    - [Partial vs. complete Kits](#partial-vs-complete-kits)
+    - [Support for product licenses](#support-for-product-licenses)
+      - [Creating a license kitcomponent](#creating-a-license-kitcomponent)
+      - [Removing the product license from a kit](#removing-the-product-license-from-a-kit)
+    - [Specific buildkit.conf example](#specific-buildkitconf-example)
+  - [Copy Files into the Kit directory structure](#copy-files-into-the-kit-directory-structure)
+    - [Substitution directives for Plugins, Scripts, and Other Files](#substitution-directives-for-plugins-scripts-and-other-files)
+  - [Validate the Kit configuration](#validate-the-kit-configuration)
+  - [Build the Kit Package Repositories](#build-the-kit-package-repositories)
+  - [Build the Kit Tarfile](#build-the-kit-tarfile)
+  - [Test the Kit](#test-the-kit)
+- [Publish a PTF kit to Fix Central](#publish-a-ptf-kit-to-fix-central)
+- [Building a complete kit from a partial kit](#building-a-complete-kit-from-a-partial-kit)
+- [Update packages in a complete kit](#update-packages-in-a-complete-kit)
+- [Sample buildkit.conf file](#sample-buildkitconf-file)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 **New in xCAT 2.8.  Supported for Linux OS images only.**

@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Scenario for Deploying Grizzly OpenStack on RH 6.4](#scenario-for-deploying-grizzly-openstack-on-rh-64)
+  - [(optional) Reinstall nodes](#optional-reinstall-nodes)
+  - [(optional) Reset Chef](#optional-reset-chef)
+  - [Standup OpenStack on network node](#standup-openstack-on-network-node)
+  - [Standup OpenStack on compute node](#standup-openstack-on-compute-node)
+  - [Use OpenStack](#use-openstack)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Scenario for Deploying Grizzly OpenStack on RH 6.4

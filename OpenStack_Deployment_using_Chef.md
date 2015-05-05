@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [chef installation](#chef-installation)
+  - [On Ubuntu](#on-ubuntu)
+  - [On Redhat](#on-redhat)
+- [OpenStack Deployment with Chef](#openstack-deployment-with-chef)
+  - [Configure the chef server(or workstation)](#configure-the-chef-serveror-workstation)
+  - [Deploy openstack](#deploy-openstack)
+    - [Modify the configuration file on server( or workstation)](#modify-the-configuration-file-on-server-or-workstation)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 [TOC]

@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xcatexport Input Args](#xcatexport-input-args)
+- [xcatexport Function](#xcatexport-function)
+- [xcatimport Input Args](#xcatimport-input-args)
+- [xcatimport Function](#xcatimport-function)
+- [Restrictions and Assumptions](#restrictions-and-assumptions)
+- [Optional Behaviour or Uses](#optional-behaviour-or-uses)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 

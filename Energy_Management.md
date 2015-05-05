@@ -1,3 +1,40 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Energy Management**](#energy-management)
+  - [**Query power information**](#query-power-information)
+  - [**Power saving**](#power-saving)
+  - [**Prerequisite**](#prerequisite)
+  - [**Supported hardware**](#supported-hardware)
+- [Appendix: System P hardware discovery Directly from xCAT MN](#appendix-system-p-hardware-discovery-directly-from-xcat-mn)
+  - [**Prerequisites**](#prerequisites)
+  - [** System P Hardware and HMC**](#-system-p-hardware-and-hmc)
+    - [**Setting up the HMC network for use by xCAT**](#setting-up-the-hmc-network-for-use-by-xcat)
+    - [**Cleanup BPA/FSP IPs Service Network for HMC environment**](#cleanup-bpafsp-ips-service-network-for-hmc-environment)
+  - [**xCAT DB setup with HW Discovery**](#xcat-db-setup-with-hw-discovery)
+    - [**Setup DHCP server**](#setup-dhcp-server)
+      - [**Update networks table**](#update-networks-table)
+      - [**Stop bootp and initialize DHCP (AIX only)**](#stop-bootp-and-initialize-dhcp-aix-only)
+      - [**Configure the network interface for DHCP**](#configure-the-network-interface-for-dhcp)
+      - [**Specify the dhcp network interface in site table**](#specify-the-dhcp-network-interface-in-site-table)
+      - [**Generate dhcp configuration file**](#generate-dhcp-configuration-file)
+      - [**Power on all the frames and CECs**](#power-on-all-the-frames-and-cecs)
+    - [**Create node definitions for the hardware components**](#create-node-definitions-for-the-hardware-components)
+    - [**Update the node definitions with vpd and ppc information**](#update-the-node-definitions-with-vpd-and-ppc-information)
+      - [**Discover HMCs/frame/CECs, and define them in xCAT DB**](#discover-hmcsframececs-and-define-them-in-xcat-db)
+      - [**Update xCAT database directly with lsslp**](#update-xcat-database-directly-with-lsslp)
+    - [**Make the dynamic IP addresses permanent**](#make-the-dynamic-ip-addresses-permanent)
+  - [**Define the hardware control point for the Frames/CECs.**](#define-the-hardware-control-point-for-the-framescecs)
+  - [**Make connections from Frames/CECs to HMC**](#make-connections-from-framescecs-to-hmc)
+  - [Define the Compute Nodes](#define-the-compute-nodes)
+  - [Discover the LPARs managed by HMC using rscan](#discover-the-lpars-managed-by-hmc-using-rscan)
+  - [Define xCAT node using the stanza file](#define-xcat-node-using-the-stanza-file)
+  - [Define xCAT nodes using xcatsetup](#define-xcat-nodes-using-xcatsetup)
+  - [**HW Discovery Limitations**](#hw-discovery-limitations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## **Energy Management**

@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Update Methods](#update-methods)
+  - [Updating software using the xCAT updatenode command](#updating-software-using-the-xcat-updatenode-command)
+  - [Updating software in an existing diskless image](#updating-software-in-an-existing-diskless-image)
+  - [Create a new diskless image with the software updates](#create-a-new-diskless-image-with-the-software-updates)
+  - [Workaround for Known Problem with LoadLeveler PTF Updates](#workaround-for-known-problem-with-loadleveler-ptf-updates)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Overview

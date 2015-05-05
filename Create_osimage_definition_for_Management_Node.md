@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Required Reviewers](#required-reviewers)
+  - [Required Approvers](#required-approvers)
+  - [copycds](#copycds)
+  - [without copycds](#without-copycds)
+  - [Management node pkglist, otherpkgs, tmpl](#management-node-pkglist-otherpkgs-tmpl)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
   

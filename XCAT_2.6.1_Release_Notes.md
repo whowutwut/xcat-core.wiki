@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function and Changes in Behavior in 2.6.1 Since 2.6](#new-function-and-changes-in-behavior-in-261-since-26)
+- [Known Issues and Work Arounds](#known-issues-and-work-arounds)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 These are changes since the [2.6 release](XCAT_2.6_Release_Notes). 
 
 ## New Function and Changes in Behavior in 2.6.1 Since 2.6

@@ -1,3 +1,51 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [AIX overview](#aix-overview)
+  - [Flex overview](#flex-overview)
+  - [Terminology](#terminology)
+- [Switching databases](#switching-databases)
+- [Setup for a Flex blade cluster](#setup-for-a-flex-blade-cluster)
+  - [Downloading and Installing DFM](#downloading-and-installing-dfm)
+  - [Hardware Discovery](#hardware-discovery)
+    - [Overview](#overview)
+    - [Preparation for the discovery](#preparation-for-the-discovery)
+    - [Discovery the cmm by the lsslp command](#discovery-the-cmm-by-the-lsslp-command)
+  - [Configure the cmm](#configure-the-cmm)
+  - [Update the CMM firmware (optional)](#update-the-cmm-firmware-optional)
+  - [CMM Security and Password Expiration](#cmm-security-and-password-expiration)
+- [Defining networks](#defining-networks)
+- [Defining blade nodes](#defining-blade-nodes)
+  - [Creating blade node definitions](#creating-blade-node-definitions)
+    - [Create object definition of blade server in the Database first and run rscan -u to Discovery](#create-object-definition-of-blade-server-in-the-database-first-and-run-rscan--u-to-discovery)
+      - [Define the blade server node definitions](#define-the-blade-server-node-definitions)
+      - [Run rscan -u to discover all the compute node servers.](#run-rscan--u-to-discover-all-the-compute-node-servers)
+    - [Create object definition of blade server by discovery directly](#create-object-definition-of-blade-server-by-discovery-directly)
+  - [Set the network configuration for the fsp](#set-the-network-configuration-for-the-fsp)
+  - [Modify blade server device names](#modify-blade-server-device-names)
+- [Create the hardware server connection for the blades' FSPs](#create-the-hardware-server-connection-for-the-blades-fsps)
+  - [Update the FSP firmware (optional)](#update-the-fsp-firmware-optional)
+- [Get the MAC addresses for the nodes](#get-the-mac-addresses-for-the-nodes)
+  - [Set the 'getmac' attribute to 'blade'](#set-the-getmac-attribute-to-blade)
+  - [run the getmacs command to display all the macs](#run-the-getmacs-command-to-display-all-the-macs)
+  - [Set the 'installnic' attribute](#set-the-installnic-attribute)
+  - [Setup etc hosts](#setup-etc-hosts)
+  - [Using Node Groups](#using-node-groups)
+  - [AIX Servicenodes](#aix-servicenodes)
+  - [Installing AIX Diskfull nodes](#installing-aix-diskfull-nodes)
+- [Booting Flex blade nodes](#booting-flex-blade-nodes)
+  - [Make sure the blades are in the "on" state](#make-sure-the-blades-are-in-the-on-state)
+  - [Using a remote console](#using-a-remote-console)
+    - [Make sure the SOL on the CMM has been disabled](#make-sure-the-sol-on-the-cmm-has-been-disabled)
+    - [Update the conserver configuration](#update-the-conserver-configuration)
+    - [Check rcons function](#check-rcons-function)
+  - [set the bootlist on the node](#set-the-bootlist-on-the-node)
+  - [Initiate a network boot of the nodes](#initiate-a-network-boot-of-the-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

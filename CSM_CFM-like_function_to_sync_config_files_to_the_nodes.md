@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The enhancement of xdcp command for File Syncing](#the-enhancement-of-xdcp-command-for-file-syncing)
+  - [Sync files to the nodes:](#sync-files-to-the-nodes)
+  - [sync files into images:](#sync-files-into-images)
+  - [Hierarchy support for xdcp File Syncing:](#hierarchy-support-for-xdcp-file-syncing)
+- [](#)
+  - [Perform the File syncing periodically](#perform-the-file-syncing-periodically)
+- [The enhancement of updatenode command:](#the-enhancement-of-updatenode-command)
+  - [The syntax of updatenode command:](#the-syntax-of-updatenode-command)
+  - [Add the include capability:](#add-the-include-capability)
+- [Internal design of File Syncing function:](#internal-design-of-file-syncing-function)
+  - [Installation process:](#installation-process)
+    - [1\. Full install](#1%5C-full-install)
+    - [2\. Diskless netboot](#2%5C-diskless-netboot)
+  - [Updatenode -F:](#updatenode--f)
+    - [What updatenode -F will do:](#what-updatenode--f-will-do)
+    - [**For hierarchical scenario:**](#for-hierarchical-scenario)
+    - [Updatenode -P will not run syncfiles/otherpkgs postscripts:](#updatenode--p-will-not-run-syncfilesotherpkgs-postscripts)
+  - [Sync files to the image:](#sync-files-to-the-image)
+    - [Linux:](#linux)
+    - [AIX:](#aix)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

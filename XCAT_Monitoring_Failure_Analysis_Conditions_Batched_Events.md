@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Integrate xCAT with event logging software](#integrate-xcat-with-event-logging-software)
+  - [HW service events collected from HMCs to EMS](#hw-service-events-collected-from-hmcs-to-ems)
+- [when the mn is down for a period of time](#when-the-mn-is-down-for-a-period-of-time)
+- [when we failover to the backup mn](#when-we-failover-to-the-backup-mn)
+- [when an HMC goes down](#when-an-hmc-goes-down)
+- [when an HMC fails over to the backup hmc (if we even support this)](#when-an-hmc-fails-over-to-the-backup-hmc-if-we-even-support-this)
+  - [Predefined conditions to support Failure analysis](#predefined-conditions-to-support-failure-analysis)
+  - [Exploitation of batched event hierarchical support](#exploitation-of-batched-event-hierarchical-support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

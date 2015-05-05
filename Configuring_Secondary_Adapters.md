@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Define configuration information for the Secondary Adapters in the nics table](#define-configuration-information-for-the-secondary-adapters-in-the-nics-table)
+  - [Use stanza file](#use-stanza-file)
+  - [Use command line input](#use-command-line-input)
+- [Add confignics into the node's postscripts list](#add-confignics-into-the-nodes-postscripts-list)
+  - [configure install nic](#configure-install-nic)
+- [Add network object into the networks table](#add-network-object-into-the-networks-table)
+- [add perl into the pkglist file for stateless/statelite image](#add-perl-into-the-pkglist-file-for-statelessstatelite-image)
+- [Option -r to remove the undefined NICS](#option--r-to-remove-the-undefined-nics)
+- [configure IB interfaces](#configure-ib-interfaces)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

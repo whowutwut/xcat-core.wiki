@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [IPMI settings](#ipmi-settings)
+- [General guideline](#general-guideline)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **We need help writing this document! If you would like to help, please post to the xCAT mailing list.**
 
 Although xCAT has specific support for IBM and HP hardware, it has been successfully used on other hardware. This document will contain the tricks that are helpful for using xCAT on other hardware and the list of functions that will work in that environment. 

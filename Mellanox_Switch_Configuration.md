@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Mellanox Switch Configuration](#mellanox-switch-configuration)
+  - [Setup the xCAT Database](#setup-the-xcat-database)
+  - [Setup ssh connection to the Mellanox Switch](#setup-ssh-connection-to-the-mellanox-switch)
+  - [Setup syslog on the Switch](#setup-syslog-on-the-switch)
+  - [Configure xdsh for Mellanox Switch](#configure-xdsh-for-mellanox-switch)
+    - [Create IB switch configuration file](#create-ib-switch-configuration-file)
+  - [Commands Supported for the Mellanox Switch](#commands-supported-for-the-mellanox-switch)
+  - [Send SNMP traps to xCAT Management Node](#send-snmp-traps-to-xcat-management-node)
+- [UFM Configuration](#ufm-configuration)
+  - [Setup xdsh to UFM and backup](#setup-xdsh-to-ufm-and-backup)
+  - [Consolidate syslogs](#consolidate-syslogs)
+  - [Send SNMP traps to xCAT Management Node](#send-snmp-traps-to-xcat-management-node-1)
+- [Install nodes over IB](#install-nodes-over-ib)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Mellanox Switch Configuration

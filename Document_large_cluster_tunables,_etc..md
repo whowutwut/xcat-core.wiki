@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Hints and Tips for Tuning Large Scale xCAT Clusters](#hints-and-tips-for-tuning-large-scale-xcat-clusters)
+- [Introduction](#introduction)
+- [Hierarchical xCAT Clusters](#hierarchical-xcat-clusters)
+- [System Tuning Attributes](#system-tuning-attributes)
+  - [Tuning ARP (Address Resolution Protocol)](#tuning-arp-address-resolution-protocol)
+    - [Tuning ARP on Linux](#tuning-arp-on-linux)
+    - [Tuning ARP on AIX](#tuning-arp-on-aix)
+  - [Tuning AIX Network Attributes](#tuning-aix-network-attributes)
+  - [Tuning AIX ulimits](#tuning-aix-ulimits)
+  - [Tuning Linux ulimits](#tuning-linux-ulimits)
+  - [Tuning NFS (Network File System)](#tuning-nfs-network-file-system)
+  - [Tuning TCP/IP Buffer Size for RMC](#tuning-tcpip-buffer-size-for-rmc)
+    - [Linux](#linux)
+    - [AIX](#aix)
+- [Tuning for HPC Applications](#tuning-for-hpc-applications)
+  - [HPC Tuning Guide](#hpc-tuning-guide)
+  - [Tuning for PE and LAPI](#tuning-for-pe-and-lapi)
+    - [Linux](#linux-1)
+    - [AIX](#aix-1)
+- [Tuning httpd for xCAT node deployments](#tuning-httpd-for-xcat-node-deployments)
+- [Tuning Values for xCAT](#tuning-values-for-xcat)
+  - [Site Table Attributes](#site-table-attributes)
+  - [Command Flags](#command-flags)
+  - [Consolidating xCAT Database Entries](#consolidating-xcat-database-entries)
+    - [Nodegroup database entries](#nodegroup-database-entries)
+    - [Regular expressions in database values](#regular-expressions-in-database-values)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

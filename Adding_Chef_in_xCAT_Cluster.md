@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Install Chef on Ubuntu](#install-chef-on-ubuntu)
+  - [Assign the Chef server](#assign-the-chef-server)
+  - [Install the chef server and workstation](#install-the-chef-server-and-workstation)
+    - [If the chef server and the workstation are on the same node](#if-the-chef-server-and-the-workstation-are-on-the-same-node)
+    - [If the chef server and the workstation are not on the same node](#if-the-chef-server-and-the-workstation-are-not-on-the-same-node)
+    - [If the chef server is also an http server](#if-the-chef-server-is-also-an-http-server)
+  - [Install chef client on nodes](#install-chef-client-on-nodes)
+- [Install Chef On Redhat](#install-chef-on-redhat)
+  - [Assign the Chef server](#assign-the-chef-server-1)
+  - [Download and add the chef kit in xCAT](#download-and-add-the-chef-kit-in-xcat)
+  - [Install chef server and workstation](#install-chef-server-and-workstation)
+    - [If the chef server and the workstation are on the same node](#if-the-chef-server-and-the-workstation-are-on-the-same-node-1)
+    - [If the chef server and the workstation are not on the same node](#if-the-chef-server-and-the-workstation-are-not-on-the-same-node-1)
+    - [If the chef server is also an http server](#if-the-chef-server-is-also-an-http-server-1)
+  - [Install chef client](#install-chef-client)
+- [Test Chef Installation](#test-chef-installation)
+- [Using Chef](#using-chef)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

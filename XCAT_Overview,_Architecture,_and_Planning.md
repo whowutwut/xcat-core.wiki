@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Overview](#xcat-overview)
+  - [Overview of xCAT's Features:](#overview-of-xcats-features)
+  - [What To Do Next](#what-to-do-next)
+- [xCAT Architecture](#xcat-architecture)
+- [Networks in an xCAT Cluster](#networks-in-an-xcat-cluster)
+- [xCAT Planning](#xcat-planning)
+  - [Do You Need Hierarchy in Your Cluster?](#do-you-need-hierarchy-in-your-cluster)
+    - [Service Nodes](#service-nodes)
+    - [Network Hierarchy](#network-hierarchy)
+  - [xCAT Cluster Node Types](#xcat-cluster-node-types)
+  - [Design an xCAT Cluster for High Availability](#design-an-xcat-cluster-for-high-availability)
+    - [Service Node Pools With No HA Software](#service-node-pools-with-no-ha-software)
+    - [HA Management Node](#ha-management-node)
+    - [HA Service Nodes](#ha-service-nodes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

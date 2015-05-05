@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Install LoadLeveler](#install-loadleveler)
+- [**Install Teal**](#install-teal)
+- [**Install ISNM**](#install-isnm)
+- [Downloading and Installing DFM](#downloading-and-installing-dfm)
+- [Discover and define hardware components](#discover-and-define-hardware-components)
+- [Configure ISNM](#configure-isnm)
+  - [**Check the hardware component and site definitions.**](#check-the-hardware-component-and-site-definitions)
+  - [**Hardware server connections**](#hardware-server-connections)
+  - [** Start CNMD and setup Master ISR ID&nbsp;:**](#-start-cnmd-and-setup-master-isr-id&nbsp)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 If not using Power 775 Clusters, skip this section. 
 
 This section describes the additional setup required for the Power 775 support. This includes the setup of the cluster hardware components and the installation of TEAL, ISNM, and LoadLeveler on the xCAT management node. TEAL, ISNM and LoadLeveler have dependencies on each other so all three must be installed. 

@@ -1,3 +1,34 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Set Up the xCAT Management Node](#set-up-the-xcat-management-node)
+  - [Create and Configure xCAT the Management Node](#create-and-configure-xcat-the-management-node)
+  - [Request Bare Metal Servers](#request-bare-metal-servers)
+  - [Download the xCAT-SoftLayer RPM](#download-the-xcat-softlayer-rpm)
+  - [Set Up the SoftLayer API](#set-up-the-softlayer-api)
+  - [Get the Bare Metal Nodes Information and Define It to xCAT](#get-the-bare-metal-nodes-information-and-define-it-to-xcat)
+- [Configuring Console Access for the Nodes](#configuring-console-access-for-the-nodes)
+  - [Option 1 - Connect to the Node's BMC Web Interface via VNC](#option-1---connect-to-the-nodes-bmc-web-interface-via-vnc)
+  - [Option 2 - Configure VPN and Use the BMC Web Interface or IPMIView](#option-2---configure-vpn-and-use-the-bmc-web-interface-or-ipmiview)
+- [Optional: Set Up Additional NICs and Routes for xCAT to Configure](#optional-set-up-additional-nics-and-routes-for-xcat-to-configure)
+  - [Set Up Additional NICs](#set-up-additional-nics)
+  - [Set Up Routes](#set-up-routes)
+- [Configure the Node to Install a New OS (Scripted Install)](#configure-the-node-to-install-a-new-os-scripted-install)
+  - [Prepare an Osimage to Use For the Nodes](#prepare-an-osimage-to-use-for-the-nodes)
+  - [Deploy Nodes With That Osimage](#deploy-nodes-with-that-osimage)
+- [Using Sysclone (SystemImager) to Clone Nodes](#using-sysclone-systemimager-to-clone-nodes)
+  - [Prepare the xCAT Mgmt Node for Using Sysclone](#prepare-the-xcat-mgmt-node-for-using-sysclone)
+  - [Capture the Image of a Golden Node](#capture-the-image-of-a-golden-node)
+  - [Deploy the Image to a New Bare Metal Server](#deploy-the-image-to-a-new-bare-metal-server)
+  - [Update Nodes Later On](#update-nodes-later-on)
+- [Appendix A - Configure the Console for Use With xCAT rcons](#appendix-a---configure-the-console-for-use-with-xcat-rcons)
+- [Appendix B - Manually Push the Network Installation Settings to the Nodes](#appendix-b---manually-push-the-network-installation-settings-to-the-nodes)
+- [Appendix C - Setup xCAT High Available Management Node in SoftLayer](#appendix-c---setup-xcat-high-available-management-node-in-softlayer)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 

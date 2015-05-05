@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [The synclist file](#the-synclist-file)
+  - [**The Format of synclist file**](#the-format-of-synclist-file)
+  - [**An example of synclist file**](#an-example-of-synclist-file)
+    - [**postscript support**](#postscript-support)
+    - [Advanced synclist file features (EXECUTE, EXECUTEALWAYS,APPEND, MERGE)](#advanced-synclist-file-features-execute-executealwaysappend-merge)
+  - [The location of synclist file for updatenode and install process](#the-location-of-synclist-file-for-updatenode-and-install-process)
+- [Run xdcp command to perform Syncing File action](#run-xdcp-command-to-perform-syncing-file-action)
+- [Synchronizing Files during the installation process](#synchronizing-files-during-the-installation-process)
+  - [Hierarchy and Service Nodes](#hierarchy-and-service-nodes)
+  - [Diskfull installation](#diskfull-installation)
+  - [Diskless Installation](#diskless-installation)
+  - [Statelite Installation](#statelite-installation)
+- [Run the Sync'ing File action in the creating diskless image process](#run-the-syncing-file-action-in-the-creating-diskless-image-process)
+- [Run the Syncing File action in the updatenode process](#run-the-syncing-file-action-in-the-updatenode-process)
+- [Run the Syncing File action periodically](#run-the-syncing-file-action-periodically)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

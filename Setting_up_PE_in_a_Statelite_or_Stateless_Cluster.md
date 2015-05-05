@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Linux](#linux)
+  - [Add Compilers and PE to your diskless image](#add-compilers-and-pe-to-your-diskless-image)
+  - [Network boot the nodes](#network-boot-the-nodes)
+  - [Starting PE on cluster nodes](#starting-pe-on-cluster-nodes)
+  - [POE hostlist files](#poe-hostlist-files)
+- [AIX](#aix)
+    - [Add Compilers and PE to your diskless image](#add-compilers-and-pe-to-your-diskless-image-1)
+      - [(Optional)Use xCAT prescript when installing multiple PE releases](#optionaluse-xcat-prescript-when-installing-multiple-pe-releases)
+    - [Network boot the nodes](#network-boot-the-nodes-1)
+    - [Use xCAT prescript](#use-xcat-prescript)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

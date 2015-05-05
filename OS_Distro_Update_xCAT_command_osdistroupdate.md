@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [External of osdistroupdate](#external-of-osdistroupdate)
+  - [syntax](#syntax)
+  - [Description](#description)
+  - [Output of the osdistroupdate](#output-of-the-osdistroupdate)
+    - [Create os distro update from network](#create-os-distro-update-from-network)
+    - [Create os distro update from local](#create-os-distro-update-from-local)
+    - [List the distro update on the management node](#list-the-distro-update-on-the-management-node)
+    - [Delete the distro update](#delete-the-distro-update)
+- [Internal of osdistroupdate](#internal-of-osdistroupdate)
+  - [the osdistroupdate command](#the-osdistroupdate-command)
+  - [the osdistroupdate.pm plugin](#the-osdistroupdatepm-plugin)
+    - [preprocess_request() in the osdistroupdate.pm plugin](#preprocess_request-in-the-osdistroupdatepm-plugin)
+    - [process_request() in the osdistroupdate.pm plugin](#process_request-in-the-osdistroupdatepm-plugin)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 This min-design is to provide the xCAT command interfaces which are for OS Distro Update. This osdistroupdate command is not exposed to end user, just for internal use. So there is no manpage, and only usage. The osdistroupdate command will provide creating/deleting/listing os distro update functions. This min-design is responsible for the the xCAT command interfaces and xCAT plugin. The xCAT plugin will invoke the function subroutines which Xu Xian implements. Wu Xian is responsible for the basic functions, such as download the os updates online and create the repodata on the mn. 

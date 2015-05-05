@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [iSCSI Windows using xCAT software initiator](#iscsi-windows-using-xcat-software-initiator)
+  - [Introduction](#introduction)
+  - [xCAT Package Requirements and Management Server changes](#xcat-package-requirements-and-management-server-changes)
+    - [Windows Netboot Image](#windows-netboot-image)
+    - [Setup Samba on the headnode](#setup-samba-on-the-headnode)
+  - [xCAT Table Changes](#xcat-table-changes)
+  - [Install a Node](#install-a-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 [TOC]

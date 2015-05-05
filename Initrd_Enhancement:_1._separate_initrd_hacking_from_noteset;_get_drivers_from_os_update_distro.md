@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [New Requirements from PCM](#new-requirements-from-pcm)
+  - [Understand the New Requirements in xCAT](#understand-the-new-requirements-in-xcat)
+- [Outside Interface](#outside-interface)
+  - [Generate the Initrd for Stateful Osimage Separately](#generate-the-initrd-for-stateful-osimage-separately)
+  - [Run nodeset to Avoid Initrd Update](#run-nodeset-to-avoid-initrd-update)
+- [Implementation](#implementation)
+  - [The Geninitrd Command](#the-geninitrd-command)
+    - [**How to Search the Driver RPMs**](#how-to-search-the-driver-rpms)
+    - [**How to Update the Initrd**](#how-to-update-the-initrd)
+    - [**How to Update the Linux Kernel**](#how-to-update-the-linux-kernel)
+  - [The Nodeset --noupdateinitrd Flag](#the-nodeset---noupdateinitrd-flag)
+- [A Work Flow of How to Use Geninitrd and Nodeset Command to Avoid the Initrd Update for Every Nodeset run](#a-work-flow-of-how-to-use-geninitrd-and-nodeset-command-to-avoid-the-initrd-update-for-every-nodeset-run)
+  - [Customer adds a custom driver or OS update to a stateful osimage](#customer-adds-a-custom-driver-or-os-update-to-a-stateful-osimage)
+  - [Customer runs the "geninitrd &lt;osimage&gt;" command to update the stateful osimage's kernel and initrd files](#customer-runs-the-geninitrd-&ltosimage&gt-command-to-update-the-stateful-osimages-kernel-and-initrd-files)
+  - [Customer runs the "nodeset &lt;noderange&gt; osimage=&lt;osimage&gt; \--noupdateinitrd" command to updates the boot files for the nodes which are using the updated stateful osimage](#customer-runs-the-nodeset-&ltnoderange&gt-osimage&ltosimage&gt-%5C--noupdateinitrd-command-to-updates-the-boot-files-for-the-nodes-which-are-using-the-updated-stateful-osimage)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

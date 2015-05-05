@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Changes in 2.3.3 Since 2.3.2](#changes-in-233-since-232)
+- [Bugs Fixed in 2.3.3](#bugs-fixed-in-233)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 These are changes since the 2.3.2 release. Also see the [XCAT_2.3.2_Release_Notes]. 
 
 ## Changes in 2.3.3 Since 2.3.2

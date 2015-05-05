@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Near Term Work Items](#near-term-work-items)
+- [Longer Term/Someday...](#longer-termsomeday)
+- [Completed (Just Here for Reference)](#completed-just-here-for-reference)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Add information here about enhancements to the web interface you are planning on adding, or would like someone else to add. 
 
 ## Near Term Work Items

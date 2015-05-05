@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [What Works](#what-works)
+- [Known Issues](#known-issues)
+- [ToDo's](#todos)
+- [Ubuntu MN dependancies](#ubuntu-mn-dependancies)
+  - [Universe Repository](#universe-repository)
+- [Ubuntu MN Howto](#ubuntu-mn-howto)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **This doc is deprecated. See [Ubuntu_Quick_Start].**
 
 See http://xcat.ocf.co.uk/devel 

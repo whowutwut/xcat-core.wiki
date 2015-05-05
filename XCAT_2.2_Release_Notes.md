@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2.2 Enhancements (compared to xCAT 2.1)](#xcat-22-enhancements-compared-to-xcat-21)
+- [Known Problems](#known-problems)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # xCAT 2.2 Enhancements (compared to xCAT 2.1)
 
   * New OS support: SLES11, AIX 5.3.10, 6.1.3 

@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Structure](#structure)
+  - [/nodes/](#nodes)
+  - [/nodegroups/](#nodegroups)
+  - [/users/](#users)
+  - [/usergroups/](#usergroups)
+  - [/noderange/](#noderange)
+  - [/detected/](#detected)
+- [Content](#content)
+- [References to other resources](#references-to-other-resources)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 Structure

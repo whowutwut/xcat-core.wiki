@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Set up LoadLeveler Central Manager](#set-up-loadleveler-central-manager)
+  - [Install LoadLeveler on xCAT management node (optional)](#install-loadleveler-on-xcat-management-node-optional)
+  - [Install LoadLeveler on xCAT service nodes](#install-loadleveler-on-xcat-service-nodes)
+  - [Configure LoadLeveler Central Manager](#configure-loadleveler-central-manager)
+- [Use LoadLeveler Database Configuration Option (Optional)](#use-loadleveler-database-configuration-option-optional)
+  - [Set up MySQL as LoadLeveler Database](#set-up-mysql-as-loadleveler-database)
+    - [**Set up LoadLeveler DB access on xCAT management node**](#set-up-loadleveler-db-access-on-xcat-management-node)
+    - [**Set up LoadLeveler DB access on xCAT service nodes**](#set-up-loadleveler-db-access-on-xcat-service-nodes)
+  - [Set up DB2 as LoadLeveler Database](#set-up-db2-as-loadleveler-database)
+    - [**Set up LoadLeveler DB access on xCAT management node**](#set-up-loadleveler-db-access-on-xcat-management-node-1)
+    - [**Set up LoadLeveler DB access on xCAT service nodes**](#set-up-loadleveler-db-access-on-xcat-service-nodes-1)
+  - [Configure LoadLeveler DB access nodes](#configure-loadleveler-db-access-nodes)
+- [Initialize and Configure LoadLeveler](#initialize-and-configure-loadleveler)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Set up LoadLeveler Central Manager

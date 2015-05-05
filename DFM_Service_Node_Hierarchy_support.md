@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [MN vs. SN ownership and responsibilities](#mn-vs-sn-ownership-and-responsibilities)
+- [xCAT DB attributes](#xcat-db-attributes)
+  - [LPARs](#lpars)
+  - [CECs and Frames](#cecs-and-frames)
+  - [Hosts table](#hosts-table)
+- [Installing RPMs for DFM on the SN](#installing-rpms-for-dfm-on-the-sn)
+  - [Downloading DFM and hdwr_svr packages](#downloading-dfm-and-hdwr_svr-packages)
+  - [Installing DFM and hdwr_svr](#installing-dfm-and-hdwr_svr)
+    - [Installing DFM and hdwr_svr on Linux SN](#installing-dfm-and-hdwr_svr-on-linux-sn)
+    - [Installing DFM and hdwr_svr on AIX SN](#installing-dfm-and-hdwr_svr-on-aix-sn)
+- [Conserver Setting](#conserver-setting)
+- [Setting servicenode, xcatmaster and conserver for DFM HW Ctrl Cmds](#setting-servicenode-xcatmaster-and-conserver-for-dfm-hw-ctrl-cmds)
+- [**Configuring xCAT SN Hierarchy Ethernet Adapters(Power 775 DFM Only) **](#configuring-xcat-sn-hierarchy-ethernet-adapterspower-775-dfm-only-)
+- [DFM configuration for hardware server connections](#dfm-configuration-for-hardware-server-connections)
+- [DFM rpower on flow when OS provision](#dfm-rpower-on-flow-when-os-provision)
+- [CEC down/up policy](#cec-downup-policy)
+  - [CEC Up Policy](#cec-up-policy)
+  - [CEC down policy](#cec-down-policy)
+- [Firmware update sequence](#firmware-update-sequence)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This Doc will describe the support for Hierarchy support using DFM. 
 
 [TOC]

@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [Some Requirements (need more)](#some-requirements-need-more)
+- [Auditing](#auditing)
+- [Software/Hardware Inventory](#softwarehardware-inventory)
+- [User Management](#user-management)
+  - [xCAT LDAP support](#xcat-ldap-support)
+- [Access Control](#access-control)
+- [Password Management](#password-management)
+- [Certificates](#certificates)
+- [OpenSSH](#openssh)
+  - [Restricting node to node ssh](#restricting-node-to-node-ssh)
+  - [Secure Zones](#secure-zones)
+- [Host Authentication](#host-authentication)
+- [Regenerating Certificates and SSH Keys](#regenerating-certificates-and-ssh-keys)
+- [File Management](#file-management)
+- [Diskful/Diskless support](#diskfuldiskless-support)
+- [Hierarchy](#hierarchy)
+- [Multiple Database Support](#multiple-database-support)
+- [Future Considerations](#future-considerations)
+  - [Identity Management](#identity-management)
+    - [Active Directory](#active-directory)
+    - [Kerberos](#kerberos)
+    - [LDAP](#ldap)
+  - [Safe-Guarding Passwords in xCAT](#safe-guarding-passwords-in-xcat)
+- [Port Usage](#port-usage)
+- [Notes](#notes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [How to setup a GPFS stateless cluster (for xCAT 2.2 and greater)](#how-to-setup-a-gpfs-stateless-cluster-for-xcat-22-and-greater)
+- [Step 1: Setup GPFS on the management server](#step-1-setup-gpfs-on-the-management-server)
+- [Step 2: Put GPFS in your stateless image](#step-2-put-gpfs-in-your-stateless-image)
+  - [File 1: $IMGROOT/etc/init.d/autogpfsc](#file-1-imgrootetcinitdautogpfsc)
+  - [File 2: $IMGROOT/usr/sbin/autogpfsc.pl](#file-2-imgrootusrsbinautogpfscpl)
+  - [File 3: $IMGROOT/etc/sysconfig/autogpfsc](#file-3-imgrootetcsysconfigautogpfsc)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning) 
 
 For current and complete information, refer to [IBM_HPC_Software_Kits].

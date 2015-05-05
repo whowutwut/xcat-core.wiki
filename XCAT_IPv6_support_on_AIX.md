@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [XCAT IPv6 support on AIX](#xcat-ipv6-support-on-aix)
+- [1\. Feature restrictions in IPv6 environment](#1%5C-feature-restrictions-in-ipv6-environment)
+- [2\. External Differences](#2%5C-external-differences)
+- [2.1 IP addresses allocation](#21-ip-addresses-allocation)
+- [2.2 bootp boot vs tftp boot](#22-bootp-boot-vs-tftp-boot)
+- [2.3 NIM master initialization](#23-nim-master-initialization)
+- [2.4 NIM resources](#24-nim-resources)
+- [2.5 sshd configuration](#25-sshd-configuration)
+- [2.6 networks table](#26-networks-table)
+- [2.7 Considerations for IPv4 and IPv6 mixed cluster](#27-considerations-for-ipv4-and-ipv6-mixed-cluster)
+- [3\. References](#3%5C-references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

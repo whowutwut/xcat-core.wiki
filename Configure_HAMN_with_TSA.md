@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Install TSA](#install-tsa)
+- [Install TSA License](#install-tsa-license)
+- [Create a two node peer domain](#create-a-two-node-peer-domain)
+- [Setup a Tie Breaker](#setup-a-tie-breaker)
+- [Create xcatd Application Resource](#create-xcatd-application-resource)
+- [Create Service IP Resource](#create-service-ip-resource)
+- [Create Resource Group](#create-resource-group)
+- [Define Relationship Between the Resources](#define-relationship-between-the-resources)
+- [Bring the Resource Group Online](#bring-the-resource-group-online)
+- [Failover](#failover)
+- [Some Useful TSA Commands](#some-useful-tsa-commands)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Disclaimer: xCAT management node can be configured as high availability in various ways by selecting different high availability tools and different xCAT configuration scenarios. This documentation can be treated as a sample example on how to configure a high availability tool with some specific xCAT configuration, it will not work for all xCAT configuration scenarios. You may need to create your own procedure or failover scripts according to your configuration scenario, and you can select different high availability tools other than IBM TSA.**
 
 [TOC]

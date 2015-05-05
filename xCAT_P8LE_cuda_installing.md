@@ -1,3 +1,52 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+    - [Overview](#overview)
+    - [Install xCAT MN and discover p8le node](#install-xcat-mn-and-discover-p8le-node)
+    - [Prepare cuda repo on xCAT Management Node](#prepare-cuda-repo-on-xcat-management-node)
+      - [The online repo](#the-online-repo)
+      - [The local package repo](#the-local-package-repo)
+- [dpkg -x cuda-repo-ubuntu14xx-7-0-local_7.0-28_ppc64el.deb /install/cuda-repo/](#dpkg--x-cuda-repo-ubuntu14xx-7-0-local_70-28_ppc64eldeb-installcuda-repo)
+- [scp -r <username>@<ubuntu_host>/<cuda_extract_dir> /install/cuda-repo/](#scp--r-username@ubuntu_hostcuda_extract_dir-installcuda-repo)
+    - [Prepare osimage object for installing cuda](#prepare-osimage-object-for-installing-cuda)
+      - [Prepare diskfull cudafull installation osimage object](#prepare-diskfull-cudafull-installation-osimage-object)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-install-cudafull -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main,http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"](#chdef--t-osimage-ubuntu14042-ppc64el-install-cudafull--p-pkgdirhttpportsubuntucomubuntu-ports-trusty-mainhttpportsubuntucomubuntu-ports-trusty-updates-mainhttp103510installcuda-repovarcuda-repo-7-0-local-)
+- [lsdef -t osimage ubuntu14.04.2-ppc64el-install-cudafull](#lsdef--t-osimage-ubuntu14042-ppc64el-install-cudafull)
+      - [Prepare diskfull cudaruntime installation osimage object](#prepare-diskfull-cudaruntime-installation-osimage-object)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-install-cudaruntime -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main,http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"](#chdef--t-osimage-ubuntu14042-ppc64el-install-cudaruntime--p-pkgdirhttpportsubuntucomubuntu-ports-trusty-mainhttpportsubuntucomubuntu-ports-trusty-updates-mainhttp103510installcuda-repovarcuda-repo-7-0-local-)
+- [lsdef -t osimage ubuntu14.04.2-ppc64el-install-cudaruntime](#lsdef--t-osimage-ubuntu14042-ppc64el-install-cudaruntime)
+      - [Prepare diskless cudafull installation osimage object](#prepare-diskless-cudafull-installation-osimage-object)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"](#chdef--t-osimage-ubuntu14042-ppc64el-netboot-cudafull--p-pkgdirhttpportsubuntucomubuntu-ports-trusty-mainhttpportsubuntucomubuntu-ports-trusty-updates-main)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull otherpkgdir="http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"](#chdef--t-osimage-ubuntu14042-ppc64el-netboot-cudafull-otherpkgdirhttp103510installcuda-repovarcuda-repo-7-0-local-)
+- [lsdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull](#lsdef--t-osimage-ubuntu14042-ppc64el-netboot-cudafull)
+      - [Prepare diskless cudaruntime installation osimage object](#prepare-diskless-cudaruntime-installation-osimage-object)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"](#chdef--t-osimage-ubuntu14042-ppc64el-netboot-cudaruntime--p-pkgdirhttpportsubuntucomubuntu-ports-trusty-mainhttpportsubuntucomubuntu-ports-trusty-updates-main)
+- [chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime otherpkgdir="http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"](#chdef--t-osimage-ubuntu14042-ppc64el-netboot-cudaruntime-otherpkgdirhttp103510installcuda-repovarcuda-repo-7-0-local-)
+- [lsdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime](#lsdef--t-osimage-ubuntu14042-ppc64el-netboot-cudaruntime)
+    - [Install acpid for diskless installation(Optional, for generating stateless image only)](#install-acpid-for-diskless-installationoptional-for-generating-stateless-image-only)
+- [apt-get  install -y acpid](#apt-get--install--y-acpid)
+- [genimage <diskless_osimage_object_name>](#genimage-diskless_osimage_object_name)
+- [packimage <diskless_osimage_object_name>](#packimage-diskless_osimage_object_name)
+    - [Use addcudakey postscript to install GPGKEY for cuda packages](#use-addcudakey-postscript-to-install-gpgkey-for-cuda-packages)
+- [chdef <node> -p postscripts=addcudakey](#chdef-node--p-postscriptsaddcudakey)
+    - [Install NVML (optional, for nodes which need to compile cuda related applications)](#install-nvml-optional-for-nodes-which-need-to-compile-cuda-related-applications)
+- [chmod +x  /install/postscripts/cuda_346.46_gdk_linux.run](#chmod-x--installpostscriptscuda_34646_gdk_linuxrun)
+- [chdef <node> -p postbootscripts="cuda_346.46_gdk_linux.run --silent --installdir=<you_desired_dir>"](#chdef-node--p-postbootscriptscuda_34646_gdk_linuxrun---silent---installdiryou_desired_dir)
+    - [Start OS provisioning and cuda installing](#start-os-provisioning-and-cuda-installing)
+    - [Install cuda for normal diskfull node](#install-cuda-for-normal-diskfull-node)
+    - [Verification of cuda installation](#verification-of-cuda-installation)
+- [nvidia-smi -q](#nvidia-smi--q)
+- [nvidia-smi -q](#nvidia-smi--q-1)
+    - [GPU management and monitoring](#gpu-management-and-monitoring)
+- [xdsh p8le-42l "nvidia-smi -i 0 --query-gpu=name,serial,uuid --format=csv,noheader"](#xdsh-p8le-42l-nvidia-smi--i-0---query-gpunameserialuuid---formatcsvnoheader)
+    - [Appendix A: Installing CUDA example applications](#appendix-a-installing-cuda-example-applications)
+- [apt-get install cuda-samples-7-0 -y](#apt-get-install-cuda-samples-7-0--y)
+- [pwd](#pwd)
+- [bin/ppc64le/linux/release/deviceQuery](#binppc64lelinuxreleasedevicequery)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

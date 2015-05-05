@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [The Design](#the-design)
+  - [Using existing attributes to store the SSH/Telnet username and password](#using-existing-attributes-to-store-the-sshtelnet-username-and-password)
+  - [Using --devicetype to identify Ethernet Switches](#using---devicetype-to-identify-ethernet-switches)
+  - [Adding support for backup config file](#adding-support-for-backup-config-file)
+  - [Using SSHInteractive and Net::Telnet classes for SSH and Telnet sessions in xdsh](#using-sshinteractive-and-nettelnet-classes-for-ssh-and-telnet-sessions-in-xdsh)
+- [How to Use](#how-to-use)
+- [How to Add New Switch Types](#how-to-add-new-switch-types)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

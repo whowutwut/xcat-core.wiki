@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Install the Linux Management Node](#install-the-linux-management-node)
+  - [IBM POWER MN deploying a System x CN](#ibm-power-mn-deploying-a-system-x-cn)
+  - [System x MN deploying a POWER CN](#system-x-mn-deploying-a-power-cn)
+- [Define Compute Node](#define-compute-node)
+- [Diskful installation](#diskful-installation)
+- [image preparation for stateless and statelite deployment](#image-preparation-for-stateless-and-statelite-deployment)
+  - [Generate image from the "MN_same_arch"](#generate-image-from-the-mn_same_arch)
+  - [imgexport on the "MN_same_arch"](#imgexport-on-the-mn_same_arch)
+  - [copy the image tgz to the MN](#copy-the-image-tgz-to-the-mn)
+  - [imgimport on the MN](#imgimport-on-the-mn)
+- [stateless/statelite deployment](#statelessstatelite-deployment)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
  
 

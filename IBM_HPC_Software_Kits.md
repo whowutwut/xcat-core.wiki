@@ -1,3 +1,37 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Kit documentation](#kit-documentation)
+- [IBM HPC Product Software Kits](#ibm-hpc-product-software-kits)
+  - [Obtaining the Kits](#obtaining-the-kits)
+  - [General Instructions for all HPC Kits](#general-instructions-for-all-hpc-kits)
+    - [Completing the kit build for a partial kit](#completing-the-kit-build-for-a-partial-kit)
+      - [Using partial Kits with newer software versions](#using-partial-kits-with-newer-software-versions)
+  - [Parallel Environment Runtime Edition (PE RTE)](#parallel-environment-runtime-edition-pe-rte)
+    - [Handle the conflict between PE RTE kit and Mellanox OFED driver install script](#handle-the-conflict-between-pe-rte-kit-and-mellanox-ofed-driver-install-script)
+    - [Installing multiple versions of PE RTE](#installing-multiple-versions-of-pe-rte)
+    - [Starting PE on cluster nodes](#starting-pe-on-cluster-nodes)
+    - [POE hostlist files](#poe-hostlist-files)
+    - [Known problems with PE RTE](#known-problems-with-pe-rte)
+  - [Parallel Environment Developer Edition (PE DE)](#parallel-environment-developer-edition-pe-de)
+  - [Engineering and Scientific Subroutine Library (ESSL)](#engineering-and-scientific-subroutine-library-essl)
+  - [Parallel Engineering and Scientific Subroutine Library (PESSL)](#parallel-engineering-and-scientific-subroutine-library-pessl)
+  - [General Parallel File System (GPFS)](#general-parallel-file-system-gpfs)
+  - [IBM Compilers](#ibm-compilers)
+  - [Toolkit for Event Analysis and Logging (TEAL)](#toolkit-for-event-analysis-and-logging-teal)
+- [Switching from xCAT IBM HPC Integration Support to Using Software Kits](#switching-from-xcat-ibm-hpc-integration-support-to-using-software-kits)
+  - [Overview](#overview)
+  - [Mapping of HPC Integration Support to Software Kits](#mapping-of-hpc-integration-support-to-software-kits)
+  - [Removing IBM HPC Integration Support from an Existing OS Image Definition](#removing-ibm-hpc-integration-support-from-an-existing-os-image-definition)
+    - [Removing all IBM HPC Integration Support from an image](#removing-all-ibm-hpc-integration-support-from-an-image)
+    - [Removing IBM HPC Integration Support for one or more products from an image](#removing-ibm-hpc-integration-support-for-one-or-more-products-from-an-image)
+  - [Switching diskless systems](#switching-diskless-systems)
+  - [Switching stateful systems](#switching-stateful-systems)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 **New in xCAT 2.8. Supported for Linux OS images only.**

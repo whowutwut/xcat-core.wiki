@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [On AIX 71B:](#on-aix-71b)
+- [&lt;xCAT data object stanza file&gt;](#&ltxcat-data-object-stanza-file&gt)
+- [&lt;xCAT data object stanza file&gt;](#&ltxcat-data-object-stanza-file&gt-1)
+- [On RHEL6:](#on-rhel6)
+  - [Preparation:](#preparation)
+  - [Steps:](#steps)
+- [&lt;xCAT data object stanza file&gt;](#&ltxcat-data-object-stanza-file&gt-2)
+- [tabdump site | grep dhcp](#tabdump-site-%7C-grep-dhcp)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This guide describes the initial iteration of the xCAT support for booting AIX and Linux diskless node over an HFI network. 
 
   

@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Define the CMMs](#define-the-cmms)
+- [Define the Switches](#define-the-switches)
+- [Fill in More xCAT Tables](#fill-in-more-xcat-tables)
+  - [The passwd Table](#the-passwd-table)
+  - [The networks Table](#the-networks-table)
+- [**Declare a dynamic range of addresses for discovery**](#declare-a-dynamic-range-of-addresses-for-discovery)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### Define the CMMs

@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Switch to MySQL or MariaDB on the Management Node](#switch-to-mysql-or-mariadb-on-the-management-node)
+  - [Install MySQL or MariaDB](#install-mysql-or-mariadb)
+  - [Configure and migrate xCAT to MySQL or MariaDB using mysqlsetup script](#configure-and-migrate-xcat-to-mysql-or-mariadb-using-mysqlsetup-script)
+  - [**Configure MySQL manually**](#configure-mysql-manually)
+    - [**Granting or Revoking access to the MySQL database to Service Node Clients**](#granting-or-revoking-access-to-the-mysql-database-to-service-node-clients)
+    - [Migrate xCAT data to MySQL](#migrate-xcat-data-to-mysql)
+  - [**Add ODBC support**](#add-odbc-support)
+    - [**Upgrade mysql-connector for LoadLeveler on SLES11 SP3**](#upgrade-mysql-connector-for-loadleveler-on-sles11-sp3)
+    - [**Setup the ODBC on the Service Node**](#setup-the-odbc-on-the-service-node)
+      - [Test the ODBC connection](#test-the-odbc-connection)
+- [Connected!](#connected)
+- [Tables in xcatdb](#tables-in-xcatdb)
+- [**Removing MySQL xcatd database**](#removing-mysql-xcatd-database)
+- [**Rerunning mysqlsetup -i **](#rerunning-mysqlsetup--i-)
+- [**Migrate to AIX 7.1**](#migrate-to-aix-71)
+- [**Migrate to new level MySQL**](#migrate-to-new-level-mysql)
+- [**Diagnostics**](#diagnostics)
+- [**Useful MySQL commands**](#useful-mysql-commands)
+- [If you lose MySql root password](#if-you-lose-mysql-root-password)
+- [Granting root super priviledge](#granting-root-super-priviledge)
+- [**References**](#references)
+- [Document Test Record](#document-test-record)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

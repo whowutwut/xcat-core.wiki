@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Quick tips on xCAT commands](#quick-tips-on-xcat-commands)
+- [Prepare the xCAT Management Node](#prepare-the-xcat-management-node)
+  - [Ensure that SELinux is Disabled on RHEL](#ensure-that-selinux-is-disabled-on-rhel)
+  - [** Disable the Firewall**](#-disable-the-firewall)
+  - [DNS](#dns)
+- [Install and Configure xCAT on the Management Node](#install-and-configure-xcat-on-the-management-node)
+  - [Discover Hardware](#discover-hardware)
+  - [Define and Configure Nodes](#define-and-configure-nodes)
+- [Deploy the Nodes](#deploy-the-nodes)
+  - [Stateful (Diskfull) Install](#stateful-diskfull-install)
+  - [Stateless (Diskless) Boot](#stateless-diskless-boot)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 Note: if you are using P775 hardware, do not use this document. Use: [XCAT_pLinux_Clusters_775].

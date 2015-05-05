@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Discovery Overview](#discovery-overview)
+  - [Define the Service LAN(s) in the Database and DHCP](#define-the-service-lans-in-the-database-and-dhcp)
+  - [Power On and Configure the HMCs](#power-on-and-configure-the-hmcs)
+  - [Define the Frame Name/MTMS Mapping](#define-the-frame-namemtms-mapping)
+  - [Use xcatsetup to Create Initial Definitions in the Database](#use-xcatsetup-to-create-initial-definitions-in-the-database)
+  - [Discover the BPAs, Modify Their Network Information, and Connect To Them](#discover-the-bpas-modify-their-network-information-and-connect-to-them)
+  - [Power On the FSPs, Discover Them, Modify Network Information, and Connect](#power-on-the-fsps-discover-them-modify-network-information-and-connect)
+- [Appendix A: Creating Initial Node Definitions Manually](#appendix-a-creating-initial-node-definitions-manually)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 _This documents the new system p discovery flow as a result of focussing on the Power 775, using permanent IP addresses, direct fsp/bpa mgmt, and redundant fsps/bpas. This is a draft of what should replace the current discovery section of the [XCAT_System_p_Hardware_Management] doc._

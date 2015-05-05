@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Introduction**](#introduction)
+- [**Following commands will be added to the hmc for "hscroot" id**](#following-commands-will-be-added-to-the-hmc-for-hscroot-id)
+  - [**Setup the sol**](#setup-the-sol)
+  - [**Setup the bmc**](#setup-the-bmc)
+- [**xCAT command**](#xcat-command)
+  - [**Turn on/off the sol**](#turn-onoff-the-sol)
+  - [**Setup the network for the bmc**](#setup-the-network-for-the-bmc)
+  - [**Setup the user/password for the bmc**](#setup-the-userpassword-for-the-bmc)
+  - [**Configure the interface mode for the bmc**](#configure-the-interface-mode-for-the-bmc)
+- [**The steps to setup the hmc for a cluster**](#the-steps-to-setup-the-hmc-for-a-cluster)
+  - [**Hardware setup**](#hardware-setup)
+  - [**Define the hmc object**](#define-the-hmc-object)
+  - [**Configure the bmc for SOL support**](#configure-the-bmc-for-sol-support)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 Mini-design of sol/bmc setup for hmc [TOC]

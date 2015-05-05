@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Optional Discovery Method 1 - Mapping the CMMs to the switch port information (Development)](#optional-discovery-method-1---mapping-the-cmms-to-the-switch-port-information-development)
+- [Optional Discovery Method 2 - Manually Discovering the CMMs Instead of Using the Switch Ports](#optional-discovery-method-2---manually-discovering-the-cmms-instead-of-using-the-switch-ports)
+- [CMM Configuration](#cmm-configuration)
+- [CMM Security Password Expiration](#cmm-security-password-expiration)
+- [Redundant CMM Support](#redundant-cmm-support)
+- [Update the CMM firmware (optional)](#update-the-cmm-firmware-optional)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ### Overview

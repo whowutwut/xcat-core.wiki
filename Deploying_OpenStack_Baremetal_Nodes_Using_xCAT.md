@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Basic Idea](#basic-idea)
+- [Implementation](#implementation)
+  - [Baremetal node discovery](#baremetal-node-discovery)
+  - [Baremetal node registration](#baremetal-node-registration)
+  - [Image creation and registration](#image-creation-and-registration)
+- [Packaging](#packaging)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 **This page is under construction.**

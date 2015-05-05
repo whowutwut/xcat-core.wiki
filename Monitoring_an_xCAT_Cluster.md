@@ -1,3 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Using xCAT Monitoring Plug-in Infrastructure](#using-xcat-monitoring-plug-in-infrastructure)
+  - [xCAT Monitoring Commands](#xcat-monitoring-commands)
+  - [Define monitoring servers](#define-monitoring-servers)
+  - [Install and enable monitoring](#install-and-enable-monitoring)
+- [SNMP monitoring](#snmp-monitoring)
+- [RMC monitoring](#rmc-monitoring)
+  - [Monitoring xCAT cluster with RMC](#monitoring-xcat-cluster-with-rmc)
+  - [Monitoring Hardware Serviceable Events From the HMCs](#monitoring-hardware-serviceable-events-from-the-hmcs)
+- [xcatmon](#xcatmon)
+  - [Monitoring HPC application status](#monitoring-hpc-application-status)
+    - [Monitoring HPC application status with xcatmon](#monitoring-hpc-application-status-with-xcatmon)
+    - [Monitoring HPC application status with HPCbootstatus postscript](#monitoring-hpc-application-status-with-hpcbootstatus-postscript)
+- [Ganglia monitoring](#ganglia-monitoring)
+- [PCP (Performance Co-Pilot) monitoring](#pcp-performance-co-pilot-monitoring)
+  - [Node liveness monitoring with PCP](#node-liveness-monitoring-with-pcp)
+- [Nagios monitoring](#nagios-monitoring)
+- [Create your own monitoring plug-in module](#create-your-own-monitoring-plug-in-module)
+- [Using xCAT Notification Infrastructure](#using-xcat-notification-infrastructure)
+- [Managing Large Tables](#managing-large-tables)
+- [Appendix 1: Migrating CSM to xCAT with RMC](#appendix-1-migrating-csm-to-xcat-with-rmc)
+  - [Using RSCT Peer Domain but are NOT upgrading LL to 11/09 Level (remain on 4/09 level)](#using-rsct-peer-domain-but-are-not-upgrading-ll-to-1109-level-remain-on-409-level)
+  - [Upgrading LL to 11/09 Level and will continue to use the RSCT peer domain for other reasons](#upgrading-ll-to-1109-level-and-will-continue-to-use-the-rsct-peer-domain-for-other-reasons)
+  - [Upgrading LL to 11/09 Level and will not continue to use the RSCT peer domain](#upgrading-ll-to-1109-level-and-will-not-continue-to-use-the-rsct-peer-domain)
+  - [Supported RSCT/LL Levels](#supported-rsctll-levels)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

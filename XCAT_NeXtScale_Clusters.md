@@ -1,3 +1,42 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Terminology](#terminology)
+  - [Overview of Cluster Setup Process](#overview-of-cluster-setup-process)
+  - [Distro-specific Steps](#distro-specific-steps)
+  - [Command Man Pages and Database Attribute Descriptions](#command-man-pages-and-database-attribute-descriptions)
+- [Prepare the Management Node for xCAT Installation](#prepare-the-management-node-for-xcat-installation)
+- [Configure Ethernet Switches](#configure-ethernet-switches)
+- [Install xCAT on the Management Node](#install-xcat-on-the-management-node)
+- [Use xCAT to Configure Services on the Management Node](#use-xcat-to-configure-services-on-the-management-node)
+  - [**Networks Table**](#networks-table)
+  - [**passwd Table**](#passwd-table)
+  - [Setup DNS](#setup-dns)
+  - [Setup conserver](#setup-conserver)
+- [Define the FPCs and Switches](#define-the-fpcs-and-switches)
+- [FPC Discovery and Configuration](#fpc-discovery-and-configuration)
+  - [Update the FPC firmware (optional)](#update-the-fpc-firmware-optional)
+- [Node Definition and Discovery](#node-definition-and-discovery)
+  - [Declare a dynamic range of addresses for discovery](#declare-a-dynamic-range-of-addresses-for-discovery)
+  - [Create the node definitions](#create-the-node-definitions)
+  - [**Declare use of SOL**](#declare-use-of-sol)
+  - [Setup /etc/hosts File](#setup-etchosts-file)
+  - [Switch Discovery](#switch-discovery)
+    - [**Switch-related Tables**](#switch-related-tables)
+  - [**Monitoring Node Discovery**](#monitoring-node-discovery)
+  - [Verify  HW Management Configuration](#verify--hw-management-configuration)
+  - [HW Settings Necessary for Remote Console](#hw-settings-necessary-for-remote-console)
+- [Deploying Nodes](#deploying-nodes)
+- [Installing Stateful Nodes](#installing-stateful-nodes)
+  - [**Begin Installation**](#begin-installation)
+- [Deploying Stateless Nodes](#deploying-stateless-nodes)
+- [S3 support](#s3-support)
+- [Where Do I Go From Here?](#where-do-i-go-from-here)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 This document describes the steps necessary to quickly set up a cluster with IBM NeXtScale servers. 

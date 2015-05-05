@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
+- [Tested OS's](#tested-oss)
+- [Key Bug fixes](#key-bug-fixes)
+- [Restrictions and Known Problems](#restrictions-and-known-problems)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## New Function and Changes in Behavior

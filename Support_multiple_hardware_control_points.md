@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Support for multiple hardware control points](#support-for-multiple-hardware-control-points)
+- [This feature can be used by several xCAT components and features:](#this-feature-can-be-used-by-several-xcat-components-and-features)
+- [There are some restrictions in the support for multiple hardware control points:](#there-are-some-restrictions-in-the-support-for-multiple-hardware-control-points)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 #### Support for multiple hardware control points

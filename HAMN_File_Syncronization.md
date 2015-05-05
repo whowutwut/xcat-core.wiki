@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [**Node Deployment Packages**](#node-deployment-packages)
+- [**Network Services Configuration Files**](#network-services-configuration-files)
+- [**Additional Customization Files and Production files**](#additional-customization-files-and-production-files)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### **Node Deployment Packages**
 
 The node deployment packages are under the directory specified by the "installdir" attribute in the xCAT site table. The default location is /install directory. The node deployment packages need to be synchronized to the standby management node. 

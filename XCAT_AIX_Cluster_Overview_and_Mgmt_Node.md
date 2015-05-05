@@ -1,3 +1,43 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing xCAT and prerequisite Software](#installing-xcat-and-prerequisite-software)
+  - [Set up an AIX system to use as an xCAT Management Node](#set-up-an-aix-system-to-use-as-an-xcat-management-node)
+  - [Install AIX prerequisite software](#install-aix-prerequisite-software)
+    - [openssl and openssh](#openssl-and-openssh)
+    - [expect, tk, and tcl](#expect-tk-and-tcl)
+    - [devices.tmiscw (Optional)](#devicestmiscw-optional)
+  - [Create a new volume group for your /install directory (optional)](#create-a-new-volume-group-for-your-install-directory-optional)
+  - [Create a new volume group for your NIM dump resource directory (optional)](#create-a-new-volume-group-for-your-nim-dump-resource-directory-optional)
+  - [Download and install the prerequisite Open Source Software (OSS)](#download-and-install-the-prerequisite-open-source-software-oss)
+  - [Download and install the xCAT software.](#download-and-install-the-xcat-software)
+  - [Verify the xCAT installation.](#verify-the-xcat-installation)
+- [Additional configuration of the management node](#additional-configuration-of-the-management-node)
+  - [Cluster network configuration notes](#cluster-network-configuration-notes)
+  - [Additional requirements for Power 775 support (optional)](#additional-requirements-for-power-775-support-optional)
+  - [Choose the shell to use in the cluster (optional)](#choose-the-shell-to-use-in-the-cluster-optional)
+  - [Configuring name resolution](#configuring-name-resolution)
+  - [DHCP configuration(Optional)](#dhcp-configurationoptional)
+  - [Syslog setup](#syslog-setup)
+  - [Set cluster root password](#set-cluster-root-password)
+  - [Set up NTP (optional)](#set-up-ntp-optional)
+  - [Increase file size limit](#increase-file-size-limit)
+  - [Check the policy definitions.](#check-the-policy-definitions)
+  - [Check system services](#check-system-services)
+  - [NIM NFSv4 support (optional)](#nim-nfsv4-support-optional)
+- [Managing Large Table](#managing-large-table)
+- [Terminology](#terminology)
+- [Next Steps](#next-steps)
+  - [Installing AIX standalone nodes (using NIM rte method)](#installing-aix-standalone-nodes-using-nim-rte-method)
+  - [Installing AIX diskless nodes (using stateless,statelite,stateful methods)](#installing-aix-diskless-nodes-using-statelessstatelitestateful-methods)
+  - [Setting up an AIX Hierarchical Cluster](#setting-up-an-aix-hierarchical-cluster)
+  - [Cloning AIX nodes (install using AIX mksysb image)](#cloning-aix-nodes-install-using-aix-mksysb-image)
+  - [Updating AIX cluster nodes](#updating-aix-cluster-nodes)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

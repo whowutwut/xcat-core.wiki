@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
+- [Limitations and Known Issues](#limitations-and-known-issues)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## New Function and Changes in Behavior
 
   * Support for OS updates: SLES 11 SP1, RHEL 5.5, Fedora12, AIX 5.3.12, AIX 6.1.5 

@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Original Design](#original-design)
+- [](#)
+- [The Current Code Logic to use 'installnic' and 'primarynic'](#the-current-code-logic-to-use-installnic-and-primarynic)
+- [](#-1)
+- [New Design:](#new-design)
+  - [Interface](#interface)
+  - [Implementation](#implementation)
+- [](#-2)
+- [Discussion](#discussion)
+- [](#-3)
+- [Reference](#reference)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ##Overview

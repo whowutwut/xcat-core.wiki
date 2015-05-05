@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing AIX diskful/diskless nodes (using NIM rte method)](#installing-aix-diskfuldiskless-nodes-using-nim-rte-method)
+  - [Create an operating system image](#create-an-operating-system-image)
+  - [Add additional software](#add-additional-software)
+    - [Create NIM installp_bundle resources](#create-nim-installp_bundle-resources)
+    - [Copy the software to the lpp_source resource](#copy-the-software-to-the-lpp_source-resource)
+    - [Check the osimage](#check-the-osimage)
+  - [Create an image_data resource (optional)](#create-an-image_data-resource-optional)
+  - [Set up customization scripts (optional)](#set-up-customization-scripts-optional)
+    - [Add NTP setup script](#add-ntp-setup-script)
+    - [Add secondary adapter configuration script (optional)](#add-secondary-adapter-configuration-script-optional)
+    - [Configure NIM to use nimsh and SSL.](#configure-nim-to-use-nimsh-and-ssl)
+  - [Create prescripts (optional)](#create-prescripts-optional)
+  - [Create NIM client, network, &amp; group definitions](#create-nim-client-network-&amp-group-definitions)
+    - [Define NIM standalone clients](#define-nim-standalone-clients)
+    - [Define NIM machine groups (optional)](#define-nim-machine-groups-optional)
+    - [Define NIM networks](#define-nim-networks)
+  - [Initialize the AIX/NIM nodes](#initialize-the-aixnim-nodes)
+    - [Verifying the node initialization before booting (optional)](#verifying-the-node-initialization-before-booting-optional)
+  - [Initiate a network boot](#initiate-a-network-boot)
+  - [Verify the deployment](#verify-the-deployment)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [TOC]
 
 ## Installing AIX diskful/diskless nodes (using NIM rte method)

@@ -1,3 +1,37 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+  - [Terminology](#terminology)
+- [System P setup with HMC Discovery](#system-p-setup-with-hmc-discovery)
+  - [** System P Hardware and HMC Discovery setup**](#-system-p-hardware-and-hmc-discovery-setup)
+    - [**Setting up the HMC network for use by xCAT**](#setting-up-the-hmc-network-for-use-by-xcat)
+  - [Setup HMC objects on xCAT MN](#setup-hmc-objects-on-xcat-mn)
+    - [**Enable ssh interface to the HMC**](#enable-ssh-interface-to-the-hmc)
+  - [Discover the LPARs managed by HMC using rscan](#discover-the-lpars-managed-by-hmc-using-rscan)
+- [Firmware upgrade](#firmware-upgrade)
+  - [Prepare for Firmware upgrade](#prepare-for-firmware-upgrade)
+    - [Enable the HMC to allow remote ssh connections(Only for P5/P6 with HMC).](#enable-the-hmc-to-allow-remote-ssh-connectionsonly-for-p5p6-with-hmc)
+    - [Define the necessary attributes](#define-the-necessary-attributes)
+    - [Define the HMC as a node(Only for P5/P6 with HMC)](#define-the-hmc-as-a-nodeonly-for-p5p6-with-hmc)
+    - [Setup SSH connection to HMC(Only for P5/P6 with HMC)](#setup-ssh-connection-to-hmconly-for-p5p6-with-hmc)
+    - [Get the Microcode update package and associated XML file](#get-the-microcode-update-package-and-associated-xml-file)
+  - [**Perform Firmware upgrade for CEC on P5/P6/P7**](#perform-firmware-upgrade-for-cec-on-p5p6p7)
+    - [**Define the CEC as a node on the management node**](#define-the-cec-as-a-node-on-the-management-node)
+    - [Check firmware level](#check-firmware-level)
+    - [**Update the firmware**](#update-the-firmware)
+  - [**Perform Firmware upgrades for BPA on P5/P6/P7**](#perform-firmware-upgrades-for-bpa-on-p5p6p7)
+    - [**Define the BPA as a node on the Management Node**](#define-the-bpa-as-a-node-on-the-management-node)
+    - [Use rinv to check the firmware level](#use-rinv-to-check-the-firmware-level)
+    - [Update the firmware](#update-the-firmware)
+  - [**Commit currently activated LIC update(copy T to P) for a CEC/BPA on p5/p6/p7**](#commit-currently-activated-lic-updatecopy-t-to-p-for-a-cecbpa-on-p5p6p7)
+    - [**Check firmware level**](#check-firmware-level)
+    - [**Commit the firmware LIC**](#commit-the-firmware-lic)
+- [Energy Management](#energy-management)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

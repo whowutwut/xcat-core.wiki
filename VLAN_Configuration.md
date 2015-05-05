@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Install the package](#install-the-package)
+- [Prepare the Cluster](#prepare-the-cluster)
+  - [1\. Populate the **switches** table](#1%5C-populate-the-switches-table)
+  - [2\. Populate the **switch** table](#2%5C-populate-the-switch-table)
+  - [3\. Configure the switch for SNMP access](#3%5C-configure-the-switch-for-snmp-access)
+  - [4\. Define the VLAN subnet and mask pattern](#4%5C-define-the-vlan-subnet-and-mask-pattern)
+  - [5\. Customize host names and ip addresses for nodes](#5%5C-customize-host-names-and-ip-addresses-for-nodes)
+  - [6\. For KVM clients](#6%5C-for-kvm-clients)
+- [Create a VLAN](#create-a-vlan)
+- [Modify a VLAN](#modify-a-vlan)
+- [Remove a VLAN](#remove-a-vlan)
+- [VLAN Security](#vlan-security)
+- [Limitation](#limitation)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

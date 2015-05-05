@@ -1,3 +1,33 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT Integration with IBM Supported and Licensed Tools](#xcat-integration-with-ibm-supported-and-licensed-tools)
+  - [IBM Bootable Media Creator and Advanced Settings Utility - Introduction](#ibm-bootable-media-creator-and-advanced-settings-utility---introduction)
+  - [The Theory on How This Works](#the-theory-on-how-this-works)
+    - [There are three distinct operational phases](#there-are-three-distinct-operational-phases)
+      - [Preparation](#preparation)
+      - [Distribution](#distribution)
+      - [Execution](#execution)
+    - [xCAT Conventions](#xcat-conventions)
+    - [CMOS Settings](#cmos-settings)
+  - [The Practice of Making it Work](#the-practice-of-making-it-work)
+    - [Preparation, Step 1 - Download BoMC and ASU](#preparation-step-1---download-bomc-and-asu)
+    - [Preparation, Step 2 - Are We on a Surrogate or the Management Node?](#preparation-step-2---are-we-on-a-surrogate-or-the-management-node)
+    - [Preparation, Step 3 - Run mktoolcenter to Gather Tools and Prepare the Repository](#preparation-step-3---run-mktoolcenter-to-gather-tools-and-prepare-the-repository)
+      - [Mktoolcenter Options](#mktoolcenter-options)
+    - [Distribution - If you are using a Surrogate](#distribution---if-you-are-using-a-surrogate)
+    - [Execution, Step 1 - Use nodeset to Invoke the Configuration](#execution-step-1---use-nodeset-to-invoke-the-configuration)
+    - [Execution, Step 2 - Examine the Logs](#execution-step-2---examine-the-logs)
+      - [Common Problems](#common-problems)
+        - [A NIC firmware update may cause the NFS mount to fail](#a-nic-firmware-update-may-cause-the-nfs-mount-to-fail)
+        - [A system may be flagged as having an error . but there is none.](#a-system-may-be-flagged-as-having-an-error--but-there-is-none)
+    - [Execution, Step 3 - Verify the Configuration](#execution-step-3---verify-the-configuration)
+  - [Background Information - Building an ASU Batch File](#background-information---building-an-asu-batch-file)
+- [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

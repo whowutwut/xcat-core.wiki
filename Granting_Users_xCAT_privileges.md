@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Granting Users xCAT privileges &amp; Setting Up a Remote Client](#granting-users-xcat-privileges-&amp-setting-up-a-remote-client)
+- [Create SSL certificate so that user can be authenticated to xCAT](#create-ssl-certificate-so-that-user-can-be-authenticated-to-xcat)
+  - [Change the policy table to allow the user to run commands](#change-the-policy-table-to-allow-the-user-to-run-commands)
+  - [Make sure xCAT commands are in the user's path](#make-sure-xcat-commands-are-in-the-users-path)
+- [Setup remote commands for user](#setup-remote-commands-for-user)
+- [Setup sudo for xCAT user](#setup-sudo-for-xcat-user)
+- [Setup Login Node (remote client)](#setup-login-node-remote-client)
+- [Setting Up Mounted User Home Directory](#setting-up-mounted-user-home-directory)
+- [Setting up a non-root userid for passwordless ssh access (no xCAT privileges)](#setting-up-a-non-root-userid-for-passwordless-ssh-access-no-xcat-privileges)
+- [Set up to run xdsh to the node running as root but authenticating as a non-root userid.](#set-up-to-run-xdsh-to-the-node-running-as-root-but-authenticating-as-a-non-root-userid)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Concepts](#concepts)
+  - [rhevh](#rhevh)
+  - [rhevm](#rhevm)
+- [Installing of rhevh](#installing-of-rhevh)
+- [Installing of rhevm](#installing-of-rhevm)
+- [The process to setup a datacenter](#the-process-to-setup-a-datacenter)
+- [The steps that manage the vm through Web GUI](#the-steps-that-manage-the-vm-through-web-gui)
+- [Example that using the Rest API to control the virtual machine](#example-that-using-the-rest-api-to-control-the-virtual-machine)
+- [The arguments that support to use the rhevm instead of direct communicate with rhevh for the vm management](#the-arguments-that-support-to-use-the-rhevm-instead-of-direct-communicate-with-rhevh-for-the-vm-management)
+- [How to update the node status after the installing of rhev-h](#how-to-update-the-node-status-after-the-installing-of-rhev-h)
+- [The functions that will be supported for rhev](#the-functions-that-will-be-supported-for-rhev)
+- [Implementation](#implementation)
+  - [Definition of host and vm](#definition-of-host-and-vm)
+  - [Hardware control process](#hardware-control-process)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Monitoring Service Nodes](#monitoring-service-nodes)
+  - [**Setup rmcmon**](#setup-rmcmon)
+  - [**Pre-shipped Conditions for Service Nodes Monitoring**](#pre-shipped-conditions-for-service-nodes-monitoring)
+  - [**Pre-shipped Responses**](#pre-shipped-responses)
+  - [**Service Node Liveness Monitoring**](#service-node-liveness-monitoring)
+  - [**xCAT Daemon Monitoring on Service Nodes**](#xcat-daemon-monitoring-on-service-nodes)
+  - [**Network Services Monitoring on Service Nodes**](#network-services-monitoring-on-service-nodes)
+  - [**Service Nodes Health Monitoring**](#service-nodes-health-monitoring)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

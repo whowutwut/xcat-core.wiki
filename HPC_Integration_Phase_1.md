@@ -1,3 +1,28 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Line Item:](#line-item)
+- [xCAT Integration:](#xcat-integration)
+  - [Bundle Files, Package Lists](#bundle-files-package-lists)
+  - [Linux Exclude Lists](#linux-exclude-lists)
+  - [Statelite litefile entries](#statelite-litefile-entries)
+  - [Documentation](#documentation)
+- [HPC Product Licenses:](#hpc-product-licenses)
+- [Login nodes versus compute nodes:](#login-nodes-versus-compute-nodes)
+- [Monitoring HPC products:](#monitoring-hpc-products)
+- [Packaging for xCAT:](#packaging-for-xcat)
+- [Specific product integration:](#specific-product-integration)
+- [GPFS:](#gpfs)
+  - [For storage nodes:](#for-storage-nodes)
+  - [For compute nodes:](#for-compute-nodes)
+  - [Existing GPFS support in xCAT:](#existing-gpfs-support-in-xcat)
+- [LoadLeveler:](#loadleveler)
+- [POE:](#poe)
+- [MetaCluster (LL Checkpoint/Restart):](#metacluster-ll-checkpointrestart)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 **xCAT HPC Integration Mini-Design** Linda Mellor 2/16/2010 

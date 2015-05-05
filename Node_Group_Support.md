@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT node group support ( static and dynamic)](#xcat-node-group-support--static-and-dynamic)
+  - [Creating a static node group](#creating-a-static-node-group)
+  - [Creating a dynamic node group](#creating-a-dynamic-node-group)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 ## xCAT node group support ( static and dynamic)

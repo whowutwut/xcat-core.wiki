@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
+- [Setup xCAT on the Standby Management Node](#setup-xcat-on-the-standby-management-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Setup xCAT on the Primary Management Node
 
 The procedure described in [Setting_Up_a_Linux_xCAT_Mgmt_Node] or [XCAT_AIX_Cluster_Overview_and_Mgmt_Node] can be used for the xCAT setup on the primary management node. If DB2 will be used as the xCAT database system, please refer to the doc [Setting_Up_DB2_as_the_xCAT_DB]. 

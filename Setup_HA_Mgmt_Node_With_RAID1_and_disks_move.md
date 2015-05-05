@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Configuration requirements](#configuration-requirements)
+- [Configuration procedure](#configuration-procedure)
+  - [Configure hardware RAID on the two management nodes](#configure-hardware-raid-on-the-two-management-nodes)
+  - [Install OS on the primary management node](#install-os-on-the-primary-management-node)
+  - [Initial failover test](#initial-failover-test)
+  - [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
+  - [Continue setting up the cluster](#continue-setting-up-the-cluster)
+- [Failover](#failover)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

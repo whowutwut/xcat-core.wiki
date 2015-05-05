@@ -1,3 +1,42 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [The example that used in this document](#the-example-that-used-in-this-document)
+- [Setup the Management Server for kvm](#setup-the-management-server-for-kvm)
+  - [**Check the ability of the kvm hypervisor machine**](#check-the-ability-of-the-kvm-hypervisor-machine)
+  - [**Setup the kvm storage directory on the management node**](#setup-the-kvm-storage-directory-on-the-management-node)
+  - [**Export the storage directory**](#export-the-storage-directory)
+  - [**Install the kvm related packages**](#install-the-kvm-related-packages)
+- [**Install the kvm hypervisor**](#install-the-kvm-hypervisor)
+  - [**Add the kvm related packages**](#add-the-kvm-related-packages)
+  - [**Modify the post install scripts**](#modify-the-post-install-scripts)
+  - [**Export shared directory (Optional, you can work around it if you create the images your** self)](#export-shared-directory-optional-you-can-work-around-it-if-you-create-the-images-your-self)
+  - [Install the kvm hypervisor node](#install-the-kvm-hypervisor-node)
+- [Enable the kvm hypervisor on an existed node. (e.g. on redhat 6 node)](#enable-the-kvm-hypervisor-on-an-existed-node-eg-on-redhat-6-node)
+  - [**Install the perl-Sys-Virt on the management node mn**1](#install-the-perl-sys-virt-on-the-management-node-mn1)
+  - [**Install the libvirt and qemu-kvm on the kvmhost**1](#install-the-libvirt-and-qemu-kvm-on-the-kvmhost1)
+  - [**Rerun the postscript mkhyperv to setup the kvm host**](#rerun-the-postscript-mkhyperv-to-setup-the-kvm-host)
+- [Create and Install Virtual Machines](#create-and-install-virtual-machines)
+  - [**Define virtual machines**](#define-virtual-machines)
+  - [**Define the attributes of virtual machine**](#define-the-attributes-of-virtual-machine)
+  - [**Define the console attributes for the virtual machine**](#define-the-console-attributes-for-the-virtual-machine)
+- [At last, the definition of kvm1 should looks like following](#at-last-the-definition-of-kvm1-should-looks-like-following)
+  - [**Create the virtual machine**](#create-the-virtual-machine)
+  - [**Try to power on the kvm1**](#try-to-power-on-the-kvm1)
+  - [**Remove a virtual machine (Optional)**](#remove-a-virtual-machine-optional)
+  - [**You are able to look at the node in rcons/wcons**](#you-are-able-to-look-at-the-node-in-rconswcons)
+- [**Installation the virtual machine kvm1**](#installation-the-virtual-machine-kvm1)
+- [**Clone a kvm node**](#clone-a-kvm-node)
+  - [**In attaching mode**](#in-attaching-mode)
+  - [**In detaching mode**](#in-detaching-mode)
+- [Possible Errors](#possible-errors)
+  - [**libvirtd run into problem**](#libvirtd-run-into-problem)
+  - [**Virtual disk has problem**](#virtual-disk-has-problem)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **This page has been replaced by [XCAT_Virtualization_with_VMWare] and [XCAT_Virtualization_with_KVM].**
 
 [TOC]

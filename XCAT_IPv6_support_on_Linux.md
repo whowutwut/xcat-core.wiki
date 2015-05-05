@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Prerequisite](#prerequisite)
+- [Configure IPv6 addresses and gateway on the compute nodes for Ethernet adapters](#configure-ipv6-addresses-and-gateway-on-the-compute-nodes-for-ethernet-adapters)
+- [Configure IPv6 addresses on the compute nodes for Ethernet adapters](#configure-ipv6-addresses-on-the-compute-nodes-for-ethernet-adapters)
+- [Configure IPv6 routing on the compute nodes](#configure-ipv6-routing-on-the-compute-nodes)
+- [Setup the ipforward for IPv6 on MN](#setup-the-ipforward-for-ipv6-on-mn)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning) 
 
 **Note: this design is only for Linux, IPv6 support on AIX will be covered by a separate design.**

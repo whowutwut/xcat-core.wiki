@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Enabling the unicast dhcp during node provisioning](#enabling-the-unicast-dhcp-during-node-provisioning)
+- [netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable](#netnamenetmaskmgtifnamegatewaydhcpservertftpservernameserversntpserverslogserversdynamicrangestaticrangestaticrangeincrementnodehostnameddnsdomainvlaniddomaincommentsdisable)
+- [key,value,comments,disable](#keyvaluecommentsdisable)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Enabling the unicast dhcp during node provisioning
 ==================================================
 

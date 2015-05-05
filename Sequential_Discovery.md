@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Interface](#interface)
+  - [Start the discovery process:](#start-the-discovery-process)
+  - [Stop the discovery process:](#stop-the-discovery-process)
+  - [List the discovered nodes:](#list-the-discovered-nodes)
+  - [Display the status of the discovery:](#display-the-status-of-the-discovery)
+  - [Manually discovery a node:](#manually-discovery-a-node)
+  - [Start the discovery process](#start-the-discovery-process)
+  - [Stop the discovery process](#stop-the-discovery-process)
+  - [List the discovered nodes](#list-the-discovered-nodes)
+  - [Findme process](#findme-process)
+  - [Manually discovery a node](#manually-discovery-a-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

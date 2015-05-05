@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Installing OS Updates By Setting linuximage.pkgdir(only support for rhels and sles)](#installing-os-updates-by-setting-linuximagepkgdironly-support-for-rhels-and-sles)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### Installing OS Updates By Setting linuximage.pkgdir(only support for rhels and sles)
 
 The linuximage.pkgdir is the name of the directory where the distro packages are stored. It can be set to multiple paths. The multiple paths must be separated by ",". The first path is the value of osimage.pkgdir and must be the OS base pkg directory path, such as pkgdir=/install/rhels6.5/x86_64,/install/updates/rhels6.5/x86_64 . In the os base pkg path, there is default repository data. In the other pkg path(s), the users should make sure there is repository data. If not, use "createrepo" command to create them. 

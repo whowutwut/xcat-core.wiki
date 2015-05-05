@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Interface](#interface)
+- [Inject the drivers to initrd](#inject-the-drivers-to-initrd)
+- [Code Logic](#code-logic)
+  - [To generate the initrd for diskfull against rh:](#to-generate-the-initrd-for-diskfull-against-rh)
+  - [To generate the initrd for diskless against rh](#to-generate-the-initrd-for-diskless-against-rh)
+  - [To generate the initrd for diskfull against the sles](#to-generate-the-initrd-for-diskfull-against-the-sles)
+  - [To generate the initrd for diskless against the sles](#to-generate-the-initrd-for-diskless-against-the-sles)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Option 1: Manual Service Node Fail Over and Readonly File Replication](#option-1-manual-service-node-fail-over-and-readonly-file-replication)
+  - [Shared Disks](#shared-disks)
+  - [Fail Over of Readonly Files](#fail-over-of-readonly-files)
+  - [Limitations, Notes and Issues](#limitations-notes-and-issues)
+- [Option 2: Service Nodes with GPFS and Shared Disks](#option-2-service-nodes-with-gpfs-and-shared-disks)
+  - [Affect on Other Software Components](#affect-on-other-software-components)
+  - [Limitations, Notes and Issues](#limitations-notes-and-issues-1)
+- [Option 3: External GPFS/CNFS Cluster](#option-3-external-gpfscnfs-cluster)
+  - [Limitations, Notes and Issues](#limitations-notes-and-issues-2)
+- [Option 4: Service Nodes with Share Disks and Power HA](#option-4-service-nodes-with-share-disks-and-power-ha)
+  - [Advantages of using PowerHA](#advantages-of-using-powerha)
+  - [Limitations, Notes and Issues](#limitations-notes-and-issues-3)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

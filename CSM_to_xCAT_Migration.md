@@ -1,3 +1,31 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Migrating CSM to xCAT](#migrating-csm-to-xcat)
+  - [**Installing the xCAT 2 Management Node**](#installing-the-xcat-2-management-node)
+  - [**Overview: Transition CSM Management Server to the xCAT Management Node**](#overview-transition-csm-management-server-to-the-xcat-management-node)
+  - [**Set up Remote Shell on xCAT MN**](#set-up-remote-shell-on-xcat-mn)
+  - [**Stop CSM Services**](#stop-csm-services)
+  - [**CSM dsh to xCAT xdsh Migration**](#csm-dsh-to-xcat-xdsh-migration)
+  - [**Setting up Users and Groups**](#setting-up-users-and-groups)
+  - [**Migrating the CSM database to the xCAT database**](#migrating-the-csm-database-to-the-xcat-database)
+    - [**Setting up the passwd and ppchcp table**](#setting-up-the-passwd-and-ppchcp-table)
+    - [**Setting up ssh keys to your AMMs and HMCs**](#setting-up-ssh-keys-to-your-amms-and-hmcs)
+  - [**Setting up Name Resolution to the xCAT Cluster**](#setting-up-name-resolution-to-the-xcat-cluster)
+  - [**Uninstalling CSM from your Cluster Nodes**](#uninstalling-csm-from-your-cluster-nodes)
+  - [**Verify Hardware Control**](#verify-hardware-control)
+  - [**Additional xCAT setup for Cluster Install on AIX**](#additional-xcat-setup-for-cluster-install-on-aix)
+  - [**Additional xCAT setup for Cluster Install on Linux**](#additional-xcat-setup-for-cluster-install-on-linux)
+  - [**Migrating your CFM setup to xCAT**](#migrating-your-cfm-setup-to-xcat)
+  - [**Migrating the CSM Monitoring setup to xCAT**](#migrating-the-csm-monitoring-setup-to-xcat)
+  - [**Testing your xCAT Cluster**](#testing-your-xcat-cluster)
+  - [**Uninstalling CSM from your Management Serve**r](#uninstalling-csm-from-your-management-server)
+- [References](#references)
+- [Appendix A: xCAT Migration Tools](#appendix-a-xcat-migration-tools)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

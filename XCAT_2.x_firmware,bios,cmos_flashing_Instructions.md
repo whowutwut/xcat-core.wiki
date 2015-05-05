@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Intro](#intro)
+- [xCAT and remote flashing history](#xcat-and-remote-flashing-history)
+- [Remote Flashing](#remote-flashing)
+  - [1\. Get Flash Code](#1%5C-get-flash-code)
+  - [2\. Extract Files](#2%5C-extract-files)
+  - [3\. Get Libraries](#3%5C-get-libraries)
+  - [3.5 The Secret, or the theory of how this works](#35-the-secret-or-the-theory-of-how-this-works)
+  - [4\. Create ls22.tgz and runme.sh](#4%5C-create-ls22tgz-and-runmesh)
+  - [5\. Deploy image](#5%5C-deploy-image)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning)
 
 For an alternative method for flashing firmware, see also [Updating_Firmware_with_Bootable_Media_Creator]. 

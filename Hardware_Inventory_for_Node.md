@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Requirement](#requirement)
+- [Basic Idea](#basic-idea)
+- [Implementation](#implementation)
+  - [Collecting data](#collecting-data)
+  - [Saving the data in xCAT DB](#saving-the-data-in-xcat-db)
+  - [Limitations](#limitations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Design_Warning](Design_Warning)
 
 [TOC]

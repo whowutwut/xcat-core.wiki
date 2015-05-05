@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Driver Update Disk](#driver-update-disk)
+  - [Locate the Driver Update Disk](#locate-the-driver-update-disk)
+  - [Inject the Drivers From the Driver Update Disk into the initrd](#inject-the-drivers-from-the-driver-update-disk-into-the-initrd)
+- [Driver RPM Package](#driver-rpm-package)
+  - [Set the Driver Name and Location of Driver RPM Packages](#set-the-driver-name-and-location-of-driver-rpm-packages)
+  - [Inject the Drivers From the Driver RPM into the initrd](#inject-the-drivers-from-the-driver-rpm-into-the-initrd)
+- [Note](#note)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
 [TOC]

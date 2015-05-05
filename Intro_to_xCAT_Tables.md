@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [A Brief Introduction to the some commonly used xCAT tables](#a-brief-introduction-to-the-some-commonly-used-xcat-tables)
+  - [**xCAT Tables Descriptions**](#xcat-tables-descriptions)
+  - [**Table commands**](#table-commands)
+- [Common Tables](#common-tables)
+  - [**site Table**](#site-table)
+  - [nodelist Table](#nodelist-table)
+  - [nodehm Table](#nodehm-table)
+  - [**ipmi Table**](#ipmi-table)
+  - [**mpa Table**](#mpa-table)
+  - [**mp Table**](#mp-table)
+  - [Summary](#summary)
+  - [**networks Table**](#networks-table)
+  - [**noderes Table**](#noderes-table)
+  - [**passwd Table**](#passwd-table)
+  - [**chain Table**](#chain-table)
+  - [**switch Table**](#switch-table)
+  - [**nodetype Table**](#nodetype-table)
+  - [**iscsi Table**](#iscsi-table)
+  - [**prodkey Table**](#prodkey-table)
+- [Summary](#summary-1)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Howto_Warning](Howto_Warning) 
 
 [TOC]

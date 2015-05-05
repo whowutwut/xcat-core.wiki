@@ -1,3 +1,40 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Build Kit for MPSS](#build-kit-for-mpss)
+  - [The Procedure to Build mpss Kit (Run on xCAT Management Node):](#the-procedure-to-build-mpss-kit-run-on-xcat-management-node)
+- [Configure Host Node](#configure-host-node)
+  - [Install mpss kit on your Host Node](#install-mpss-kit-on-your-host-node)
+  - [Update the mpss kit](#update-the-mpss-kit)
+  - [Configure Virtual Network Bridge](#configure-virtual-network-bridge)
+- [Discover and Define the Mic Node](#discover-and-define-the-mic-node)
+  - [Discover MIC Node](#discover-mic-node)
+  - [Configure MIC Node](#configure-mic-node)
+  - [Set IP for Mic Node](#set-ip-for-mic-node)
+  - [Set Bridge for Mic Node](#set-bridge-for-mic-node)
+  - [Set Power Management for Mic Node](#set-power-management-for-mic-node)
+- [Prepare the Osimage for Mic Node](#prepare-the-osimage-for-mic-node)
+  - [Create Osimage Definition](#create-osimage-definition)
+  - [Install HPC Software into the Osimage](#install-hpc-software-into-the-osimage)
+    - [**Three Formats to Customize Osimage**](#three-formats-to-customize-osimage)
+    - [**Directory Tree in Osimage**](#directory-tree-in-osimage)
+    - [**Install HPC Software**](#install-hpc-software)
+    - [**Add Additional Libraries**](#add-additional-libraries)
+    - [**Add a Start Script**](#add-a-start-script)
+  - [Generate the Osimage](#generate-the-osimage)
+  - [Configure NFS Mount for MIC Node](#configure-nfs-mount-for-mic-node)
+  - [Service Node Consideration](#service-node-consideration)
+- [Create Ramfs for Mic Node](#create-ramfs-for-mic-node)
+- [Hardware Control for Mic Node](#hardware-control-for-mic-node)
+- [FAQ](#faq)
+  - [The Debug Hints](#the-debug-hints)
+  - [The MIC Card Cannot be Enabled or Used](#the-mic-card-cannot-be-enabled-or-used)
+  - [Reboot host node to solve any strange issue that MIC Card Cannot be Used](#reboot-host-node-to-solve-any-strange-issue-that-mic-card-cannot-be-used)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 

@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Add New Resource](#add-new-resource)
+  - [The principles to Define a Resource](#the-principles-to-define-a-resource)
+  - [Definition of Resource](#definition-of-resource)
+  - [The Output Format of Requests](#the-output-format-of-requests)
+    - [**When an Error occurs during the operation (i.e. there's error/errorcode in the output of xcat xml response):**](#when-an-error-occurs-during-the-operation-ie-theres-errorerrorcode-in-the-output-of-xcat-xml-response)
+    - [**When NO Error occurs during the operation (i.e. there's no error/errorcode in the output of xcat xml response):**](#when-no-error-occurs-during-the-operation-ie-theres-no-errorerrorcode-in-the-output-of-xcat-xml-response)
+  - [The procedure to support a new resource](#the-procedure-to-support-a-new-resource)
+  - [Test the automation generating document](#test-the-automation-generating-document)
+- [Debug Tools](#debug-tools)
+- [Examples](#examples)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

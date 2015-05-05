@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Mellanox IB Drives Installation](#mellanox-ib-drives-installation)
+    - [Prepare IB drivers/libraries](#prepare-ib-driverslibraries)
+    - [Script to Install the IB Drivers Only required for RHEL, SLES and Ubuntu](#script-to-install-the-ib-drivers-only-required-for-rhel-sles-and-ubuntu)
+    - [Install IB Drives during Node installation](#install-ib-drives-during-node-installation)
+      - [Configuration for diskfull installation](#configuration-for-diskfull-installation)
+      - [Configuration for diskless installation](#configuration-for-diskless-installation)
+  - [Mellanox IB Interface Configuration](#mellanox-ib-interface-configuration)
+  - [Mellanox Switch Configuration](#mellanox-switch-configuration)
+    - [Setup the xCAT Database](#setup-the-xcat-database)
+- [switch,...,sshusername,sshpassword,switchtype,....](#switchsshusernamesshpasswordswitchtype)
+    - [Setup ssh connection to the Mellanox Switch](#setup-ssh-connection-to-the-mellanox-switch)
+    - [Setup syslog on the Switch](#setup-syslog-on-the-switch)
+    - [Configure xdsh for Mellanox Switch](#configure-xdsh-for-mellanox-switch)
+    - [Commands Supported for the Mellanox Switch](#commands-supported-for-the-mellanox-switch)
+    - [Send SNMP traps to xCAT Management Node](#send-snmp-traps-to-xcat-management-node)
+  - [UFM Configuration](#ufm-configuration)
+    - [Setup xdsh to UFM and backup](#setup-xdsh-to-ufm-and-backup)
+    - [Consolidate syslogs](#consolidate-syslogs)
+    - [Send SNMP traps to xCAT Management Node](#send-snmp-traps-to-xcat-management-node-1)
+  - [Mellanox Switch and Adapter Firmware Update](#mellanox-switch-and-adapter-firmware-update)
+    - [Adapter Firmware Update](#adapter-firmware-update)
+      - [AIX OS image](#aix-os-image)
+      - [Linux OS image](#linux-os-image)
+    - [Mellanox Switch Firmware Upgrade](#mellanox-switch-firmware-upgrade)
+      - [Update via Browser](#update-via-browser)
+      - [Firmware Update using CLI](#firmware-update-using-cli)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

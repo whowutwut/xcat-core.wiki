@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New Features in xCAT 2.2.2](#new-features-in-xcat-222)
+- [Key Bugs Fixed in xCAT 2.2.2](#key-bugs-fixed-in-xcat-222)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## New Features in xCAT 2.2.2
 
   * RHEL 5.4 support 

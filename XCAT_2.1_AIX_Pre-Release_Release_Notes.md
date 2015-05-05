@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2.1 AIX Pre-Release (6/27/08) Release Notes](#xcat-21-aix-pre-release-62708-release-notes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # xCAT 2.1 AIX Pre-Release (6/27/08) Release Notes
 
 This is a snapshot of the current support provided by xCAT for AIX. 

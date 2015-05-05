@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Basic Idea](#basic-idea)
+- [xCAT Interface](#xcat-interface)
+  - [New xCAT command: **capimage**](#new-xcat-command-capimage)
+  - [The files/direcotries to be excluded](#the-filesdirecotries-to-be-excluded)
+- [The implementation](#the-implementation)
+- [Notes](#notes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 This feature aims to capture the image from running node to create a stateless/statelite image. Currently it support Linux only. 

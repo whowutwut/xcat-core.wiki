@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Select the correct sample scripts](#select-the-correct-sample-scripts)
+- [Modify the sample postscript](#modify-the-sample-postscript)
+  - [(AIX Only) Temporary Fix for Adapter Node Name](#aix-only-temporary-fix-for-adapter-node-name)
+- [Modify the /etc/hosts file](#modify-the-etchosts-file)
+  - [**Using makehosts**](#using-makehosts)
+  - [**Define the IB Switch(Optional)**](#define-the-ib-switchoptional)
+- [Update networks table with IB sub-network](#update-networks-table-with-ib-sub-network)
+- [Setup name server on management node](#setup-name-server-on-management-node)
+- [Check the IB network](#check-the-ib-network)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Note: To configure IB interfaces with xCAT 2.8 and above, see [Configuring_Secondary_Adapters].**
 
 XCAT provides two sample postscripts - **configiba.1port** and **configiba.2ports** to configure the IB secondary adapter. These two scripts can run on either AIX and Linux nodes. 

@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Network Installation of a Stateful Node](#network-installation-of-a-stateful-node)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### Network Installation of a Stateful Node
 
 Booting Node  Network Transfer  Management Node 

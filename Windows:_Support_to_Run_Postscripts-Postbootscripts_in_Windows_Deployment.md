@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Interface](#interface)
+  - [Customize the mypostscript.tmpl (Optional)](#customize-the-mypostscripttmpl-optional)
+  - [Create post scripts and post boot scripts](#create-post-scripts-and-post-boot-scripts)
+  - [Copy all the scripts to /install/winpostscripts](#copy-all-the-scripts-to-installwinpostscripts)
+  - [Set the scripts to postscript and postbootscripts attributes for corresponding nodes or osimage](#set-the-scripts-to-postscript-and-postbootscripts-attributes-for-corresponding-nodes-or-osimage)
+  - [Enable the precreatemypostscripts](#enable-the-precreatemypostscripts)
+- [Implementation](#implementation)
+  - [Copy postscripts needed stuffs to compute node](#copy-postscripts-needed-stuffs-to-compute-node)
+  - [xcatwinpost.vbs and runpost.vbs](#xcatwinpostvbs-and-runpostvbs)
+  - [Inject xcatwinpost.vbs](#inject-xcatwinpostvbs)
+  - [Run the Post Boot Scripts](#run-the-post-boot-scripts)
+- [Other Design Considerations](#other-design-considerations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 {{:Design Warning}} 
 
 [TOC]

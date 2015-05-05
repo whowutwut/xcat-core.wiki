@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [xCAT 2.3 Release Notes](#xcat-23-release-notes)
+  - [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
+  - [Limitations and Known Issues](#limitations-and-known-issues)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # xCAT 2.3 Release Notes
 
 ## New Function and Changes in Behavior

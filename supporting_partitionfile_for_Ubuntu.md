@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The mini-design of supporting partitionfile for Ubuntu](#the-mini-design-of-supporting-partitionfile-for-ubuntu)
+  - [Background](#background)
+- [tabdump -d linuximage](#tabdump--d-linuximage)
+  - [Design Consideration](#design-consideration)
+- [Alternatively, you may specify a disk to partition. If the system has only](#alternatively-you-may-specify-a-disk-to-partition-if-the-system-has-only)
+- [one disk the installer will default to using that, but otherwise the device](#one-disk-the-installer-will-default-to-using-that-but-otherwise-the-device)
+- [name must be given in traditional, non-devfs format (so e.g. /dev/hda or](#name-must-be-given-in-traditional-non-devfs-format-so-eg-devhda-or)
+- [/dev/sda, and not e.g. /dev/discs/disc0/disc).](#devsda-and-not-eg-devdiscsdisc0disc)
+- [For example, to use the first SCSI/SATA hard disk:](#for-example-to-use-the-first-scsisata-hard-disk)
+- [d-i partman-auto/disk string /dev/sda](#d-i-partman-autodisk-string-devsda)
+- [If you have a way to get a recipe file into the d-i environment, you can](#if-you-have-a-way-to-get-a-recipe-file-into-the-d-i-environment-you-can)
+- [just point at it.](#just-point-at-it)
+- [d-i partman-auto/expert_recipe_file string /hd-media/recipe](#d-i-partman-autoexpert_recipe_file-string-hd-mediarecipe)
+  - [Interface and Implementation](#interface-and-implementation)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The mini-design of supporting partitionfile for Ubuntu
 ======================================================
 

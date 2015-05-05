@@ -1,3 +1,46 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+  - [When to Use This Document](#when-to-use-this-document)
+- [Install RHEV Manager](#install-rhev-manager)
+  - [Install rhevm From RHN](#install-rhevm-from-rhn)
+  - [Install rhevm From Local Media](#install-rhevm-from-local-media)
+  - [Install rhevm](#install-rhevm)
+  - [Setup rhevm](#setup-rhevm)
+  - [How to Access rhevm Through the Web Interface](#how-to-access-rhevm-through-the-web-interface)
+  - [How to Access rhevm Through the REST API](#how-to-access-rhevm-through-the-rest-api)
+- [Configure Virtual Environment](#configure-virtual-environment)
+  - [Setup password for rhev](#setup-password-for-rhev)
+  - [Display rhev Objects](#display-rhev-objects)
+  - [Setup the Data Center and Cluster for rhev](#setup-the-data-center-and-cluster-for-rhev)
+  - [Setup Logical Networks](#setup-logical-networks)
+  - [Example of Displaying the Virtual Environment](#example-of-displaying-the-virtual-environment)
+- [Install rhev Hypervisor](#install-rhev-hypervisor)
+  - [Generate the Installation Repository](#generate-the-installation-repository)
+  - [Enable Installation Status Update for rhev-h](#enable-installation-status-update-for-rhev-h)
+  - [Define the rhev-h Node](#define-the-rhev-h-node)
+  - [Install the rhev-h Host Using xCAT](#install-the-rhev-h-host-using-xcat)
+- [Configure rhev Hypervisor](#configure-rhev-hypervisor)
+  - [Configure rhev-h attributes](#configure-rhev-h-attributes)
+  - [Approve the rhev-h Node](#approve-the-rhev-h-node)
+  - [Configure the Network Interfaces](#configure-the-network-interfaces)
+  - [Configure Power Management for the rhev-h Host](#configure-power-management-for-the-rhev-h-host)
+  - [If You Need to Remove a rhev Hypervisor](#if-you-need-to-remove-a-rhev-hypervisor)
+- [Setup a Storage Domain for rhev Environment](#setup-a-storage-domain-for-rhev-environment)
+  - [Other Storage Domain Operations](#other-storage-domain-operations)
+- [Define the Virtual Machines](#define-the-virtual-machines)
+  - [Defining Many Virtual Machines](#defining-many-virtual-machines)
+- [Deploy and Manage the Virtual Machines](#deploy-and-manage-the-virtual-machines)
+- [Cloning and Migrating Virtual Machines](#cloning-and-migrating-virtual-machines)
+- [Debugging RHEV](#debugging-rhev)
+  - [Get the Details of the REST API](#get-the-details-of-the-rest-api)
+  - [Storage Domain can NOT be Accessed](#storage-domain-can-not-be-accessed)
+  - [Encountered Error: 'Cannot connect server to Storage' for a nfs Type of Storage Domain](#encountered-error-cannot-connect-server-to-storage-for-a-nfs-type-of-storage-domain)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 [TOC]

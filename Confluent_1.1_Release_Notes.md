@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [New features/Modified behavior](#new-featuresmodified-behavior)
+- [Fixes](#fixes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## New features/Modified behavior
 * CLI clients now stay 'connected' through a server restart (confetty at prompt or running console).
 * Sensor data is now available (/nodes/<node>/sensors/)

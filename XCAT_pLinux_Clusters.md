@@ -49,6 +49,11 @@ Here is a summary of the steps required to set up the cluster and what this docu
 ## Prepare the Management Node for xCAT Installation
 
 [Prepare_the_Management_Node_for_xCAT_Installation](Prepare_the_Management_Node_for_xCAT_Installation)
+
+<<<<<<< HEAD
+=======
+
+>>>>>>> 30f030c71c1350b12cb129fbcc4d78e6c2a58548
 ## Install xCAT on the Management Node
 
 [Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)

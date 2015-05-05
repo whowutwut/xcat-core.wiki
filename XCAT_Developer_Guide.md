@@ -307,7 +307,7 @@ More detail design information can be found at:
 
 ## Man Pages
 
-[Writing_Man_Pages](Writing_Man_Pages)
+[[include ref=Writing_Man_Pages]]
 
 ## Packaging new Code
 

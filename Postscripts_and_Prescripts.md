@@ -232,7 +232,7 @@ As of xCAT 2.8, the mypostscript file is generated according to the mypostscript
 
 ### Using the mypostscript template
 
-[Template_of_mypostscript](Template_of_mypostscript) 
+[[include ref=Template_of_mypostscript]] 
 
 ## Prescripts
 

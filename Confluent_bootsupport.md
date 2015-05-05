@@ -1,4 +1,4 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]]
 
 Confluent will expand role in PXE boot process. xCAT delegates to dhcpd which imposes some steep requirements on some networks and misses opportunity to acheive some things.
 

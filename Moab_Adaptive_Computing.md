@@ -1,4 +1,4 @@
-[Howto_Warning](Howto_Warning) 
+[[include ref=Howto_Warning]] 
 
 ## Moab Adaptive Computing Installation
 

@@ -1,4 +1,4 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]]
 
 For more details and complete information, see [XCAT_2_Security].
 

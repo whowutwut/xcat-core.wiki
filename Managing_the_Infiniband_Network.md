@@ -6,7 +6,7 @@ This document provides information and utilities to help you manage a **QLogic**
 
 ## IB Interface Configuration
 
-[IB_Interface_Configuration_ON_Management_node](IB_Interface_Configuration_ON_Management_node)
+[[include ref=IB_Interface_Configuration_ON_Management_node]]
 
 ### Prepare IB drivers/libraries
 
@@ -24,7 +24,7 @@ For example, copy the /opt/xcat/share/xcat/netboot/rh/compute.pkglist to /instal
 
 After adding the IB package names into the *.pkglist file, continue to create the diskless image for diskless node installation.
 
-[IB_Interface_Configuration_ON_MN_part2](IB_Interface_Configuration_ON_MN_part2)
+[[include ref=IB_Interface_Configuration_ON_MN_part2]]
 
 ## xdsh support for QLogic IB Switch
 

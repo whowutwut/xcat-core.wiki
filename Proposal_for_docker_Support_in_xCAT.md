@@ -1,4 +1,4 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]]
 
 ## BackGround
 The docker technology is very hot in 2014, xCAT is planning to support the docker too. Following are the proposal list that will be supported in xCAT

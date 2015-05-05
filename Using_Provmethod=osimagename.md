@@ -81,9 +81,9 @@ Also, check to see if the default exclude list excludes all files and directorie
 
 Make sure nothing is excluded in the exclude list that you need on the node. For example, if you require perl on your nodes, remove the line "./usr/lib/perl5*". 
 
-[Install_OS_Updates](Install_OS_Updates) 
+[[include ref=Install_OS_Updates]] 
 
-[Install_Additional_Packages](Install_Additional_Packages) 
+[[include ref=Install_Additional_Packages]] 
 
 ### Set up a postinstall script (optional)
 

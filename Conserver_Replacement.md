@@ -1,4 +1,4 @@
-[Design_Warning](Design_Warning)
+[[include ref=Design_Warning]]
 
 Some thoughts from jarrod about our own replacement for conserver: 
 

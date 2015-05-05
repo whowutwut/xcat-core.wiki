@@ -34,9 +34,9 @@ failing over to the standby management node.
 
 ## Configuration Requirements
 
-[HAMN_Configuration_Requirements](HAMN_Configuration_Requirements) 
+[[include ref=HAMN_Configuration_Requirements]] 
 
-[HAMN_Setup_MNs](HAMN_Setup_MNs) 
+[[include ref=HAMN_Setup_MNs]] 
 
 ## Setup Database Replication
 
@@ -435,11 +435,11 @@ Note: You can backup the $HOME/.ssh directory in case some information from the 
 ~~~~     
 
   
-[HAMN_File_Syncronization](HAMN_File_Syncronization) 
+[[include ref=HAMN_File_Syncronization]] 
 
 ## **Cluster Maintenance Considerations**
 
-[HAMN_Cluster_Maintainance](HAMN_Cluster_Maintainance) 
+[[include ref=HAMN_Cluster_Maintainance]] 
 
 ## Failover
 
@@ -525,7 +525,7 @@ Verify xcatdb is usable, via db2
 
 #### Setup os deployment environment
 
-[HAMN_OS_Image](HAMN_OS_Image) 
+[[include ref=HAMN_OS_Image]] 
 
 ## Failback
 

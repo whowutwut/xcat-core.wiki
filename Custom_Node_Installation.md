@@ -1,4 +1,4 @@
-[Howto_Warning](Howto_Warning)
+[[include ref=Howto_Warning]]
 
 
  **Please note that this document was valid for xCAT 1 and is not completely correct for xCAT 2. It is posted here so that it can be updated and corrected, since this information is not otherwise available on the Wiki.**

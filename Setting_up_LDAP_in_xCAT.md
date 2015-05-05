@@ -42,7 +42,6 @@ Table of Contents
 
 **Warning: This doc is out of date and needs to be updated. Any help would be appreciated.**
 
-[TOC]
 
 ## Introduction: Scalable User Authentication with LDAP
 

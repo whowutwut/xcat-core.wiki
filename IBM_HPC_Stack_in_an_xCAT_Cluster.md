@@ -16,7 +16,6 @@ _**For all xCAT AIX Releases and for xCAT 2.7.x and older Linux Releases**_
 
 For xCAT 2.8 and newer releases on Linux clusters, use the xCAT Software Kit Support for the IBM HPC Products: [IBM_HPC_Software_Kits] 
 
-[TOC]
 
 ## Overview of the xCAT Support
 

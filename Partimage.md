@@ -11,7 +11,6 @@ Table of Contents
 
 [Howto_Warning](Howto_Warning)
 
-[TOC]
 
 # xCAT imaging with Partimage
 

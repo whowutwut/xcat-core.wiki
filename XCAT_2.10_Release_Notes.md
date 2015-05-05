@@ -11,7 +11,6 @@ Table of Contents
 
 ** Note: xCAT 2.10 is not released yet, this release notes page is still under construction**
 
-[TOC]
 
 ## New Function and Changes in Behavior
 

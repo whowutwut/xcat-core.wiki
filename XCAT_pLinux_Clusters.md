@@ -47,7 +47,6 @@ Table of Contents
 
 **Note: if you are using P775 hardware, do not use this document.**  Use: [XCAT_pLinux_Clusters_775].
 
-[TOC]
 
 ## Introduction
 

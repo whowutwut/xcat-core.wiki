@@ -42,7 +42,6 @@ xCAT Kit support replaces the Linux IBM HPC Integration Support (xCAT-IBMhpc) pr
 
 
 
-[TOC]
 
 ## Introduction
 

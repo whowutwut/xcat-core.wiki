@@ -39,7 +39,6 @@ Table of Contents
 
 **This page has been replaced by [XCAT_Virtualization_with_VMWare] and [XCAT_Virtualization_with_KVM].**
 
-[TOC]
 
 ## Introduction
 

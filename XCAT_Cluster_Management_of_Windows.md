@@ -25,7 +25,6 @@ Table of Contents
 
 **This page has be replaced by [XCAT_Windows].**
 
-[TOC]
 
 # Overview
 

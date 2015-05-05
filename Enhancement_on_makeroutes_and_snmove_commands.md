@@ -10,7 +10,6 @@ Table of Contents
 
 Note: this is an xCAT design document, not an xCAT user document. If you are an xCAT user, you are welcome to glean information from this design, but be aware that it may not have complete or up to date procedures.
 
-[TOC]
 
 # makeroutes command
 

@@ -31,7 +31,6 @@ Table of Contents
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 
-[TOC]
 
 ## xCAT Integration with IBM Supported and Licensed Tools
 

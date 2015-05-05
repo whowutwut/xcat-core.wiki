@@ -24,7 +24,6 @@ Table of Contents
 
 If not using Power 775 Clusters, skip this section.
 
-[TOC]
 
 
 NOTE:

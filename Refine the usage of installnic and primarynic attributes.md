@@ -1,4 +1,3 @@
-[TOC]
 
 ##Overview
 We have a lot confusion of how to use 'instalnic' and 'primarynic'. It' also not clear in our code logic. This mini-design is used to clarify how to use them from xCAT dev perspective and end customer perspective.

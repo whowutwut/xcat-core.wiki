@@ -10,7 +10,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ### Setup of GPFS I/O Server nodes
 

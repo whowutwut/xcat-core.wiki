@@ -23,7 +23,6 @@ Table of Contents
 
 Help us make the xCAT documentation better! Here's some tips on how to edit the documentation. 
 
-[TOC]
 
 ## xCAT Documentation Goals
 

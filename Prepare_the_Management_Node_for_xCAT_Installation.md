@@ -18,7 +18,6 @@ Table of Contents
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
-[TOC]
 
 
 ### **Install the Management Node OS**

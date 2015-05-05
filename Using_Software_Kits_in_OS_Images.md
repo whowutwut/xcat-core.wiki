@@ -32,7 +32,6 @@ Table of Contents
 **New in xCAT 2.8.   Supported for Linux OS images only.**
 **xCAT 2.9 and newer releases also support Software Kits for Ubuntu OS images.**
 
-[TOC]
 
 ## Introduction to Software Kits
 

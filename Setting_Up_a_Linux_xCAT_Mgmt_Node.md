@@ -35,7 +35,6 @@ Table of Contents
   
 
 
-[TOC]
 
 ## **Hardware features required**
 

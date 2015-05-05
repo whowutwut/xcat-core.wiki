@@ -24,7 +24,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 # A Brief Introduction to the most common usage of xCAT tables
 

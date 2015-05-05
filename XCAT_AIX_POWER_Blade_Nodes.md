@@ -64,7 +64,6 @@ Table of Contents
 
 **Note: this xCAT document is for the original IBM JS2x BladeCenter blades. If you are looking for the Flex POWER 7 blades (p260, p460, and 24L), see [XCAT_support_for_AIX_on_system_P_Flex_Blades].**
 
-[TOC]
 
 ## Introduction
 

@@ -26,7 +26,6 @@ Table of Contents
 
 **High Availability NFS on AIX service nodes**
 
-[TOC]
 
 ## 1\. Overview
 

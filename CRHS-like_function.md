@@ -19,7 +19,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 # CRHS-like function
 

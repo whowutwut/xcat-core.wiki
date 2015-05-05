@@ -20,7 +20,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ## xCAT 2.10 Mini-Designs
   * [Proposal_for_docker_Support_in_xCAT] (XiaoPeng)

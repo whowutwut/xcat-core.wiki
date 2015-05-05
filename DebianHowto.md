@@ -31,7 +31,6 @@ we need to do the following to create a repo for debian/ubuntu
     dpkg-scanpackages . /dev/null | gzip -9c &gt; Packages.gz
     
 
-[TOC]
 
 ## What Works
 

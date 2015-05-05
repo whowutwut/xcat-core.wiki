@@ -29,7 +29,6 @@ Table of Contents
 
 Ubuntu support has been enhanced. 
 
-[TOC]
 
 ## Overview
 

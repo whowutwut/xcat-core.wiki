@@ -28,7 +28,6 @@ Table of Contents
 
 ** This documentation only works for Linux configuration working with PostgreSQL. For DB2 configuratin with shared disks, use [Setup_HA_Mgmt_Node_With_Shared_Disks](Setup_HA_Mgmt_Node_With_Shared_Disks) instead. **
 
-[TOC]
 
 ## Overview
 

@@ -28,7 +28,6 @@ Table of Contents
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
-[TOC]
 
 ## Switching to PostgreSQL Database on Management Node
 

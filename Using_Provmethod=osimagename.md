@@ -20,7 +20,6 @@ Table of Contents
 
 Note: this section describes how to create a stateless image using the genimage command to install a list of rpms into the image. As an alternative, you can also capture an image from a running node and create a stateless image out of it. See [Capture_Linux_Image] for details. 
 
-[TOC]
 
 ### Create the Distro Repository on the MN
 

@@ -35,7 +35,6 @@ Table of Contents
 **xCAT 2.9 and newer releases also support Software Kits for Ubuntu OS images.**
 
 
-[TOC]
 
 ## Introduction
 

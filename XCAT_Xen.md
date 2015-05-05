@@ -18,7 +18,6 @@ Table of Contents
 
 [Howto_Warning](Howto_Warning)
 
-[TOC]
 
 # xCAT &amp; Xen
 

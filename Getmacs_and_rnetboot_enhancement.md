@@ -11,7 +11,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 # **Phase 1:**
 

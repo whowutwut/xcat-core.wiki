@@ -18,7 +18,6 @@ Table of Contents
 Note: this documentation is obsolete.   xCAT is now on MarkDown wiki, not mediawiki.
 
 
-[TOC]
 
 
 

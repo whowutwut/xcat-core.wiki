@@ -11,7 +11,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Integrate xCAT with event logging software
 

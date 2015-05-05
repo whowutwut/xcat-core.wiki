@@ -17,7 +17,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Internal Code Changes of xCAT
 

@@ -22,7 +22,6 @@ Table of Contents
   
 
 
-[TOC]
 
 ### Required Reviewers
 

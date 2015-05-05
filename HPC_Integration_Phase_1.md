@@ -30,7 +30,6 @@ Table of Contents
   
 
 
-[TOC]
 
 ## Line Item:
     

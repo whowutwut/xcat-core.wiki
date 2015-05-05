@@ -16,7 +16,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## The previous support for imgexport/imgimport
 

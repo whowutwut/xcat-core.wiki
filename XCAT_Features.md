@@ -13,7 +13,6 @@ Table of Contents
 
 [[img src=Official-xcat-doc.png]] 
 
-[TOC]
 
 # xCAT 2 Features and Supported HW/OS
 

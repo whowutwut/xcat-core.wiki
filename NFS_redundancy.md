@@ -14,7 +14,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Mini-design for External NFS Support with AIX stateless/statelite and Linux statelite
 

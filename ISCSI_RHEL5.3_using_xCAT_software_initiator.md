@@ -15,7 +15,6 @@ Table of Contents
 
 [Howto_Warning](Howto_Warning)
 
-[TOC]
 
 ## iSCSI Anywhere with xCAT for RHEL5.3
 

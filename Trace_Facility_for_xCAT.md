@@ -18,7 +18,6 @@ Table of Contents
 
 Mini-design of Trace Facility for xCAT 
 
-[TOC]
 
 ## **Overview**
 

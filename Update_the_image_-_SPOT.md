@@ -23,7 +23,6 @@ You must install any additional software you need and make any customizations to
 
 For more information on updating a diskless image see the document called [Updating_AIX_Software_on_xCAT_Nodes] 
 
-[TOC]
 
 #### **Update options**
 

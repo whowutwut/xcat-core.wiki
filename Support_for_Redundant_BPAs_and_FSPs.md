@@ -34,7 +34,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## **MiniDesign For Redundant FSP/BPA**
 

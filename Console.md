@@ -13,7 +13,6 @@ Table of Contents
 
 [Howto_Warning](Howto_Warning)
 
-[TOC]
 
 ## Serial Console Settings
 

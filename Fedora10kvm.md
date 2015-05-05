@@ -16,7 +16,6 @@ Table of Contents
 
 Directions for setting up xCAT on a Fedora 10 server, and enabling it to use kvm. 
 
-[TOC]
 
 ## Pre-install
 

@@ -18,7 +18,6 @@ Table of Contents
 
 [Design_Warning](Design_Warning) 
 
-[TOC]
 
 ## Intro
 

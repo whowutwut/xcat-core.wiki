@@ -19,7 +19,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ## Note: This documentation is not tested, use it at your own risk!!!
 

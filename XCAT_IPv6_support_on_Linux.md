@@ -16,7 +16,6 @@ Table of Contents
 
 **Note: this design is only for Linux, IPv6 support on AIX will be covered by a separate design.**
 
-[TOC]
 
 ## Overview
 

@@ -15,7 +15,6 @@ Table of Contents
 
 **Note: Refer to [XCAT_iDataPlex_Cluster_Quick_Start] for a more up to date quick start guide.**
 
-[TOC]
 
 ## Step 1
 

@@ -18,7 +18,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## XCAT IPv6 support on AIX
 

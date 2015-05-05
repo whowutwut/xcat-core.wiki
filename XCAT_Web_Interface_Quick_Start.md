@@ -33,7 +33,6 @@ Table of Contents
 
 zVM in xCAT **xCAT Linux Cluster with zVM & zLinux**.
 
-[TOC]
 
 ## The requirements for the xCAT web interface
 

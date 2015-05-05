@@ -17,7 +17,6 @@ Table of Contents
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
-[TOC]
 
 ## Granting Users xCAT privileges &amp; Setting Up a Remote Client
 

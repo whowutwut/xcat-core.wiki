@@ -35,7 +35,6 @@ HA Service Nodes for AIX - using External NFS Server
 
 **NOTICE: This is work in progress!!!!!!**
 
-[TOC]
 
 ## Overview
 

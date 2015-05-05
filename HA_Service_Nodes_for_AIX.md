@@ -38,7 +38,6 @@ HA Service Nodes for AIX
 
 **NOTICE: This is work in progress and is not ready for review!!!!!!**
 
-[TOC]
 
 ## Overview
 

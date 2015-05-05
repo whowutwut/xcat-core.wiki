@@ -32,7 +32,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## 1\. Planning
 

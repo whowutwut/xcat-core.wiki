@@ -36,7 +36,6 @@ If you want to discover and define older system p hardware, see the [previous ve
   4. Continue with the rest of the management node configuration 
   5. Create the images that should be installed or booted on the nodes 
   6. Run nodeset or nimnodeset and rpower/rnetboot to boot up the nodes. 
-[TOC]
 
 ### Discovery Overview
 

@@ -12,7 +12,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ### Update the xCAT postscripts table
 

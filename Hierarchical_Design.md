@@ -23,7 +23,6 @@ Table of Contents
 
 A few rules about how xCAT should behave in a hierarchical cluster (i.e. a cluster w/service nodes). 
 
-[TOC]
 
 ## Attribute Summary
 

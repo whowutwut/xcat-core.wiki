@@ -29,7 +29,6 @@ If not using Power 775 Clusters, skip this section.
      This information will probably be a pointer to some HPC integration documentation . 
      We also may want to provide an introduction about Power 775 Direct Management (DM) and energy management. 
      We could place information on where to locate the packages, how they are installed, and used with System P hardware. 
-[TOC]
 
 ### Switch to the DB2 database
 

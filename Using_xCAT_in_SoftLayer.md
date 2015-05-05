@@ -33,7 +33,6 @@ Table of Contents
 
 
 
-[TOC]
 
 # Overview
 

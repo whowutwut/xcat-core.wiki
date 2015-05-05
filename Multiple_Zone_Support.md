@@ -32,7 +32,6 @@ Table of Contents
   
 Note: See [Multiple_Zone_Support2] 
 
-[TOC]
 
 ### Required Reviewers
 

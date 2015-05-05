@@ -33,7 +33,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 # Hints and Tips for Tuning Large Scale xCAT Clusters
 

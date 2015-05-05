@@ -18,7 +18,6 @@ Table of Contents
 
 
 
-[TOC]
 
 ## Granting Users xCAT privileges &amp; Setting Up a Remote Client
 

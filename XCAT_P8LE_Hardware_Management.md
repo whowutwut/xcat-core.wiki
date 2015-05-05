@@ -91,7 +91,6 @@ Table of Contents
 
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
-[TOC]
 
 ## Install xCAT on Management Node
 

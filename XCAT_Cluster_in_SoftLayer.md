@@ -24,7 +24,6 @@ Here are the aspects of the propsal:
   * consider virtual machines 
   * xcat uses the SoftLayer APIs to request nodes and automatically adds them to the xCAT cluster 
   * Support a hybrid cluster comprised of an existing customer's on-premise xCAT cluster being extended with nodes from a SoftLayer Cloud 
-[TOC]
 
 ## xCAT in SoftLayer
 

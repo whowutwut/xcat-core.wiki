@@ -15,7 +15,6 @@ Table of Contents
 
 **Support running Customer Defined sql scripts and foreign_keys**
 
-[TOC]
 
 ## 1\. Overview
 

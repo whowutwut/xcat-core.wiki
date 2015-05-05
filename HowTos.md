@@ -16,7 +16,6 @@ Table of Contents
 
 Note: this page contains user-contributed information about using xCAT. While these howtos contain some very useful information, they are not always updated for new versions of xCAT and therefore are, in some cases, out of date. Use the howtos with that in mind. See the [XCAT_Documentation] page for information that is tested and updated with each xCAT release (to the best of our ability).
 
-[TOC]
 
 ## Quick Starts
 

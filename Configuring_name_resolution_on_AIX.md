@@ -15,7 +15,6 @@ Table of Contents
 [No_Longer_Used_Warning](No_Longer_Used_Warning) 
 
 
-[TOC]
 
 ### **Configuring name resolution on AIX**
 

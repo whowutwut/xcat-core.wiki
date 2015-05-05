@@ -29,7 +29,6 @@ Table of Contents
 
 [[img src=Official-xcat-doc.png]] 
 
-[TOC]
 
 ## Document Abstract
 

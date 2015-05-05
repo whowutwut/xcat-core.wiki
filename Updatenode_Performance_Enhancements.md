@@ -13,7 +13,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Postscripts Performance and Scaling Enhancement
 

@@ -40,7 +40,6 @@ Table of Contents
 **!!! This documentation is still under construction&nbsp;!!!**
 
 
-[TOC]
 
 ## Save important xCAT and system data
 

@@ -19,7 +19,6 @@ Table of Contents
 XCAT provides two sample postscripts - **configiba.1port** and **configiba.2ports** to configure the IB secondary adapter. These two scripts can run on either AIX and Linux nodes. 
 
 
-[TOC]
 
 ### Select the correct sample scripts
 

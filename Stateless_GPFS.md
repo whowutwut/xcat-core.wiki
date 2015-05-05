@@ -15,7 +15,6 @@ Table of Contents
 
 For current and complete information, refer to [IBM_HPC_Software_Kits].
 
-[TOC]
 
 ## How to setup a GPFS stateless cluster (for xCAT 2.2 and greater)
 

@@ -19,7 +19,6 @@ Table of Contents
 
 Note: this is a very rough strawman for this mini-design. Still needs work. 
 
-[TOC]
 
 ## Background
 

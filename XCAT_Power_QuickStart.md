@@ -22,7 +22,6 @@ Table of Contents
 Note: if you are using P775 hardware, do not use this document. Use: [XCAT_pLinux_Clusters_775].
 IF you are not very familiar with setting up PLinux clusters, you probably need  more complete instructions on setting up the cluster.  Use the following documentation.  [XCAT_pLinux_Clusters].
 
-[TOC]
 
 ## Introduction
 

@@ -11,7 +11,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ## Scenario for Deploying Grizzly OpenStack on RH 6.4
 

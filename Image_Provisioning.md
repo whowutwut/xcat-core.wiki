@@ -23,7 +23,6 @@ Table of Contents
 
 NOTE: This page is still under construction. 
 
-[TOC]
 
 ## Overview
 

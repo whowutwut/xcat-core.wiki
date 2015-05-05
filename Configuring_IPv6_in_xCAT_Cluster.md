@@ -19,7 +19,6 @@ Note: this doc only works for xCAT 2.8.1 and above and on a  Linux cluster.
 
 IPv6 support on Ubuntu is not covered by this doc.
 
-[TOC]
 
 ## Overview
 

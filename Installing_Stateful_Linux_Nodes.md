@@ -36,7 +36,6 @@ Table of Contents
   2. Clone new nodes from a pre-installed/pre-configured node, follow the Option 2,Installing Stateful Nodes Using Sysclone below.
 
 
-[TOC]
 
 
 

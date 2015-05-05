@@ -23,7 +23,6 @@ Table of Contents
 
   
 
-[TOC]
 
 ## On RHEL6:
 

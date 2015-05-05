@@ -44,7 +44,6 @@ Table of Contents
 
 Look to the $XCATROOT/sameples/etc files for a place to start. 
 
-[TOC]
 
 ## Installation Methods
 

@@ -10,7 +10,6 @@ Table of Contents
 
 with a TOC:
 
-[TOC]
 
 # and one heading #
 

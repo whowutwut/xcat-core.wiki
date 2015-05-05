@@ -10,7 +10,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
   
 http://server/xcatws/ is the root of the web service. The next piece of the URI specifies the base resource a Request is being sent to, for instance, a GET sent to http://server/xcatws/nodes/ would be handled by the nodes resource. Often users of xCAT 2.x make changes to their cluster by changing data directly in the database. This will be exposed via the resource tables. For example, to access the nodepos data table, use http://server/xcatws/tables/nodepos.   

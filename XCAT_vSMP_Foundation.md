@@ -12,7 +12,6 @@ Table of Contents
 
 *****NOTE*** This is a new feature and has been submitted via tracker with ID: 2953727 to be included in v2.4**
 
-[TOC]
 
 ## HOWTO Setup vSMP Foundation using xCAT
 

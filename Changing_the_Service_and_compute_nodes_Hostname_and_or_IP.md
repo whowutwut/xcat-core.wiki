@@ -13,7 +13,6 @@ Table of Contents
 
 
 
-[TOC]
 
 ## Changing the Hosthame/IP address on the Linux nodes managed by xCAT
 If you need to change the hostname and/or the ip address of a compute node, you need to do the following on the Management Node.  If the node is a Service Node, you still do  the following and then also the additional steps outlined below.

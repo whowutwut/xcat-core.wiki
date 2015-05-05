@@ -15,7 +15,6 @@ Table of Contents
 
 **Note: This page is under construction**
 
-[TOC]
 
 ## Introduction
 

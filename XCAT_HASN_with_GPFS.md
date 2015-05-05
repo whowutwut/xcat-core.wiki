@@ -75,7 +75,6 @@ Table of Contents
 
 **Warning: the HA service node capability described in this document is not for general use. It is a complex environment that should only be used by some select p775 customers running AIX that work directly with xCAT development while setting it up.**
 
-[TOC]
 
 ## **XCAT Highly Available AIX Service Nodes (HASN) with GPFS**
 

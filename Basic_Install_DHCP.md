@@ -18,7 +18,6 @@ Table of Contents
 
 Directions for a basic xCAT server. Specificly written for **CentOS 5.2 x86_64**, but could be generalized for other installations 
 
-[TOC]
 
 ## Pre-install
 

@@ -12,7 +12,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Summary
 

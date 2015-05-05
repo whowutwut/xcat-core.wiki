@@ -20,7 +20,6 @@ Table of Contents
 
 {{:Design Warning}} 
 
-[TOC]
 
 ## Overview
 

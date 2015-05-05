@@ -23,7 +23,6 @@ A item for the xCAT probe was there for a long time (I remember from 2.6), but w
 
   
 
-[TOC]
 
 ## External interface:
 

@@ -9,7 +9,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 ## New Function and Changes in Behavior
   * RHEL 7.1 support on x86_64, ppc64 and ppc64le platforms

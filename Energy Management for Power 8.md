@@ -1,6 +1,5 @@
 {{:Design Warning}} 
 
-[TOC]
 
 ##Overview
 

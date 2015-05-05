@@ -51,7 +51,6 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[TOC]
 
 # 2.9.1 Release Notes
 ----

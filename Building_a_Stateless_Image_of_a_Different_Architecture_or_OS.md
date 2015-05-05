@@ -1,26 +1,21 @@
 **Note: The procedure below only works with xCAT 2.8.1 and later.  
 For earlier versions, see [Building_a_Stateless_Image_of_a_Different_Architecture_or_OS_Old]**
 
-The genimage command that builds a stateless image needs to be run on a node of the same architecture and OS major release level as the nodes that will ultimately be booted with this image. Usually the management node is running the same architecture and OS as the compute nodes, so you can run genimage directly on the management node. 
 
 However, there are times when you may want to provision a different version of the OS or even a different OS.  In this case, you would need to run genimage on a node installed with the target OS you want to provision.  
 
-The following example is for creating a stateless image of the same OS but different architecture.  The management node is "xcatmn".  It is assumed that the osimage objects are already defined on the management node for the compute profile.  Also any pkglist files have already been created and are configured correctly in the osimage definition.  
 
-On xCAT management node, select the osimage you want to create. Although it is optional, we recommend you make a copy of the osimage, changing its name to a simpler name. For example: 
 
 ~~~~    
     lsdef -t osimage -z rhels6.3-x86_64-netboot-compute | sed 's/^[^ ]\+:/mycomputeimage:/' | mkdef -z
 ~~~~    
 
-Then dry-run the image to get the syntax for generating the image from another machine. 
 
 ~~~~    
      genimage --dryrun mycomputeimage
      
 ~~~~    
 
-The result will look like this: 
        
 ~~~~
 Generating image:
@@ -37,7 +32,6 @@ Login to a target node matching the correct architecture for the image we want t
     mount xcatmn:/install /install     # the mount needs to have read-write permission
 ~~~~    
 
-Copy the executable and files in the netboot directory from the xCAT Management node:
 
 ~~~~    
      mkdir -p /opt/xcat/share/xcat/

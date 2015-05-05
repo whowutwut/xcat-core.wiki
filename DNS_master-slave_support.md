@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Background](#background)
 - [Basic Idea](#basic-idea)
@@ -16,7 +16,6 @@
 
 ## Background
 
-This requirement is from the scenario where the users want to use xcat SN as DNS failover, but current xcat DNS structure can not support it because current SN acts as DNS forwarding/caching server, so when MN goes down, SN can not be working independently. See more details in [bug3863 ](https://sourceforge.net/p/xcat/bugs/3863/)
 
 ## Basic Idea
 
@@ -29,13 +28,11 @@ Using DDNS master/slave configuration can meet this requirement, after making co
   * if they add their SN definitions in the db after they initially ran makedns -n, then they need to run makedns -n again after adding the SNs. 
   * for the config of named.conf on the SN, it can still be done by AAsn.pm when xcatd starts on the SN. 
 
-This setting(servicenode.nameserver=2) only impacts the behavior of "makedns -n" to generate a different /etc/named.conf supporting dns master/slave mode, "makedns &lt;noderange&gt;" or "makedns -d &lt;noderange&gt;" can just keep the current logic to update DNS records on MN(DNS master), then named will be responsible to transfer/sync them to slaves. 
 
 ## Internal Implementation
 
 ### ddns.pm
 
-The code change in ddns.pm impacts /etc/named.conf on MN(dns master). 
 
 Modify the logic for /etc/named.conf generation, get servicenode.nameserver value, if it's 2, indicates servicenode.node(can be noderange or nodegroup) should be set as dns slave, generate /etc/named.conf as below (only list the difference here). 
     

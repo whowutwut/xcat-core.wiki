@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Optional Discovery Method 1 - Mapping the CMMs to the switch port information (Development)](#optional-discovery-method-1---mapping-the-cmms-to-the-switch-port-information-development)
@@ -20,7 +20,6 @@ In this section you will perform the CMM discovery and configuration tasks for t
 
 During the CMM discovery process all CMMs are discovered using Service Location Protocol(SLP) and the xCAT lsslp command. There are two methods which will allow mapping the SLP discovered CMMs to the CMMs predefined in the xCAT DB. You can either use method 1 which map the SLP data to the switch SNMP data together to update the xCAT DB or you can use method 2 to capture the SLP information to a file and edit it manually and then update the xCAT DB. 
 
-Two factors will determine which method you use. If this is a large configuration with many chassis and you are able to enable SNMP on the switch that the CMMs are connected to then method 1 would be preferred. If you are only defining a few chassis then method 2 might be an easier choice. 
 
 Note: xCAT Flex discovery now does not support the CMM with both primary and standby port. 
 
@@ -28,7 +27,6 @@ Note: xCAT Flex discovery now does not support the CMM with both primary and sta
 
 ### Optional Discovery Method 1 - Mapping the CMMs to the switch port information (Development)
 
-This supported will be available in xCAT 2.8.2 and later. This method requires SNMP access to the Ethernet switch where the CMMs are connected. If you can't configure SNMP on your switches, then use the section after:
 
 [CMM_Discovery_and_Configuration/#optional-discovery-method-2-manually-discovering-the-cmms-instead-of-using-the-switch-ports](CMM_Discovery_and_Configuration/#optional-discovery-method-2-manually-discovering-the-cmms-instead-of-using-the-switch-ports)  to discover and define the CMMs to xCAT. 
 
@@ -36,7 +34,6 @@ This supported will be available in xCAT 2.8.2 and later. This method requires S
 
 In large clusters the most automated method for discovering is to map the SLP CMM information to the Ethernet switch SNMP data from which each chassis CMM is connected. 
 
-To use this method the xCAT switch and switches tables must be configured. The xCAT switch table will need to be updated with the switch port that each CMM is connected. The xCAT switches table must contain the SNMP access information. 
 
 Add the CMM switch/port information to the switch table. 
 
@@ -123,7 +120,6 @@ and it will create a stanza file with entries for each CMM that look like this:
 
 Note: the otherinterfaces attribute is the dynamic IP address assigned to the CMM. 
 
-The first thing we want to do is strip out the non-essential attributes, because we have already defined them at a group level: 
   
 ~~~~    
     grep -v -E '(mac=|nodetype=|groups=|mgt=|hidden=|hwtype=)' cmm.stanza > cmm2.stanza
@@ -147,7 +143,6 @@ rspconfig cmm01 USERID=<new password>
 Note: If password for CMM has been changed after discovery, you must make sure the correct password for CMM user USERID is updated into mpa table: chtab mpa=&lt;cmm&gt; mpa.username=USERID mpa.password=&lt;password&gt;; . You can then run the rspconfig command listed above. 
 
   
-Once a new password is use [rspconfig](http://xcat.sourceforge.net/man1/rspconfig.1.html) to set the IP address of each CMM to the permanent (static) address specified in the ip attribute: 
     
 ~~~~  
     rspconfig cmm01 initnetwork=*
@@ -155,15 +150,12 @@ Once a new password is use [rspconfig](http://xcat.sourceforge.net/man1/rspconfi
     
 Note: The rspconfig command with the initnetwork option will set the CMM IP address
     to a the static IP address specified in the cmm01 node object ip attribute value. 
-The changing of the CMM network definition and will reset  the CMM to boot
  with the new value which will cause the CMM to temporarily loose its ethernet connection.  
     
 
-Checking the CMM definition will show that the DHCP value stored in otherinterfaces
  has been removed since it is no longer being used. 
 You should use ping to test the IP address defined in the CMM node ip attribute to know when the CMM comes up before issuing other commands. 
 
-Once the CMM is back up and operationals use rspconfig to set the CMM to allow SSH and SNMP. 
  
 ~~~~     
     rspconfig cmm01 sshcfg=enable 
@@ -174,7 +166,6 @@ Note: If you receive error cmmxx: Failed to login to cmmxx, you can run "ssh USE
 
 Note: If the cmm was previously defined and the rspconfig sshcfg=enable fails, you may need to clean up the old ssh entry in the know_hosts table on the xCAT MN. You can run "makeknownhosts cmm01 -r" to clean this ssh entry. 
 
-Check the values to make sure they were enabled properly. 
  
 ~~~~     
     rspconfig cmm01 sshcfg snmpcfg
@@ -182,7 +173,6 @@ Check the values to make sure they were enabled properly.
     cmm01: SNMP: enabled
 ~~~~      
 
-Test the SSH connection to the CMM with the rscan CMM info command. 
  
 ~~~~     
     ssh USERID@cmm01 info
@@ -209,7 +199,6 @@ Test the SSH connection to the CMM with the rscan CMM info command.
     Product Name: IBM Chassis Midplane
 ~~~~      
 
-Test the SNMP connection to the CMM using rscan. 
  
 ~~~~     
     rscan cmm01
@@ -221,7 +210,6 @@ Test the SNMP connection to the CMM using rscan.
 
 ### CMM Security Password Expiration
 
-The default security setting for the CMM is secure. This setting will require that the CMM user USERID password be changed within 90 days by default. You can change the password expiration date with the CMM accseccfg command. The following are examples of changing the expiration date. 
 
 List the security settings. The -pe is the password expiration: 
   
@@ -259,21 +247,16 @@ More details on the CMM accseccfg command can be found at: http://publib.boulder
 
 ### Redundant CMM Support
 
-The xCAT support for CMM redundancy is to use the second CMM as the default standby CMM that has its own ethernet connection into the HW VLAN. For CMM discovery, it is recommended that the Flex cluster admin only plug in and connect the Bay 1 CMM as the primary CMM, where the admin does discovery and configuration of the Flex cluster with one primary CMM. When the primary CMM is fully working as a "static" IP with proper firmware levels, the admin can plug in the second Bay 2 CMM into the Flex chassis, and it will automatically come online as a standby CMM with same CMM firmware as the primary CMM. You can see more information about CMM recovery with Redundant CMM in a different section below. 
 
 ### Update the CMM firmware (optional)
 
-This section specifies how to update the CMM firmware. You can run the xCAT "rinv cmm firm" command to list the cmm firmware level. 
 
 ~~~~      
      rinv  cmm firm
 ~~~~      
 
-The CMM firmware can be updated by loading the new **cmefs.uxp** firmware file using the CMM **update** command working with the http or tftp interface. Since the AIX xCAT MN does not usually support http, we have provided CMM update instructions working with tftp. The administrator needs to download firmware from IBM Fix Central. The compressed tar file will need to be uncompressed and unzipped to extract the firmware update files. You need to place the cmefs.uxp file in the /tftpboot directory on the xCAT MN for CMM update to work properly. 
 
-Once the firmware is unzipped and the cmefs.uxp is placed in the /tftpboot directory on the xCAT MN you can use the CMM **update** command to update the firmware on one chassis at a time or on all chassis managed by xCAT MN. More details on the CMM update command can be found at: http://publib.boulder.ibm.com/infocenter/flexsys/information/index.jsp?topic=%2Fcom.ibm.acc.cmm.doc%2Fcli_command_update.html 
 
-The format of the update command is: flash (-u) the CMM firmware file and reboot (-r) afterwards 
   
 ~~~~    
     update -T system:mm[1] -r -u tftp://<server>/<update file>
@@ -287,7 +270,6 @@ flash (-u), show progress (-v), and reboot (-r) afterwards
 
 Note: Make sure the CMM firmware file cmefs.uxp is placed in /tftpboot directory on xCAT MN. The tftp interface from the CMM will reference the /tftpboot as the default location. 
 
-To update firmware and restart a single CMM cmm01 from xCAT MN 70.0.0.1 use: 
  
 ~~~~     
     ssh USERID@cmm01 update -T system:mm[1] -v  -r -u tftp://70.0.0.1/cmefs.uxp

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [class="xcat-green-heading"Web Service Architecture](#classxcat-green-headingweb-service-architecture)
 - [class="xcat-green-heading"Web Service Output](#classxcat-green-headingweb-service-output)
@@ -25,7 +25,6 @@ Representational State Transfer (REST) has been chosen as the architecture for t
 
 ## class="xcat-green-heading"Web Service Output
 
-The outputs supported by the Web Service are HTML, JSON and XML. HTML is the default format. The format can be specified by setting the 'format' field of a request. For example: 
 
 https://myxcatserver/xcatws/tables?format=json 
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Configuration Requirements](#configuration-requirements)
@@ -38,7 +38,6 @@
 
 ## Overview
 
-This documentation illustrates how to setup a second management node, or standby management node, in your cluster to provide high availability management capability, using several high availability products:
 
   * DRBD(http://www.drbd.org/) for data replication between the two management nodes.
   * drbdlinks(http://www.tummy.com/Community/software/drbdlinks/) to manage symbolic links from the configuration directories to DRBD storage device.
@@ -47,7 +46,6 @@ This documentation illustrates how to setup a second management node, or standby
 
 When the primary xCAT management node fails, the standby management node can take over the role of management node automatically, and thus avoid periods of time during which your cluster does not have active cluster management function available.
 
-The nfs service on the primary management node or the primary management node itself will be shutdown during the failover process, so any NFS mount or other network connections from the compute nodes to the management node will be temporarily disconnected during the failover process. If the network connectivity is required for compute node run-time operations, you should consider some other way to provide high availability for the network services unless the compute nodes can also be taken down during the failover process. This also implies:
 
 1\. This HAMN approach is primarily intended for clusters in which the management node manages diskful nodes or linux stateless nodes. This also includes hierarchical clusters in which the management node only directly manages the diskful or linux stateless service nodes, and the compute nodes managed by the service nodes can be of any type.
 
@@ -68,7 +66,6 @@ Setting up HAMN can be done at any time during the life cycle of the cluster, in
 
 ## Examples in this doc
 
-The examples in this documentation are based on the following cluster environment:
 
 Virtual login ip address: 9.114.34.4
 
@@ -78,11 +75,8 @@ Primary Management Node: x3550m4n01(10.1.0.221), netmask is 255.255.255.0. Runni
 
 Standby Management Node: x3550m4n02(10.1.0.222), netmask is 255.255.255.0. Running x86_64 RHEL 6.3 and MySQL 5.1.61.
 
-The dedicated direct, back-to-back Gigabit Ethernet connection between the two management nodes for DRBD, Pacemaker and Corosync:
 
-On Primary Management Node: 10.12.0.221
 
-On Standby Management Node: 10.12.0.222
 
 You need to substitute the hostnames and ip address with your own values when setting up your HAMN environment.
 
@@ -151,7 +145,6 @@ After the procedure above is finished successfully, all the DRBD packages are un
 
 ### drbdlinks
 
-The drbdlinks provides a RPM that could be installed on most of the hardware platform and operating system, it could be downloaded from ftp://ftp.tummy.com/pub/tummy/drbdlinks/, so there is no need to compile drbdlinks in most cases.
 
 ### Pacemaker
 
@@ -161,7 +154,6 @@ Note: if you choose to use heartbeat instead of corosync in your configuration f
 
 ### Corosync
 
-The Corosync is shipped with all recent Fedora, openSUSE, and SLES(in High Availability Extension), so there is no need to compile Pacemaker in most cases.
 
 ## Setup xCAT on the Primary Management Node
 
@@ -248,7 +240,6 @@ Verify xcat is running on MySQL by running:
 
 7\. Make sure the /etc/xcat/cfgloc points to the virtual ip address
 
-The /etc/xcat/cfglog should point to the virtual ip address, here is an example:
 
 ~~~~
 mysql:dbname=xcatdb;host=10.1.0.1|xcatadmin|cluster
@@ -286,14 +277,12 @@ Verify xcat is running on MySQL by running:
 
 4\. Copy the xCAT database from primary management node
 
-On primary management node:
 
 ~~~~
      dumpxCATdb -p /tmp/xcatdb
      scp -r /tmp/xcatdb x3550m4n02:/tmp/
 ~~~~
 
-On the standby management node:
 
 ~~~~
      restorexCATdb -p /tmp/xcatdb
@@ -313,13 +302,11 @@ cat keys from /.ssh/id_rsa.pub on the standby management node and add them to /.
 
 ## Install DRBD, drbdlinks, Pacemaker and Corosync on both management nodes
 
-To avoid RPM dependency issues, it is recommended to use yum/zypper install the RPMs of DRBD, drbdlinks, Pacemaker and Corosync, here is an example:
 
   * Put all of these RPM packages into a directory, for example /root/hamn/packages
   * createrepo /root/hamn/packages (For SLES, the createrepo package is in the SDK ISO)
   * On RedHat, add a repo file under /etc/yum.repos.d/, on SLES, use the zypper command to add a new repository.
 
-On RedHat:
 
 ~~~~
      [hamn-packages]
@@ -329,7 +316,6 @@ On RedHat:
      gpgcheck=0
 ~~~~
 
-On SLES:
 
 ~~~~
      zypper ar file:///root/hamn/packages
@@ -337,7 +323,6 @@ On SLES:
 
   * Install the packages
 
-On RedHat:
 
 ~~~~
      yum install drbd drbd-bash-completion drbd-debuginfo drbd-km drbd-km-debuginfo drbd-pacemaker  drbd-utils drbd-xen drbd-heartbeat
@@ -346,7 +331,6 @@ On RedHat:
      yum install corosync corosynclib corosynclib-devel
 ~~~~
 
-On SLES:
 
 ~~~~
      zypper install drbd drbd-bash-completion drbd-debuginfo drbd-km drbd-km-debuginfo drbd-pacemaker  drbd-utils drbd-xen drbd-heartbeat
@@ -433,7 +417,6 @@ substitute the hostname, device, disk partition and ip address with your own val
 
 **3\. Create device metadata**
 
-This step must be completed only on initial device creation. It initializes DRBD.s metadata, it should be run on both management nodes.
 
 ~~~~
      [root@x3550m4n01 drbd.d]# drbdadm create-md xCAT
@@ -455,7 +438,6 @@ This step must be completed only on initial device creation. It initializes DRBD
 
 **4\. Enable the resource**
 
-This step associates the resource with its backing device (or devices, in case of a multi-volume resource), sets replication parameters, and connects the resource to its peer. This step should be done on both management nodes.
 
 ~~~~
      [root@x3550m4n01 ~]# drbdadm up xCAT
@@ -463,7 +445,6 @@ This step associates the resource with its backing device (or devices, in case o
      [root@x3550m4n02 ~]# drbdadm up xCAT
 ~~~~
 
-Observe /proc/drbd. DRBD.s virtual status file in the /proc filesystem, /proc/drbd, should now contain information similar to the following:
 
 ~~~~
      [root@x3550m4n01 ~]# cat /proc/drbd
@@ -478,7 +459,6 @@ Observe /proc/drbd. DRBD.s virtual status file in the /proc filesystem, /proc/dr
 
 **5\. Start the initial full synchronization**
 
-This step must be performed on only one node, only on initial resource configuration, and only on the node you selected as the synchronization source. To perform this step, issue this command:
 
 ~~~~
      [root@x3550m4n01 ~]# drbdadm primary --force xCAT
@@ -518,7 +498,6 @@ After the initial full synchronization is finished, you can take the DRBD device
      [root@x3550m4n01]# mount /dev/drbd1 /xCATdrbd
 ~~~~
 
-To test the file system is working correctly, create a test file:
 
 ~~~~
      [root@x3550m4n01]# echo "this is a test file" > /xCATdrbd/testfile
@@ -531,16 +510,13 @@ To test the file system is working correctly, create a test file:
 
 **7\. Test the DRBD failover**
 
-To test the DRBD failover, you need to change the primary/secondary role on the two management nodes.
 
-On the DRDB primary server(x3550m4n01):
 
 ~~~~
      [root@x3550m4n01 ~]# umount /xCATdrbd
      [root@x3550m4n01 ~]# drbdadm secondary xCAT
 ~~~~
 
-Then the "service drbd status" shows both management nodes are now "Secondary" servers.
 
 ~~~~
      [root@x3550m4n01 ~]# service drbd status
@@ -552,12 +528,10 @@ Then the "service drbd status" shows both management nodes are now "Secondary" s
      [root@x3550m4n01 ~]#
 ~~~~
 
-On the DRBD secondary server(x3550m4n02):
 
      [root@x3550m4n02 ~]# drbdadm primary xCAT
 
 
-Then the "service drbd status" shows the new primary DRBD server is x3550m4n02:
 
      [root@x3550m4n02 ~]# service drbd status
      drbd driver loaded OK; device status:
@@ -581,7 +555,6 @@ Before proceed with the following steps, you need to failover the DRBD primary s
 
 ## Configure drbdlinks
 
-The drbdlinks configuration is quite easy, only needs to create a configuration file, say /xCATdrbd/etc/drbdlinks.xCAT.conf, and then run drbdlinks command to manage the symbolic links.
 
 **Note:** There are three relative symbolic links in the web server (apache/httpd) files, needs to change them to be absolute links . or the web server won't start. Run the following commands on both management nodes:
 
@@ -677,7 +650,6 @@ Here is an example of the /xCATdrbd/etc/drbdlinks.xCAT.conf content, you might n
 
 **Note:** Make sure that none of the directories we have specified in the drbdlinks config are not mount points. If any of them are, we should a new mount point for them and edit /etc/fstab to use the new mount point.
 
-Then run the following commands to create the symbolic links:
 
 ~~~~
      [root@x3550m4n01]# drbdlinks -c  /xCATdrbd/etc/drbdlinks.xCAT.conf initialize_shared_storage
@@ -690,7 +662,6 @@ Then run the following commands to create the symbolic links:
 
 **1\. Create /etc/corosync/corosync.conf**
 
-The /etc/corosync/corosync.conf is the configuration file for Corosync, you need to modify the /etc/corosync/corosync.conf according to the cluster configuration.
 
 ~~~~
      [root@x3550m4n01]#cp /etc/corosync/corosync.conf.example /etc/corosync/corosync.conf
@@ -739,7 +710,6 @@ Modify the /etc/corosync/corosync.conf, the default configuration of Corosync us
 
 **2\. Create the service file for Pacemaker:**
 
-To have Corosync call Pacemaker, a configuration file needs to be created under the directory /etc/corosync/service.d/. Here is an example:
 
 ~~~~
      [root@x3550m4n01 ~]# cat /etc/corosync/service.d/pcmk
@@ -754,7 +724,6 @@ To have Corosync call Pacemaker, a configuration file needs to be created under 
 
 **3\. Copy the Corosync configuration files to standby management node**
 
-The Corosync configuration files are needed on both the primary and standby management node, copy these configuration files to the standby management node.
 
 
 
@@ -797,7 +766,6 @@ If the setup is correct, the cluster should now be up and running, the Pacemaker
 ~~~~
 
 
-The cluster initialization procedure might take a short while, you can also monitor the crososync log file /var/log/cluster/corosync.log for the cluster initialization progress, after the cluster initialization process is finished, there will be some message like "Completed service synchronization, ready to provide service." in the corosync log file.
 
 ## Configure Pacemaker
 
@@ -1092,7 +1060,6 @@ Please be aware that you need to apply ALL the configuration at once. You cannot
 
 ## Cluster Maintenance Considerations
 
-The standby management node should be taken into account when doing any maintenance work in the xCAT cluster with HAMN setup.
 
   1. Software Maintenance - Any software updates on the primary management node should also be done on the standby management node.
   2. File Synchronization - Although we have setup crontab to synchronize the related files between the primary management node and standby management node, the crontab entries are only run in specific time slots. The synchronization delay may cause potential problems with HAMN, so it is recommended to manually synchronize the files mentioned in the section above whenever the files are modified.
@@ -1106,13 +1073,11 @@ At this point, the HA MN Setup is complete, and customer workloads and system ad
 
 ## Failover
 
-There are two kinds of failover, planned failover and unplanned failover. The planned failover can be useful for updating the management nodes or any scheduled maintainance activities; the unplanned failover covers the unexpected hardware or software failures.
 
 In a planned failover, you can do necessary cleanup work on the previous primary management node before failover to the previous standby management node. In a unplanned failover, the previous management node probably is not functioning at all, you can simply shutdown the system.
 
 But, both the planned failover and unplanned failover are fully automatic, the administrator does not need to do anything else ...
 
-On the current primary management node, if the current primary management node is still available to run commands, run the following command to cleanup things:
 
 ~~~~
      service corosync stop
@@ -1144,7 +1109,6 @@ You can run "crm resource list" to see which node is the current primary managem
 ~~~~
 
 
-The "Masters" of ms_drbd_xCAT should be the current primary management node.
 
 If any of the management node is rebooted for whatever reason while the HA MN configuration is up and running, you might need to start the corosync service manually.
 
@@ -1153,7 +1117,6 @@ If any of the management node is rebooted for whatever reason while the HA MN co
 ~~~~
 
 
-To avoid this, run the following command to set the autostart for the corosync service on both management nodes:
 
 ~~~~
      chkconfig corosync on
@@ -1167,14 +1130,12 @@ To avoid this, run the following command to set the autostart for the corosync s
 
 It is a good practice to backup the working pacemaker configuration, the backup could be in both plain text format or XML format, the plain text is more easily editable and can be modified and used chunk by chunk, the xml can be used to do a full replacement restore. It will be very useful to make such a backup everytime before you make a change.
 
-To backup in the plain text format, run the following command:
 
 ~~~~
      crm configure save /path/to/backup/textfile
 ~~~~
 
 
-To backup in the xml format, run the following command:
 
 ~~~~
      crm configure save xml /path/to/backup/xmlfile
@@ -1193,7 +1154,6 @@ If necessary, the backup procedure can be done periodically through crontab or a
 ~~~~
 
 
-To restore the pacemaker configuration from the backup xml file.
 
 ~~~~
      crm configure load replace /path/to/backup/xmlfile
@@ -1214,9 +1174,7 @@ Please note that this process will take a few hours. You could schedule it at a 
 
 ### Correcting the differences automatically
 
-The crontab entry mentioned above will discover differences between the two sides, but will not correct any it might find. This section describes a method for automatically correcting those differences.
 
-There are basically three reasons why this might happen:
 
 1.A series of well-known Linux kernel bugs that have only been recently fixed and do not yet appear in any version of RHEL. All of them are known to be harmless.
 
@@ -1226,7 +1184,6 @@ There are basically three reasons why this might happen:
 
 We do see occasional 4K chunks of data differing between the two sides of the mirror. As long as there are only a handful of them, it is almost certainly due to the harmless bugs mentioned above.
 
-There is also a script, say drbdforceresync, which has been written to force correction of the two sides. It should be run on both sides an hour or so after the verify process kicked off after the cron job has completed. The script written for this purpose is shown below:
 
 ~~~~
     #version: 8.4.0 (api:1/proto:86-100)
@@ -1353,7 +1310,6 @@ If you want to add your own Pacemaker resources into the configuration file, you
 
 **3\. Fixing drbd split brain**
 
-The machine that has taken over as the primary, lets say it's x3550m4n01, and x3550m4n02 has been left stranded, then we need to run the following commands to fix the problem
 
 on x3550m4n02
 
@@ -1427,7 +1383,6 @@ start services by hand ( or reboot ) nfs nfslock dhcpd postgresql httpd (apache)
 
 A sample Pacemaker configuration through pcs on RHEL 6.4, These are commands that need to be run on the MN:
 
-Create a file to queue up the changes, this creates a file with the current configuration into a file `xcat_cfg`
 
 ~~~~
      pcs cluster cib xcat_cfg
@@ -1544,7 +1499,6 @@ In order to do similar configs to `corosync`, that we need to apply to `cman`, i
 
 As per [ Appendix A](Setup_HA_Mgmt_Node_With_DRBD_Pacemaker_Corosync/#appendix-a), a sample Pacemaker configuration through pcs on RHEL 6.5 is shown below; but there are some slight changes compared to RHEL 6.4 (So we need to keep these in mind). The commands below need to be run on the MN:
 
-Create a file to queue up the changes, this creates a file with the current configuration into a file `xcat_cfg`
 
 ~~~~
      pcs cluster cib xcat_cfg
@@ -1632,7 +1586,6 @@ Finally we commit the changes that are in xcat_cfg into the live system
 ~~~~
 
 
-Once the changes have been commited, we can view the config, by running the command below
 
 ~~~~
     pcs config
@@ -1733,7 +1686,6 @@ which should result in the following output
 ~~~~
 
 
-Then we can check the status of the cluster by running the following command
 
 ~~~~
     pcs status

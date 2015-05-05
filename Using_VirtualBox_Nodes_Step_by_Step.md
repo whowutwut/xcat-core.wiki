@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Cookbook: Using VirtualBox Nodes - Step by Step](#cookbook-using-virtualbox-nodes---step-by-step)
   - [About the VirtualBox Plugin](#about-the-virtualbox-plugin)
@@ -53,9 +53,7 @@ From the existing vm table the attributes 'host' and 'vncport' are used. The hos
 
   * perl-version-0.76-1.noarch.rpm 
 
-These packages should be pulled in automatically when yum is used to install xCAT. 
 
-On SLES, the perl-version RPM appears to have a conflict with perl-doc, so you may have to remove perl-doc first. 
 
 ## 1\. Install and Configure VirtualBox
 
@@ -67,14 +65,12 @@ VirtualBox can be controlled from an HTTP interface using the SOAP protocol. The
 
 Mirroring the setup found on many clusters, the VM for the head (management) node has two network adapters. Adapter 1 is attached to NAT so it can access the outside world through the network connection on the host. Adapter 2 is attached to a Host-only Adapter which communicates with the other nodes on VirtualBox's internal network (named vboxnet0 by default). This network is not visible outside of the host machine, and thus does not create any security concerns. 
 
-The VM for each compute node has one network adapter which is connected to a Host-only Adapter and connected to the same virtual network as the head node. 
 
 ## 4\. Add each VirtualBox vm as a node:
     
     nodeadd vm01 groups=all,vbox vm.host=vh01
     nodeadd vm02 groups=all,vbox vm.host=vh01
 
-The vm.host attribute is mandatory - if it is not set the following error occurs: "vm01: Missing information: host vncport comments" 
 
 ## 5\. Define the right hardware management method 'vbox' in the nodehm table:
 
@@ -89,11 +85,9 @@ If the hardware management method is not specified, xCAT will not know which plu
     nodeadd vh01 groups=all,websrv websrv.port=18083 websrv.username=test websrv.password=test
     chtab node=vh01 hosts.ip=192.168.1.10
 
-The login data for the VirtualBox host machine's web service needs to be specified in the websrv table. If not specified the following error occurs: "vh01: Missing information: port username password". Its IP address needs to be specified in the hosts table otherwise the following shows up: "vh01: Missing information: ip" For the case in which your xCAT management node is also a virtual machine, the virtual host's IP address may be something like 10.0.2.2. 
 
 ## 7\. The host machine's node type attribute needs to be set to websrv as well:
 
-This can be done with help of the websrv group as was done for the vbox hardware management method with the vbox group: 
     
     chtab node=websrv nodetype.nodetype=websrv
 
@@ -113,7 +107,6 @@ If the web service is not running or there is an authentication problem, the fol
 
 **NOTE: support for powering on/off VirtualBox nodes appears to be broken according to this [post on the xCAT mailing list](http://www.mail-archive.com/xcat-user@lists.sourceforge.net/msg00660.html).**
 
-Of course you can set more properties in the xCAT tables, like MAC and IP adresses, so xCAT can give IP adresses or perform automatic installations over PXE boot. See the xCAT2top document for the steps involved. When you are ready, run: 
     
     rpower vm01 boot
 
@@ -128,7 +121,6 @@ At the VRDP Port on the host machine, you can establish a Remote Desktop Connect
     
     rdesktop-vrdp -a 16 localhost:3389
 
-This will bring up a graphical console for the virtual machine. 
 
 Note: The vm.vncport attribute from the vm table is used for the VRDP port of VirtualBox virtual machine. If it was not specified in that table, it will be set with the current vrdp port when the vm is started for the first time. If the port was not explicitly set during the creation of the virtual machine it will be the default value 3389. Each vm will have a different port number, when created in VirtualBox. Set these port numbers for each vm in vm.vncport attribute and the plugin will make sure that VirtualBox uses the correct port on each vm start. 
 
@@ -161,9 +153,7 @@ Note: The vm.vncport attribute from the vm table is used for the VRDP port of Vi
 
 ## Serial Console Settings
 
-On a physical machine, you may be used to configuring a serial port TTY console interface for each node. Do _not_ do this with a virtual node! Leave the fields **serialport**, **serialspeed**, and **serialflow** blank in the **nodehm** table so that you can watch the boot and installation process in the virtual machine window. 
 
-There may be a way to configure virtual nodes to work with rcons/wcons...if you got this to work, please add it to this document. 
 
 ## Node name does not equal VirtualBox machine name
 

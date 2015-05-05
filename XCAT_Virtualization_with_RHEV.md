@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [When to Use This Document](#when-to-use-this-document)
@@ -63,7 +63,6 @@ A RHEV environment consists of the following components:
   * Storage domain: A storage domain (or pool) belongs to a datacenter that VMs (virtual machines) in the datacenter can use to create disks in. A RHEV environment can have multiple storage domains. Current only the 'nfs' type of storage domain is supported in xCAT.
   * Logical network: The network that the NICs of a host or vm can be added to. There's a default management network 'rhevm'. For hosts, the nic which is used to communicate with rhev-m will be added to the 'rhevm' network automatically.
 
-The basic process to setup a datacenter:
 
   * [Optional] Create a data center and a cluster (A default data center and cluster named "Default" have been created during initialization of rhevm.)
   * Create storage domains for virtual machines to create disks in.
@@ -78,7 +77,6 @@ Perform the steps outlined in this document after setting up your xCAT managemen
 
 ## Install RHEV Manager
 
-The rhev-m server can be installed on rhels6.2 or above. There are 286 packages that need to be installed. (Including dependencies, it takes about 600MB.). Two approaches can be used to install the rhev-m server:
 
   1. through RHN if the target server has access to the internet or a RHN satelite
   2. or install rhev-m on the server from local media.
@@ -126,14 +124,12 @@ Install rhevm package and all dependencies.
 
 After successful installation, rhevm needs to be configured and initialized. The configuration can be done through a configuration answer file.
 
-Create the answer file answerrhevm:
 
 ~~~~
     rhevm-setup --gen-answer-file=answerrhevm
 ~~~~
 
 
-The created answer file answerrhevm has content like this:
 
 ~~~~
     [general]
@@ -151,7 +147,6 @@ The created answer file answerrhevm has content like this:
 ~~~~
 
 
-Change the answer file with proper values and setup the rhevm:
 
 ~~~~
     rhevm-setup --answer-file=answerrhevm
@@ -197,11 +192,9 @@ For debugging when the web access is not available, you can access rhevm through
 
 ### Setup password for rhev
 
-There are two passwords need to be set for rhev: one is for rhev-m and the other for host (rhev-h).
 
   * Set the password for rhev-m
 
-This password is used for xcat to access the rhevm. Currently, only the 'admin' is supported as user.
 
 ~~~~
     chtab key=rhevm passwd.username=admin passwd.password=<password>
@@ -210,7 +203,6 @@ This password is used for xcat to access the rhevm. Currently, only the 'admin' 
 
   * Set the password for thev-h
 
-These passwords are used for 'root' and 'admin' accounts that will be configured to rhev-h during the installing. Customer can access the rhev-h through these passwords.
 
 ~~~~
     chtab key=rhevh,username=root passwd.password=<password>
@@ -233,7 +225,6 @@ Notes:
   * &lt;rhevm&gt; is the FQDN (Fully Qualified Domain Name) for the rhevm server.
   * for the lsve command, if no '-o' flag is specified, all the objects of the specified 'type' will be displayed.
 
-The Data Center contains: Cluster and Storage Domain. The Cluster contains: host and vm. By default, the following are automatically created for you:
 
   * a Datacenter call 'Default' that contains:
     * a Storage Domain of type 'nfs'
@@ -284,12 +275,10 @@ Note: The storage domain must have the same storage type (nfs or localfs) with t
 
 ### Setup Logical Networks
 
-Through the RHEV manager you can create logical networks that allow RHEV hypervisors and virtual machines to communicate with each other. For each logical network, the hypervisors are connected to it and they bridge to all the VMs that are part of that logical network. For example, in the diagram below there are 2 logical networks: rhev and rhev1. Each of the hypervisors (rhevh1 and rhevh2) are physically connected to each logical network. The hypervisors provide virtual networks for the VMs, and those virtual networks are bridged to the corresponding physical networks.
 
 [[img src=Rhev-network.png]]
 
 
-The default management network 'rhevm' is created automatically during the setup of rhev-m. If you need another network for storage, data, or communication, create a new one using the examples below.
 
   * Create a new network for rhev
 
@@ -309,7 +298,6 @@ If you are trying to add the network to a specific vlan, use the flag '-n'. Then
 
   * Attach the network to the correct cluster
 
-The network must be attached to a cluster so that the nics of the hosts and vms in the cluster can be added to it.
 
 ~~~~
     cfgve -m <rhevm> -t nw -o <network name> -l <cluster> -a
@@ -381,7 +369,6 @@ When the rhev-h installation is finished, xCAT needs to update the installation 
 
 ### Define the rhev-h Node
 
-The definition of a rhev-h node is the same as a normal node, except for the addition of the host* attributes. Follow [XCAT_iDataPlex_Cluster_Quick_Start] to create your nodes, and then add the host* attributes using [chdef](http://xcat.sourceforge.net/man1/chdef.1.html). An example lsdef output of a rhev-h node is:
 
 ~~~~
     Object name: <rhev-h node name>
@@ -424,7 +411,6 @@ After installing, the status of &lt;rhev-h&gt; should turn to 'booted'.
 
 ### Configure rhev-h attributes
 
-Configure attributes which will be used to configure the rhev-h in xCAT definition.
 
 ~~~~
     chdef <rhev-h> hostcluster=mycluster hostinterface=mynet:eth1:static:IP:255.255.255.0
@@ -455,7 +441,6 @@ After installing a rhev-h node, if the settings for rhev-m (address and password
 ~~~~
 
 
-The status of the registered host should be 'pending_approval', which means rhevm needs to be told to approve it to make it part of the datacenter:
 
 ~~~~
     chhypervisor <host> -a
@@ -464,7 +449,6 @@ The status of the registered host should be 'pending_approval', which means rhev
 
 ### Configure the Network Interfaces
 
-Configure the network interfaces for rhev-h based on the attribute hostinterface. The management network 'rhevm' has been created by default. And the nic that rhev-h is installed over will be automatically configured by dhcp on this network. If you need to configure **additional** nics in the rhev-h node, set the hostinterface attribute with the nic information. The format of the hostinterface attribute is multiple sections of network:interfacename:protocol:IP:netmask:gateway . The sections are separated with '|'. For example:
 
 ~~~~
     chdef <rhevh-node> hostinterface='rhevm1:eth1:static:10.1.0.236:255.255.255.0:0.0.0.0|rhevm2:eth2:static:10.2.0.236:255.255.255.0:0.0.0.0'
@@ -478,7 +462,6 @@ Configure the network interfaces for rhev-h based on the attribute hostinterface
   * netmask - The network mask for the interface.
   * gateway - The gateway for the interface. Note: This field only can be set when the interface is added to the 'rhevm' network.
 
-Once the hostinterface attribute is set correctly, you can push that configuration to the rhev-h node. (You need to do this even if the hostinterface attribute was set at the time of the rhev-h node installation, because the configuration of secondary interfaces doesn't happen during rhev-h node installation.)
 
 ~~~~
     chhypervisor <host> -d       # must deactivate the host into maintenance status first
@@ -489,13 +472,11 @@ Once the hostinterface attribute is set correctly, you can push that configurati
 
 ### Configure Power Management for the rhev-h Host
 
-The power management must be configured for the rhev-h host to make rhev-m monitor the power status of the host. This enables rhev-m to detect failed hosts and to fail over certain roles, like SPM, to another active host.
 
 For IPMI-controlled hosts, the BMC IP, userid, and password are needed by rhevm for power management. xCAT will use the node's attributes 'bmc', 'bmcusername' and 'bmcpassword' to configure the power management. rhev-m will then the IPMI protocol to get the power status of the host.
 
 You can check the 'storage_manager' attribute of a host to know whether it takes the 'SPM' role. If the host which takes the 'SPM' role encounters a problem, power down the host using 'rpower &lt;host&gt; off', then rhevm will move the 'SPM' role to another host automatically.
 
-To display the storage manager role of a host:
 
 ~~~~
     #lsvm <host>
@@ -503,7 +484,6 @@ To display the storage manager role of a host:
 ~~~~
 
 
-To configure the power management (based on the bmc, bmcusername, and bmcpassword attributes):
 
 ~~~~
     chhypervisor <host> -p
@@ -517,7 +497,6 @@ To configure the power management (based on the bmc, bmcusername, and bmcpasswor
 ~~~~
 
 
-The flag '-f' means to deactivate the host to 'maintenance' mode before the removing.
 
 Note: if there's only one host in the data center, you have to remove the data center first:
 
@@ -540,7 +519,6 @@ xCAT supports two types of storage domain:
 
   * Set up the DB attributes for a storage domain
 
-The entries for storage domains have to be added to the [virtsd](http://xcat.sourceforge.net/man5/virtsd.5.html) table to specify the attributes before creating them using cfgve. For example:
 
 ~~~~
     tabch node=sd virtsd.sdtype=data virtsd.stype=nfs virtsd.location=<nfsserver>:<nfs path> virtsd.host=<SPM-host>
@@ -682,7 +660,6 @@ The entries for storage domains have to be added to the [virtsd](http://xcat.sou
 
 ## Define the Virtual Machines
 
-To create your first vm, it is probably easiest to create a [stanza file](http://xcat.sourceforge.net/man5/xcatstanzafile.5.html) with the attributes. For example:
 
 ~~~~
     kvm1:
@@ -766,14 +743,12 @@ Note: Don't set the console attributes for the vm, since the text console is **n
 
 ### Defining Many Virtual Machines
 
-Once you have successfully created and booted a single virtual machine, you'll likely want to define many virtual machines. This is made easier by defining at a group level all of the attributes that are the same for all of your VMs:
 
 ~~~~
     chdef -t group vm arch=x86_64 installnic=mac mgt=rhevm netboot=xnba os=rhels6.1 primarynic=mac profile=compute vmbootorder=network vmcluster=mycluster vmmanager=rhevm vmnicnicmodel=virtio vmnics='rhevm:eth0:yes|rhevm2:eth1' vmstoragemodel=virtio:cow vmvirtflags=placement_affinity=migratable
 ~~~~
 
 
-The for individual VMs, you only have to set a few attributes. For example:
 
 ~~~~
     mkdef kvm2 groups=vm,all ip=10.1.0.2 vmcpus=2:2 vmhost=rhevh1 vmmemory=2G vmstorage='image:10G:system|image:20G:data' vmmaster=Blank
@@ -853,7 +828,6 @@ A RHEV vm does not support a text console (rcons), so you must use the graphic c
 
 ## Cloning and Migrating Virtual Machines
 
-To clone a vm, you first need to make a vm template (master) from an existing vm. Then you can clone a new vm from this template.
 
   * Create a template 'tpl01' which can be used to clone vms. The source vm must be turned off before cloning it.
 
@@ -934,7 +908,6 @@ If you cannot switch off the SPM from the failed host, try to power off the host
 
 ### Encountered Error: 'Cannot connect server to Storage' for a nfs Type of Storage Domain
 
-This issue mostly caused by the incorrect ownership of a directory which is in the nfs path. The owner must be set to 'vdsm:kvm'
 
 ~~~~
     chown vdsm:kvm <nfs path>

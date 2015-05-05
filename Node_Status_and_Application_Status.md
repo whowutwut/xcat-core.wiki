@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [1\. Node status](#1%5C-node-status)
 - [2\. Application status](#2%5C-application-status)
@@ -16,7 +16,6 @@ xCAT nodelist table holds node reachability status (status) and application stat
       **monstart xcatmon**
     
 
-To turn off the status monitoring, run: 
     
       **monstop xcatmon**
     
@@ -36,7 +35,6 @@ xCAT is now using fping to get the node status. We will switch to use nmap (to q
 Format: **app1=status1,app2=status2....** Example: ssh="up",ll="down",gpfs="not working at all" 
 
   
-The basic idea is to use nmap to query the ports for application deamons. If the ports is open then the application is healthy. However, some application may need further checking even though the port is open. For such applications, user can surpply a command (scripts) that checks the status. The input to the command is a comma separated list of node names, the output is the application status on each given node. The output format is: 
 
 **node1:status**
 
@@ -52,7 +50,6 @@ It can be a local command, or a command that will be run remotely on the nodes.
   
 Settings: 
 
-Table monsetting: 
 
 name key value 
 

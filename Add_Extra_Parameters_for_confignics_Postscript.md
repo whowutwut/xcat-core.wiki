@@ -1,11 +1,11 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Requirement](#requirement)
 - [Design](#design)
 - [Implementation](#implementation)
-- [Other Design Considerations](#other-design-considerations)
+- [](#)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -14,7 +14,6 @@
 Requirement
 ----
 
-The requirement comes from defect 3567 (http://sourceforge.net/p/xcat/bugs/3567/), "Extend confignics & configib to support connected mode and large MTUs."  The final result the user wants is to set the following for the network configuration file for a specific nic. 
 
      CONNECTED_MODE=yes
      MTU=65520
@@ -35,7 +34,6 @@ For example,
 
     ib0!CONNECTED_MODE=yes MTU=65520,eth0!MTU=17000
 
-The new attribute will be passed down to the postscripts as an environment variable.
 
 Implementation
 ----
@@ -44,7 +42,6 @@ Implementation
 3. Add the new attribute in the default postscript template so that it can be passed down to the nodes.
 4. Handle MTU environment variable in *configeth* postscript. Ethernet does not have connected mode setting. Handle MTU and CONNECTED_MODE environment variables in *configib* postscript. 
 
-Other Design Considerations
 ----
 
   * **Required reviewers**: Guang Cheng

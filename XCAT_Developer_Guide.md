@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [xCAT Architecture](#xcat-architecture)
@@ -65,7 +65,6 @@
 
 ## Introduction
 
-The Developer's Guide intends to give you enough information that you can start writing code for the xCAT project. It's intent is to be a starting point but by no means will provide all the information you need because each new function developed has it's own problems to solve.
 
 Before starting to write code for xCAT, you should join the [xcat mailing list](http://xcat.org/mailman/listinfo/xcat-user) and post your intentions. First this will allow the xCAT architects to evaluate the function to see if it fits into the future plans of xCAT; and also to determine, if the function is already in plan and being developed by someone else.
 
@@ -78,7 +77,6 @@ You may also check the [Wish_List_for_xCAT_2](Wish_List_for_xCAT_2) and the list
 
 ## xCAT Architecture
 
-The heart of the xCAT architecture is the xCAT daemon (xcatd) on the management node. This receives requests from the client, validates the requests, and then invokes the operation. Function developed for xCAT should be designed to operate in this environment.
 
 You need to review and understand the [xCAT Architecture ](https://sourceforge.net/p/xcat/wiki/XCAT_2_Architecture/)before developing your commands.
 
@@ -103,7 +101,6 @@ If you are an experienced xCAT user and plan to contribute to the xCAT code regu
 
 If you are approved to become an xCAT maintainer, you must print the agreement [XCAT Maintainer License Agreement](https://sourceforge.net/p/xcat/wiki/XCAT_Developer_Guide/attachment/xCAT%20Project%20Maintainer%20Agreement.pdf), fill it out and sign it, scan it in, and email it to xcat-legal@lists.sourceforge.net .
 
-The roles and responsibilities of the maintainers are:
 
   * set the direction for the xCAT project, including architectural and design decisions
   * commit code (new function or fixes) to the xCAT GIT repository (either their own code, or on behalf of another contributor - see below)
@@ -148,7 +145,6 @@ When a maintainer pushes code to the xCAT GIT repository for another contributor
 
 ## Developing xCAT Code
 
-Code written for xCAT should be in Perl except under the condition that the code will run in environments where Perl may not be installed ( e.g compute nodes), or Perl is not appropriate for the function being developed. Non-use of Perl should be reviewed by the architecture committee. With the many OS's and architectures that xCAT must support, when a language like C or C++ is used, it causes additional packaging work. More rules for code development are listed at [contribution guidelines.](http://xcat.wiki.sourceforge.net/xCAT+2+Contribution+Guildelines)
 
 Recommended good programming practices should be followed as outlined in our [Programming_Tips](Programming_Tips) page. 
 
@@ -165,7 +161,6 @@ We have provided a very simple example in the release:  **xCATWorld ** (client c
 
 First, you need to develop the client front-end command. Many commands can directly use the two available client front-ends provided: xcatclient or xcatclientnnr. The command can either be a symbolic-link directly to xcatclient/xcatclientnnr, or, a thin wrapper that calls xCAT::Client::submit_request() .
 
-The xcatclient client front end supports commands that require noderange and flags to the new function. The xcatclientnrr client front end supports commands that do not require a noderange. If your command has a more complex interface than is supported by these two routines, you can write your own client front-end. Go to the /opt/xcat/bin directory to see which commands are symbolic-links and which commands are their own clients.
 
 #### **Server code (plugins)**
 
@@ -231,7 +226,6 @@ XCATWARNING - If this environment variable is set, a warning is printed when the
 
 ### **Hierarchy**
 
-Commands that are going to be run on the compute nodes, need to support hierarchy, because xCAT can be configured for hierarchy. This means the preprocess_request function in the plugin for the command must be provided. A simple example, is in the **xCATWorld.pm** plugin.
 
 
 
@@ -240,29 +234,24 @@ Commands that are going to be run on the compute nodes, need to support hierarch
 
 If your xCAT client/server command needs to call another xCAT client/server command from your plugin ( e.g. xdsh), you are in the situation that your plugin must call the other commands plugin. You should not call the other xCAT command from the command line from your plugin.
 
-There is a special interface defined in Utils.pm ( runxcmd) for doing this. If it does not support the returns you need from the command you can write your own. See the General Utilities provided by xCAT.
 
 ### **Remote Commands (ssh, rsh)**
 
 We desire all the xCAT commands use the same remote shell method to the nodes. The default is **ssh** on both Linux and AIX. 
 
-On AIX, remote shell is determined by the site table attribute "useSSHonAIX". If set to "yes", ssh will be used.  If set to "no", rsh will be used.  This attribute is needed on AIX because OpenSSH, historically, has not been the default remote shell method on AIX, and in older versions of the OS, was not shipped with AIX.
 
 If you are developing commands that will use remote shell, you may want to discuss this with the xCAT architects. One way to always use the appropriate remote shell is to not call ssh or rsh ( scp/rcp) directly but to use xdsh and xdcp- api or plugin ( for hierarchy support) which will check the remote shell setup for xCAT and use the appropriate remote shell.
 
 ### **Accessing the database from plugins**
 
-The xCAT command plugins should always access the database through the Table.pm routines. These routines are optimized for performance and scale and allow the routines to be immune to what database is currently being used.
 
 ### **Prompting for input from plugin**
 
-Today, the plugins have no capability of prompting for, or accepting, input from the admin.  Any input from the admin must be accepted in the client front-end which usually means you must write your own client front-end and not use the two available common clients (xcatclient, xcatclientnnr). To handle the prompting from scripts, you should use the Perl Expect function. There are many samples of using Perl Expect in the current plugins and routines like mysqlsetup.
 
 ## Common Perl Libraries for xCAT code
 
 ### **General Utilities**
 
-There are a many of xCAT Perl libraries available that contain utility functions that we have found useful to share across the xCAT code. Here are some of the more useful ones. You should always first look in the xCAT Perl library (/opt/xcat/lib/perl/xcat) to see if functions already exists before writing your own.
 
 
 
@@ -293,7 +282,6 @@ and read the comments at the top. It explains how to add your tables. You must a
 
 **Note: make all tables and attributes lower case. No case sensitivity is supported.**
 
-To read online select this link: [http://sourceforge.net/p/xcat/xcat-co.../Sample.pm](http://sourceforge.net/p/xcat/xcat-core/ci/master/tree/xCAT-server/lib/xcat/schema/samples/Sample.pm)
 
 
 You can check to make sure your table syntax is correct, before starting the daemon, by:
@@ -311,11 +299,8 @@ A Customer may want to run sql scripts after the database tables are created for
 Because the databases that xCAT support (SQLite, MySQL, PostgreSQL, DB2) are not consistent with the SQL and datatypes they support, we now support the Table Schema and SQL scripts to be created for a particular database.
 
 
-The Table schema, and SQL scripts are added to the /opt/xcat/lib/perl/xCAT_schema directory by the Customer. xCAT will read all the *.pm files first and create the tables and then read all the *.sql files.
 
-This is done each time xcatd is restarted. If you want the *.sql files to be run only once, then you can put the files in another directory and use the runsqlcmd to run them. See man page.
 
-The following naming conventions will be followed for both the *.pm and *.sql files.
 
 1\. &lt;name&gt;_&lt;database&gt;.pm for Table Schema
 
@@ -339,13 +324,9 @@ Each time the xcatd daemon is started on the Management Node, it will read all t
 
 xCAT is providing a script runsqlcmd (/opt/xcat/sbin) that will read all the *.sql files for the database it is currently using and all the *.sql files that work for all the databases and run the sql scripts. This script can be run from an rpm post process, or on the command line.
 
-The Customer *.pm and *.sql files should have no order dependency. If an order is needed, then you can use the &lt;name&gt; of the file to determine the order as it will appear in a listed directory. For example you could name them (CNM1.sql , CNM2.sql) then when the directory is listed CNM1.pm would get processed before CNM2. The Customer should code the *.sql files such that they can be run multiple times without error.
 
-To have the database setup at the end of the Customers application install, the post processing of the rpm should reload xcatd.
 
-On AIX: restartxcatd -r
 
-On Linux: service xcatd reload
 
 ### runsqlcmd
 
@@ -388,14 +369,12 @@ All changes to the xCAT *.spec files should be done by the core xCAT team. Submi
 
 ### Building xCAT core
 
-The core xCAT RPMs are built and uploaded to sourceforge using the buildcore.sh script, which is in the toplevel of the xCAT GIT repository. The comments at the beginning of [buildcore.sh](https://http://sourceforge.net/p/xcat/xcat-core/ci/master/tree/buildcore.sh) summarize the requirements that the build machine must have to be able to run the build, and they also describe all of the options that can be passed to the script. The xcat build machines for linux (RHEL/SLES), ubuntu, and aix have the following .bashrc/.kshrc aliases and functions defined to make it easier to run the correct buildcore.sh script:
 
   * buildxcat - builds the devel (trunk/git master) of xcat
   * buildxcat27 - builds the 2.7 branch of xcat
   * buildxcat26 - builds the 2.6 branch of xcat
   * buildxcat28 BUILDALL=1 - forces the build of all rpms in the 2.8 branch of xcat.
 
-The following options can be used with the above aliases/functions, or when running buildcore.sh directly:
 
   * Building a snap version of the trunk or a branch - this is the default, don't use any options
   * Building a more stable version of the trunk - do this when you want a trunk build that won't be overlayed by a snap build, so we have time to fvt it and give it to system test: first do a snap build (see above), then build again with PROMOTE=1 . (This bullet is for the trunk only. For a branch, see the next bullet.)
@@ -406,9 +385,7 @@ The following options can be used with the above aliases/functions, or when runn
 
 ### Building xCAT deps
 
-The dependency packages are packaged together into the xcat-dep tarball and uploaded to sourceforge by the builddep.sh script. Note that this doesn't actually build each individual RPM (that must be done separately, by hand). It simply tars up the RPMS and uploads it to sourceforge. On the xcat build machines, there is an alias called **builddep** for your convenience.
 
-On AIX, if you need to change the instoss (generated from builddep.sh) or instxcat (generated from buildcore.sh) scripts. You will first need to checkin the new builddep.sh or buildcore.sh script to the trunk and run a development build (buildxcat) to put the scripts on the build machine. Then you can run builddep and it will pick up the new instoss and/or instxcat script in the package.
 
 ### Releasing xCAT
 
@@ -452,9 +429,7 @@ Here's a checklist of what should be done for each new release of xCAT, for exam
 
 Using Git:
 
-These instructions are untested: A new branch is usually created about a month before a release, so that only bug fixes will be committed to that branch from then on. To create a new branch (for example 2.8.5-pcm) from the 2.8.4 branch:
 
-There are instructions in https://w3-connections.ibm.com/wikis/home?lang=en#!/wiki/xCAT/page/git%20Quick%20Reference%20for%20xCAT%20Team Quick Reference for xCAT Team to create a new branch in git on SF. See **"Create a new branch on sourceforge (most of you will not have to do this)."**
 
   * Need to create a new directory on the build machines(in this (pcmcase) only Linux)
     * mkdir -p /root/build/xcat-core/2.8.5-pcm
@@ -475,7 +450,6 @@ There are instructions in https://w3-connections.ibm.com/wikis/home?lang=en#!/wi
 
 ###Using SVN ( no longer used by xCAT, replaced by GIT)
 
-TODO: replace with GIT process
 
 A new branch is usually created about a month before a release, so that only bug fixes will be committed to that branch from then on. To create a new branch (for example 2.7) from the trunk:
 
@@ -525,9 +499,7 @@ Now checkout the 2.8.3 tag and create a new 2.8.3 branch with the code:
 
 ### Counting Lines of Code Added/Changed in a Release
 
-To get a **rough** count of the lines of code added or changed in a release:
 
-TODO:  Put in information for GIT
 
 For SVN ( no longer used):
 
@@ -538,7 +510,6 @@ For SVN ( no longer used):
 
 ## Setting up your GIT development Environment
 
-Configure git on your machine:
 
 ~~~~
     git config --global user.name "Your Name Comes Here"
@@ -548,7 +519,6 @@ Configure git on your machine:
     git config --list                                                       #list current git config
 ~~~~
 
-Create a local git repo from sourceforge (only gets the master branch)
 
 ~~~~
     git clone ssh://<sf-userid>@git.code.sf.net/p/xcat/xcat-core xcat-core
@@ -562,7 +532,6 @@ Show all remote branches:
      git branch -r
 ~~~~
 
-To get the other branches, cd into local repo, then:
 
 ~~~~
     git fetch origin
@@ -573,7 +542,6 @@ To get the other branches, cd into local repo, then:
 ~~~~
 
 
-To remove a local branch.  Note you cannot be in that branch to remove it.
 
 ~~~~
     git branch -d 2.8.4
@@ -623,7 +591,6 @@ If you want to discard one or more files that you've changed locally (but haven'
     git checkout -- <file> <file> ...
 ~~~~
 
-Commit files you have created or changed into your local repo:
 
 ~~~~
     git commit -a
@@ -641,7 +608,6 @@ Remove file:
 ###Check your code into GIT
 Push your committed changes from your local repo to sourceforge:
 
-The correct order for checking code in, that will avoid the "rejected" msgs when you try to push is:
 
 ~~~~
         git pull in all branches you have in your local repo
@@ -684,7 +650,6 @@ Show  and checkout tagged releases
 
 ~~~~
 
-Create a new branch on sourceforge (most of you will not have to do this):
 
 ~~~~
     git checkout -b 2.8.2-pcm      # create the new branch in your local repo
@@ -692,7 +657,6 @@ Create a new branch on sourceforge (most of you will not have to do this):
     git push -u origin 2.8.2-pcm     # push the new branch to SF and have your local branch track it
 ~~~~
 
-To merge a change from one branch to another, use git cherry picking: http://technosophos.com/content/git-cherry-picking-move-small-code-patches-across-branches
 
 ~~~~
     git commit -a -m 'commit message...'           # commit you changes in the 1st branch
@@ -716,7 +680,6 @@ Show changed files based on commit number:
     git show --pretty="format:" --name-only d5609b9ca85ef4f67015ea6aee2682e77e4ce3ce
 ~~~~
 
-Compare a file from 2 different branches:
 
 ~~~~
     git diff <branch1>:<file>  <branch2>:<file>
@@ -724,7 +687,6 @@ Compare a file from 2 different branches:
     git diff <branch1>  <branch2>  -- <file>
 ~~~~
 
-Copy a file from another branch into the current branch:
 
 ~~~~
     git checkout <otherbranch> -- <file>
@@ -748,11 +710,9 @@ Show history of the file changes
     git log -- <filename>
 ~~~~
 
-Creating and applying patches in git
 
     http://ariejan.net/2009/10/26/how-to-create-and-apply-a-patch-with-git/
 
-To delete all local changes (committed or not) done in your current local branch and get your local branch back to what is in the remote repo:
 
 ~~~~
     git clean -fd          # remove unstaged files that are not already files in git
@@ -794,17 +754,13 @@ Follow this tutorial: http://www.vogella.com/articles/EGit/article.html
 
 ### Eclipse Wiki Editor
 
-There's also a Wiki editor plug-in for Eclipse (I'm not sure how useful it is). It can be installed using the same procedure outlined above. Enter http://www.stateofflow.com/UpdateSite for New Remote Site under Help Software Updates | Find and Install... | Search for new features to Install.
 
-TODO: Is there something for GIT
 
 &lt;s&gt;Tortoise Tortoise is not an Eclipse plug-in. After you install it, it integrates with Explorer and allows you to perform SVN operations (commit, update, merge, etc.) directly from Windows Explorer. The Tortoise homepage can be found at: http://tortoisesvn.tigris.org. You can download version 1.4.3 from http://tortoisesvn.net/downloads.&lt;/s&gt;
 
 ### **Building xCAT rpms**
 
-TODO: Describe how to build rpms locally.
 
-To get the latest level of the xCAT code and build the rpms on your machine:
 
 
 
@@ -817,9 +773,7 @@ Leave SVN info in, for reference for a while. Put in equivalent git info. TODO: 
 
 #### **Check for last revision number in a release level**
 
-TODO: What do we do for GIT
 
-On a machine with SVN installed, to see the highest revision number in the release, this command will give you the last 5:
 
 ~~~~
     svn log -l 5 https://svn.code.sf.net/p/xcat/code/xcat-core/tags/release-2.7.7
@@ -827,7 +781,6 @@ On a machine with SVN installed, to see the highest revision number in the relea
 
 #### **Check out previous revision of a file**
 
-ToDO: Add info for GIT
 
 Note: SVN is no longer support by xCAT.  It now uses GIT.
 
@@ -839,7 +792,6 @@ For SVN: Sometimes you want to check out the previous revision of a file to comp
 
 #### **Checkout a particular revision of a file**
 
-ToDO: Add Git info
 
 Note: SVN is no longer support by xCAT.  It now uses GIT.
 
@@ -851,13 +803,11 @@ For SVN:
 
 #### **Check for changed file with a revision number**
 
-TODO: What do we do for GIT
 
 Note: SVN is no longer support by xCAT.  It now uses GIT.
 
 For SVN
 
-To find out what files are changed, given a revision number. Go to your SVN workspace and run the following command.
 
 ~~~~
     svn diff -c <revision number>
@@ -982,7 +932,6 @@ When we have a fix that we want to attach to a SF bug, instead of attaching the 
   * if 2 patches to the same file do overlap, the patch command will tell the user and not apply the patch. In this rare case, we will have to give the customer specific instructions of what to do, but at least it brings to their attention and ours that some speciall attention is needed.
   * the patch can include the full path of the patched file, so the customer doesn't have to worry about where the file should be placed.
 
-To create the patch for one file:
 
   * if you are on a real mgmt node, cd to the dir that the file is in that needs fixing (usually somewhere under /opt/xcat). If you are not on a real MN, you need to pretend you are by moving the file to be patched to the real path (for example, /opt/xcat/lib/perl/xCAT_plugin).
   * copy the file to &lt;filename&gt;.new and fix the .new file
@@ -998,9 +947,7 @@ To create the patch for one file:
     diff -u /opt/xcat/lib/perl/xCAT_plugin/xCATWorld.pm /opt/xcat/lib/perl/xCAT_plugin/xCATWorld.pm.new >xCATWorld.pm.patch
 ~~~~
 
-To add patches to for **additional** files into the same patch file, repeat the steps above, except use "&gt;&gt;" instead of "&gt;" to append the patch to the patch file.
 
-To create a patch file for **many files** in the same directory:
 
   * get on a real MN or create the equivalent path
   * copy the directory to &lt;dir&gt;.new and files the files in &lt;dir&gt;.new
@@ -1010,7 +957,6 @@ To create a patch file for **many files** in the same directory:
     diff -ruN <old-dir> <new-dir>
 ~~~~
 
-The the instructions for the customer to **apply** the patch are:
 
   * save the file on the xcat MN and run:
 
@@ -1028,7 +974,6 @@ Note: this patch process doesn't apply to real ifixes that are created by the se
 
 Put the below functions (podit and htmlit) in the .bashrc file on a linux machine that has a local git repo. To view the html file, it's easiest to scp it to your laptop.
 
-To test the formatting of a pod file as a man page:
 
 cd to the specific pod dir in git, e.g: cd xCAT-client/pods/man1
 ~~~~
@@ -1046,7 +991,6 @@ podit nodels.1.pod
 
 ~~~~
 
-To test the formatting of a pod file as an html page:
 
 cd to the specific pod dir in git, e.g: cd xCAT-client/pods/man1
 
@@ -1090,9 +1034,7 @@ Needed by podit
 
 ## Log into SourceForge shell
 
-There are various times where it may be necessary to directly manipulate files in SourceForge (e.g. to edit the xCAT SF home page, to create symlinks for a new GA, to remove obsolete data, etc.).
 
-Create a temporary shell:
 
     ssh -t <your-sf-id>,xcat@shell.sf.net create   
 
@@ -1101,7 +1043,6 @@ Create a temporary shell:
     Use the "shutdown" command to destroy the shell before the time limit.
     For path information and login help, type "sf-help".
 
-To get to the xCAT file directories:
 
    cd  /home/frs/project/xcat/
 
@@ -1193,7 +1134,6 @@ I put it in /root/CSAR_HOME on my machine hpcrhm (redhat Linux6 power) and then 
 
 ### Install and setup CSAR
 
-Open up the "User's Guide" and follow the Quick Start section.  
 
 https://w3-connections.ibm.com/wikis/home?lang=en-us#!/wiki/W7c33090f777f_4d05_bda9_b9d8b79b0c7c/page/CSAR%20Users%20Guide
 
@@ -1201,7 +1141,6 @@ You will need Java SE6 at least, I downloaded the one from developerworks and in
 http://www.ibm.com/developerworks/java/jdk/
 
 I wanted to run CSAR on the Redhat power node, which had the GIT repository installed.
-To install and setup Java, I followed these instructions to install needed JAVA on the node.
 
 http://www.cyberciti.biz/faq/linux-unix-set-java_home-path-variable/
 
@@ -1212,22 +1151,18 @@ export PATH=$PATH:/opt/ibm/java-ppc64-60/bin
 export PATH
 ~~~~
 
-This is a JAVA application, so on the node where CSAR is installed we need a VNC server.
-Check 
 
 ~~~~
   root@hpcrhmn CSAR_HOME]# rpm -qa | grep -i vnc
   tigervnc-server-1.0.90-0.10.20100115svn3945.el6.ppc64
 ~~~~
 
-On the node start the vnc server
 
 ~~~~
    root@hpcrhmn CSAR_HOME# vncserver :10 -geometry 1600x900
 
 ~~~~
 
-On the node, make sure you have checked out the right level of xCAT in the git repository.  For example my repository is in /git/xcat-core, and is up-to-date  ( git pull).
 
 ~~~~
 chdir /git/xcat-core
@@ -1235,7 +1170,6 @@ git checkout 2.8
 ~~~~
 
 
-On your laptop, start tightvnc and put in the address of the linux node where you installed the tool.
 Go to the /root/CSAR_HOME directory and run
 
 ~~~~

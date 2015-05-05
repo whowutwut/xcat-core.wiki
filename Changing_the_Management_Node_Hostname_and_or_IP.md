@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Changing the Management Node Hostname/ip/ipalias address](#changing-the-management-node-hostnameipipalias-address)
@@ -36,7 +36,6 @@
 [TOC]
 
 ## Overview
-This document is intended to describe the steps that must be taken, if you find you need to change your Linux Management Node's  hostname and/or  IP address after the cluster is installed with xCAT and configured.  It will only cover the changes needed for the xCAT tool and not try to cover any other tools you may be using that could be affect by this change.
 
 ## Changing the Management Node Hostname/ip/ipalias address
 
@@ -44,7 +43,6 @@ If you need to change the Management Node's Hostname/ip address or the ipalias a
 
 ### Backup your xCAT data
 It is good to first backup all your xCAT data, for reference and recovery if necessary.
-Clean up the database by running the following:
 
 ~~~~
  tabprune -a auditlog
@@ -62,7 +60,6 @@ You need to stop the xcat daemon and any other applications that are using the x
  lsxcatd -a
 ~~~~
 
-To stop xCAT:
 
 ~~~~
 
@@ -87,7 +84,6 @@ For DB2:
 ~~~~
 
 ### Change the Management Host name
-To change the hostname on the Management Node:
 
  hostname <newMNname>
  Edit /etc/hosts and change the MN hostname/ip address
@@ -139,7 +135,6 @@ For MySQL you will have to do the following on the Management Node and the Servi
  mysql:dbname=xcatdb;host=<newMNip>|xcatadmin|xcat20
 ~~~~
 
-The MySQL server will pick up the new hostname, when started. The mysql pid is based on the hostname.
 
 #### DB2
 For DB2 you will need to follow this process:
@@ -149,7 +144,6 @@ For DB2 you will need to follow this process:
 
 ~~~~
 
-The process above does the following is as follows:
 *On the Management Node changes the hostname in the DB2 Database Server
 *Logon to each Service Node (DB2 Client) and change the location of the DB2 Server.
 
@@ -349,7 +343,6 @@ If you generate new credentials, you will have to do the following:
 *Update the policy table  with new MN name
 
 ~~~~
-Change
  "1.4","oldMNname",,,,,,"trusted",,
 
 to
@@ -378,7 +371,6 @@ If the address of the External DNS server changes.
 Update the nameserver entries in /etc/resolv.conf
 
 * Update site.nameservers in DB
-Check the site table nameservers  attribute.
 
 ~~~~
  lsdef -t site -o clustersite | grep nameservers
@@ -394,7 +386,6 @@ If the address is now changed, then update:
 
 
 * Update site.forwarders in DB
-Check the site table forwarders attrirbute.
 
 ~~~~
  lsdef -t site -o clustersite | grep forwarders
@@ -485,6 +476,5 @@ After changing the domain name, if you have not already done so,  you should run
 
 Additional Steps?
 
-This depends on what else you have installed that may be affected by the change.
 
 

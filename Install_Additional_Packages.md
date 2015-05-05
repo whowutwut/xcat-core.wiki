@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Installing Additional Packages Using an Otherpkgs Pkglist](#installing-additional-packages-using-an-otherpkgs-pkglist)
 
@@ -46,7 +46,6 @@ If you have **multiple sets of rpms** that you want to **keep separate** to keep
     xcat/xcat-dep/rh6/x86_64/conserver-xcat
     
 
-There are some examples of otherpkgs.pkglist in /opt/xcat/share/xcat/netboot/&lt;distro&gt;/service.*.otherpkgs.pkglist that show the format. 
 
 Note: the otherpkgs postbootscript should by default be associated with every node. Use lsdef to check: 
     

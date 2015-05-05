@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview Setup DB2 on the Management Node](#overview-setup-db2-on-the-management-node)
 - [Install DB2 on the Management Node](#install-db2-on-the-management-node)
@@ -129,15 +129,12 @@
 
 ## Overview Setup DB2 on the Management Node
 
-The IBM DB2 Database Product is supported with the xCAT 2.4 release or later.
 
-One reason to migrate from the default SQLite database to DB2 with xCAT is for xCAT hierarchy using Service Nodes. DB2 provides the ability for remote access to the xCAT database on the Management node which is required by Service Nodes. SQLite does not support remote access to the database. MySQL, Postgresql and DB2 do provide this service. Refer to the xCAT Service Node documentation for more information.
 
 DB2 is a product of IBM. To use it with xCAT, you will need access to a licensed version of the product, our document is for the DB2 Enterprise Server Edition (ESE) Version 9.7.4 or the DB2 Work Group Server Edition (WSE) 9.7.4 or later. We support it on AIX61 TL5 or later and Linux p-series. Note for Rehat 6.1 (rhels6.1), DB2 9.7.5 or later is required.
 
 xCAT 2.6 or later and latest dependency packages should already be installed on the Management Node following the xCAT documentations.
 
-The trial download of DB2 will not work with xCAT, because it does not support client accesses which is a requirement for service nodes.
 
 In this scenario, you will install the OS on your Management node, service node(s), setup the DB2 Client and then update the service node with the xCAT software. For DB2, Service Nodes must have been installed diskfull. Diskless or Statelite Service Nodes running the DB2 client code are not supported.
 
@@ -150,7 +147,6 @@ Note: xCAT supports open source databases MySQL and Postgresql on Linux and AIX.
 
 
 
-Other programs within your environment may also benefit from or require DB2. This document contains steps to install DB2, configure the server and client, create a database and populate it with your xCAT data.
 
 Before using this document, you should have a general understanding of DB2. If necessary, review the installation and tutorial sections of the [DB2 Product documentation.](http://www-01.ibm.com/support/docview.wss?uid=swg27009474)
 
@@ -160,7 +156,6 @@ Before using this document, you should have a general understanding of DB2. If n
 
 
 
-There are many [DB2 products](http://www-01.ibm.com/software/data/db2/), our documents will cover the install and setup of xCAT on [DB2 Enterprise Server Edition ](http://www-01.ibm.com/software/data/db2/linux-unix-windows/edition-enterprise.html) or [DB2 WorkGroup Server Edition](http://www-01.ibm.com/software/data/db2/linux-unix-windows/edition-workgroup.html). This product supports the full range of function needed by xCAT on AIX and Linux. You will need to purchase this production from IBM. This document will cover the setup of DB2 on SLES 11 SP3, Redhat 5 or 6 or AIX 6.1 or 7.1, or later releases of those products on p-Series hardware.
 
 For more references: see the References section.
 
@@ -234,7 +229,6 @@ For aix7.1:
 ~~~~
 
 
-The DB2 key is installed at /opt/hpc/db2/key
 
 ~~~~
       ls -ltr /opt/hpc/db2/key/
@@ -276,7 +270,6 @@ Note: You must also obtain your HPC license agreement and key for DB2, which you
 
 DB2 will need 4 gigabytes of disk space to download and untar the tarball and then build the product for the Server and Client code on the MN. This does not include the size of the database.
 
-The default directory for the DB2 database instance is /var/lib/db2, but as of release 2.6 you can define your own directory by setting the site.databaseloc attribute. **Do not define the databaseloc directory under the directory in the site.installloc attribute ( usually /install) which is also the same as the site.installdir attribute.** For example, if you plan to have a large system, and in particular if you are setting up a P7IH system, you may want to allocate a separate filesystem for the xcatdb instance which contains the xCAT DB2 database called /db2database. This will allow you to have a database with plenty of space. You would then set:
 
 ~~~~
     chdef -t site -o clustersite databaseloc="/db2database"
@@ -303,7 +296,6 @@ As of xCAT2.6 you do not have to use the default /var/lib/db2 for your xcatdb in
 ~~~~
 
 
-Then the xcatdb instance directory will be /db2database/db2
 
 For more DB2 installation requirements check the DB2 documentation at&nbsp;:
 
@@ -312,7 +304,6 @@ http://publib.boulder.ibm.com/infocenter/db2luw/v9r7/index.jsp?topic=/com.ibm.db
 
 ## Installation Steps
 
-To uncompress the image, copy the tar file or files to a temporary file system containing at least 2 gigabytes of free space, here we used **/db2source.** We will use the default install path /opt/ibm/db2/V9.7 (linux) or /opt/IBM/db2/V9.7 (AIX) for the database, which also must contain 2 gigabytes of free space. In our example here our downloaded DB2 package names are for Linux, DB2_ESE_97_Linux_ipSeries.tar.gz; and for AIX,DB2_ESE_97_AIX.tar.gz. This will change over time. If you are using WorkGroup Edition or WorkGroup Resticted Edition the names of the tarballs will be different.
 
 
 Untar the download package:
@@ -322,7 +313,6 @@ Untar the download package:
 ~~~~
 
 
-On Linux:
 
 ~~~~
     zcat DB2_ESE_97_Linux_ipSeries.tar.gz | tar -xvf-
@@ -331,7 +321,6 @@ On Linux:
 
 or
 
-On AIX:
 
 ~~~~
     gunzip DB2_ESE_97_AIX.tar.gz
@@ -344,7 +333,6 @@ On AIX:
 
 **Additional software required:**
 
-On Linux, make sure you have the libstdc++ and compat-libstdc++ libraries installed for **64 and 32** bit applications. If it is not installed you will get a warning on the DB2 install. Normally, it is installed with the OS, but we have notice in Redhat6 the 32 bit library may not be installed by default. Verify that the libraries are installed:
 
 ~~~~
     rpm -qa | grep libstdc  and rpm -qa | grep compat-libstdc
@@ -412,7 +400,6 @@ you are going to need to install [IBM XL C/C++ Advanced Edition V9.0 for Linux R
 **If on AIX**,
 
 
-There are a few lpps that are needed for DB2 that may not normally be installed.
 
 Base AIX LPPs bos.adt ( need bos.adt.libm, bos.adt.debug, bos.adt.prof,bos.adt.syscalls) bos.loc.com.utf, bos.loc.iso - (bos.loc.iso.en_US), bos.loc.utf.EN_US
 
@@ -428,7 +415,6 @@ Minimum C++ runtime level requires the xlC.rte 11.1.0.0 and
 
 xlC.aix61.rte 11.1.0.0 (or later) filesets.
 
-These filesets are included in the
 
 April 2010 IBM C++ Runtime Environment Componets for AIXV11.1 package.
 
@@ -487,7 +473,6 @@ In the log you will see the following: ****
 
 ### **Installing the DB2 License**
 
-The DB2 license file can be found in the db2/license directory on the installation CD or inside the installation directory. If it is not there you have a trial copy and need to be provided a new license to use the product in production. Depending on the product you have, the file is named db2ese.lic (Enterprise Server Edition). After installing the license, the system is ready to start the database. If you loaded a trial copy, you will be able to use it for 90 days without a license. The license will not be present in the install.
 
 Note: if the database is already running, after installing the license you will need to stop and start the database. See these two sections:
 
@@ -531,7 +516,6 @@ For AIX7.1:
 ~~~~
 
 
-The DB2 key is installed at /opt/hpc/db2/key
 
 ~~~~
      ls -ltr /opt/hpc/db2/key/
@@ -541,17 +525,14 @@ The DB2 key is installed at /opt/hpc/db2/key
 
 #### For all installations
 
-To install the DB2 key run the following command:
 
 
-On Linux:
 
 ~~~~
     /opt/ibm/db2/V9.7/adm/db2licm -a <path to license key>
 ~~~~
 
 
-On AIX:
 
 ~~~~
     /opt/IBM/db2/V9.7/adm/db2licm -a <path to license key>
@@ -588,7 +569,6 @@ Make sure perl-DBI is installed from the OS. Check by running:
 
 ### **Install the Perl DBD::DB2 code**
 
-The xCAT code uses the Perl DBD interface support for DB2.
 
 If you are using the DB2 9.7.3 or later database on AIX 6.1 L or later, or Redhat 5 or Redhat 6. **You can obtain the perl-DBD-DB2 rpm supplied by xCAT from either the AIX xCAT deps package or the Linux xCAT deps package.** **Note: as of Oct 2010, the AIX deps package for xCAT will automatically install the perl-DBD-DB2 , and unixODBC-* when installed on the Management or Service Node.** Check if they have already been installed by xCAT.
 
@@ -650,7 +630,6 @@ You will get the following warnings and can ignore them.
 **It is highly recommended that you use the db2sqlsetup script, instead of following the manual process below, It is available in the xCAT 2.6 release and later. See man db2sqlsetup. The setup script will cover all the necessary steps for completing the process of setting up the Server and creating the xCAT database that are in the manual process below. **
 
 
-To use the db2sqlsetup script to setup the Server Instance and bring up xCAT running on DB2, run the following command. You will be prompted for the instance password.
 
 You must be in a writeable directory to run the command, because it will need to create a file to the current directory.
 
@@ -675,14 +654,12 @@ You must be in a writeable directory to run the command, because it will need to
 
 **Verify ODBC setup by running the following:**
 
-On AIX, as root:
 
 ~~~~
     /usr/local/bin/isql -v xcatdb
 ~~~~
 
 
-On Linux, as root:
 
 ~~~~
     /usr/bin/isql -v xcatdb
@@ -696,7 +673,6 @@ At this point you should setup for DB2 backup and restore of the database. Go to
 If you use db2sqlsetup, then at this point you can go to [Setting_up_the_DB2_Client_on_the_Service_Nodes](Setting_Up_DB2_as_the_xCAT_DB/#setting-up-the-db2-client-on-the-service-nodes).
 
 
-On the DB2 Server, the Management Node&nbsp;:This section takes you through the creation of the the DB2 Server Instance. The Server Instance will be called xcatdb. For more information on what is an Instance and what part it plays in DB2, read the following [DB2 information](http://www.linuxdocs.org/HOWTOs/DB2-HOWTO/db2instance.html).
 
 All of the following steps must be run logged into the Management Node as root.
 
@@ -709,7 +685,6 @@ Stop if you used db2sqlsetup then you can go to [Setting_up_the_DB2_Client_on_th
 
   * **Create the xCAT Instance ID**
 
-On AIX:
 
 ~~~~
     mkgroup xcatdb
@@ -720,7 +695,6 @@ On AIX:
 
 
 
-On Linux:
 
 ~~~~
     groupadd xcatdb
@@ -730,7 +704,6 @@ On Linux:
 
   * **Set the xcatdb password**
 
-On AIX
 
 ~~~~
     chpasswd -c
@@ -739,7 +712,6 @@ On AIX
 ~~~~
 
 
-On Linux
 
 ~~~~
     chpasswd
@@ -773,7 +745,6 @@ Edit the /etc/services file and add the following (suggestion: insert above the 
 
 Note: you will need available space in /var/lib/db2 is 465348KB, for this to complete.
 
-To create the xCAT DB2 Server Instance run the following as root:
 
 
 on Linux
@@ -933,7 +904,6 @@ Note: either logout and back in or set the environment variable manually for roo
 
 #### Start the DB2 Server
 
-To start the server, you must logon as the xcatd instance id, create previously.
 
 
 
@@ -1046,14 +1016,12 @@ Note: be patient, it takes a while. You may also investigate the default attribu
 
 As Root:
 
-On AIX:
 
 ~~~~
     /opt/IBM/db2/V9.7/bin/db2iauto -on xcatdb
 ~~~~
 
 
-On Linux:
 
 ~~~~
     /opt/ibm/db2/V9.7/bin/db2iauto -on xcatdb
@@ -1136,9 +1104,7 @@ Start TEAL:
 
 Later releases of Linux (e.g. Redhat 6) no longer support the use of /etc/inittab for bringing up processes on reboot. The xCAT 2.6 db2sqlsetup script has been modified to work-around this DB2 problem until DB2 supplies a 9.7 PTF that fixes the problem. The current 9.7.0.4 release of DB2 support Redhat6 does not fix the problem.
 
-To manually fix the problem, if you are running xCAT 2.6 do the following:
 
-On the Management Server
 
 ~~~~
     cp /opt/xcat/share/xcat/tools/xcatfmcd.conf  /etc/init/xcatfmcd.conf
@@ -1153,7 +1119,6 @@ Note as of xCAT 2.8 or later:
 
 
 
-Then, add the lines to sysctl.conf
 
 ~~~~
     vi /etc/sysctl.conf
@@ -1202,14 +1167,12 @@ Next start the xcatdb instance:
 
 Next start the xcatd daemon
 
-On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
 
-On Linux
 
 ~~~~
     service xcatd restart
@@ -1230,12 +1193,10 @@ You must backup your xCAT data before populating the DB2 database. There are req
 
 Note: if you get an error, like Connection failure: IO::Socket::SSL: connect:
 
-Connection refused at...., make sure your xcatd daemon is running.
 
 
 **Creating the /etc/xcat/cfgloc file** tells xcat what database to use. If the file does not exists, it uses by default SQLite, which is setup during the xCAT install by default. The information you put in the files, corresponds to the information you setup when you configured the database.
 
-Create a file called /etc/xcat/cfgloc and populate it with the following line:
 
 ~~~~
     DB2:xcatdb|xcatdb|ppslab09
@@ -1250,7 +1211,6 @@ where the format is:
 
 
 
-The first variable is the database name xcatdb that was setup. The second variable is the name of the Instance. The password must match the password of your DB2 Instance xcatdb userid.
 
 
 Finally change permissions on the file, so only root can read, to protect the password.
@@ -1263,14 +1223,12 @@ Finally change permissions on the file, so only root can read, to protect the pa
 
 Stop the xcatd daemon, so no database actions will occur while you are migrating the data to DB2.
 
-On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd stop
@@ -1289,14 +1247,12 @@ Note: If you still have errors that you can not resolve, you can go back to usin
 
 Start the xcatd daemon using the DB2 database.
 
-On AIX:
 
 ~~~~
     startsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd restart
@@ -1313,7 +1269,6 @@ On Linux:
 
 #### Setup reorg DB2 Tables cron job (xCAT 2.6.6)
 
-On the Management Node:
 
 ~~~~
     crontab -e
@@ -1338,7 +1293,6 @@ Use the following references for setting up to install xCAT on your Service Node
 
 ### **Automatic install of DB2 and Client setup on SN **
 
-The automatic install and setup of DB2 on the service nodes is available in xCAT 2.6 or later.
 
 As of xCAT Release 2.6, the unixODBC and perl-DBD-DB2 rpm will be automatically installed with the AIX xCAT deps package on the Service Node when you installed xCAT. For AIX, you must ensure during install the file systems are allocated enough space to install the DB2 Client on the Service Node. See the following documentation: [Setting_Up_an_AIX_Hierarchical_Cluster/#create-an-image_data-resource-optional](Setting_Up_an_AIX_Hierarchical_Cluster/#create-an-image_data-resource-optional).
 
@@ -1354,7 +1308,6 @@ For Linux, you should add the perl-DBD-DB2 rpm to otherpkgs from the Linux deps 
 
 where the rpms are in the /install/post/otherpkgs/rhels6/ppc64/linuxextras directory
 
-The /install/custom/install/rh/service.rhels6.ppc64.otherpkgs.pkglist file should have the rpms added to the list, for example:
 
 ~~~~
     xcat/xcat-core/xCATsn
@@ -1382,9 +1335,7 @@ As of xCAT2.6 , we have additionally added the automatic install and configurati
 
 #### **Give access to the DB2 code to the Service Node during install or update**
 
-The site.db2installloc attribute must point to a directory that can be mounted by the ServiceNode that contains the DB2 ESE 9.7.0.x code extracted.
 
-The DB2 tarball should be extracted into a read/mountable directory on either the Management Node or some server that can be mounted by the Service Node after it is installed when running the post install scripts. The location will be put in a site attribute called db2installloc. For example,
 
 ~~~~
     site.db2installloc = /mntdb2 , if on the Management Node
@@ -1398,7 +1349,6 @@ The DB2 tarball should be extracted into a read/mountable directory on either th
 
 In either case, the db2 code will be extracted and placed in /mntdb2
 
-The /mntdb2 directory will look something like this, where ese or server is the top directory containing all the db2 install code.
 
 ~~~~
     ls /mntdb2
@@ -1425,7 +1375,6 @@ If site.useNFSv4onAIX is to yes in your AIX cluster, it means that NFSv4 is bein
 **In xCAT 2.6**, To automatically install DB2, Configure the Client and setup the ODBC, modify your postscripts table servicenode entry as follows to run the db2install and odbcsetup scripts. **Note: the install and setup of DB2 takes several minutes. You may be able to ssh to the service node before the setup is complete. Give it at least 10 minutes after the service node install complete before trying to use the database from the service node.** ****
 
 
-On Linux, the scripts are postbootscripts:
 
 ~~~~
     node,postscripts,postbootscripts,comments,disable
@@ -1445,7 +1394,6 @@ node,postscripts,postbootscripts,comments,disable
 
 
 
-On AIX, the scripts must be added before and after the servicenode script. Note: on older installs this script (servicenode) may be a postscript, on newer installs it is a postbootscript. Here it is a postbootscript. Either will work because currently AIX treats postscripts and postbootscripts the same. Note: As of xCAT 2.8, the aixremoteshell postscript will be the remoteshell postscript for both AIX and Linux. The remoteshell postscript will call the aixremoteshell on AIX nodes.
 
 ~~~~
     node,postscripts,postbootscripts,comments,disable
@@ -1458,7 +1406,6 @@ On AIX, the scripts must be added before and after the servicenode script. Note:
 
 If your service node is already installed, then to install the DB2 code and setup the DB2 client, you need to first follow the instructions as if installing the SN, in the section [Setting_Up_DB2_as_the_xCAT_DB/#automatic-install-of-db2-and-client-setup-on-sn](Setting_Up_DB2_as_the_xCAT_DB/#automatic-install-of-db2-and-client-setup-on-sn).
 
-Then run the following command from the Management Node
 
 ~~~~
      updatenode <servicenode> -P
@@ -1534,14 +1481,12 @@ As you did on the Management Node (MN), the Perl DB2 DBD will have to be install
 
 For installing the DBD:DB2 DBI from a mount:
 
-On the MN:
 
 ~~~~
     export ~/DBD read-only
 ~~~~
 
 
-On the SN:
 
 ~~~~
     mkdir /mnt2
@@ -1565,7 +1510,6 @@ Follow the instructions in Installation and Setup of DBD::DB2 Perl modules.
 **You can choose to use the db2sqlsetup script, instead of following the below manual process. It is available in the xCAT 2.6 release. See man db2sqlsetup. It will automatically setup the client. **
 
 
-To use the db2sqlsetup command to create the client instance. First if you have changed the default xcatdb instance path from /var/lib/db2, to another files system by changing the site.databaseloc attribute, then
 
 ~~~~
     export DATABASELOC=<site.databaseloc>  where  DATABASELOC is exported to the value in
@@ -1573,7 +1517,6 @@ To use the db2sqlsetup command to create the client instance. First if you have 
 ~~~~
 
 
-Then run
 
 ~~~~
     db2sqlsetup -i -C -V
@@ -1596,12 +1539,10 @@ For more information on what is an Instance and what part it plays in DB2, read 
 All of the following steps must be run logged into the Service Node as root.
 
 
-Create a xcatdb user id and group for the DB2 client instance. In our example, the home directory for the instance will be the default /var/lib/db2.
 
 As of xCAT 2.6 you could have changed that default using by setting the site.databaseloc attribute. I you have done that in the example below /var/lib/db2 should be changed to the value of site.databaseloc/db2. For example if site.databaseloc is /db2database then /var/lib/db2 should be changed to /db2database/db2.
 
 
-On AIX:
 
 ~~~~
     mkgroup xcatdb
@@ -1609,7 +1550,6 @@ On AIX:
 ~~~~
 
 
-On Linux:
 
 ~~~~
     groupadd xcatdb
@@ -1619,7 +1559,6 @@ On Linux:
 
 Set the xcatdb password
 
-On AIX
 
 ~~~~
     chpasswd -c
@@ -1628,7 +1567,6 @@ On AIX
 
 ~~~~
 
-On Linux
 
 ~~~~
     chpasswd
@@ -1657,9 +1595,7 @@ note this must match what is in /etc/services on the Management/DB2 Server. Agai
 
 
 
-Create the DB2 Client Instance
 
-To create the xCAT DB2 Client Instance run the following:
 
 
 **On Linux:**
@@ -1854,7 +1790,6 @@ You will be prompted for xcatdb's password. After entering it you should see som
 ~~~~
 
 
-Close the connection with:
 
 ~~~~
     db2 connect reset
@@ -1866,14 +1801,12 @@ Close the connection with:
 
 If the service node has xCAT installed, you can not start the xcatd daemon
 
-On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd start
@@ -1920,7 +1853,6 @@ included in the dep-aix-xxxx.tar.gz file. The dep-aix-xxx.tar.gz file was downlo
 **As of xCAT 2.6 or later, you can use db2sqlsetup command in xCAT to perform the ODBC setup operations below. See manpage for db2sqlsetup. **
 
 
-To setup the ODBC on the MN using db2sqlsetup, run the following command. You must be in a writeable directory to run the command, because it will need to create a file to the current directory.
 
 ~~~~
     db2sqlsetup -o -S -V
@@ -1932,13 +1864,11 @@ After using the db2sqlsetup script you can move on to Setup ODBC on the Service 
 
 #### **Setup the ODBC manually**
 
-To configure ODBC, you need to make changes to the **odbcinst.ini**, **odbc.ini**, and **db2cli.ini** files, so that ODBC works with the xCAT database.
 
 **On AIX**:
 
 When a new a new DB2 instance is created on AIX, DB2 places a copy of the ODBC DB2 driver into the database instance directory: &lt;DB2INSTANCE_HOME&gt;/sqllib/lib/libdb2.a, where in our process &lt;DB2INSTANCE_HOME&gt; is /var/lib/db2.
 
-The unixODBC Driver Manager loads the DB2 Driver dynamically so the shared object must be extracted from the driver. To do this use the following commands:
 
 ~~~~
     cd /var/lib/db2/sqllib/lib
@@ -1947,7 +1877,6 @@ The unixODBC Driver Manager loads the DB2 Driver dynamically so the shared objec
 
 
 
-This produces a shr.o. Rename this file to libdb2.so.
 
 ~~~~
     mv shr.o libdb2.so
@@ -2038,7 +1967,6 @@ For the Driver, enter the path name of the shared object from the OS:
 
 ##### **Update the odbc.ini file**
 
-Then update the obdc.ini files with the DSN information for ODBC. Use
 
 DATABASE instance name and database as defined in the /etc/xcat/cfgloc file. In our process they are the same.
 
@@ -2125,7 +2053,6 @@ Linux: [Using_Updatenode]
 
 If the Service Node (SN) is already installed with xCAT 2.6+, you can use the db2sqlsetup script to setup your service nodes , instead of the following manual steps below to copy the ODBC configuration files from the Management Node. ****
 
-To setup the ODBC on the SN using db2sqlsetup, run the following command. You must be in a writeable directory to run the command, because it will need to create a file to the current directory.
 
 As of xCAT2.6 you do not have to use the default /var/lib/db2 for your xcatdb instance directory. You can set the site.databaseloc attribute to a file system and that will become the location where the db2sqlsetup script will create the db2 instance directory. If you have done this, then if the value in site.databaseloc is /db2database:
 
@@ -2142,13 +2069,10 @@ As of xCAT2.6 you do not have to use the default /var/lib/db2 for your xcatdb in
 
 If you use the db2sqlsetup routine on the Service Node, you can go to [Setting_Up_DB2_as_the_xCAT_DB/#Verify_DB2_setup](Setting_Up_DB2_as_the_xCAT_DB/#Verify_DB2_setup)
 
-To setup the ODBC configuration files manually on the Service Nodes, just sync the files from the Management Node to the service nodes from the ones previously setup on the Management Node.
 
-The **service** in the following command is the node group name for all the service nodes.
 
 From the MN:
 
-On AIX:
 
 ~~~~
     xdcp service -v /etc/odbcinst.ini /etc/odbcinst.ini
@@ -2157,7 +2081,6 @@ On AIX:
 
 
 
-On RH and Fedora:
 
 ~~~~
     xdcp service -v /etc/odbcinst.ini /etc/odbcinst.ini
@@ -2166,7 +2089,6 @@ On RH and Fedora:
 
 
 
-On SLES ( not yet supported)
 
 ~~~~
     xdcp service -v /etc/unixODBC/odbcinst.ini /etc/odbcinst.ini
@@ -2212,7 +2134,6 @@ then whether it exists or not
 
 **Test the ODBC connection.**
 
-On AIX, as root:
 
 ~~~~
     /usr/local/bin/isql -v xcatdb
@@ -2226,7 +2147,6 @@ or as non-root user:
 ~~~~
 
 
-On Linux, as root:
 
 ~~~~
     /usr/bin/isql -v xcatdb
@@ -2242,7 +2162,6 @@ or as non-root user:
 
 
 
-The output looks as the following:
 
 ~~~~
     /usr/local/bin/isql -v xcatdb
@@ -2280,7 +2199,6 @@ Note: the db2sqlsetup script will do this for you and the path is the default /v
 
 ## **Verify DB2 setup**
 
-To verify you are runnning against the DB2 database on the Management or Service Nodes:
 
 run the lsxcatd command to check the xCAT database configuration.
 
@@ -2315,9 +2233,7 @@ You should also stop MySQL or Postgresql, if you are no longer using it.
 
 ### **Verify the ODBC setup.**
 
-To verify that the ODBC for DB2 has been setup correctly on the Management or Service Nodes:
 
-Check the /root/db2cli.ini file.
 
 ~~~~
     > cat /root/db2cli.ini
@@ -2368,7 +2284,6 @@ You can also delete this log at anytime, unless you want to keep it.
 
 Note: path IBM for AIX, ibm for Linux
 
-These commands, you run as root:
 
 
 
@@ -2382,7 +2297,6 @@ These commands, you run as root:
 
   * Show all instances:/opt/ibm/db2/V9.7/instance/db2ilist
 
-These command, you run as xcatdb:
 
 
 
@@ -2495,7 +2409,6 @@ the xcatd daemon should be stopped.
 
 After the OS migration:
 
-The new perl-DBD rpm can be obtained from the xcat deps package on the web:
 
 
 
@@ -2509,9 +2422,7 @@ The new perl-DBD rpm can be obtained from the xcat deps package on the web:
 
 ## Removing xCAT from DB2 and the xCAT DB2 database
 
-This procedure is to remove xCAT from using DB2, but leave DB2 installed on the MN. If you are going to change your DB2 configuration, such as you DB2 server hostname or ip address, or the location of your DB2 database, then go [Setting_Up_DB2_as_the_xCAT_DB/#removing-db2-from-mn-and-sn](Setting_Up_DB2_as_the_xCAT_DB/#removing-db2-from-mn-and-sn).
 
-To remove the database, first back it up. It might be better not to use ~/xcat-dbback, which the setup script uses, especially if you are going to setup again.
 
 ~~~~
     mkdir -p /mydir/xcat-dbback
@@ -2522,14 +2433,12 @@ To remove the database, first back it up. It might be better not to use ~/xcat-d
 
 Stop the xcatd daemon
 
-On AIX:
 
 ~~~~
      stopsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
      service xcatd stop
@@ -2554,7 +2463,6 @@ Remove /etc/xcat/cfgloc file ( points xCAT to DB2)
 ~~~~
 
 
-The /etc/xcat/cfgloc file tells xcat what database to use. If the file does not exists, it uses by default SQLite, which is setup during the xCAT install by default. After you remove this file, you can start xcatd and it will ge running on SQLite database.
 
 If you were running a DB2 database, you may want to restore the data save from that database into your SQLite database by running the following:
 
@@ -2568,14 +2476,12 @@ Install the DB2 database into SQLite
     Start xcatd
 
 
-On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd start
@@ -2584,14 +2490,12 @@ On Linux:
 
 ## Removing DB2 from MN and SN
 
-To remove DB2 from your MN and Service Node after removing xCAT from the DB, do the following: (note path is IBM for AIX, ibm for Linux)
 
 
 
 
 ### **Remove DB2 from the Service Nodes **
 
-On the Service Node as root:
 
   * Stop the xcatd daemon
 
@@ -2719,7 +2623,6 @@ delete entry:
 
 ### **Remove DB2 from the Management Node **
 
-On the Management Node as root:
 
   * stop the xcatd daemon
 
@@ -2820,14 +2723,12 @@ delete this line
   * Check to see if no xcatdb instance
 
 
-On AIX:
 
 ~~~~
     /opt/IBM/db2/V9.7/instance/db2ilist
 ~~~~
 
 
-On Linux:
 
 ~~~~
     /opt/ibm/db2/V9.7/instance/db2ilist
@@ -2843,14 +2744,12 @@ On Linux:
 ~~~~
 
 
-On Linux:
 
 ~~~~
     /opt/ibm/db2/V9.7/install/db2_deinstall -a
 ~~~~
 
 
-On Linux Redhat6:
 
 ~~~~
      rm   /etc/init/xcatfmcd.conf
@@ -2875,7 +2774,6 @@ On Linux Redhat6:
 
   * remove xcatdb user and xcatdb group
 
-On AIX:
 
 ~~~~
     rmuser xcatdb
@@ -2883,7 +2781,6 @@ On AIX:
 ~~~~
 
 
-On Linux:
 
 ~~~~
     userdel xcatdb
@@ -2984,7 +2881,6 @@ On Linux:
 
 ### db2start SQL1042C An unexpected system error occurred. SQLSTATE=58004
 
-Check the status of the database
 
 ~~~~
     su - xcatdb
@@ -2994,7 +2890,6 @@ Check the status of the database
 
 ### **LoadLeveler unable to connect to DB2 server as Load**L
 
-The following setting needs to be added to the DB2 DBM configuration to support LL accessing the DB2 server from the service nodes.
 
 ~~~~
     su - xcatdb
@@ -3031,7 +2926,6 @@ Make sure you have both the 32 and 64 bit rpms installed for the following in th
 
 ### ** Hung DB2**
 
-One command that can cleanup zombie DB2 processes if db2stop force hangs, is
 
 ~~~~
     db2_kill
@@ -3047,14 +2941,12 @@ If you are unable to db2stop and get the message, the resources are in an incons
 ~~~~
 
 
-This will give a list of processes. Then kill each process id.
 
 ~~~~
      kill -9 <pid>
 ~~~~
 
 
-Check to make sure all process have cleared database access
 
 ~~~~
      ipcs | grep xcatdb
@@ -3159,7 +3051,6 @@ You can up the diagnotics level and watch for database errors in the ~/sqllib/db
 Run the following to increase the diagnostics level. Note: this should be set back to level 3 after diagnosing the problem, because it affects DB performance.
 
 
-On the MN:
 
 ~~~~
     stop the xcat daemon (stopsrc -s xcatd, or service xcatd stop)
@@ -3174,7 +3065,6 @@ On the MN:
 
 ### **Failure to create the xcatdb instance**
 
-One critical failure during the setup is when the xcatdb instance has an error during the creation, runing the **db2icrt** command. If the instance creation fails there is no reason to continue with the setup. One of the main reasons is if your hostname on the Management node is not a resolvable address. Fix this problem by adding it to DNS or /etc/hosts. To fix the broken instance. First run:
 
 ~~~~
     /opt/IBM/db2/V9.7/instance/db2ilist
@@ -3205,7 +3095,6 @@ If the instance is not there then just run:
 
 If after installing and runing the setup of DB2 on the Service Node as describe above, your xcatd cannot access the DB2 database on the Management Server, then here are some things you can use to debug.
 
-On the Service Node:
 
 ~~~~
     su - xcatdb
@@ -3215,7 +3104,6 @@ On the Service Node:
 
 If this connect succeeds then you DB2 client is setup successfully. If not need to review the section&nbsp;: [Setting_Up_DB2_as_the_xCAT_DB#Setting_up_the_DB2_Client_on_the_Service_Nodes]
 
-On the SN:
 
 ~~~~
     cat /etc/xcat/cfgloc on the SN, does it match the MN?
@@ -3223,7 +3111,6 @@ On the SN:
 ~~~~
 
 
-Check /var/log/messages on the MN while running the tabdump with the xcatd and check for errors.
 
 ~~~~
     tabdump site on the SN ( using the daemon)
@@ -3245,7 +3132,6 @@ If any SSL error, resetup SSL certificates by using updatenode -k: From the MN,
 ~~~~
 
 
-Check that the xCAT rpms on the SN are identical to the xCAT rpms on the MN.
 
 ### **DB2 Instance directories with incorrect permissions**
 
@@ -3256,7 +3142,6 @@ A particular directory to check is $DB2InstanceHOME/sqllib/adm. In particular if
 
 ### The number of background tasks has reached the limit of xxx, will try again later
 
-Check this web site for details: https://www-304.ibm.com/support/docview.wss?uid=swg21499618
 
 Basically you can up the limit by running:
 
@@ -3280,7 +3165,6 @@ Look in /tmp/output for the number 14188 to find out who it is.
 
 See SF defect 3429204 /installFixPack -b /opt/ibm/db2/V9.7 " or /installFixPack -b /opt/ibm/db2/V9.7 -f db2lib" fails with messages Back up the file "/opt/ibm/db2/V9.7/lib64/libdb2sqqg_wc.so" failed since it does not exist.
 
-To fix
 
 ~~~~
      touch /opt/ibm/db2/V9.7/lib64/libdb2sqqg_wc.so
@@ -3315,7 +3199,6 @@ Another cause of this error , is when the DB2 Service hostname is not resolvable
 
 ### xcatd fails to start after reboot
 
-On reboot of the EMS, when running in a non-HAEMS environment, the xcatd daemon may fail to restart if the DB2 database does not become active within 200 seconds. If this happens you will see messages like the following running xcat commands:
 
 ~~~~
     Unable to open socket connection to xcatd daemon on localhost:3001.
@@ -3325,7 +3208,6 @@ On reboot of the EMS, when running in a non-HAEMS environment, the xcatd daemon 
 ~~~~
 
 
-To fix, start xcatd:
 
     On Linux:
 ~~~~
@@ -3341,7 +3223,6 @@ To fix, start xcatd:
 
 ADM7009E An error was encountered in the "TCPIP" protocol support. A possible cause is that the maximum number of agents has been exceeded.
 
-Check license for memory allocation
 
 ~~~~
  db2licm -l
@@ -3354,7 +3235,6 @@ http://www-01.ibm.com/support/docview.wss?uid=swg21431456
 If you cannot use the **perl-DBD-DB2 rpm **supplied by xCAT and must build your own, that is you are using a different version of DB2 or not Redhat 5 or 6 Linux, then you must build your own perl DBD::DB2 code .
 
 
-The level we have tested with is 1.78. If you have an older version, upgrade to 1.78. Some of the older versions do not support the function needed by xCAT. If you have 1.78 installed you can move on to Setting up the DB2 Server Instance.
 
 For the build and installation of the Perl DBD::DB2 module follow the instructions below. You can read information about the Perl interface to DB2 at this site.
 
@@ -3483,10 +3363,8 @@ Note: if you are using perl 5.8.8 on AIX ( AIX61J - AIX61 TL5 (AIX 6.1.5.0)
 
 
 
-The **make **may fail. Contact the xCAT development team. There is most likely a different Config.pm file needed in /usr/opt/perl5/lib/5.8.8/aix-thread-multi/ to produce the correct Makefile when running perl Makefile.PL.
 
 
-The generated Makefile that is correct has the following line in it:
 
 ~~~~
     CDLFLAGS = -bE:/usr/opt/perl5/lib/5.8.8/aix-thread-multi/CORE/perl.exp -bE:/usr
@@ -3557,13 +3435,11 @@ For Linux:
 
 
 
-The restart the database and all the daemons on the Service Nodes and the EMS following this process:
 
 [#Starting_the_DB2_Server]
 
 ### **Installing Latest Fix Packs on Service Nodes**
 
-The Service Nodes should be kept at the same DB2 level as the Management Node. After upgrading your Management Node to a new DB2 Service Pack you should upgrade your Service Nodes. During the upgrade two copies of DB2 are in the install diretory (/opt), so you will need additional space. To upgrade DB2 client code on the Service Node in /opt -- at least 1.5 gigabytes.
 
 If you don't mind reinstalling your service node then, follow the instructions for Automatically installing the Service Node with DB2. Place the latest Fix pack in the directory that will be used to install DB2 on the SN. See the instructions in the following section: [Setting_Up_DB2_as_the_xCAT_DB#Automatic_install_of_DB2_and_Client_setup_on_SN](Setting_Up_DB2_as_the_xCAT_DB/#automatic-install-of-db2-and-client-setup-on-sn).
 
@@ -3575,7 +3451,6 @@ You can use xdsh to your service nodes to update all or some of the service node
 
 As root on the MN, stop the xcatd on the service nodes using the service group:
 
-On AIX:
 
 ~~~~
 
@@ -3583,7 +3458,6 @@ On AIX:
 ~~~~
 
 
-On Linux:
 
 ~~~~
     xdsh service "service xcatd stop"
@@ -3659,14 +3533,12 @@ For Linux:
 
 
 
-On AIX:
 
 ~~~~
     xdsh service restartxcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     xdsh service "service xcatd start"
@@ -3683,14 +3555,12 @@ If you want to manually update the Service Node, then logon the Service node as 
 
 stop the xcat daemon
 
-On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd stop
@@ -3765,14 +3635,12 @@ For Linux:
 
 As root:
 
-On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd start
@@ -3789,14 +3657,12 @@ If you change the hostname/ip address of the EMS and it is the DB2 Server, then 
 
 
 
-The above link tells you to do this: You should as root, run this command
 
 ~~~~
     /databaseloc/db2/sqllib/adm/db2set -g DB2SYSTEM=<new hostname>
 ~~~~
 
 
-To verify
 
 ~~~~
     databaseloc/db2/sqllib/adm/db2set -all
@@ -3812,7 +3678,6 @@ If you need to move your Service Node to another Management Node DB2 Server, the
 
   * First change the database server as defined in DB2 by doing the following:
 
-On the Service Node(s):
 
 Stop xcatdb and anything else that might be trying to get to the database (LL for example). Then:
 
@@ -3831,7 +3696,6 @@ Substitute your new ip address in for the x's. It must be the address the Servic
 ~~~~
 
 
-Check to see if it is pointing to the right server by running:
 
 ~~~~
     db2 list node directory
@@ -3914,7 +3778,6 @@ Stop all daemons accessing the database (xCAT, LL, TEAL).
 ~~~~
 
 
-Take one offline backup (no daemons running, accessing the database), **give yourself at least 50gig of space** in the directory and the directory must have xcatdb as its owner and group. You need the space to keep multiple backups around. Of course the space you need depends on the size of your DB2 database.
 
 ~~~~
     chown xcatdb <your backup directory>
@@ -3938,7 +3801,6 @@ Your backup file will look something like this:
 ~~~~
 
 
-The **20111130130239 is the timestamp** and you will need that for the restore. You may have many backups and you will pick the time/date backup with which you want to restore the database.
 
 
 
@@ -3963,14 +3825,12 @@ You will see the following, answer y:
 ~~~~
 
 
-Then run:
 
 ~~~~
     db2 rollforward database xcatdb to end of logs and complete
 ~~~~
 
 
-Check database is accessible as xcatdb
 
 ~~~~
     db2 connect to xcatdb
@@ -3978,7 +3838,6 @@ Check database is accessible as xcatdb
 
 
 
-Then start all the applications.
 
 With release of **xCAT 2.6.10**, you can use the dumpxCATdb and restorexCATdb commands to take **ONLINE** backup and restores, instead of running the db2 commands yourself. The initial setup and offline backup will still have to be done as documented above. After that to take an ONLINE backup run:
 
@@ -4005,14 +3864,12 @@ If you need to stop the DB2 server on the Management Node (EMS), you should firs
 
 Stop the xcatd daemon
 
-On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd stop
@@ -4030,14 +3887,12 @@ If Loadleveler is running, stop LL:
 
 stop the xcatd daemon
 
-On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd stop
@@ -4046,14 +3901,12 @@ On Linux:
 
 If ISNM is runing, stop the daemon
 
-On AIX:
 
 ~~~~
     chnwm -d
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service cnmd stop
@@ -4062,14 +3915,12 @@ On Linux:
 
 If TEAL is running, stop the daemon:
 
-On AIX:
 
 ~~~~
     stopsrc -s teal
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service teal stop
@@ -4087,7 +3938,6 @@ Now stop DB2 server:
 
 ### Starting the DB2 Server
 
-On the EMS (MN):
 
 Start the DB2 Server:
 
@@ -4099,14 +3949,12 @@ Start the DB2 Server:
 
 Start the xcatd daemon
 
-On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service xcatd start
@@ -4115,14 +3963,12 @@ On Linux:
 
 If using ISNM:
 
-On AIX:
 
 ~~~~
     chnwm -a
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service cnmd start
@@ -4131,30 +3977,25 @@ On Linux:
 
 If using TEAL:
 
-On AIX:
 
 ~~~~
     startsrc -s teal
 ~~~~
 
 
-On Linux:
 
 ~~~~
     service teal start
 ~~~~
 
 
-On the Service Nodes, start the xcatd daemon
 
-On AIX:
 
 ~~~~
     xdsh <servicenodes> "/opt/xcat/sbin/restartxcatd"
 ~~~~
 
 
-On Linux:
 
 ~~~~
     xdsh <servicenodes> "service xcatd restart"
@@ -4171,7 +4012,6 @@ On Linux:
 ~~~~
 
 
-Check for errors
 
 ### db2top
 
@@ -4210,14 +4050,12 @@ Start CNM
 
 ### Stopping ISNM Performance Counter Collection
 
-To stop the collection of performance counter data in ISNM, on the EMS run the following command.
 
 ~~~~
     chnwconfig -p PERF_DATA_INTERVAL -v 0
 ~~~~
 
 
-Check the Performance Data Interval is now 0 which means no data collection.
 
 ~~~~
     lsnwconfig
@@ -4235,7 +4073,6 @@ Check the Performance Data Interval is now 0 which means no data collection.
 
 
 
-To cleanup the performance counter tables, run the following drop table command. Note if your isnm_perf table is quite large this command can take many minutes to complete and accesses to the database will slow down dramatically. Stop ISNM
 
 AIX:
 
@@ -4264,7 +4101,6 @@ Drop the tables:
 
 
 
-Then restart xcatd and restart cnmd, this will recreate the tables empty.
 
 AIX:
 
@@ -4301,7 +4137,6 @@ After you do this, you can get the database space back by running:
 ~~~~
 
 
-This will also take several minutes and will slow down access to the database.
 
 If you want to turn back on the original data gathering defaults, then run
 
@@ -4312,7 +4147,6 @@ If you want to turn back on the original data gathering defaults, then run
 
 ## Appendix H: Setting up DB2 Data Server Client
 
-There can be conditions where you do not want to configure the full DB2 Client Instance provided with WorkGroup Edition on Service Nodes, Compute Nodes, Login Nodes. T One reason is you wanted to run the DB2 Client on a diskless node. The "IBM Data Server Driver Client " offers a lightweight client, that will allow applications to access the DB2 Server using the ODBC or Perl interface at about 1/10 the size.
 
 
 **Note: you cannot use the DB2 Data Server Client on any node where LoadLeveler is running and using the DB2 database. The DB2 Data Server Client should not be installed on the EMS (Management Node) which is the DB2 Server and run WorkGroup Edition Server instance.** ****
@@ -4325,7 +4159,6 @@ You will need to download the software, you will need V9.7 fix pack 5 or later f
 
 http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm/Information+Management&amp;product=ibm/Information+Management/IBM+Data+Server+Client+Packages&amp;release=9.7.*&amp;platform=All&amp;function=fixId&amp;fixids=*-dsdriver-*FP005&amp;includeSupersedes=0
 
-The following two software packages were tested:
 
 ~~~~
     v9.7fp5_aix64_dsdriver.tar.gz
@@ -4423,13 +4256,10 @@ Note: the package I downloaded had sub-directories not defined with the bin owne
 
 ### Configure DB2 Data Server Client
 
-The DB2 Data Server Client has several configuration files that must be setup.
 
 #### **db2dsdriver.cfg**
 
-The db2dsdriver.cfg configuration file contains database directory information and client configuration parameters in a human-readable format.
 
-The db2dsdriver.cfg configuration file is a XML file that is based on the db2dsdriver.xsd schema definition file. The db2dsdriver.cfg configuration file contains various keywords and values that can be used to enable various features to a supported database through ODBC, CLI, .NET, OLE DB, PHP, or Ruby applications. The keywords can be associated globally for all database connections, or they can be associated with specific database source name (DSN) or database connection.
 
 ~~~~
     cd /db2client/dsdriver/cfg
@@ -4457,9 +4287,7 @@ Here is a sample setup for a node accessing the xcatdb database on the Managemen
 
 #### **db2cli.ini**
 
-The CLI/ODBC initialization file (db2cli.ini) contains various keywords and values that can be used to configure the behavior of CLI and the applications using it.
 
-The keywords are associated with the database alias name, and affect all CLI and ODBC applications that access the database.
 
 ~~~~
     cd /db2client.save/dsdriver/cfg
@@ -4495,7 +4323,6 @@ For 32 bit, copy the /db2client/dsdriver/cfg files to /db2client/dsdriver/odbc_c
 
 #### **Using unixODBC**
 
-The unixODBC files are still needed. The following are sample configurations:
 
 ~~~~
     cat /etc/odbc.ini

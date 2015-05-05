@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Build and Boot Stateless Images](#build-and-boot-stateless-images)
   - [Select or Create an osimage Definition](#select-or-create-an-osimage-definition)
@@ -25,7 +25,6 @@ Note: you can do both. You can have your nodes installed with one image, but sta
 
 ### Select or Create an osimage Definition
 
-The copycds command also automatically creates several osimage defintions in the database that can be used for node deployment. To see them: 
     
     lsdef -t osimage          # see the list of osimages
     lsdef -t osimage &lt;osimage-name&gt;          # see the attributes of a particular osimage
@@ -36,7 +35,6 @@ From the list above, select the osimage for your distro, architecture, provision
     lsdef -t osimage -z rhels6.2-x86_64-netboot-compute | sed 's/^[^ ]\+:/mycomputeimage:/' | mkdef -z
     
 
-This displays the osimage "rhels6.2-x86_64-install-compute" in a format that can be used as input to mkdef, but on the way there it uses sed to modify the name of the object to "mycomputeimage". 
 
 Initially, this osimage object points to templates, pkglists, etc. that are shipped by default with xCAT. And some attributes, for example otherpkglist and synclists, won't have any value at all because xCAT doesn't ship a default file for that. You can now change/fill in any [osimage attributes](http://xcat.sourceforge.net/man7/osimage.7.html) that you want. A general convention is that if you are modifying one of the default files that an osimage attribute points to, copy it into /install/custom and have your osimage point to it there. (If you modify the copy under /opt/xcat directly, it will be over-written the next time you upgrade xCAT.) 
 
@@ -52,7 +50,6 @@ But for now, we will use the default values in the osimage definition and contin
     
 
   
-The genimage will create a default /etc/fstab in the image, for example: 
     
     devpts  /dev/pts devpts   gid=5,mode=620 0 0
     tmpfs   /dev/shm tmpfs    defaults       0 0
@@ -106,7 +103,6 @@ _Note: adding /tmp and /var/tmp to /etc/fstab is optional, most installations ca
     
 
   
-Create fedora.repo: 
     
     cd /etc/yum.repos.d
     rm -f *.repo
@@ -122,10 +118,8 @@ Put the following lines in /etc/yum.repos.d/fedora.repo:
     gpgcheck=0
     
 
-Test with: yum search gcc 
 
   
-Copy the executables and files needed from the Management Node: 
     
     mkdir /root/netboot
     cd /root/netboot
@@ -137,7 +131,6 @@ Copy the executables and files needed from the Management Node:
 
   * Generate the image: 
 
-To build the image on the node run: 
     
     genimage mycomputeimage
     
@@ -177,6 +170,5 @@ You can monitor the install by running:
 
 ### **Update the Stateless Image**
 
-To update the Stateless image, repeat the original process. Check your package list, adding or removing new rpms, run genimage and packimage again as documented here: 
 
 [XCAT_BladeCenter_Linux_Cluster#Build_and_Boot_Stateless_Images] 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT 2 Overall Architecture](#xcat-2-overall-architecture)
   - [Client/Server](#clientserver)
@@ -21,9 +21,7 @@
 
 An overview and architecture of xCAT from a user's perspective can be found at [XCAT_Overview,_Architecture,_and_Planning]. 
 
-The rest of this document is oriented toward the xCAT developer... 
 
-The heart of the xCAT architecture is the xCAT daemon (xcatd) on the management node. This receives requests from the client, validates the requests, and then invokes the operation. The xcatd daemon also receives status and inventory info from the nodes as they are being discovered and installed/booted.  
 [File:xCAT-Architecture.png] 
 
 ### Client/Server

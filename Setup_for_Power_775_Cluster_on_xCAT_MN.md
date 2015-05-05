@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Switch to the DB2 database](#switch-to-the-db2-database)
 - [Cluster Hardware Setup and Discovery](#cluster-hardware-setup-and-discovery)
@@ -26,35 +26,28 @@ If not using Power 775 Clusters, skip this section.
 
 [TOC]
 
-This section describes the additional setup required for the Power 775 support.    This includes the installation of Teal, ISNM, and LoadL on the xCAT management node. 
 
 NOTE:
-This information will probably be a pointer to some HPC integration documentation .  
  We also may want to provide an introduction about Power 775 Direct Management (DM) and energy management. 
  We could place information on where to locate the packages, how they are installed, and used with System P hardware.
 
 ### Switch to the DB2 database 
-The xCAT Power 775 cluster support requires that you use the DB2 database.
 
 Follow the xCAT instructions on setting up the DB2 environment on the xCAT management node. [Setting_Up_DB2_as_the_xCAT_DB](Setting_Up_DB2_as_the_xCAT_DB)
 
 ### Cluster Hardware Setup and Discovery 
-This is a new section that provides a pointer to our System P Management Guide. 
 It provides information on how to connect the System P hardware Frames, Cecs, and HMCs to the xCAT MN.
 It explains how to setup DHCP for the HW Service networks, the HW discovery for HMC, Frame/BPA, and CEC/FSP.
 and how to setup the xCAT data base with hardware node objects.  
 [XCAT_Power_775_Hardware_Management].
 
 ### Firmware updates for System P Hardware 
-This should discuss how to locate the GFW images from the System P IBM web site. 
 It can provide data about the xCAT rflash command and how it  is used to update the 
 GFW for Power 775 clusters using Direct Management interface from the xCAT MN.
 
 ### Install and Configure LoadLeveler  Resource manager on the Management Node  
 
-This should be pointer to the LoadL documentation being used to setup LoadL on the xCAT MN 
 
-Copy the LoadLeveler packages from your distribution media onto the xCAT management node (MN). 
 Suggested target location to put the packages on the xCAT MN:
 
 ~~~~
@@ -64,13 +57,11 @@ Suggested target location to put the packages on the xCAT MN:
 Note:  LoadLeveler on Linux requires a special Java rpm to run its license acceptance script. The correct version of this rpm is identified in the LoadLeveler product documentation (at the time of this writing, the rpm was IBMJava2-142-ppc64-JRE-1.4.2-5.0.ppc64.rpm, but please verify with the LL documentation).  Ensure the Java rpm is included in the loadl otherpkgs directory. 
 
 Following the LoadLeveler Installation Guide, create the loadl group and userid:
-On Linux:
 
 ~~~~
    groupadd loadl
    useradd -g loadl loadl
 ~~~~
-On AIX:
 ~~~~
    mkgroup -a loadl
    mkuser pgrp=loadl groups=loadl home=/<user_home>/loadl loadl
@@ -79,7 +70,6 @@ On AIX:
 ### Install LoadLeveler on your xCAT Management Node  
 You will need to install LoadLeveler resource manager on your xCAT management node working with Power 775 clusters. 
 
-On Linux:
 
 Download the LoadLeveler rpms to the xCAT MN and place in a directory such as
  /install/post/otherpkgs/<os>/<arch>/loadl 
@@ -92,7 +82,6 @@ Install the LoadLeveler Resource Manager and license rpm:
 Accept the LoadLeveler license and install the product rpms:
   /opt/ibmll/LoadL/sbin/install_ll -y -d .
 
-On AIX:
 Download the LoadLeveler packages to the xCAT MN and place in a directory such as
  /install/post/otherpkgs/aix/ppc64/loadl 
 Install the LoadLeveler Resource Manager: 
@@ -104,7 +93,6 @@ Install the LoadLeveler Resource Manager:
 
 Please reference the LoadLeveler Installation Guide, to provide more detail about LoadLeveler installation.
 
-This should be pointer to the LoadL documentation to configure LoadL on the xCAT cluster.
 
 ### Implementation with TEAL on xCAT MN for Power 775 cluster  
 xCAT will provide only minimal instructions here for installing the TEAL product.  You will need to refer to the TEAL product documentation for full installation and prerequisite details, and for configuration instructions to interface with other products to gather and process monitoring data.
@@ -118,7 +106,6 @@ For Power 775 clusters you need to install the Teal packages on your xCAT manage
 Download the Teal dependent rpm pyodbc-2.1.7-1.ppc64.rpm and teal rpm packages, and place them on your xCAT MN in a  directory such as:
  /install/post/otherpkgs/<os>/<arch>/teal
 
-The current RH6  Linux  Teal  packages  are: 
  teal-base-1.1.0.0-1.ppc64.rpm 
  teal-ll-1.1.0.0-1.ppc64.rpm    
  teal-sfp-1.1.0.0-1.ppc64.rpm
@@ -126,7 +113,6 @@ The current RH6  Linux  Teal  packages  are:
  teal-pnsd-1.1.0.0-1.ppc64.rpm  
  
 
-To install:
 
  cd /install/post/otherpkgs/<os>/<arch>/teal
  rpm -Uvh pyodbc-2.1.7-1.ppc64.rpm
@@ -139,17 +125,14 @@ Download the Teal dependent rpm packages, and the Teal installp packages on your
 Place the packages in a directory such as  /install/post/otherpkgs/aix/ppc64/teal.
   
 
-The Teal dep packages   for AIX71B  are:
  
  gdbm-1.8.3-5.aix5.2.ppc.rpm   
  readline-4.3-2.aix5.1.ppc.rpm
  pyodbc-2.1.7-1.aix6.1.ppc.rpm   ***  this is being added to xCAT deps packaging
  python-2.6.2-2.aix5.3.ppc.rpm
-To install: 
  rpm -Uvh ./gdbm-1.8.3-5.aix5.2* gdbm-1.8.3-5.aix5.2* pyodbc-2.1.7-1.aix6.1*
  python-2.6.2-2.aix5.3
 
-The Teal installp packages with AIX are: 
 
  teal.base   -used with base Teal support   
  teal.isnm    -used with isnm Teal
@@ -158,13 +141,11 @@ The Teal installp packages with AIX are:
  teal.sfp       -used with HMC Service focal point 
  
 
-To install:
  cd /install/post/otherpkgs/aix/ppc64/teal
   inutoc .
  installp -aXgd . teal 
 
 
-This should be pointer to Teal documentation on how to setup Teal for a System P cluster.
 
 
 If you are using TEAL with the GPFS connector feature, you will need to install the teal-gpfs-sn package, which is shipped with the TEAL product, onto one of your xCAT service nodes designated as your GPFS collector node.  Follow the xCAT instructions for doing this included in setting up GPFS on your cluster:
@@ -173,8 +154,6 @@ If you are using TEAL with the GPFS connector feature, you will need to install 
 [Setting_up_GPFS_in_a_Statelite_or_Stateless_Cluster](Setting_up_GPFS_in_a_Statelite_or_Stateless_Cluster)
 
 ### Implementation with ISNM and HFI for Power 775 Cluster 
-This should be pointer to the ISNM documentation on how to work with HFI-ISR network for Power 775 cluster.
-This would be a good place to describe how the HFI is being used with xCAT. We can provide where the 
 admin can locate the HFI device drivers, and what xCAT packages are being used with the HFI.
 
 If you are only trying to boot over hfi from one octant to another in the same cec (i.e. your mgmt node or service node is located in the cec), then you don't need ISNM/cnm.  The time you need cnm is if you are trying to boot an octant in one cec from a MN/SN in another cec (i.e. cross-cec hfi traffic).
@@ -231,7 +210,6 @@ update the 64 bit packages only. You manually need to install the 32 bit pam-1.1
 You then need to validate that both unixODBC-2.2.14-11.el6.ppc64 and unixODBC-2.2.14-11.el6.ppc rpms are installed on the xCAT. Make sure that unixODBC-2.2.14-11.el6.ppc64 rpm is installed first through yum, and then manually install the 32 bit unixODBC-2.2.14-11.el6.ppc rpm. 
 Some files such as isql, odbc_config, and odbcinst, will be overwritten by the second rpm install.
 
-There is one hdwr_svr lib that is not in the package that must be manually  placed in /usr/lib on the Managment Node. ( This will be fixed soon).
 Right now the lib is in the following backing tree:
  /project/spreldenali/build/rdenali1107b/export/ppc64_redhat_6.0.0/usr/lib/libnetchmcx.so
 
@@ -304,7 +282,6 @@ Verify CNMD   -- list drawers and state
 
 ~~~~
 
-To uninstall:
 
 ~~~~
 
@@ -319,7 +296,6 @@ To uninstall:
 Download the ISNM packages to the xCAT MN and place them in a directory such as
  /install/post/otherpkgs/aix/ppc64/isnm
 
-The following packages will be installed:
 
 ~~~~
  isnm.cnm      
@@ -390,10 +366,8 @@ Verify CNMD   -- list drawers and state
 ~~~~
 
 #### Setup of GPFS I/O Server nodes 
-This is pointer to the GPFS documentation to setup GPFS I/O servers on the Power 775 cluster.  
  
 ### Creation  of Power 775 Octants in xCAT DB 
-This is a new section in xCAT 2.6 that describes the implementation to create the Power 775 Octants/LPARs 
 used with a Power 775 cluster. It will describe the default Power 775 systems configuration, and will describe 
 which Power 775 octants are designated as xCAT service nodes. This section should provide enough detail for
 the xCAT administrator to execute xCAT commands for the Power 775 CECs. We should try and provide the commands 
@@ -403,13 +377,9 @@ and should provide sample files that can be referenced.
 At this point we should have all the xCAT Service nodes and compute nodes should be defined in the xCAT DB.
 
 ### Creation of System P LPARs using HMC  
-This section explains the xCAT implementation working with HMCs which has been supported with xCAT 2.4.
-These steps below implement where the HMC has created the LPARs.
 
 ### Define the HMCs as xCAT nodes  
-The xCAT hardware control support requires that the hardware control point for the nodes also be defined as a cluster node.
 
-The following example will create an xCAT node definition for an HMC with a host name of "''hmc01''". The ''groups, nodetype, hwtype, mgt, username'', and ''password'' attributes must be set.
 
 ~~~~
 
@@ -418,11 +388,9 @@ mkdef -t node -o hmc01 groups="all" nodetype=ppc hwtype=hmc mgt=hmc username=hsc
 ~~~~
 
 ### Discover the LPARs managed by the HMCs
-This step assumes that the partitions are already created using the standard HMC interfaces.
 
 Use the '''rscan''' command to gather the LPAR information. This command can be used to display the LPAR information in several formats and can also write the LPAR information directly to the xCAT database. In this example we will use the "-z" option to create a stanza file that contains the information gathered by '''rscan''' as well as some default values that could be used for the node definitions.
 
-To write the stanza format output of '''rscan''' to a file called "''mystanzafile"'' run the following command.
 
 ~~~~
 
@@ -430,8 +398,6 @@ To write the stanza format output of '''rscan''' to a file called "''mystanzafil
 
 ~~~~
 
-The file will contain stanzas for all the LPARs that have been configured as well as some additional information that must also be defined in the xCAT database. It is not necessary to modify the non-LPAR stanzas in any way.
 
-This file can then be checked and modified as needed. For example you may need to add a different name for the node definition or add additional attributes and values.
 
 Since we are using service nodes there are several values that '''must be set '''for the node definitions. '''You can set these values later, after the nodes have been defined, or you can modify the stanzas to include the values now. '''(If you have many nodes it would be easier to do this later.)

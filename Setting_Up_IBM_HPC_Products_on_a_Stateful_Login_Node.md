@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Set up stateful login node](#set-up-stateful-login-node)
@@ -23,11 +23,8 @@
 
 ## Overview
 
-The xCAT IBM HPC Integration function also provides instructions and sample files for setting up a "login" node in your xCAT cluster. In an HPC cluster, login nodes play a different role from compute nodes. Login nodes provide users access to the cluster and a system from which to compile and submit jobs, and to use development toolkits, etc. Login nodes typically have full product software packages, samples, and documentation installed, along with a variety of additional software support products to aid in application development, as compared to compute nodes which focus on a minimal runtime environment in order to maximize resources for running applications. Login nodes are usually stateful (full-disk install) nodes that have unique setup requirements.
 
-These instructions address how to set up all IBM HPC products on a stateful login node. It is assumed that you have a basic knowledge of working with the IBM HPC products, have already purchased all of the IBM HPC products, have the product packages available, and are familiar with the sample files mentioned in xCAT documentation [IBM_HPC_Stack_in_an_xCAT_Cluster] and each product's documentation [IBM Cluster Information Center](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.infocenter.doc/infocenter.html).
 
-These login node setup instructions include the following products:
 
   * GPFS
   * LoadLeveler (submit only)
@@ -40,9 +37,7 @@ These login node setup instructions include the following products:
   * ESSL and PESSL
   * IBM full compilers and debuggers
 
-These instructions are based on GPFS 3.4.5, LoadLeveler 5.1, PE 5.3, ESSL 5.1 and PESSL 4.1. If you are using a different version of these products, you may need to make adjustments to the information provided here.
 
-This support will use xCAT to do basic product installation and configuration into stateful login nodes. The support is provided as sample files only. Before using this support, you should review all files first and modify them to conform to your environment.
 
 ## Set up stateful login node
 
@@ -167,7 +162,6 @@ Follow the instructions below to set up your AIX stateful login node in an xCAT 
 
   * Copy all of your IBM HPC product software:
 
-Copy all of your IBM HPC product software to the following locations:
 
 ~~~~
       /install/post/otherpkgs/aix/ppc64/<product>
@@ -186,7 +180,6 @@ where <product> is:
      compilers
 ~~~~
 
-The packages that will be installed by the xCAT HPC Integration support are listed in sample bundle files. Review the following file to verify you have all the product packages you wish to install (instructions are provided below for copying and editing this file if you choose to use a different list of packages):
 
 ~~~~
      /opt/xcat/share/xcat/IBMhpc/gpfs/gpfs.bnd

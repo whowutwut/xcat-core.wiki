@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Configuration Requirements](#configuration-requirements)
@@ -32,13 +32,10 @@
 
 ## Overview
 
-This documentation illustrates how to setup a second management node, or standby management node, in your cluster to provide high availability management capability when there is no shared disks configured between the two management nodes. If DB2 is used in your cluster, this documentation only applies to xCAT 2.5 or newer releases.
 
 When the primary xCAT management node fails, the administrator can easily have the standby management node take over role of the management node, and thus avoid long periods of time during which your cluster does not have active cluster management function available.
 
-The xCAT high availability management node(HAMN) feature is not designed for automatic setup or automatic failover, this documentation will describe how to synchronize various data between the primary management node and standby management node, and describe how to perform some manual steps to have the standby management node takeover the management node role when failures occur on the primary management node. High availability applications such as pacemaker or IBM Tivoli System Automation(TSA) can be used to achieve automatic failover, configuring these high availability applications is beyond the scope of this documentation.
 
-The virtual ip address will be moved from the primary management node to the standby management node during the failover process, it means that any network connections from the compute nodes to the virtual ip address will temporarily disconnected during the failover process. If the network connectivity is required for compute node run-time operations, you should consider some other way to provide high availability for the network services unless the compute nodes can also be taken down during the failover process. This also implies:
 
 1\. This HAMN approach is primarily intended for clusters in which the management node manages diskful nodes or linux stateless nodes. This also includes hierarchical clusters in which the management node only directly manages the diskful or linux stateless service nodes, and the compute nodes managed by the service nodes can be of any type.
 
@@ -52,15 +49,11 @@ Setting up HAMN can be done at any time during the life of the cluster, in this 
 
 xCAT HAMN requires that the operating system version, xCAT version and database version all be identical on the two management nodes.
 
-The hardware type/model are not required to be the same on the two management nodes, but it is recommended to have similar hardware capability on the two management nodes to support the same operating system and have similar management capability.
 
 Since the management node needs to provide IP services through broadcast such as DHCP to the compute nodes, the primary management node and standby management node should be in the same subnet to ensure the network services will work correctly after failover.
 
-The HAMN setup can be performed at any time during the life of the cluster. This documentation assumes the HAMN setup is performed from the very beginning of the cluster setup.
 
-Twin-tailed disks are not required for this support since different methods are used to ensure the data synchronization between the primary management node and standby management node. However, if you have twin-tailed disks in your cluster, then the data synchronization will be easier. You can put the related directories and files listed in section Setup Database Replication and section Files Synchronization onto the twin-tailed disks, re-mount the twin-tailed disks to the standby management node during the failover, and the corresponding steps to keep the data synchronized can be skipped.
 
-The examples in this documentation are based on the following cluster environment:
 
 NAS: hpcnfs(10.1.0.241) Running AIX 5.3 and have DS4800 storage systems connected. /hamninstall directory is exported and can be mounted as the /install on the two management nodes. The entry in /etc/exports looks like:
 
@@ -287,15 +280,11 @@ If the PostgreSQL replication is not working correctly, refer to the PostgreSQL 
 
 ## File syncoronization
 
-To make the standby management node be ready for an easy take over, there are a lot files that should be kept synchronized between the primary management node and standby management node. For the files that are changed constantly, you should consider putting the files on the NAS; but for the files that are not changed frequently or unlikely to be changed at all, you can simply copy the the files from the primary management node to the standby management node or use crontab and rsync to keep the files synchronized between primary management node and standby management node. Here are some files we recommend to keep synchronization between the primary management node and standby management node:
 
 ### **SSL Credentials and SSH Keys**
 
-To setup the ssh authentication between the primary management node, standby management node, service nodes and compute nodes, the ssh keys should be kept synchronized between the primary management node and standby management node.
 
-The SSL credentials reside in the directories /etc/xcat/ca, /etc/xcat/cert and $HOME/.xcat/. The ssh keys are in the directory /etc/xcat/hostkeys. In addition we have the ssh keys under root's home directory in the ~/.ssh and that must be kept in sync. We only sync the key files and not the authorized_key file which has been setup so the Primary and Standby management node can ssh without a password prompt.
 
-These keys will seldom change, so you can just do it manually when they do, or setup the below cron entry.
 
 Here is an example of the crontab entries for synchronizing the SSL credentials and SSH keys:
 
@@ -364,7 +353,6 @@ Note:
 
 ## **Cluster Maintenance Considerations**
 
-The standby management node should be taken into account when doing any maintenance work in the xCAT cluster with HAMN setup.
 
   1. Software Maintenance - Any software updates on the primary management node should also be done on the standby management node.
   2. File Synchronization - Although we have setup crontab to synchronize the related files between the primary management node and standby management node, the crontab entries are only run in specific time slots. The synchronization delay may cause potential problems with HAMN, so it is recommended to manually synchronize the files mentioned in the section above whenever the files are modified.
@@ -383,7 +371,6 @@ At this point, the HA MN Setup is complete, and customer workloads and system ad
 
 ## Failover
 
-There are two kinds of failover, planned failover and unplanned failover. The planned failover can be useful for updating the management nodes or any scheduled maintainance activities; the unplanned failover covers the unexpected hardware or software failures.
 
 In a planned failover, you can do necessary cleanup work on the previous primary management node before failover to the previous standby management node. In a unplanned failover, the previous management node probably is not functioning at all, you can simply shutdown the system.
 

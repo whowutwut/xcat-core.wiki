@@ -1,6 +1,4 @@
-Overview
 
-This design describes the xCAT 2.8.5 support for Power 8 BE, specifically Tuleta. The basic idea is to take the Tuleta as a general Power box and support the hw ctrl, os provisioning and Infiniband features. Because of the resource and schedule constrains, with xCAT 2.8.5, only part of the hw ctrl capabilities will be support and only RHEL 7 will be supported.
 
 Features supported on Power 8 BE in xCAT 2.8.5
 
@@ -64,7 +62,6 @@ Features supported on Power 8 BE in xCAT 2.8.5
 
 Features not supported on Power 8 BE in xCAT 2.8.5
 
-The following features will not be supported on Power 8 BE machine in xCAT 2.8.5, the decision was made based on the requirements from different teams, we will investigate on supporting these features in a later release like in xCAT 2.9. 
 
 
 1. Partitioning
@@ -78,7 +75,6 @@ The following features will not be supported on Power 8 BE machine in xCAT 2.8.5
 
 4. SLP hardware discovery and hardware connections management, this feature is for HMC-managed scalability configuration
 
-Other Design Considerations
 •    Required reviewers: xCAT ALL
 •    Required approvers: Li Guang Cheng, Joan McComb
 •    Database schema changes: N/A

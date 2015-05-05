@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT 2 User Tips and Tricks](#xcat-2-user-tips-and-tricks)
   - [Setting the Time Zone of a Diskless Image](#setting-the-time-zone-of-a-diskless-image)
@@ -33,13 +33,11 @@
 
 ~~~~
 
-The above will change the default to US/Mountain - MST7MDT time. 
 
 * * *
 
 ## Wiping Node Hard Drives
 
-This tip comes from Shadd, off of the xcat mailing list: its a quick and dirty way to wipe the hard drives in the cluster. 
 
 ~~~~
   psh all dd if=/dev/urandom of=/dev/hda && dd if=/dev/zero of=/dev/hda 
@@ -97,7 +95,6 @@ If RHELS 6.x fails to install using xCAT 2.7 or later, then the problem could du
     Examining storage devices
     In interactive step cleardiskssel, can't continue
 
-One way to work around this, in the pre-partitioned drive install case, is to add the following line to the kickstart install template: 
     
 ~~~~
     clearpart --none

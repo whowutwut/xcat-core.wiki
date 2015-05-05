@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [This page shows how to add an updated Broadcom driver module to pxeboot initrd](#this-page-shows-how-to-add-an-updated-broadcom-driver-module-to-pxeboot-initrd)
 

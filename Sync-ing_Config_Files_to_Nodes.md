@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [The synclist file](#the-synclist-file)
@@ -29,11 +29,9 @@
 
 Synchronizing (sync) files to the nodes is a feature of xCAT used to distribute specific files from the management node to the new-deploying or deployed nodes. 
 
-This function is supported for diskfull or RAMdisk-based diskless nodes. **The function is not supported for NFS-based statelite nodes.** To sync files to statelite nodes you should use the read-only option for files/directories listed in litefile table with the source location specified in the litetree table. For more information on using setting up Statelite deployments, see [XCAT_Linux_Statelite] or [XCAT_AIX_Diskless_Nodes]. 
 
 Generally, the specific files are usually the system configuration files for the nodes in the /etc/directory, like /etc/hosts, /etc/resolve.conf; it also could be the application programs configuration files for the nodes. The advantages of this function are: it can parallel sync files to the nodes or nodegroup for the installed nodes; it can automatically sync files to the newly-installing node after the installation. Additionally, this feature also supports the flexible format to define the synced files in a configuration file, called 'synclist'. 
 
-The synclist file can be a common one for a group of nodes using the same profile or osimage, or can be the special one for a particular node. Since the location of the synclist file will be used to find the synclist file, the common synclist should be put in a given location for Linux nodes or specified by the osimage.synclists attribute for the AIX nodes, The special synclist file for a certain node only can be accepted in the 'xdcp -F synclist' command. 
 
   
 xdcp command supplies the basic Syncing File function. If the '-F synclist' option is specified in the xdcp command, it syncs files configured in the synclist to the nodes. If the '-i PATH' option is specified with '-F synclist', it syncs files to the root image located in the PATH directory. (Note: the '-i PATH' option is only supported for Linux nodes) 
@@ -45,7 +43,6 @@ Since 'updatenode -F' calls the xdcp to handle the Syncing File function, the 'u
   
 For a new-installing nodes, the Syncing File action will be triggered when performing the postscripts for the nodes. A special postscript named 'syncfiles' is used to initiate the Syncing File process. 
 
-The postscript 'syncfiles' is located in the /install/postscripts/. When running, it sends a message to the xcatd on the management node or service node, then the xcatd figures out the corresponding synclist file for the node and calls the xdcp command to sync files in the synclist to the node. 
 
 **If installing nodes in a hierarchical configuration, you must sync the Service Nodes first to make sure they are updated. The compute nodes will be sync'd from their service nodes. In 2.6 or later, you can use the updatenode &lt;computenodes&gt; -f command to sync all the service nodes for range of compute nodes provided.** ****
 
@@ -55,10 +52,8 @@ For an installed nodes, the Syncing File action happens when performing the 'upd
 
 ### **The Format of synclist file**
 
-The synclist file contains the configuration entries that specify where the files should be synced to. In the synclist file, each line is an entry which describes the location of the source files and the destination location of files on the target node. 
 
   
-The basic entry format looks like following: 
 
 ~~~~    
     path_of_src_file1 -> path_of_dst_file1
@@ -67,11 +62,8 @@ The basic entry format looks like following:
 ~~~~     
 
   
-The path_of_src_file* should be the full path of the source file on the Management Node. 
 
-The path_of_dst_file* should be the full path of the destination file on target node. 
 
-The path_of_dst_directory should be the full path of the destination directory. 
 
 Since the synclist file is for common purpose, the target node need not be configured in it. 
 
@@ -199,7 +191,6 @@ If /tmp/file2 is updated on the node in /tmp/file2, then /tmp/file2.post is auto
 
 As of xCAT 2.8, you can add an **APPEND** clause to your syncfile. 
 
-The **APPEND** clause is used to append the contents of the input file to an existing file on the node. The file to be appended must already exist on the node and not be part of the synclist that contains the **APPEND** clause. 
 
 For example, your synclist file may look like this: 
 
@@ -222,13 +213,11 @@ For example, your synclist file may look like this:
 
 When you use the APPEND clause, the file (left) of the arrow is appended to the file right of the arrow. In this example, /etc/myappenddir/appendfile is appended to /etc/mysetup/setup file, which must already exist on the node. The /opt/xcat/share/xcat/scripts/xdcpappend.sh is used to accomplish this. 
 
-The script creates a backup of the original file on the node in the directory defined by the **site** table **nodesyncfiledir** attribute, which is /var/xcat/node/syncfiles by default. To update the original file when using the function, you need to rsync a new original file to the node, removed the old original from the /var/xcat/node/syncfiles/org directory. If you want to cleanup all the files for the append function on the node, you can use the xdsh -c flag. See man page for xdsh. 
 
 Note: no order of execution may be assumed by the order that the EXECUTE,EXECUTEALWAYS and APPEND clause fall in the synclist file. 
 
 As of xCAT 2.8, you can add an **MERGE** clause to your syncfile. This is only supported on Linux. 
 
-The **MERGE** clause is used to append the contents of the input file to either the /etc/passwd, /etc/shadow or /etc/group files. They are the only supported files. You must not put the /etc/passwd, /etc/shadow, /etc/group files in an **APPEND** clause if using a **MERGE** clause. For these three file you should use a **MERGE** clause. The **APPEND** will add the information to the end of the file. The **MERGE** will add or replace the information and insure that there are no duplicate entries in these files. 
 
 For example, your synclist file may look like this: 
 
@@ -304,7 +293,6 @@ Using the xdcp '-s' option to sync the files only to the service nodes for the n
 
 ## Synchronizing Files during the installation process
 
-The policy table must have the entry to allow syncfiles postscript to access the Management Node. Make sure this entry is in your table: 
 
 ~~~~     
     tabdump policy
@@ -326,7 +314,6 @@ If using Service nodes to manage you nodes, you should make sure that the servic
 
 ### Diskfull installation
 
-The 'syncfiles' postscript is in the defaults section of the postscripts table. To enable the syn files postscript to sync files to the nodes during install the user need to do the following: 
 
   
 
@@ -356,9 +343,7 @@ Make sure your postscripts table has the syncfiles postscript listed:
 
 ### Diskless Installation
 
-The diskless boot is similar with the diskfull installation for the synchronizing files operation, except that the packimage (for Linux) and mkdsklsnode (for AIX) commands will sync files to the root directories of image during the creating image process. 
 
-Creating the synclist file as the steps in Diskfull installation section, then the synced files will be synced to the os image during the packimage and mkdsklsnode commands running. 
 
 Also the files will always be re-synced during the booting up of the diskless node. 
 
@@ -394,7 +379,6 @@ For AIX nodes, the xCAT mknimimage command may be used to synchronize files in a
   * Prepare the synclist file. 
   * Run the **mknimimage** command to create the initial diskless image. Provide the name of the synclist file on the command line using an “attr=value” pair. ( ex. synclists=”/install/mysyncfile”) 
 
-The mknimimage command can also be used to update an AIX diskless image after it has been defined. See the mknimimage man page for details. 
 
 ## Run the Syncing File action in the updatenode process
 

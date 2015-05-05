@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview and Background](#overview-and-background)
 - [What is osimage?](#what-is-osimage)
@@ -18,7 +18,6 @@
 
 ## Overview and Background
 
-This documentation illustrates how to convert a Linux non-osimage based system to an osimage based system. This doc only works for xCAT on Linux, xCAT on AIX system uses a different mechanism and is not covered by this doc. 
 
 In the old xCAT releases, the Linux os provisioning configuration was determined by the node attributes "os", "arch", "profile" and "provmethod"; xCAT code will internally use these four attributes to setup the os provisioning configuration, for example, if the node attributes are set to: 
     
@@ -28,7 +27,6 @@ In the old xCAT releases, the Linux os provisioning configuration was determined
      provmethod=install
     
 
-The os provisioning configuration for this node will look like: 
     
      kickstart template(template): /opt/xcat/share/xcat/install/rh/compute.rhels6.x86_64.tmpl or /install/custom/install/rh/compute.rhels6.x86_64.tmpl
      os repository(pkgdir): /install/rhels6.3/x86_64
@@ -44,7 +42,6 @@ In some recent xCAT release(actually not that recent, it was first announced wit
 
 ## What is osimage?
 
-The osimage is a type of xCAT object definition that can be managed through mkdef,lsdef,chdef,rmdef commands, the osimage object contains the configuration information for the os provisioning, including the information in the example mentioned above, after the osimage is created and customized correctly, it could be associated with any node that uses the os provisioning configuration defined in the osimage. xCAT will create some osimage definitions by default when you run copycds. The osimage information is stored in xCAT tables osimage and linuximage, you could see more details about osimage in the [osimage](http://xcat.sourceforge.net/man5/osimage.5.html) and [linuximage](http://xcat.sourceforge.net/man5/linuximage.5.html) manpages. 
 
 ## Why do I want to convert to osimage based configuration?
 
@@ -58,7 +55,6 @@ The osimage is a type of xCAT object definition that can be managed through mkde
 
 ## Procedure of using osimage
 
-The use of osimage does not change the general Linux os provisioning procedure, the only difference is that you need to specify the osimage when you run nodeset command. The procedure of using osimage has been covered by different xCAT docs like [XCAT iDataPlex Cluster Quick Start](https://sourceforge.net/apps/mediawiki/xcat/index.php?title=XCAT_iDataPlex_Cluster_Quick_Start) and [xCAT pLinux Clusters](https://sourceforge.net/apps/mediawiki/xcat/index.php?title=XCAT_pLinux_Clusters), here is only a summary of the procedure of using osimage: 
 
 1\. Create the osimage 
 
@@ -121,18 +117,15 @@ nodeset command now accepts the osimage as a parameter, you could run nodeset co
      nodeset &lt;noderange&gt; osimage=&lt;osimage_name&gt;
     
 
-The nodeset command will set the node attribute provmethod to be the osimage name, if the nodes' provmethod has already been set to be an osimage, or you need to run nodeset against nodes with different osimages in one invocation, you could run nodeset command with the keyword osimage(this is a feature available only in xCAT 2.8 and later releases): 
     
      nodeset &lt;noderange&gt; osimage
     
 
 ## Convert to osimage based configuration
 
-The core part of converting to osimage based configuration is to translate the current os provisioning configuration into the osimage definitions. 
 
 1\. Categorize the current os provisioning configurations 
 
-The existing os provisioning configuration is determined by the node attributes "os", "arch", "profile" and "provmethod", the following commands could be used to categorize the os provisioning configuration: 
     
      lsdef -t node -i os,arch,profile,provmethod -c | xdshbak -c
      
@@ -179,7 +172,6 @@ According to the output, there are three os provisioning configuration categorie
 
 2\. (Optional) Create node groups for each os provisioning configuration category 
 
-To simplify the subsequent steps, it is a good idea to add these nodes in each os provisioning configuration category to different node groups. 
     
      chdef node01-node10 -p groups=osimage1
      chdef node11-node20 -p groups=osimage2
@@ -248,7 +240,6 @@ Select one node inside each os provisioning configuration category, run the foll
      [root@xcatmn ~]#
     
 
-The attributes after the "statustime" attribute store the information for os provisioning configuration. 
 
 4\. Create osimage for each os provisioning configuration 
 

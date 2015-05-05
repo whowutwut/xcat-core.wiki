@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [On RHEL6:](#on-rhel6)
   - [Preparation:](#preparation)
@@ -22,7 +22,6 @@
 
 
   
-This doc describes how to set up an xCAT management node and service node to boot compute nodes over the system p HFI network. 
 
 [TOC]
 
@@ -113,7 +112,6 @@ Login to the service node and change the "default=" setting in /boot/etc/yaboot.
             initrd=/initramfs-2.6.32-71.el6.ppc64.img
             append="rd_NO_LUKS rd_NO_LVM rd_NO_MD rd_NO_DM LANG=en_US.UTF-8 SYSFONT=latarcyrhebsun16 KEYTABLE=us console=hvc0 crashkernel=auto rhgb quiet root=UUID=e2123609-7080-45f0-b583-23d5ef27dbba"
 
-TO: 
             
             boot=/dev/sda1
             init-message="Welcome to Red Hat Enterprise Linux!\nHit &lt;TAB&gt; for boot options"

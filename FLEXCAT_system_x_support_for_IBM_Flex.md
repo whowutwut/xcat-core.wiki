@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Terminology](#terminology)
@@ -54,7 +54,6 @@ IBM Flex combines networking, storage, and compute nodes in a single offering. I
 
 ### Terminology
 
-The following terms will be used in this document: 
 
   * **MN** \- the xCAT management node. 
   * **Chassis Management Module (CMM)** \- management module(s) installed in the rear of the chassis and connected by ethernet to the MN. The CMM is used to discover the blades within the chassis and for some data collection regarding the blades and chassis. 
@@ -113,7 +112,6 @@ In the examples used throughout in this document, the following networks and nam
 
 ### Setup DNS
 
-To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN: 
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set 
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers. 
@@ -139,13 +137,11 @@ You usually don't want your DHCP server listening on your public (site) network,
     chdef -t site dhcpinterfaces=eth1
 ~~~~    
 
-Then this will get the network stanza part of the DHCP configuration (including the dynamic range) set: 
 
 ~~~~    
     makedhcp -n
 ~~~~    
 
-The IP/MAC mappings for the nodes will be added to DHCP automatically as the nodes are discovered. 
 
 ### Setup TFTP
 
@@ -167,7 +163,6 @@ Nothing to do here - the TFTP server configuration was done by xCAT when it was 
 
 ## Create node object definitions of System X flex blade servers
 
-There are multiple options for getting the blades defined in the xCAT database: The first 2 options are to be used for xCAT 2.8 and later releases. The third option is to be used for our System X flex blade support with xCAT 2.7. 
 
   * **Option 1:** Pre-define skeleton blade objects in the database and then use rscan -u to update them with specific data for each blade (e.g. serial # and mac). 
   * **Option 2:** Run rscan -z to create a node stanza file of all of the blade definitions. Edit the file to provide your own node names, and then pipe the file into mkdef. 
@@ -175,7 +170,6 @@ There are multiple options for getting the blades defined in the xCAT database: 
 
 ### Option 1: Pre-define Nodes and Run rscan -u
 
-This implementation is most useful when you have uniform blade configurations. If there is a mixture of single and double wide blades in the chassis, you will have to remove the unused blade node definitions in the database after doing the mkdef below. 
 
 First, pre-define the blades. It is easiest to base the node names on the cmm and slot location: 
 
@@ -206,7 +200,6 @@ See
     slotid='|cmm(\d+)node(\d+)|($2+0)|' bmc='|cmm(\d+)node(\d+)|10.0.($1+0).($2+0)|
 ~~~~    
 
-To ensure that the attribute values are set the way you want them to be, list one node: 
 
 ~~~~    
     lsdef cmm02node05 -i mpa,slotid,bmc
@@ -228,7 +221,6 @@ Note: If you get an error message in hardware control commands later on that a b
 
 Note: This method is suggested when you have a mix of single and double-wide flex blades. 
 
-The rscan -z command reads the actual configuration of chassis and creates node definitions in a stanza file for the CMMs and each blade. The stanza file should have all of the correct node attributes that can be piped into chdef, except the node names. This is because xCAT doesn't yet have any way of knowing what node name you want each blade to have. Therefore, you need to manually edit the file to change the node names to what you want to use. 
 
 Run the [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command against all of the CMMs to create a stanza file that contains all of the blades: 
 
@@ -236,7 +228,6 @@ Run the [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command against a
     rscan cmm -z >nodes.stanza
 ~~~~    
 
-The following is a sample of the stanza data of one blade from rscan: 
 
 ~~~~    
     sn#y030bg168034:
@@ -259,7 +250,6 @@ Edit nodes.stanza and do 2 things:
   * Remove the stanzas for the CMMs (because you already have those defined in the database). You can identify the CMM stanzas as the ones with "hwtype=cmm" and "id=0". 
   * Replace the node name of each blade stanza with the node name you want that blade to have. The node names are the lines that are **not** indented and usually start with "sn#" and then the serial number. 
 
-Then pipe this into chdef to create the node definitions in the database: 
   
 ~~~~  
     cat nodes.stanza | chdef -z
@@ -267,9 +257,7 @@ Then pipe this into chdef to create the node definitions in the database:
 
 ### Option 3: Pre-define Nodes and Run slpdiscover for xCAT 2.7
 
-The support for System X flex blades in xCAT 2.7 follows similar support as the previous x blades. There were modifications made in xCAT 2.8 to enhance the xCAT Flex blade support. The main differences in xCAT 2.7 is that hwtype and getmacs attributes are not used. The id (not slotid) attribute is used to reference the physical slot location. The rscan command does not support System X flex blades, where the slpdiscover command is used to update ipmi hardware information for each blade. 
 
-This implementation is most useful when you have uniform blade configurations. If there is a mixture of single and double wide blades in the chassis, you will have to remove the unused blade node definitions in the database after doing the mkdef below. 
 
 First, pre-define the blades. It is easiest to base the node names on the cmm and slot location: 
 
@@ -299,7 +287,6 @@ You can use regular expressions for this to define the attributes for all blades
     id='|cmm(\d+)node(\d+)|($2+0)|' bmc='|cmm(\d+)node(\d+)|10.0.($1+0).($2+0)|
 ~~~~    
 
-To ensure that the attribute values are set the way you want them to be, list one node: 
 
 ~~~~    
     lsdef cmm02node05 -i mpa,id,bmc
@@ -397,7 +384,6 @@ You can display all of the MACs for blades:
     cmm01node11: MAC Address 2: 34:40:b5:be:c0:0c
 ~~~~    
 
-To get the **first** MAC for each blade and store it in the database: 
  
 ~~~~   
     getmacs blade
@@ -409,7 +395,6 @@ If you want to use the MAC for an adapter **other** than the first one, use the 
     getmacs blade -i eth1
 ~~~~    
 
-To display the MACs just collected: 
  
 ~~~~   
      lsdef blade -ci mac
@@ -439,7 +424,6 @@ To display the MACs just collected:
 
 ### **Begin Installation**
 
-The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html) tells the node hardware to boot from the network for the next boot, and powering on the node using [rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
 
 ~~~~    
     nodeset compute osimage=mycomputeimage
@@ -447,7 +431,6 @@ The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCA
     rpower compute boot
 ~~~~    
 
-Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
 [Monitor_Installation](Monitor_Installation) 
 
@@ -476,11 +459,8 @@ Now that your basic cluster is set up, here are suggestions for additional readi
 
 ## Appendix 1: Update the CMM firmware
 
-The CMM firmware can be updated by loading the latest **cmefs.uxp** firmware file using the CMM **update** command working with the http interface. The administrator needs to download firmware from IBM Fix Central. The compressed tar file will need to be uncompressed and unzipped to extract the firmware update files. Place the cmefs.uxp file in a specified directory on the xCAT MN. 
 
-Once the firmware is unzipped and the cmefs.uxp is placed in the directory on the xCAT MN you can use the CMM **update** command to update the new firmware on one chassis at a time or on all chassis managed by xCAT MN. More details on the CMM update command can be found at: http://publib.boulder.ibm.com/infocenter/flexsys/information/index.jsp?topic=%2Fcom.ibm.acc.cmm.doc%2Fcli_command_update.html 
 
-The format of the update command is: flash (-u) the file and reboot (-r) afterwards 
 
 ~~~~    
     update -T system:mm[1] -r -u http://<server>/<MN directory>/<update file>
@@ -493,7 +473,6 @@ flash (-u), show progress (-v), and reboot (-r) afterwards
     update -T system:mm[1] -v -r -u http://<server>/<MN directory>/<update file>
 ~~~~    
 
-To update firmware and restart a single CMM cmm01 from xCAT MN 70.0.0.1 use: 
 
 ~~~~    
     ssh USERID@cmm01 update -T system:mm[1] -v -r -u http://70.0.0.1/firmware/cmefs.uxp
@@ -513,18 +492,14 @@ If you are experiencing a "Unsupported security level" message after the CMM fir
 
 ## Appendix 2: Update the Blade Node Firmware
 
-The firmware of the blades can be updated by following: [XCAT_iDataPlex_Advanced_Setup/#updating_node_firmware](XCAT_iDataPlex_Advanced_Setup/#updating_node_firmware) . 
 
   
 
 
 ## Appendix 3: Updating Firmware on Flex Ethernet and IB Switch Modules
 
-This section provides manual procedures to help update the firmware for Ethernet and Infiniband (IB) Switch modules. There is more detail information can be referenced in the IBM Flex System documentation under Network switches: http://publib.boulder.ibm.com/infocenter/flexsys/information/ 
 
-The IB6131 Switch module is a Mellanox IB switch, and you down load firmware (image-PPC_M460EX-SX_3.2.xxx.img) from the Mellanox website into your xCAT Management Node or server that can communicate to Flex IB6131 switch module. We provided the firmware update procedure for the Mellanox IB switches including IB6131 Switch module in our xCAT document Managing the Mellanox Infiniband Network: https://sourceforge.net/apps/mediawiki/xcat/index.php?title=Managing_the_Mellanox_Infiniband_Network#Mellanox_Switch_and_Adapter_Firmware_Update 
 
-The IBM Flex system supports Ethernet switch modules models (EN2092 (1GB), EN4093 (10GB), and the firmware is available from the IBM Support Portal http://www-947.ibm.com/support/entry/portal/overview?brandind=hardware~puresystems~pureflex_system. The firmware update procedure used with the Flex Ethernet (EN2092) switch module which will reference two firmware images for **OS** (GbScSE-1G-10G-7.5.1.xx_OS.img) and **Boot** (GbScSE-1G-10G-7.5.1.x_Boot.img). These images should be placed on the xCAT MN or FTP server in the **/tftpboot** directory. Make sure that this server has proper ethernet communication to the Ethernet switch module. 
 
 #### Firmware Update using CLI
 
@@ -571,7 +546,6 @@ The IBM Flex system supports Ethernet switch modules models (EN2092 (1GB), EN409
 
 ## Appendix 4: Run Discovery
 
-This section has been moved to an appendix because the discovery method for 2.7.7 and 2.8.1 was modified to be consistent for both p and x Flex blades. The methods below are no longer the preferred methods but are kept here for administrators which may have used these methods previously. 
 
 xCAT provides a command call slpdiscover (in xCAT 2.7) or lsslp --flexdiscover (in xCAT 2.8 and above) to detect the CMM and blade hardware, and configure it. It does the following things: 
 
@@ -650,7 +624,6 @@ If you have any Service Nodes:
   * service xcatd start 
 
   
-The documentation 
 [Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
 gives a sample procedure on how to update the management node or service nodes to a new service pack of Linux. 
 

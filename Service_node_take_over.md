@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Implementation](#implementation)
@@ -34,7 +34,6 @@ In this design, the service node pool concept will be explored. To define a serv
   * If **noderes.xcatmaster** is blank, the MASTER environmental variable for the postscripts will be the dhcp server that responded to the node's dhcp request during node deployment. 
   * If **noderes.xcatmaster** is not blank, the MASTER environmental variable for the postscripts will use this value regardless of the dhcp server. 
 
-The MASTER will be used by the postscripts to setup the server for some services, for example, syslog server. In fact the current code already works this way. We need to go through the code to make fixes in the places that assume the **noderes.xcatmaster** is blank for service node pool. The service node take over only works when 
 
   * there is a service node pool defined for the nodes 
   * both sn1 and sn2 are in the pool and sn1 is the first one in the **servicenode** list. 
@@ -87,7 +86,6 @@ For Linux:
   
 For AIX: 
 
-TBD. 
 
 ## Direct bootp or broadcast bootp
 

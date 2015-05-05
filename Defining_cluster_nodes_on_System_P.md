@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Defining Cluster Nodes**](#defining-cluster-nodes)
   - [**Using the mkdef command**](#using-the-mkdef-command)
@@ -21,7 +21,6 @@
 
 ## **Defining Cluster Nodes**
 
-There are several ways to create xCAT cluster node definitions. Use the method listed below that best fits your situation. 
 
 ### **Using the mkdef command**
 
@@ -33,7 +32,6 @@ For example:
     mkdef -t node -o clstrn27 mgt=hmc os=AIX nodetype=ppc,osi hwtype=lpar groups=lpar,all,compute
 ~~~~    
 
-To get a description of all the valid attributes that may be specified for a node definition you can run the **lsdef** command as follows. 
  
 ~~~~   
     lsdef -t node -h | pg
@@ -62,7 +60,6 @@ For example, a node definition stanza could look like the following.
 
 See the **xcatstanzafile** man page for more information and examples. ([xcatstanzafile ](http://xcat.sourceforge.net/man5/xcatstanzafile.5.html)) 
 
-Once you have created a stanza file you can pass the information to the **mkdef** command as follows. 
     
 ~~~~
     cat mystanzafile | mkdef -z
@@ -72,25 +69,20 @@ Once you have created a stanza file you can pass the information to the **mkdef*
 
 #### **Using rscan to discover LPARs**
 
-This method assumes that LPARs were already created using the standard HMC interfaces or the xCAT System p Direct FSP Management (xCAT DFM) support. 
 
 Use the xCAT **rscan** command to collect node information from one or more hardware control points. 
 
-The following example uses the "-z" option to create a stanza file that contains the information gathered by **rscan**. The information in the stanza file will also include some default values that could be used for the node definitions. (See the **rscan** man page for more information. [rscan](http://xcat.sourceforge.net/man1/rscan.1.html)) 
 
-To write the stanza formated output of **rscan** to a file called "mystanzafile" run the following command. 
   
 ~~~~  
     rscan -z hmc01 > mystanzafile
 ~~~~    
 
-This file can then be checked and modified as needed. For example you may need to add a different name for the node definition or add additional attributes and values etc. 
 
 **Note**: The stanza file may contain stanzas for objects other than the LPARs. This information must also be defined in the xCAT database. It is not necessary to modify the non-LPAR stanzas in any way. 
 
 #### **Using mkdef after rscan**
 
-The information gathered by the **rscan **command can be used to create xCAT node definitions. 
 
 Since we have put all the node information in a stanza file we can now pass the contents of the file to the **mkdef** command to add the definitions to the database. 
   
@@ -124,7 +116,6 @@ For example, to create a set of new node definitions you could run a command sim
 
 #### **Create new LPARs using mkvm**
 
-To create the new partitions based on the partition profile for node clstrn01 you could run the following command. 
    
 ~~~~ 
     mkvm -V clstn01 -i 4 -n clstrn04-clstrn10
@@ -142,9 +133,7 @@ A cluster configuration file contains information that can be used to create ini
 
 A cluster configuration file can be used with the xCAT **xcatsetup** command to "prime" the xCAT database. 
 
-The format of a cluster configuration file is described in the man page for the **xcatsetup** command. ([xcatsetup](http://xcat.sourceforge.net/man8/xcatsetup.8.html)) 
 
-Once you have created the configuration file you can run the **xcatsetup** command as follows: 
    
 ~~~~ 
     xcatsetup > <cluster_config_file>
@@ -152,9 +141,7 @@ Once you have created the configuration file you can run the **xcatsetup** comma
 
 ### **Discover HMCs/frame/CECs, and define them in xCAT DB**
 
-The xCAT **lsslp** command is used to discover the cluster hardware components such as the HMCs, frames, and CECs. 
 
-This command is normally used during the System P hardware discovery phase of the cluster bring-up. 
 
 See the **lsslp** man page for more details. ([lsslp](http://xcat.sourceforge.net/man1/lsslp.1.html)) 
 
@@ -163,7 +150,6 @@ Also see the following document for a complete description of the hardware disco
 
 #### **Using the lsslp command**
 
-The recommended process is to run the **lsslp** command to discover the hardware component and create a stanza file. Then pass the stanza file to the **mkdef** command to create the xCAT definitions. 
 
 For example, to gather the HMC information and write it to a stanza file 
  
@@ -177,7 +163,6 @@ Review the stanza file and make modifications if necessary.
 
 You will need to include the **username** and **password** attributes being used by the target HMC node. Make sure that the HMC host name and ip address is resolvable in the xCAT cluster name resolution (/etc/hosts or DNS). 
 
-Create the xCAT definitions using the **mkdef** command. 
   
 ~~~~  
     cat /defs/hmcstanzafile | mkdef -z

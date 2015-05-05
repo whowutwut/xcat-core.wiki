@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT Roadmap](#xcat-roadmap)
 - [Candidates for xCAT 2.10](#candidates-for-xcat-210)
@@ -17,7 +17,6 @@
 
 ## xCAT Roadmap
 
-This page represents the roadmap for xCAT as far as we know it at this point in time. The xCAT development plan is flexible and is often reprioritized based on user requirements. This is good because it means xCAT focusses on what users want, but it also means we can't guarantee that the roadmap won't change. 
 
 We want to hear your requirements and input on the roadmap. New features can be requested by opening a [Tracker feature](https://sourceforge.net/tracker/?group_id=208749&atid=1006948) or by posting them to the [xCAT mailing list](https://lists.sourceforge.net/lists/listinfo/xcat-user). 
 

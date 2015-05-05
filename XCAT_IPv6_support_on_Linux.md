@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Prerequisite](#prerequisite)
@@ -20,7 +20,6 @@
 
 ## Overview
 
-This item icludes only the "black box" model, which means: 
 
   * The os provisioning is done through ipv4 network. 
   * The ethernet adapters and Infiniband adapters on the compute nodes could be configured with ipv4 only, or ipv6 only, or both 
@@ -28,7 +27,6 @@ This item icludes only the "black box" model, which means:
   * The compute nodes could be configured to communicate with different ipv6 subnets through different gateway. 
   * The management node should have ipv6 forwarding enabled in case the compute nodes will use the management node as the ipv6 gateway. 
 
-The specific support xcat needs to provide: 
 
   * Use makehosts command to setup IPv6 hostnames in /etc/hosts 
   * Use confignics postscript to configure the IPv6 addresses on the compute nodes, for both Ethernet and Infiniband 
@@ -40,7 +38,6 @@ The specific support xcat needs to provide:
 
 ## Prerequisite
 
-To configure IPv6 environment, the perl IPv6 packages need to be installed on the management node: 
     
      yum install perl-IO-Socket-INET6 perl-IO-Socket-SSL perl-Socket6
      service xcatd stop
@@ -83,7 +80,6 @@ In this example, the fd56::214:5eff:fe15:1 is used as the IPv6 default gateway f
 
 4\. Setup /etc/hosts for the IPv6 entries 
 
-The makehosts is able to setup both the IPv4 hostnames and IPv6 hostnames in /etc/hosts based on information stored in the nics table, here is an example: 
 
 4.1. Run makehosts to setup the IPv6 entries in /etc/hosts 
     
@@ -107,7 +103,6 @@ The makehosts is able to setup both the IPv4 hostnames and IPv6 hostnames in /et
 
 5\. Configure IPv4/IPv6 addresses and IPv6 default gateway on the compute node 
 
-The postscript **confignics** can configure the IPv4 and IPv6 addresses and gateway on the compute nodes. It could be called through whatever possible ways: 
 
 5.1 Setup the IPv4/IPv6 addresses and IPv6 default gateway on the compute node during operating system provisioning 
     
@@ -116,7 +111,6 @@ The postscript **confignics** can configure the IPv4 and IPv6 addresses and gate
      chdef ipv6cn1 -p postscripts="confignics -s"
     
 
-The "-s" flag specified with confignics indicates that the installation nic should be setup as static configuration using the information in the nics table. 
     
      nodeset ipv6cn1 osimage=xxx
      rpower ipv6cn1 reset
@@ -130,7 +124,6 @@ The "-s" flag specified with confignics indicates that the installation nic shou
     
 
   
-The "-s" flag specified with confignics indicates that the installation nic should be setup as static configuration using the information in the nics table. 
 
 6\. Verify the configuration on the compute nodes 
 
@@ -208,7 +201,6 @@ Here is an example on how to configure the IPv4/IPv6 addresses for the Infiniban
 
 4\. Setup /etc/hosts for the Infiniband IPv6 entries 
 
-The makehosts is able to setup both the IPv4 hostnames and IPv6 hostnames in /etc/hosts based on information stored in the nics table, here is an example: 
 
 4.1. Run makehosts to setup the IPv6 entries in /etc/hosts 
     
@@ -232,7 +224,6 @@ The makehosts is able to setup both the IPv4 hostnames and IPv6 hostnames in /et
 
 5\. Configure IPv4/IPv6 addresses for the Infiniband adapters 
 
-The postscript **confignics** can configure the IPv4 and IPv6 addresses for the Infiniband adapters. It could be called through whatever possible ways: 
 
 5.1 Setup the IPv4/IPv6 addresses for the Infiniband adapters during operating system provisioning 
     
@@ -280,7 +271,6 @@ When the confignics finishes setup the IPv4 and IPv6 addresses for the Infiniban
 
 ## Configure IPv6 routing on the compute nodes
 
-The IPv6 routing setup on the compute nodes follows the same procedure as the IPv6 routing setup. 
 
 1\. Add the network routes in the routes table 
     
@@ -301,29 +291,24 @@ The IPv6 routing setup on the compute nodes follows the same procedure as the IP
 
 3\. Setup up the routing 
 
-To setup the routes on the management node: 
     
      makeroutes -r 13route,14route,fd59route
     
 
-To setup the routes on the compute nodes during operating system provisioning: 
     
      chdef ipv6cn1 -p postscripts=setroute
      nodeset ipv6cn1 osimage
      rpower ipv6cn1 reset
     
 
-To setup the routes on the compute nodes when the compute nodes are up and running: 
     
      makeroutes ipv6cn1 -r 13route,14route,fd59route
     
 
-To remove the routes on the management node: 
     
      makeroutes -d -r 13route,14route,fd59route
     
 
-To remove the routes on the compute nodes: 
     
      makeroutes ipv6cn1 -d -r 13route,14route,fd59route
     
@@ -349,7 +334,6 @@ When the makeroutes finishes the routes setup on the management node or compute 
      [root@ipv6cn1 ~]# 
     
 
-On RedHat: 
     
      [root@ipv6cn1 ~]# cat /etc/sysconfig/static-routes
      # xCAT_CONFIG_START
@@ -363,7 +347,6 @@ On RedHat:
      [root@ipv6cn1 ~]# 
     
 
-On SLES: 
     
      ipv6cn2:~ # cat /etc/sysconfig/network/routes 
      default fd56::214:5eff:fe15:1 - -
@@ -379,7 +362,6 @@ On SLES:
 
 If there is any IPv6 network entry is defined in the networks table, when the xCAT is installed on the management node, the IPv6 forwarding will be enabled. 
 
-To check the IPv6 forwarding on the management node: 
     
      [root@ls21n01 ~]# cat /etc/sysctl.conf | grep net.ipv6.conf.all.forwarding
      net.ipv6.conf.all.forwarding = 1

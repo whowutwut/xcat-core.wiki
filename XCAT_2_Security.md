@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [Some Requirements (need more)](#some-requirements-need-more)
@@ -37,13 +37,10 @@
 
 ## Overview
 
-The security of a system covers a wide range of elements, from the security of system deployment and configuration, to the security of the system’s management, and the security of the software that is running on the system. This document will only cover xCAT and not address the OS, or any additional software packages that might be installed. 
 
 We will discuss security features that are currently implemented in xCAT and proposed enhancements for the future. All information pertains to AIX or Linux, unless otherwise noted. 
 
-This document assumes you are familiar with xCAT, and its architecture. You can reference the following documentation, if you are not. 
 
-The xCAT Home Page: http://xcat.sourceforge.net/ 
 
 xCAT Architecture: [XCAT_2_Architecture] 
 
@@ -108,7 +105,6 @@ For information on setting up LDAP in xCAT:
 
 During installation, xCAT gives only root userid the authority to run xCAT commands including accessing the database. 
 
-The policy table in the xCAT database controls who has authority to run specific xCAT operations. It is basically the Access Control List (ACL) for xCAT. The admin ( running as root) may change the policy table to allow other userids to run some or all commands based on configurable restrictions. As of xCAT release 2.8.3 or later, the policy table is first sorted by the priority field, before it is checked. 
 
 For more information about the policy Table, refer to the following documentation: 
 
@@ -118,11 +114,9 @@ http://xcat.sourceforge.net/man5/policy.5.html
 
 xCAT is required to store passwords for various logons such that the application can login to the devices without having to prompt for a password. The issue was how to securely store and transmit these passwords. 
 
-Currently xCAT stores password in the xCAT database passwd table. You can store them in the clear or some passwords like root userid can be stored encrypted and supply the name of the encryption algorithm in the table. 
 
 In the table you can set the password for root, to be set during the install of the node. This protects the node from any window of time where root is not assigned a password. 
 
-The password for root could be stored MD5 encrypted in the passwd table, here is an example on how to use this in Linux cluster. 
 
 1\. Change the password in passwd table as MD5 encrypted 
   
@@ -154,7 +148,6 @@ For statelite:
 
 xCAT generates X.509 (SSL) certificates which it installs on nodes, such as the Service Nodes, where it needs to ensure a secure connection using the SSL/TLS protocol. 
 
-The xCAT daemon uses ssl socket communications to only allow authorized users to run xCAT commands, since all commands are typically run as root in the xCAT cluster. All xCAT commands are initiated as an xCAT "client" (even when run from the xCAT management node) that opens an SSL socket to the xCAT daemon, sends the command and data across that port, and receives responses from the daemon across the same port. When the xCAT daemon receives a request, in addition to having SSL validate the initiating userid/host through proper keys/credentials, the xCAT daemon also checks the policy table to verify that the user is allowed to run a particular command. This is how we support role-based authentication (we only have the basics implemented so far and have many ideas for extending the support to validate/restrict command execution based on parameters such as nodes, etc.). 
 
 xCAT uses the socket for the exchange of any sensitive data during the install, such as ssh private keys to the nodes and we put the credentials on the service nodes ( alternate install nodes), so the xcat daemon on the Service Nodes can communicate with the xcatd on the Management Node. 
 
@@ -169,9 +162,7 @@ xCAT generates, on the MN, a new set of ssh hostkeys for the nodes to share, whi
 
 During node install, xCAT sends the ssh hostkeys to /etc/ssh on the node, the id_rsa private key and authorized_keys file to root's .ssh directory on the node to allow root on the MN to ssh to the nodes without password. This key setup on the node allows the MN to ssh to the node with no password prompting. 
 
-On the MN and the nodes, xCAT sets the ssh configuration file to "strictHostKeyChecking no" , so that a known_host file does not have to be built in advanced. Each node can ssh to every other cluster node without being prompted for a password, and because they share the same ssh host keys there will be no prompting to add entries to known_hosts. 
 
-On the MN, you will be prompted to add entries to known_hosts file for each node once. See makeknownhosts command for a quick way to build a known_hosts file on the MN, if your nodes are defined in the xCAT database. 
 
 ### Restricting node to node ssh
 
@@ -211,7 +202,6 @@ xCAT supports creation and install of diskful or diskless images on the nodes. T
 
 its own OS image tailored to the functionality they perform and they have their own specific security hardening needs. It also ensures that the node uses a minimal OS image, without any unnecessary file sets and applications 
 
-The ability to rapidly reinstall the original image to the node, can help protect against viruses and other malicious software that may invade the node over time. 
 
 ## Hierarchy
 
@@ -254,13 +244,11 @@ Better integration with LDAP. Right now xCAT only has a documented procedure to 
 
 A proposal for the future is to change xCAT such the following will occur: 
 
-The passwords will be stored in the xCAT database, with a field indicating this is protected data. The customer can chose a "secure" (xCAT daemon option), by running an xCAT command and supplying a password to the xcatd, to be used to generate a key, that will encrypt all" protected" fields in the database in a one-way hash. This password will only be kept in memory of xcatd. Each time the xcatd is started the password must be supplied. If the password is lost then new passwords for BMC, HMC etc must be setup in the database, and the command must be run encryption on the protected files in the DB . Site.tab table will contain the "secure option enabled" and the one-way hash key. Database will need a "ready" and "maintenance" state to allow the time for the encryption, and update of the DB to take place. Maintenance state will be used to preclude other transactions on the tables while the updates are being done. 
 
 Additional Proposal: In the interest of avoiding a maintenance mode, have a key (I'm thinking stored in a table) that is set either at install time or any time xcatd starts and does not see a key set there. The key entry would have two components, the first a field that would be an MD5 hash of a passphrase that can be used to generate a key to decrypt the key (empty indicates clear key), and the second would be the key itself, potentially encrypted by the passphrase that hashes to the correct value. If xcatd auto-populates it, the passphrase hash entry would be blank, and the key data would be written in the clear. This is the default insecure mode, but happens to encrypt passwords, but not meaningfully. If they desire secure mode, they would run some command that would be obvious for tightening security, presumably shortly after install, that would set a passphrase on that key, deleting the clear copy of the key and writing back the crypted one. The actual key used on encrypted fields would not change, and as such only one field in one table would have to be updated, the whole while every running xcatd retains the memory-resident clear key, so there is no service disruption for possibly distributing the new passphrase to other mgt servers (may or may not be the case depending on the hierarchical architecture chosen). In short, it avoids the issue of effectively downing all management servers (and coding the coordination) for maintenance, while employing strategies that widely-accepted security programs use today to achieve it. 
 
 ## Port Usage
 
-The following documentation describes xCAT Port Usage that must be taken into consideration, if desiring to setup a Firewall between the Management Node and Service or Compute Nodes. 
 
 [XCAT_Port_Usage] 
 

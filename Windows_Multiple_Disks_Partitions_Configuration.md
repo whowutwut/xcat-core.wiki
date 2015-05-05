@@ -1,16 +1,13 @@
 [Design_Warning](Design_Warning)
 
 ==Overview==
-Current code in xCAT only supports to create one partition (UEFI mode will create 3 partitions) on first disk for Windows deployment. This design is used to describe how to support multiple disks and partitions configuration during Windows deployment.
 
 ==Interface==
-Two attributes are added in osimage object to specify the partition configuration and the target disk/partition for deployment.
 
 osimage.installto -  The disk and partition that the Windows will be deployed to. The valid format is <disk>:<partition>. If not set, default value is 0:1 for bios boot mode(legacy) and 0:3 for uefi boot mode; If setting to 1, it means 1:1 for bios boot and 1:3 for uefi boot;
 
 osimage.partitionfile - The path of partition configuration file. Since the partition configuration for bios boot mode and uefi boot mode are different, this configuration file should include two parts if customer wants to support both bios and uefi mode. If customer just wants to support one of the modes, specify one of them anyway.
 
-To simplify the setting, the [INSTALLTO] section also can be added in the partitionfile as an alternative setting of osimage.installto. The installto setting in partitionfile has high priority.
 
 ===The format of osimage.partitionfile===
 
@@ -44,7 +41,6 @@ In current code logic, we have following section in windows template file. fixup
 
 In this feature, the above part will be changed to a new keyword '==DISKCONFIG==' in template files. 
 
-The fixupunattend.vbs tool will be changed that can run to replace the keyword '==DISKCONFIG==' to the disk/partition configuration which is set in winimage.parititionfile.
 
 It's same for handling the 'installto' variable that update the deployment target '<disk> and <partition>' in unattend.xml by fixupunattend.vbs.
 

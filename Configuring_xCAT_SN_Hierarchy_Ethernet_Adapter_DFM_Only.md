@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [Define Hostnames for the Adapters](#define-hostnames-for-the-adapters)
@@ -17,7 +17,6 @@
 
 In the Power 775 scaling cluster, If you plan to support DFM hardware control working through the xCAT SN, some of the hardware control commands will be dispatched from the management node to the service node. And the commands on the service node will communicate with the CECs' FSPs to do the operations. So it is important that the xCAT SN has the proper ethernet network adapters configured working with the xCAT HW service VLAN. You should make sure that it could be pinged successfully from the service node to the FSPs' IPs. 
 
-The admin can automatically configure these network adapters as part of the adapter configuration script. 
 
 If each FSP only has one available port, you just need to refer to the [Configuring_Secondary_Adapters] to configure 1 IP address for each service node. 
 
@@ -36,7 +35,6 @@ When you define the hostnames for two available adapters, you put the two IP add
   
 If you have a group called sn that includes sn1, sn2, sn3, the above chdef command will give sn1 an IP address of 10.1.1.1 and an otherinterfaces setting of "-eth1:10.2.1.1,-eth2:10.3.1.1". It will give sn2 an IP address of 10.1.1.2 and an otherinterfaces setting of "-eth1:10.2.1.2,-eth2:10.3.1.2", etc. For a more detailed explanation of regular expressions in xCAT tables, see [xcatdb](http://xcat.sf.net/man5/xcatdb.5.html) . 
 
-Once you have this entry in the xCAT hosts table, you can run: 
  
 ~~~~   
     makehosts sn
@@ -111,7 +109,6 @@ If one of your nodes is already installed/booted, you can test your postscript u
     updatenode sn1 -V -P snconfigeth1,snconfigeth2
 ~~~~
 
-Once your postscript is working correctly, you can install or diskless boot your nodes and the secondary adapter will get configured automatically. 
 
 Note: Do not forget that the new adapters interfaces hostnames must be resolvable on the node. To accomplish this on AIX you can use the NIM resolve.conf resource to automatically create a resolv.conf file on the nodes when they are installed/booted. On linux, DHCP will created the resolv.conf file. 
 

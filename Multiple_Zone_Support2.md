@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [Required Reviewers](#required-reviewers)
   - [Required Approvers](#required-approvers)
@@ -29,7 +29,6 @@
 
 [Design_Warning](Design_Warning) 
 
-This document is the current design for Multiple zone support. 
 
 [TOC]
 
@@ -46,19 +45,15 @@ This document is the current design for Multiple zone support.
 
 A new customer requirement is covered by this design. 
 
-The requirement is to be able to take an xCAT Cluster managed by one xCAT Management Node and divide it into multiple zones. The nodes in each zone will share common root ssh keys. This allows the nodes in a zone to be able to ssh to each other without password, but cannot do the same to any node in another zone. You might even call them secure zones. 
 
 Note:These zones share a common xCAT Management Node and database including the site table, which defines the attributes of the entire cluster. 
 
-There will be no support for AIX. 
 
 ## Multiple zone support
 
-The multiple zone support requires several enhancements to xCAT. 
 
 ### root ssh keys
 
-Currently xCAT changes root ssh keys on the service nodes (SN) and compute nodes (CN) that are generated at install time to the root ssh keys from the Management node. It also changes the ssh hostkeys on the SN and CN to a set of pre-generated hostkeys from the MN. Putting the public key in the authorized-keys file on the service nodes and compute nodes allows passwordless ssh to the Service Nodes (SN) and the compute nodes from the Management Node (MN). This setup also allowed for passwordless ssh between all compute nodes and servicenodes. The pre-generated hostkey makes all nodes look like the same to ssh, so you are never prompted for updates to known_hosts 
 
 #### compute nodes
 
@@ -73,7 +68,6 @@ We will still use the MN root ssh keys on any devices, switches, hardware contro
 
 #### **Management Node**
 
-The management node cannot be assigned to a zone. xdsh -K and updatenode -k are already not allowed to the Management node. 
 
 #### **Service Nodes**
 
@@ -81,7 +75,6 @@ Service nodes may be assigned to a zone. We need to document that if they are no
 
 ### xCAT changes
 
-To support multiple zones we have the proposed changes: 
 
 #### **Table Changes**
 
@@ -98,7 +91,6 @@ Note: defaultzone, if not set, default is no. Only one defaultzone=yes is allowe
 sshbetweennodes - yes/1 or no/0, default is yes and that means we setup to allow passwordless root ssh between nodes 
 
   
-The **nodelist** table will have a new attribute: 
 
 zonename - this will be the name of the zone that the node is currently assigned to. 
 
@@ -204,7 +196,6 @@ With this implementation, the existing xCAT command can list needed zone informa
 
 ### Code changes
 
-This support affects several existing xCAT components: 
 
   * xdsh -K 
     * pick up zone keys 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [IB Interface Configuration](#ib-interface-configuration)
   - [Prepare IB drivers/libraries](#prepare-ib-driverslibraries)
@@ -38,7 +38,6 @@
 
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
-This document provides information and utilities to help you manage a **QLogic** IB network. If you have a Mellanox IB network, see [Managing_the_Mellanox_Infiniband_Network] instead.
 
 [TOC]
 
@@ -50,13 +49,10 @@ This document provides information and utilities to help you manage a **QLogic**
 
 For AIX, the IB drivers/libraries have been installed in the system.
 
-This step is only needed for RHEL and SLES. For RHEL, the drivers/libraries are shipped in RHEL release CD/DVD. For SLES10, the drivers/libraries are shipped in SLES10 SP2 AS. For SLES11, the drivers/libraries are shipped in SLES11 release CD/DVD.
 
-The required packages for RHEL and SLES have been listed in the appendix.
 
 ### Configure IB interfaces during Node installation
 
-The default list of rpms to add to the diskful installation or diskless images is shipped in /opt/xcat/share/xcat/&lt;netboot|install&gt;/&lt;os&gt; directory. If you want to modify the current defaults for *.pkglist, copy the shipped default lists to the /install/custom/&lt;netboot|install&gt;/&lt;os&gt; directory, so your modifications will not be removed on the next xCAT rpm update. xCAT will first look in the custom directory for the files before going to the share directory.
 
 For example, copy the /opt/xcat/share/xcat/netboot/rh/compute.pkglist to /install/custom/netboot/rh/compute.pkglist, and append IB required rpm names (without version number) to /install/custom/netboot/rh/compute.pkglist. The required packages for RHEL and SLES have been listed in the appendix.
 
@@ -76,7 +72,6 @@ A new switch configuration file on management node is introduced to allow the xd
 
 
 
-The &lt;DevicePath&gt; is parsed by xdsh from the xdsh attribute value of the "--devicetype" flag or the environment variable "DEVICETYPE" which is input to the xdsh call. See man page for xdsh:
 
 
 For example:
@@ -96,14 +91,12 @@ If the devicetype for Qlogic switch is "IBSwitch::Qlogic" then the device config
 
 In xCAT 2.7, a sample is shipped in /opt/xcat/share/xcat/ib/scripts/Qlogic/config.
 
-Create the Qlogic switch device configuration file.
 
 ~~~~
     vi /var/opt/xcat/IBSwitch/Qlogic/config
 ~~~~
 
 
-The file contains the following:
 
 ~~~~
     [main]
@@ -184,7 +177,6 @@ Below is an example of using xdsh to list the valid commands on the device.
 ~~~~
 
 
-Or:
 
 ~~~~
     export DEVICETYPE=IBSwitch::Qlogic && /opt/xcat/bin/xdsh ibswitch -l admin fwVersion
@@ -254,7 +246,6 @@ Sort the log entries by FRU only.
 
 **-A **
 
-Output the combination of -i, -S, -c and -u. It should be used with -g and -l flags.
 
 **-n node_list**
 
@@ -287,7 +278,6 @@ getGuids is a sample script to get GUIDs for Infiniband Galaxy HCAs (Host Channe
 
 #### **Syntax**
 
-The syntax of the getGuids command will be:
 
 ~~~~
 getGuids [-h] [-f output_file]
@@ -312,11 +302,8 @@ xcat05 is an AIX compute node defined in xCAT management node, run getGuid to ge
 
 ### configCEC
 
-The configCECs script is written in ksh, and used to create a full system partition for each CECs Managed by the HMC. It will use ssh to login to the HMC with the hscroot userid in order to rename the CECs based on a certain pattern specified through command line and create full partition for all the CECs.
 
-Only Power6 575 servers are supported with this script. If the users wants to do LPAR setup for other servers, they needs to modify this sample script manually.
 
-To specify the name format to be used for the CEC/LPAR/Profile, this script uses the same logic that the 'date' command uses for specifying how to output the date. There are 4 field descriptors that the script will recognize:
 
     %F = the frame number of the frame that the CEC is in
     %N = the relative node number of the CEC in the frame
@@ -327,11 +314,9 @@ To specify the name format to be used for the CEC/LPAR/Profile, this script uses
 
 For example if you want the CEC name to be 'airbus_f&lt;frame#&gt;n&lt;node#&gt;_SN&lt;serial#&gt;', then the format to use would be 'airbus_f%Fn%N_SN%S'
 
-The way the script finds the CECs on the HMC is to issue the 'lssyscfg -r frame' command to find all the frames and then issues the 'lssyscfg -r cage' command for each frame to list the contents of each cage position in a given frame. It then starts looking for CECs starting at cage 1 and going through to the last cage. The first CEC found in a frame is assumed to be node 1, the second node found is node 2 and so on. The script then will assign each CEC a frame number, a node number, a cage number and the Serial number of the CEC which can be used in naming the CEC/LPAR/Profile. If no frames/cages/CECs are found on this HMC, an error message will be displayed.
 
 xCAT command rspconfig should be used to setup ssh remote shell from the xCAT Management Node to the HMCs so there will be without prompting for the hscroot password. Otherwise the user has to type in the password manually many times. If the user wants to use the frame number in the name of the CEC or LPAR then the frame number must be set on the frames through HMC Web GUI or HMC command line before issuing this script.
 
-This script supports three resource allocate_types to create the full system partition. They are **always_all**, **always_list** and **conditional**. The default method is always_all.
 
   * always_all - indicates to always use the 'all resources' LPAR flag.
   * always_list - indicates to always explicitly list the devices in the LPAR.
@@ -423,11 +408,9 @@ If c98m6hmc01 manage one CEC, config the CEC with name Server_f1n1_SN0262672 as 
 
 ### **HealthCheck**
 
-This script is used to check the system health for both AIX and Linux Managed Nodes on Power6 platforms. It will use xdsh to access the target nodes, and check the status for processor clock speed, IB interfaces, memory and large page configuration. If xdsh is unreachable, an error message will be given.
 
 1\. Processor clock speed check
 
-The script will use xdsh command to access the target nodes, and run "/usr/pmapi/tools/pmcycles -M" command on the AIX MNs or "cat /proc/cpuinfo" command on Linux MNs to list the actual processor clock speed in MHz. Compare this actual speed with the minimal value that user specified in command line with -p flag, if it is smaller than the minimal value, a warning message will be given out to indicate the unexpected low frequency.
 
 2\. IB interface status check by llstatus
 
@@ -435,21 +418,16 @@ In LoadLeveler cluster environment, all the nodes are sharing the same cluster i
 
 3\. IB interface status check by lsrsrc
 
-The script will use xdsh command to access the target nodes, and run "/usr/bin/lsrsrc IBM.NetworkInterface Name OpState" command on AIX or Linux MNs to list the IB interface status for each node. If the "OpState" value is not "1", a warning message related to its nodename and IB port will be given out.
 
 4\. Memory check
 
-The script will use xdsh command to access the target nodes, and run "/usr/bin/vmstat" command on AIX MNs or "cat /proc/meminfo" commands on Linux MNs to list the total memory information. If the total memory is smaller than the minimal value specified by the user in GB, a warning message will be given out with the node name and its real total memory account.
 
 5\. Free large page check
 
-The script will use xdsh command to access the target nodes, and run "/usr/bin/vmstat -l" command on AIX MNs or "cat /proc/meminfo" commands on Linux MNs to list the free large page information. If the free large page number is smaller than the minimal value specified by the user, a warning message will be given out with the node name and its real free large page number.
 
 6\. Check HCA status
 
-The script will use xdsh command to access the target nodes. For AIX nodes, we use command ibstat -v | egrep "IB PORT.*INFO|Port State:|Physical Port" to get the HCA status of Logical Port State, Physical Port State, Physical Port Physical State, Physical Port Speed and Physical Port Width. The expected values are "Logical Port State: Active", "Physical Port State: Active", "Physical Port Physical State: Link Up", "Physical Port Width: 4X". If the actual value is not the same as expected one, a warning message will be given out.
 
-This is an example of the output of ibstat command:
 
 ~~~~
 c890f11ec01:/ # ibstat -v | egrep "IB PORT.*INFO|Port State:|Physical Port"
@@ -471,7 +449,6 @@ c890f11ec01:/ # ibstat -v | egrep "IB PORT.*INFO|Port State:|Physical Port"
 
 For Linux nodes, we use command ibv_devinfo -v | egrep "ehca|port:|state: |width:|speed:" to get the HCA status of port state, active_width, active_speed and phys_state. The expected values are "port state: PORT_ACTIVE", "active_width: 4X", "phys_state: LINK_UP". If the actual value is not the same as expected one, a warning message will be given out.
 
-This is an example of the output of ibv_devinfo command:
 
 ~~~~
     c890f11ec05:~ # ibv_devinfo -v | egrep "ehca|port:|state:|width:|speed:"
@@ -499,7 +476,6 @@ But for "Physical Port Speed" on AIX nodes or "active_speed" on Linux nodes, sin
 
 If "--speed" is not specified with "-H" flag, healthCheck script will list the actual value of "Physical Port Speed" gotten from ibstat command for each HCAs, so that it is easy for the user to use "grep" command to find the speed value he/she wants.
 
-The output format is <node_name>:<interface_name>:<speed_value>, for example:
 
 ~~~~
      c890f11ec01.ppd.pok.ibm.com: ib0: Physical Port Speed: 2.5G
@@ -546,7 +522,6 @@ For "Physical Port Width" on AIX nodes or "active_width" on Linux nodes, since i
 
 If "--width" is not specified, healthCheck script will list the actual value of "Physical Port Width" gotten from ibstat command for each HCAs, so that it is easy for the user to use "grep" command to find the speed value he/she wants.
 
-The output format is <node_name>:<interface_name>:<width_value>, for example:
 
 ~~~~
     c890f11ec01.ppd.pok.ibm.com: ib0: Physical Port Width: 4X
@@ -624,12 +599,9 @@ Specifies the physical port width, such as 4X or 12X. It should be used with -H 
 ./healthCheck -n xcat04 -i RSCT
 ~~~~
 
-Output log is being written to "/var/log/xcat/healthCheck.log".
-
-Checking health for AIX nodes: xcat04...
 
 
-Checking IB interface status using command /usr/bin/lsrsrc for nodes: xcat04...
+
 
 IB interfaces of all nodes are normal.
 
@@ -639,14 +611,10 @@ IB interfaces of all nodes are normal.
 ./healthCheck -n xcat04 -p 500
 ~~~~
 
-Output log is being written to "/var/log/xcat/healthCheck.log".
-
-Checking health for AIX nodes: xcat04...
 
 
-Checking processor clock speed for nodes: xcat04...
 
-The processor clock speed of all nodes is normal.
+
 
 3). Check memory usage for one node:
 
@@ -654,12 +622,9 @@ The processor clock speed of all nodes is normal.
 ./healthCheck -n xcat04 -m 500
 ~~~~
 
-Output log is being written to "/var/log/xcat/healthCheck.log".
-
-Checking health for AIX nodes: xcat04...
 
 
-Checking memory for nodes xcat04...
+
 
 Memory size of all nodes are normal.
 
@@ -669,7 +634,6 @@ xCAT has the capability to monitor, through IBM's Resource Monitoring and Contro
 
 RMC is part of the IBM's Reliable Scalable Cluster Technology (RSCT) that provides a comprehensive clustering environment for AIXand Linux. The RMC subsystem and the core resource managers that ship with RSCT enable you to monitor various resources of your system and create automated responses to changing conditions of those resources. RMC also allows you to create your own conditions (monitors), responses (actions) and sensors (resources). rmcmon is xCAT's monitoring plug-in module for RMC. It's responsible for automatically setting up RMC monitoring domain for RMC and creates predefined conditions, responses and sensor on the management node, the service node and the nodes.
 
-To monitor IB, RMC will leverage the remote syslog capability of the switches and subnet manager.
 
 ### Install RMC and xCAT-rmc packages on mn
 
@@ -684,28 +648,23 @@ Refer to [Monitoring_an_xCAT_Cluster], for how to setup RMC monitoring on manage
 moncfg rmcmon
 ~~~~
 
-This will get all predefined conditions, sensors and responses installed.
 
-To verify, run command:
 
 ~~~~
 lscondition
 ~~~~
 
-One of the condition is called IBSwitchLog.
 
 ~~~~
 lssensor
 ~~~~
 
-One of the sensor is called IBSwitchLogSensor
 
 
 
 
 ### Enable remote logging
 
-Configure the switches and the subnet manager to send all logs to the management node.
 
 
 
@@ -725,20 +684,15 @@ chcondition -e String =? 'error'IBSwitchLog
 
 It will only send the logs that contain the word 'error' to the root.
 
-To make it more efficient, you can customize the sensor instead. First run the following command to check the attributes of the sensor.
 
 ~~~~
 lssensor IBSwitchLogSensor
 ~~~~
 
-The output looks like this:
 
 ~~~~
 Name = IBSwitchLogSensor
 ActivePeerDomain =
-Command = /opt/xcat/sbin/rmcmon/monaixsyslog -p local6.info
-ConfigChanged = 0
-ControlFlags = 0
 Description =
 ErrorExitValue = 1
 ErrorMessage =
@@ -753,7 +707,6 @@ RefreshInterval = 0
 SavedData =
 SD =
 String =
-TimeCommandRun = Wed Dec 31 19:00:00 2008
 Uint32 =
 Uint64 =
 UserName = root
@@ -781,7 +734,6 @@ chcondition -s Name='IBSwitchWarn' IBSwitchLog
 ## Appendix
 
 **Driver/Library**
-Corresponding rpms in RHEL5.3
 
 ~~~~
 openib
@@ -877,7 +829,6 @@ library packages.
 
 
 **Driver/Library**
-Corresponding rpms in RHEL5.4
 
 ~~~~
 openib

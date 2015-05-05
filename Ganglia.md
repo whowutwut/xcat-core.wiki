@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Ganglia Installation Notes](#ganglia-installation-notes)
 - [Install Prereqs](#install-prereqs)
@@ -21,7 +21,6 @@
 
 ## Ganglia Installation Notes
 
-This HOWTO will cover installing the base Ganglia on to a system running xCAT that uses stateless images. Please update it if you find errors. For this example we're using RedHat 5.x. Also, this is just a simple example. You can get better documentation at the Ganglia site [here](https://sourceforge.net/docman/display_doc.php?docid=128909&group_id=43021). This is just a quick howto where we install Ganglia on the management node and then on stateless images. 
 
 ## Install Prereqs
     
@@ -35,7 +34,6 @@ This HOWTO will cover installing the base Ganglia on to a system running xCAT th
 
 ## Get and Install RRDTool
 
-This example will use all the defaults to install RRDTool. RRDTool is the round robin database engine behind Ganglia and also the way Ganglia plots graphs. 
     
     cd /install/packages/
     wget http://oss.oetiker.ch/rrdtool/pub/rrdtool.tar.gz
@@ -78,7 +76,6 @@ becomes
     
     name = "yourclustername"
 
-Then, we need to allow support for the python modules. Add the following in the modules { } stanza: 
     
     modules {
       #... a bunch of modules
@@ -91,7 +88,6 @@ Then, we need to allow support for the python modules. Add the following in the 
     include ('/etc/ganglia/conf.d/*.conf')
     include ('/etc/ganglia/conf.d/*.pyconf')
 
-Change /var/www/html/ganglia/conf.php so that 
     
     define("RRDTOOL", "/usr/bin/rrdtool");
 
@@ -99,13 +95,11 @@ becomes
     
     define("RRDTOOL", "/usr/local/bin/rrdtool");
 
-On my cluster, eth1 on the management server is the interface that connects to the compute nodes. Therefore, to make it so that my gmond traffic goes out on the same broadcast domain as the compute nodes I did this: 
     
     route add -host 239.2.11.71 dev eth1
 
 (You should use the same 239.2.11.71 unless you changed it in the gmond.conf file, but attach it to whatever interface is connected to the nodes.) 
 
-To permanently add this route, so that it is available upon reboot, create the file /etc/sysconfig/network-scripts/route-&lt;your ethernet&gt;. (I wanted to bind Ganglia to eth1, so I created /etc/sysconfig/network-scripts/route-eth1). Then add the contents: 
     
     239.2.11.71 dev eth1
 
@@ -139,7 +133,6 @@ Now if you restart gmetad or refresh your web browser on the management node you
 
 ## Compute Nodes (Stateless more permanent method)
 
-This is basically the same as the other method. But here, we put those files in the stateless image. My stateless image is called 'compute'. In this example we've already ran genimage to create the base stateless image. So to add Ganglia to the existing stateless image I do the following: 
     
     export IMGROOT=/install/netboot/rhels5.2/x86_64/compute/rootimg
     echo $IMGROOT
@@ -208,15 +201,12 @@ You can add rvitals to Ganglia monitoring by using the spoofing mechanisms of gm
             }
     }
 
-Then you can create a contab that will run it as often as you like. To run it every minute run: 
     
     crontab -e
 
-Then add the following line to it: 
     
     * * * * * /opt/xcat/share/xcat/scripts/xcat-gmetric.pl compute
 
-That will run the script every minute and run IPMI commands on the compute group. You can use the xCAT noderange options to run on different compute groups. Once the cron job is running you will start to see IPMI entries in the Ganglia graph. Mine looks kind of like this: 
 
 [[img src=Xcat-ganglia.png]] 
 

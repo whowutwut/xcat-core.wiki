@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [A Brief Introduction to the most common usage of xCAT tables](#a-brief-introduction-to-the-most-common-usage-of-xcat-tables)
     - [Common Tables](#common-tables)
@@ -59,7 +59,6 @@ xCAT comes with a rich set of functions for manipulating tables. Tables can be c
     tabdump -d &lt;tablename&gt;
 
 And you'll get an output of sugguestions for the fields.  
-To edit a table you run the tabedit command: 
     
     tabedit &lt;tablename&gt;
 
@@ -67,8 +66,6 @@ By default you'll be placed in a vi editor with the table contents displayed. By
     
     export EDITOR=emacs
 
-Then you can edit tables with emacs when running tabedit.  
-The final way to edit tables are with the nodech, chtab and the chdef commands. These commands come with man pages that show their usage but edit tables via the command line as opposed to entering an editor. Some examples, straight from the man pages include: 
     
     chdef  -t site -o clustersite tftpdir="/tftpboot" 
     
@@ -78,7 +75,6 @@ Now that we know how to edit tables, lets explain what they do. I'll proceed in 
 
 ## site Table
 
-The site table controls settings that are primarily used for the management node in how xCAT will behave. For example, it specifies the port that the client and server will communicate on, the tftp directory, information for DNS, and most importantly: Who is the master xCAT server? This becomes more important as service nodes are running, because service nodes run xcatd's as well as the master node.  
 For the most part you can get by with a minimal config similar to: 
     
     #key,value,comments,disable
@@ -137,12 +133,10 @@ So, assuming you put all your ipmi nodes into a compute group and you followed t
     #node,bmc,bmcport,username,password,comments,disable
     "compute","/\z/-bmc/",,"USERID","PASSW0RD",,
 
-This tells you: For every node in the compute group, take its hostname and add -bmc to it, then talk to it with user name: USERID and password PASSW0RD  
 If you have more than one group, other nodes that don't belong to the compute nodegroup, then you can copy that line and change compute to something else, like login or storage or whatever group you defined. If you only have ipmi nodes you do not need to fill out the mp or mpa table. That is used for blades and other devices. Onward and upwards son! 
 
 ## mpa Table
 
-This is where you put the information for a BladeCenter management module. Currently, only IBM Blades are supported, but it wouldn't be hard to add information to work with other vendors blades. Post a question to the mailing list for that. For one blade center management module with hostname mm01, an entry might look like this: 
     
     #mpa,username,password,comments,disable
     mm01,USERID,PASSW0RD
@@ -166,11 +160,9 @@ Now that you have the management module defined for blades, you now provide a ma
     b13,mm01,13
     b14,mm01,14
 
-There you have it! 14 blades on one management module. You should be able to run commands like rpower and rinv if this has been done right. 
 
 ## Take a breath and look at the big picture...
 
-Ok, tabs are not fun. But you've come a long way baby! So what have you done?  
 \- You've defined basic xCAT settings for DHCP, DNS, xcatd, and basic install information with site table  
 \- You defined all your nodes with the nodelist table  
 \- You defined how to remotely manage those nodes with either the ipmi table or the mpa &amp; mp tables. 
@@ -188,7 +180,6 @@ From there you will want to install the machines. To do this you need to configu
 \- iscsi - for nodes that do iSCSI boot you need to tell them where their iSCSI targets are (this is only if you use xCAT iSCSI)  
 \- prodkey - for windows installs you need to tell xCAT the key it should use! 
 
-That's it! Nothing to it. So lets finish up: 
 
 ## networks Table
 
@@ -197,38 +188,30 @@ You have to define the networks that your management server is attached to. The 
     #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,nodehostname,comments,disable
     mgmt,"10.0.0.0","255.255.0.0","eth0","10.0.0.1","10.0.0.1","10.0.0.1","10.0.0.1",,,"10.0.0.208-10.0.0.250",,,
 
-The above shows a network that I have arbitrarily named mgmt. The network is 10.0.0.0 and it is a class B network: 255.255.0.0. The management node interface that talks to it is eth0. Then this network's dhcpserver, tftpserver, nameserver, &amp; ntpserver is all the same server: 10.0.0.1, which also happens to be my management server. Finally there is a dynamic range of IP addresses: 10.0.0.208-10.0.0.250. Its pretty small, but enough to discover 43 nodes. 
 
 ## noderes Table
 
-The noderes table defines the resources of the nodes. This includes all of the servers it uses to boot to a usable state and all the types of boot ups it will do. Again this is usually as easy as doing something like: 
     
     #node,servicenode,netboot,tftpserver,nfsserver,monserver,nfsdir,installnic,primarynic,cmdinterface,xcatmaster,current_osimage,next_osimage,nimserver,comments,disable
     compute,,pxe,,,,/install,eth1,eth0,,10.0.0.1,,,,,
 
-The blanks are assumed by xCAT to be the management server, in this case 10.0.0.1. pxe is what we use for standard pxe boot and iscsiboot.  
-This can get tricky in some cases:  
 1\. primary interface for ipmi machines is the one where the BMC is set to. If you want to install over a different nic, go ahead. By default IBM nodes have eth0 as the port with the BMC on it, but if you stick a PCI card that has network adapters on it, that may change.  
 2\. In xCAT 1.3 there was a precidence of the top one was used over the first one. That's not true in xCAT2. Just make a node only matches one stanza unless they are disjoint lines. (i.e: one line doesn't have the same fields that another does defined.) 
 
 ## passwd Table
 
-This one is easy. Just put the passwords for the things you'll need: 
     
     #key,username,password,comments,disable
     "omapi","xcat_key","cm9UZUJ5SmRQdHNhUnNKR3lBTHQwTXVBd29vU1Q2QjM=",,
     "system","root","cluster",,
     "system","Administrator","cluster",,
 
-The omapi is done by xCAT and that is used to communicate with DHCP. The system 'root' key is the root password that is used for Linux node installs while the Administrator password is for Windows installs. Most places will be fine with one or the other. 
 
 ## chain Table
 
-This table is for chaining initial boot sequences and other advanced chaining rules that we won't go into here. Essentially, you can automatically discover a machine, flash its bios, set its CMOS settings, set the BMC settings, then boot to an operating system after that to run a job and then boot to another operating system after that. The chain table tells the destiny of the node and what to do. Read the xCAT documentation [here](https://xcat.svn.sourceforge.net/svnroot/xcat/xcat-core/trunk/xCAT-client/share/doc/). 
 
 ## switch Table
 
-This table is used to map the node to a switch and a port. xCAT makes you do all that nasty admin stuff that you don't want to do, but in the long term you know will help you. The reason you have to fill this out is because this is where the autodiscovery happens. A node boots up, xCAT gets signaled, it checks to see if he knows who it is, if he doesn't he queries the switches to see who it is. An example of this table is simply: 
     
     n001,switch1,1
     n002,switch1,2
@@ -238,7 +221,6 @@ As you can see, this sane switch configuration has n001 connected to switch1 in 
 
 ## nodetype Table
 
-This is the table where you tell the node what to install! Its simple: node name (or group), architecture, operating system, and template for that operating system. Here's an example: 
     
     #node,os,arch,profile,nodetype,comments,disable
     "render","centos5.3","x86_64","compute",,,
@@ -266,6 +248,5 @@ Here, node n9999 has its windows key so that automatic installs can happen and t
 
 # Summary
 
-This was a fast tour through some of the widely used xCAT tables! Wow, that was fast. And you probably have more questions right? And I'm sure you just want to keep reading more. So here is where you can get more in depth information: 
 
 [xCAT Docs](https://xcat.svn.sourceforge.net/svnroot/xcat/xcat-core/trunk/xCAT-client/share/doc/)

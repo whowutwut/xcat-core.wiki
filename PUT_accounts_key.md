@@ -1,4 +1,3 @@
-Change an account. Currently can only update accounts in the passwd table.  
   
 Required Parameters:  
 key - the field to match the account with  

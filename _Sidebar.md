@@ -1,12 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [News](#news)
-- [History](#history)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 <div style="float:right;margin:0 10px 10px 0" markdown="1">
 
 ## News

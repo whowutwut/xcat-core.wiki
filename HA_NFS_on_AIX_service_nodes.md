@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [1\. Overview](#1%5C-overview)
 - [2\. Dependencies on AIX Features](#2%5C-dependencies-on-aix-features)
@@ -32,15 +32,12 @@
 
 xCAT AIX diskless compute nodes need to mount NFS directories from the service node, each service node can serve hundreds of compute nodes, if the NFS service on the service node or the service node itself runs into problem, all the compute nodes served by this service node will be taken down immediately, so we have to consider providing the redundant NFS service for the compute nodes. 
 
-The reason we are focusing on NFS and not all of these other services on the service nodes, is because NFS is the only one that will take the nodes down immediately and force a reboot, for most of the other services, the administrator will have a little while to run the utility to switch the nodes to another service node. For example, dhcp lease time can be made longer. they can specify multiple name servers in /etc/resolv.conf for the named high availability. See [HA_Service_Nodes_for_AIX] for more details about the high availability for the other services provided by the service ndoes. 
 
-This documentation describes how to configure HA NFS on AIX service nodes, it is useful especially for the AIX service nodes that serve AIX diskless clients. For now, we are not planning to implement or document the HA NFS setup on Linux service nodes. 
 
 Note: manual failover is not supported for this first release, only automatic failover is supported. 
 
 ## 2\. Dependencies on AIX Features
 
-This HA NFS implementation heavily depends on some AIX features: 
 
 1\. Shared root support for diskless nodes. 
 
@@ -48,15 +45,12 @@ AIX 61J adds a new feature named shared_root to improve the performance for AIX 
 
 2\. NFSv4 replication 
 
-The NFSv4 replication provides a way for high availability NFS, AIX added the NFSv4 replication support in AIX 61J. 
 
 3\. STNFS replication 
 
-The shared root support introduces the STNFS(Short Term Network File System), the STNFS enables the diskless nodes to write their changes to local memory and is invisible to other clients. The STNFS does not support NFSv4 replication until early 2012, the STNFS replication support is a key feature for this HA NFS on AIX service nodes. You can see more details about STNFS at http://publib.boulder.ibm.com/infocenter/aix/v6r1/index.jsp?topic=%2Fcom.ibm.aix.commadmn%2Fdoc%2Fcommadmndita%2Fnfs_short_term_filesystem.htm 
 
 ## 3\. Assumptions
 
-This documentation describes a high availability and load-balancing solution, we need to make some assumptions and configuration restrictions: 
 
 1.homogeneous cluster 
 
@@ -64,13 +58,11 @@ It should be a common configuration that all the nodes in one cluster are runnin
 
 2.shared-root configuration and read-mostly mounts 
 
-The NFSv4 replication is designed for read-only or read-mostly mounts, the STNFS is designed for read-only mounts. To align with this, the shared_root configuration is required for HA NFS on AIX service nodes. 
 
 3\. read-write mounts should be syncronized between the two service nodes. 
 
 In shared_root configuration, most of the NFS mounts are read-only, only the limited statelite persistent files could be read-write mounts. Even for these statelite persistent mounts, the data syncronization between the service nodes should by the users. 
 
-There are two typical types of read-write mounts that need to carefully be taken care of. 
 
   * **Paging space**, the paging space is mounted from the service nodes and it is possible that the AIX diskless clients will write to the paging space, if the paging space goes down while the AIX diskless clients are using the paging space, the operating system may crash immediately. So the directory for the paging spaces have to be syncronized between the service nodes. 
   * **Statelite persistent files**, the statelite persistent files might be written back frequently by the AIX diskless clients, so the directory for the statelite persistent files have to be syncronized between the service nodes. 
@@ -83,7 +75,6 @@ We know that NFS is not the only network service provided by the service nodes, 
 
 ### Default Gateway
 
-The servicenode may act as the default gateway for the compute nodes served by this service node, if the service node is down, the client needs to switch over its default gateway to the backup service node. AIX provides a feature named Dead Gateway Detection (DGD) that can be used to provide gateway failover capability. xCAT will use [makeroutes](http://xcat.sourceforge.net/man8/makeroutes.8.html) to configure multiple default gateways for the compute nodes and setup the DGD to enable gateway failover. 
 
 ### Nameserver
 
@@ -103,7 +94,6 @@ After the service node is down, monitoring through the service node will not wor
 
 ### ntp service
 
-The ntp service lost will not cause the compute node problem, no additional action is needed for ntp service. 
 
 ### hierarchichal hwctrl
 
@@ -115,7 +105,6 @@ xdsh already supports the multiple service nodes.
 
 ## 5\. Architectural Diagram
 
-The core idea of this HA NFS implementation is to use NFS v4 replication to provide high availability NFS capability, each exportfs item on each service node will have a replication location on another service node, it means that when any of the exportfs items on the service node is unavailable to the NFS v4 clients, the NFS v4 clients will failover to the replication exportfs automatically. 
 
 For the readonly (STNFS) file system (the bulk of the OS), the files only need to be replicated to both service nodes at the beginning (when the diskless image is created or updated). This can be accomplished by mkdsklsnode, which will detect if the target compute nodes have 2 service nodes listed in their noderes.servicenode attribute. If so, it will automatically copy the image from the EMS to both service nodes. 
 
@@ -182,7 +171,6 @@ Note: STNFS replication requires to use ip address to specify the host of the re
 
 ### Postscript setupnfsv4replication
 
-The default NFSv4 settings on the compute nodes will cause the failover to be much longer(about 5 minutes) than the diskless compute node could afford, we will have to perform some tuning for the NFSv4 settings. The two parameters are timeo and retrans, the timeo is the timeout value before NFSv4 client thinks the nfs access fails, the retrans means how many retries the nfs client will do when access fails, so theoritically the failovertime should be equal to "retrans*timeo", to avoid unnecessary failover when the nfs access fails caused by occasional problems like network workload burst, the setupnfsv4replication will set timeo=1 and retrans=3 by default, the user can modify the value according to their needs. 
 
 Here is an example on how to configure the timeo and retrans on the nfs client side: 
 
@@ -191,9 +179,7 @@ Here is an example on how to configure the timeo and retrans on the nfs client s
 
 We need to setup the tunning parameters timeo and retrans for all the NFSv4 mounts, like /usr and /.statelite/persistent for statelite configuration. 
 
-These settings are only for NFSv4 mountes, the STNFS does not support failover parameters tuning for now, the timeout and replication timeout for STNFS are hard coded to 10 seconds and 20 seconds. 
 
-To check the timeo and retrans settings for the file systems, use the following commands: 
     
     # nfs4cl showfs /usr
     

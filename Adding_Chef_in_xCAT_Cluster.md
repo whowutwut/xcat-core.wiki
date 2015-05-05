@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Install Chef on Ubuntu](#install-chef-on-ubuntu)
@@ -32,11 +32,8 @@
 
 ## Introduction
 
-Chef is an an open-source automation configuration management tool written in Ruby and Erlang. It uses a pure-Ruby, domain-specific language (DSL) for writing system configuration "recipes" or "cookbooks". Chef was written by Opscode (http://www.opscode.com/chef/) and is released as open source under the Apache License 2.0. Chef is a DevOps tool used for configuring cloud services or to streamline the task of configuring a company's internal servers.Chef supports a wide variety of cloud providers including Amazon AWS, Google App Engine, OpenStack and so on. OpenStack (http://www.openstack.org/) is an open source software that provides infrastructure for cloud computing.
 
-This doc discusses how to setup chef server, workstation and client within xCAT cluster. See the xCAT document [Deploying_OpenStack] for how to then kick off the OpenStack deployment using chef.
 
-Chef can be installed on many operating systems. Due to the time constraint, we'll limit it to Ubuntu 12 and rhels 6.x on x86_64 architecture for xCAT 2.8.1 release.
 
 Note: xCAT is automatically adding and authenticating the workstation to the server, and the clients to the server. So it's required that we should install chef-server at first, and then chef-workstation, and finally chef-client.
 
@@ -151,7 +148,6 @@ If the node is not up, run rsetboot/nodeset/rpower to redeploy the &lt;nodename_
 
 #### If the chef server is also an http server
 
-Chef uses an internal configuration of the nginx service to handle its httpd communications, which by default uses port 80. This may directly conflict with a configured httpd server on the same system. If your chef server also needs to run httpd, which is true if your chef server will run on your xCAT management node, you may need to configure a new port for the Chef nginx service:
 
 ~~~~
       vi /etc/chef-server/chef-server.rb
@@ -164,7 +160,6 @@ Chef uses an internal configuration of the nginx service to handle its httpd com
 ~~~~
 
 
-To verify that both httpd and chef are running correctly:
 
 ~~~~
       # service httpd status
@@ -186,7 +181,6 @@ If you see the following error from knife commands:
 ~~~~
 
 
-This may be an indication that the nginx service is not running correctly. To verify:
 
 ~~~~
       # ps -ef | grep -i nginx
@@ -239,18 +233,15 @@ If the node is not up, run rsetboot/nodeset/rpower to redeploy the &lt;noderange
 
 A kit will be used to install the chef server, workstation and client on RedHat and other platforms. Please refer to [Using_Software_Kits_in_OS_Images]for the general concept about kit.
 
-The name of the kit is called **chef**. The chef kit contains
 
   * the chef server and chef packages from opscode (&lt;http://www.opscode.com/chef/install/&gt;)
   * the necessary configuration scripts.
 
-There are 3 kit components from this kit:
 
   * chef_server_kit
   * chef_workstation_kit
   * chef_client_kit
 
-The follow steps show how to install Chef server, workstation and client using the chef kit.
 
 ### Assign the Chef server
 
@@ -293,14 +284,12 @@ Now you can list the full names of the kit components from this kit:
 
 First, add the chef_server_kit,chef_workstation_kit components to the image of the node that will be the chef server.
 
-To find out the name of the image for a node, run
 
 ~~~~
        lsdef <nodename> -i provmethod
 ~~~~
 
 
-Then run
 
 ~~~~
        addkitcomp -i <image_name> chef_server_kit,chef_workstation_kit
@@ -309,7 +298,6 @@ Then run
 
 If there is no os image assigned to the node, please refer to the [Assign os image to a node](Adding_Puppet_in_xCAT_Cluster/#assign-os-image-to-a-node) section.
 
-To install the chef server and workstation, please make sure yum is installed on the node. And then run updatenode or redeploy the node.
 
 ~~~~
        updatenode <nodename> -P otherpkgs
@@ -326,14 +314,12 @@ To install the chef server and workstation, please make sure yum is installed on
 
 First, add the chef_server_kit components to the image of the node that will be the chef server.
 
-To find out the name of the image for a node, run
 
 ~~~~
        lsdef <nodename> -i provmethod
 ~~~~
 
 
-Then run
 
 ~~~~
        addkitcomp -i <image_name_for_server> chef_server_kit
@@ -342,7 +328,6 @@ Then run
 
 If there is no os image assigned to the node, please refer to the [Assign os image to a node](Adding_Puppet_in_xCAT_Cluster/#assign-os-image-to-a-node).
 
-To install the chef server, please make sure yum is installed on the node. And then run updatenode or redeploy the node.
 
 ~~~~
        updatenode <nodename> -P otherpkgs
@@ -369,14 +354,12 @@ Before start installing the workstation, you should make sure the chef server is
 
 First, add the chef_workstation_kit components to the image of the node that will be the chef server.
 
-To find out the name of the image for a node, run
 
 ~~~~
        lsdef <nodename_workstation> -i provmethod
 ~~~~
 
 
-Then run
 
 ~~~~
        addkitcomp -i <image_name_for_workstation> chef_workstation_kit
@@ -385,7 +368,6 @@ Then run
 
 If there is no os image assigned to the node, please refer to the [Assign os image to a node](Adding_Puppet_in_xCAT_Cluster/#assign-os-image-to-a-node) section.
 
-To install the chef server and workstation, please make sure yum is installed on the node. And then run updatenode or redeploy the &lt;nodename_workstation&gt; .
 
 ~~~~
        updatenode <nodename_workstation> -P otherpkgs
@@ -404,7 +386,6 @@ To install the chef server and workstation, please make sure yum is installed on
 
 #### If the chef server is also an http server
 
-Chef uses an internal configuration of the nginx service to handle its httpd communications, which by default uses port 80. This may directly conflict with a configured httpd server on the same system. If your chef server also needs to run httpd, which is true if your chef server will run on your xCAT management node, you may need to configure a new port for the Chef nginx service:
 
 ~~~~
       vi /etc/chef-server/chef-server.rb
@@ -417,7 +398,6 @@ Chef uses an internal configuration of the nginx service to handle its httpd com
 ~~~~
 
 
-To verify that both httpd and chef are running correctly:
 
 ~~~~
       # service httpd status
@@ -436,7 +416,6 @@ If you see the following error from knife commands:
 ~~~~
 
 
-This may be an indication that the nginx service is not running correctly. To verify:
 
 ~~~~
       # ps -ef | grep -i nginx
@@ -464,14 +443,12 @@ Before start installing the chef client, you should make sure the chef server/wo
 
 First, add the chef client_kit components to the image of the node that will be the chef client.
 
-To find out the name of the image for a node, run
 
 ~~~~
        lsdef <nodename_client> -i provmethod
 ~~~~
 
 
-Then run
 
 ~~~~
        addkitcomp -i <image_name_for_client> chef_client_kit
@@ -480,7 +457,6 @@ Then run
 
 If there is no os image assigned to the node, please refer to the [Assign os image to a node](Adding_Puppet_in_xCAT_Cluster/#assign-os-image-to-a-node) section.
 
-To install the chef client, please make sure yum is installed on all the node. And then run updatenode or redeploy the &lt;noderange_clients&gt;.
 
 ~~~~
        updatenode <noderange_clients> -P otherpkgs
@@ -506,14 +482,12 @@ To install the chef client, please make sure yum is installed on all the node. A
 
 
 
-Check to see knife command work
 
 ~~~~
      xdsh <noderange_workstations>  knife client list
 ~~~~
 
 
-The output should similar to the following:
 
 ~~~~
      chef-validator
@@ -528,7 +502,6 @@ And you should see from the output that the chef-client is registered on the che
 
 1\. Remove the chef installation scripts from the node attributes(only for Ubuntu)
 
-Once we set up the chef environment, we need to remove the chef installation scripts from the node attributes to avoiding updating again.
 
 ~~~~
      [root@ls21n01 ~]# lsdef oscn1 -i postbootscripts
@@ -545,7 +518,6 @@ We always install the chef-server and chef-workstation on the same node. Before 
 
 /usr/openstack-cookbooks-repo/
 
-There are several basic directories and files in this repo:
 
 ~~~~
       ls /usr/openstack-cookbooks-repo/

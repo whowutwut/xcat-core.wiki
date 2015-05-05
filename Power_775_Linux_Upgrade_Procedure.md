@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Save important xCAT and system data](#save-important-xcat-and-system-data)
 - [Stop all user services across the cluster](#stop-all-user-services-across-the-cluster)
@@ -39,7 +39,6 @@
 
 **!!! This documentation is still under construction&nbsp;!!!**
 
-This documentation describes a process for upgrading the software and firmware on a Linux Power775 Cluster.
 
 [TOC]
 
@@ -53,7 +52,6 @@ A good way to do this is run xcatsnap. It will save the DB2 database, system fil
 ~~~~
 
 
-Create a directory that can hold 50G or more for xcatsnap. Then run:
 
 ~~~~
        xcatsnap -d <directory>
@@ -162,7 +160,6 @@ Note: these GPFS commands will take a long time to finish. Please be patient and
 
 ## Upgrade DB2 (Optional)
 
-The details are documented in this url, but the basic instruction are in the next steps.
 [Setting_Up_DB2_as_the_xCAT_DB/#appendix-binstalling-db2-fix-packs](Setting_Up_DB2_as_the_xCAT_DB/#appendix-binstalling-db2-fix-packs).
 
 
@@ -179,7 +176,6 @@ At this point you must stop xCAT on the EMS. All the the database access applica
 
 2\. Check disk space
 
-To install a Fix Pack during the process there will be two copies of the DB2 code in /opt so additional space is required: To update DB2 server code on the Management Node in /opt -- at least 3.5 gigabytes of free space.
 
 3\. Stopping the DB2 Server
 
@@ -206,7 +202,6 @@ You need to stop the DB2 database on the EMS. Now stop DB2 database:
        Copy DB2 tarball with new DB2 fix pack under &lt;db2installloc&gt;, unzip  and untar it.
 
 
-Change directory to the location of the FixPack code which you extracted.
 
 ~~~~
          cd  <db2installloc>/wser
@@ -254,7 +249,6 @@ Since the service node will be reinstalled, so this step will be skipped. The up
 
 ## Upgrade OS on EMS (Optional)
 
-The detailed procedure on updating the operating system on EMS can be found at
 
 [Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
 
@@ -387,7 +381,6 @@ Reference ISNM configuration from P775 Guide: http://www.ibm.com/developerworks/
 ~~~~
 
 
-Then run:
 
 ~~~~
       createrepo /install/kernels
@@ -407,7 +400,6 @@ Then run:
 
 Remove all the old PTF 4 DB2 files under &lt;db2installloc&gt;
 
-Copy DB2 tarball with fix pack 5 under &lt;db2installloc&gt;, uncompress and untar it.
 
 6\. Change the os attribute to new operating system for all the nodes (Optional)
 

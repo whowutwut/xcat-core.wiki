@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Always Use strict and warnings](#always-use-strict-and-warnings)
 - [Use "defined" Function in "if" Statements](#use-defined-function-in-if-statements)
@@ -49,12 +49,10 @@ Instead, it should be coded like this:
 
 In the above example, the 1st occurrence of $sent doesn't need to be wrapped in defined(), because a reference to a hash can never validly be zero. (But of course it wouldn't hurt to wrap it in defined().) 
 
-The **exception** to this rule is that you should **not** put an entire hash variable in the defined() function, e.g.: 
     
     if (defined(%myhash)) { blah; blah; }   # incorrect
     if (defined(%::MYHASH)) { blah; blah; }   # incorrect
 
-This is deprecated in more recent versions of perl. If the hash name is syntactically correct at all (i.e. you've done a declaration like "my %myhash", or you are using the explicit package form like %::MYHASH which doesn't need to be declared), then you can just check for the key you are interested using: 
     
     if (defined($myhash{mykey})) { blah; blah;}   # correct
 
@@ -71,9 +69,7 @@ Using **require** instead of **use** does mean that you have to fully qualify al
     xCAT::NodeRange::noderange($range);
     xCAT::Utils->isLinux();
 
-The 1st form is normal function invocation semantics. The 2nd form will actually pass the class name as the 1st parameter into the function, which the function must be expecting or it will cause errors in your logic. In general, the 1st form is preferable, since it is simpler. The 2nd form should be used if the module can also be used in an object-oriented fashion, because then the class name or object is passed in as the 1st argument in both cases. 
 
-Technically, 
     
     use MyModule.pm
 
@@ -81,7 +77,6 @@ is equivalent to:
     
     BEGIN { require MyModule; import MyModule; }
 
-This means the only 2 differences between **require** and **use** are: 
 
   1. The **use** will get performed as soon as the perl interpreter scans (compiles) the file that has the **use** in it. This has the subtle side affect that a BEGIN statement within the module will be run during compile time, whereas a BEGIN statement within a module that is pulled in via **require** won't be run until the **require** is executed at run time (which could be never, if that code path is not hit). But, in general, it is bad practice to depend on a BEGIN statement within a module being run before the runtime of all code starts. The BEGIN statement within a module should just need to be run before any of the code within that module is run (which will happen with either **require** or **use**). 
   2. The **use** can cause its symbols (functions and variables) to be imported into the calling file's namespace (a feature we sometimes use in our xCAT code, but many of the built-in perl modules do). I don't like this practice for our xCAT code and we should minimize it. It is simply a convenience so you don't have to fully qualify a reference to a function or variable in a module, but that means it is hard to tell where that function comes from. A search for the string "@EXPORT" will show the modules that import symbols into the calling code. We should try to reduce this list over time. 
@@ -113,7 +108,6 @@ Unless there is a specific need to, do **not** set:
     
     Getopt::Long::Configure("pass_through");
 
-This causes GetOptions() to return true even if the user specified an invalid option. Plus, this is a global value that will be inherited by the rest of our code without it knowing. For now, to be safe, before calling GetOptions() set: 
     
     Getopt::Long::Configure("no_pass_through");
 

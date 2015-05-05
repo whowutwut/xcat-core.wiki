@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [List of Supported Arch and OS](#list-of-supported-arch-and-os)
 - [Using Sysclone to Install Nodes](#using-sysclone-to-install-nodes)
@@ -53,7 +53,6 @@ end_xcat_table
 
 ### Using Sysclone to Install Nodes
 
-This document describes how to install and configure a template node (called golden client), capture an image from this template node. Then using this image to deploy other same nodes (called target nodes) quickly. 
 
 #### Prepare the xCAT Management Node for Support Sysclone
 
@@ -113,7 +112,6 @@ For support Sysclone, we need to install some extra rpms on management node and 
  
 #### Install and Configure the Golden Client
 
-The Golden Client acts as a regular node for xCAT, just have some extra rpms to support clone.  When you deploy golden client with xCAT, you just need to add a few additional definitions to the image which will be used to deploy golden client.
 
 For information of how to install a regular node, read this documentation :
 [Installing_Stateful_Linux_Nodes#Option_1:_Installing_Stateful_Nodes_Using_ISOs_or_DVDs](Installing_Stateful_Linux_Nodes/#option-1-installing-stateful-nodes-using-isos-or-dvds). 
@@ -156,7 +154,6 @@ For support clone, add 'otherpkglist' and 'otherpkgdir' attributes to the image 
 
 #### Capture Image from Golden Client 
 
-On Management node, use xCAT command 'imgcapture' to capture an image from the golden-client. 
  
 ~~~~     
     imgcapture <golden-client> -t sysclone -o <mycomputeimage> 

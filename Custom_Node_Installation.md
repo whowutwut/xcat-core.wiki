@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Installation Methods](#installation-methods)
 - [xCAT Installation Process](#xcat-installation-process)
@@ -40,9 +40,7 @@
 
  **Please note that this document was valid for xCAT 1 and is not completely correct for xCAT 2. It is posted here so that it can be updated and corrected, since this information is not otherwise available on the Wiki.**
 
-The purpose of this document is to describe the various methods to remotely install an OS with xCAT. This document assumes that xCAT 1.2.0 or later is installed and that your management server is configured. As noted above, many details may be incorrect for xCAT 2. 
 
-The term noderange refers to xCAT's internal facility to perform an operation on a range of nodes, please read the noderange.5 man page for details. 
 
 Look to the $XCATROOT/sameples/etc files for a place to start. 
 
@@ -60,7 +58,6 @@ xCAT supports the following automated unattended network installation methods:
 
 ## xCAT Installation Process
 
-The xCAT node installation process is best illustrated by the diagram in Figure 1.
 
 [[img src=xCAT_install_process.gif]] 
 
@@ -70,7 +67,6 @@ All nodes DHCP/BOOTP from the network. The xCAT DHCP server will provide the nec
 
 #### PXE
 
-The x86 and x86_64 industry standard for network booting. Most network adapters and on-board NICs support PXE. It is necessary that all nodes supporting PXE boot the network before local hard drive or xCAT will fail to force the node to install. Please read the xCAT Stage1 HOWTO for more details. 
 
 #### Etherboot/GRUB
 
@@ -78,17 +74,14 @@ Etherboot provides a method for non-PXE enabled machines to net boot. xCAT Ether
 
 #### PXE64
 
-The ia64 Intel standard for network booting. All EFI-based ia64 machines support PXE64 on the on-board NIC. It is necessary that all nodes using EFI/PXE64 have an EFI entry "Ethernet" as the first entry. Please read the xCAT Stage1 HOWTO for more details. 
 
 #### CHRP
 
-The ppc64 standard for booting. PPC64-based machines boot OpenFirmware and require a serial console monitor to switch from network to HD boot. For each node/blade sol.bc must be setup in $XCATROOT/etc/conserver.cf and rbootseq run to boot HD before Network. Currently only Bladecenter JS20 is supported. 
 
 #### User Defined
 
 If you have a boot loader for terminal servers, switches, or nodes that is not included with xCAT simply place in /tftpboot (or whatever you defined in $XCATROOT/etc/site.tab as tftpdir). 
 
-The network bootloader is defined for each node in $XCATROOT/etc/nodehm.tab. Valid values are: 
 
   * pxe
 
@@ -112,7 +105,6 @@ Any updates to $XCATROOT/etc/nodehm.tab will require that makedhcp be run for no
 
 After the correct bootloader has been downloaded via TFTP and executed, the bootloader requests a node-specific configuration file to tell it what to do. Usually, the file tells the bootloader to request a kernel and initrd image and boot, or to exit the bootloader and boot from the HD. 
 
-The following are the bootloader files assuming the **tftpdir** field in the **site** table is 
     
     /tftpboot
 
@@ -168,7 +160,6 @@ Bootloader configuration files are created by the nodeset command.
 
 ### Installer
 
-The bootloader configuration file for all installation methods defines the necessary kernel, kernel options, and initrd image for installation. After the kernel and initrd images are downloaded via TFTP, the bootloader then boots Linux and installation starts. 
 
 Kernel, initrd images, and uncooked bootloader configurations files (kernel options) are located in the **site** table. The default value of **tftpdir** is 
     
@@ -192,13 +183,11 @@ After the installation configuration file is parsed, installation begins install
     
     INSTALLDIR/OSVER/ARCH
 
-The copycds command will setup the above directory correctly for automated installs. 
 
 ### Post Install
 
 At the end of each installation method, post installation scripts are run to customize the installation. Then the node contacts the management node to change the bootloader configuration file to boot the local HD (nodeset noderange boot). 
 
-The post-install script simply mounts xCAT from the management server and runs a single master script (postage) that uses a rules-based system to determine what collection of smaller manageable reusable scripts to run to customize the installation. 
 
 All of the post scripts are located in 
     
@@ -226,7 +215,6 @@ Rules are defined as VAR=REGEX where VAR may be any exported environmental varia
 
 Regular expressions (REGEX or regex) are a powerful way to define a match. The Perl regex engine is used to parse the rules. Please do not confuse regex with shell expansion characters. E.g. compute* does NOT match anything starting with 'compute' as bash would. compute.* is the correct regex for a that match. man perlre for regex docs. (BTW, regex compute* matches 'comput' with 0 or more 'e's at the end.) 
 
-There is no need to place beginning and end markers (^$) in your regex. They are added automatically. 
 
 Actions are defined as: script [optional args] 
 
@@ -236,7 +224,6 @@ Scripts are run top-down multiples rules can match.
 
 Nesting with () and operators _and_, _or_, and _not_ are supported. 
 
-The following VARs are exported by xCAT: 
     
     OSVER=(rh62|rh70|rh71|rh72|rh73|rh80|rh9|rhas21|rhes21|rhws21|suse81|sles8)
     OSVER is the OS that has just been installed.  OSVER may be defined by regex. (e.g. rh.* is "anything starting with rh")
@@ -257,9 +244,7 @@ The following VARs are exported by xCAT:
     TABLE:TABLENAME:KEY:FIELD=
     
 
-The last rule is special and is determined at runtime. 
 
-TABLENAME is the name of an xCAT table located in $XCATROOT/etc. You may create your own tables. 
 
 KEY is the first field of any xCAT table. $NODENAME and $NODERES are special values for key, usually the key is a fixed name, however many xCAT tables start with a node or resource group name. 
 
@@ -339,7 +324,6 @@ At the end of the install the node reboots.
 
 ## How to Install a Node
 
-The command rinstall calls nodeset to setup the bootloader configuration file and the node installation configuration file then forces the node to boot (rpower noderange boot) and initiates the installation. 
 
 ### Determining what to install on each node
 
@@ -352,7 +336,6 @@ E.g.
     lsdef node1
     
 
-Output: 
     
     arch=x86_64
     currchain=boot
@@ -367,7 +350,6 @@ Output:
 
 Define a custom template (.tmpl file) in INSTALLDIR/custom/install/OSVER. The name of the template file should be the same as the node profile in the **nodetype** table. Sample files are located in $XCATROOT/share/xcat/install. 
 
-Template files are standard [Kickstart](https://access.redhat.com/knowledge/docs/en-US/Red_Hat_Enterprise_Linux/5/html/Installation_Guide/ch-kickstart2.html) and [Autoyast](http://doc.opensuse.org/projects/autoyast/) files. Please read [Kickstart](https://access.redhat.com/knowledge/docs/en-US/Red_Hat_Enterprise_Linux/5/html/Installation_Guide/ch-kickstart2.html) and [Autoyast](http://doc.opensuse.org/projects/autoyast/) documentation for details. There are a few exceptions: 
 
   1. xCAT installation processing scripts can perform variable substitution replacing #VAR# tags in your .tmpl files with xCAT variables in $XCATROOT/etc/*.tab files. 
   2. xCAT post installation support is a very flexible unified system for node customization. The most important post installation script is updating the management servers boot flag for that node to prevent the node from installing over and over again. Use the post installation code included in the base templates. 
@@ -406,7 +388,6 @@ Any exported environmental variable can be substituted. E.g.:
 
 #### Table defined variable
 
-This type of variable is pulled directly from $XCATROOT/etc/*.tab files and must be in the format: 
     
     #TABLE:tablename.tab:key:(field|*)#
     
@@ -416,7 +397,6 @@ E.g.
     #TABLE:noderes.tab:$NODERES:$noderes_serial#
     
 
-The key and field may be fixed or existing exported environmental variables. You may create your own tables with any content you like. $XCATROOT/lib/functions variables for field numbers for TABLE lookups: 
     
     nodehm_power 	 
     nodehm_reset 	 

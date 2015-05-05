@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Original Design](#original-design)
@@ -26,12 +26,10 @@ We have a lot confusion of how to use 'instalnic' and 'primarynic'. It' also not
 
 
 ##Original Design
-The definition of how to use 'installnic' and 'primarynic' in the Schema.pm:
 
 * installnic: The nic will be used for OS deployment.
 * primarynic: The nic will be used for xCAT management.
 
-The original design of how to use 'installnic' and 'primarynic':
 
 * 'installnic' is used to send dhcp request, download bootloader (xnab,yaboot,grub2) and download kernel+initrd. For diskfull install, it also is used to download the packages of OS.
 
@@ -50,7 +48,6 @@ But in current code logic, both of the installnic and primarynic are used to gen
 
 Base on the above comparison that xCAT does not have a clear definition of how to use 'installnic' and 'primarynic'. And in our code, there are three implementations (sles.pm, anaconda.p, debian.pm) for how to use 'installnic' and 'primarynic' to generate kernel parameters. 
 
-Our goal in this item will be to clarify the usage of installnic and primarynic from interface point of view and clean up the code logic of how to use installnic and primarynic.
 
 ----
 

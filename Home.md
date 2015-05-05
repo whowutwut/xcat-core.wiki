@@ -1,15 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [What is xCAT?](#what-is-xcat)
-- [xCAT Differentiators](#xcat-differentiators)
-  - [Get Started With xCAT](#get-started-with-xcat)
-  - [Go Further With xCAT](#go-further-with-xcat)
-  - [Security Notices](#security-notices)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 
 # What is xCAT?
 

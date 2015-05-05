@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT Port Usage](#xcat-port-usage)
   - [**Note 1 - AIX mount**](#note-1---aix-mount)
@@ -15,9 +15,7 @@
 
 ## xCAT Port Usage
 
-The following table lists the ports that must be open between the xCAT management node and the nodes it manages, unless otherwise noted.  The xCAT service nodes use the same ports as the management node.  A service (or protocol) applies to both AIX and Linux, unless stated otherwise. Service names are typical strings that appear in the /etc/services file, or in firewall/IP filtering logs. Local customization of the /etc/services files, daemon configuration options, like overriding the default port number, and differences in software source implementations, may yield other service information results.
 
-The category of required or optional is difficult to fill in because depending on what function you are running what might be listed here as optional, may actually be required. The Trusted side is behind the firewall, the Non-trusted side is in front of the firewall.
 
 xCAT Port Usage Table
 
@@ -113,7 +111,6 @@ Kerberos Version 5 KDC. Needed if running Kerberos Version 5 remote command auth
 
   * sunrpc-udp
 
-The portmapper service. Needed when installing a Non-trusted node through the firewall. Specifically required mount request that takes place during node install. shell Used when rsh/rcp is enabled for Standard (std) authentication protocol. Needed for xdsh operations when using rsh for remote commands.
 
   * kshell
 
@@ -197,15 +194,12 @@ Needed to install System x nodes through the firewall. This is the port for the 
 
   * xcatdport
 
-The port used by the xcatd daemon for client/server communication.
 
   * xcatiport
 
-The port used by xcatd to receive install status updates from nodes.
 
 ### **Note 1 - AIX mount**
 
-On AIX, the mountd port range is usually determined at the time of the mount request. Part of the communication flow within a mount command is to query the remote mountd server and find out what ports it is using. The mountd ports are selected dynamically each time the mountd server is initialized. Therefore, the port numbers will vary from one boot to another, or when mountd is stopped and restarted.
 
 Unfortunately, this causes a problem when used through a firewall, as no rule can be defined to handle traffic with a variable primary port. To create a service for mountd (server) traffic that has a fixed port, and one that can be trapped by a rule, you will need to update the /etc/services file on the host that is the target of the mount with new mountd entries for TCP and UDP, where the port numbers are known to be unused (free). The mountd TCP and UDP ports must be different. Any free port number is valid. The mountd must be stopped and started to pick up the new port values.
 
@@ -219,7 +213,6 @@ mountd 33333/tcp mountd 33334/udp
 
 For mountd to detect its new port values you must stop and start rpc.mountd. The stopping and starting of mountd takes place on the same host where the /etc/services file mountd updates were made. In the above example, ms2112's mountd is stopped and started. You can verify that mountd is using the new port definitions by issuing the rpcinfo command.
 
-This procedure shows how to change ports used by mountd:
 
 lssrc -s rpc.mountd
 
@@ -263,5 +256,4 @@ Produces output similar to:
 
 ### **Note 2**
 
-The rpc-mount service differs from the other service definitions in the following way. There is no associated protocol, because by definition it is UDP based. There is no source port
 

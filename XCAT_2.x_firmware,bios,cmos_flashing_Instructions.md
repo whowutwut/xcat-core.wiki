@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Intro](#intro)
 - [xCAT and remote flashing history](#xcat-and-remote-flashing-history)
@@ -30,11 +30,9 @@ xCAT has a history of using remote flashing to update machines. This has saved a
 
 With xCAT 2, we have found that many vendors, including IBM, now support a Linux binary executable that can flash subsystems via the command line. There are also others that support setting the BIOS CMOS settings. This was a very welcomed event. As such, when xCAT 2 was written the remote flash (rflash) command seemed low on the priorities to move from 1.3 to 2.x. This is because the rflash method most used was a DOS image and I don't know of many others who used different images. So the state of xCAT 2.x today is that it does indeed support remote flashing with Linux images. However, to date the DOS based rflash does not exist. 
 
-The rest of this article outlines how to do the Linux based remote flash with xCAT 2 
 
 ## Remote Flashing
 
-Our example here is an LS22. This example is taken from the mailing list comment Egan made [here](http://www.xcat.org/pipermail/xcat-user/2008-November/007310.html)
 
 ### 1\. Get Flash Code
 
@@ -62,7 +60,6 @@ I placed all of these files in /tmp/ls22
     ../ibm_fw_mptsas_ls22-ls42-2.50_linux_32-64.bin -x .
     cd ..
 
-The commands were from the various readmes. There were some issues I ran into at a few points:  
 a. The files were corrupted so they didn't extract right, at which I found after some debugging that redownloading solved my problems.  
 b. The -x option really only works on the current directory... at least that's how it was for me. So no doing: -x /tmp/foo/, only -x . 
 
@@ -72,7 +69,6 @@ Up to this point I've been doing everything on a RedHat 5.2 machine that was not
     
     ldd lflash64
 
-To show what files to copy. I did this and found that I needed to do the following: 
     
     cd /tmp/ls22
     mkdir lib
@@ -99,11 +95,9 @@ So for example:
 \- Put what ever you want in it, including a file called runme.sh  
 \- tar up the file and call it junk.tgz  
 \- put it on any web server that a node can get to.  
-Then run: 
     
     nodeset &lt;node&gt; runimage=http://
 
-Then reboot the node.  
 If you do that then xCAT will untar junk.tgz on the node in the directory /tmp/junk.tgz/ and then run runme.sh 
 
 ### 4\. Create ls22.tgz and runme.sh
@@ -112,7 +106,6 @@ So, following what we know in 3.5, we now create the runme.sh.
     
     cd /tmp/ls22
 
-Create runme.sh, the contents look like this: 
     
     #!/bin/sh
     cd bios
@@ -134,7 +127,6 @@ Now create the runme for the different subsystems:
 
 MPTSAS and BMC: Do the exact same thing.  
 **CMOS**  
-This one you need the ASU tool for (as well as libpthread.so.0)  
 runme.sh looks like this: 
     
     LD_LIBRARY_PATH=. ./ld-linux-x86-64.so.2 ./asu64 batch ls22-cmos.batch
@@ -158,7 +150,6 @@ ls22-cmos.batch is a file I created that looks like this:
     set CMOS_ROMControlSlot2 "Disabled"
     set CMOS_IOMMU_PLANAR_ENABLE "Enabled"
 
-Ok, now that you're done you have a file structure that looks like this: 
     
     /tmp/ls22
     |-- bios

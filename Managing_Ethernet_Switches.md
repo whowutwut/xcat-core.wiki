@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Running Remote Commands in Parallel](#running-remote-commands-in-parallel)
@@ -86,7 +86,6 @@ Use xcoll to summarize the result. For example:
     
 ~~~~
 
-The output looks like this: 
 
 ~~~~    
       ====================================
@@ -113,7 +112,6 @@ For any new switch types that's not supported by xCAT yet, you can use the gener
        xdsh <switch_names> --devicetype EthSwitch "cmd1;cmd2..."
 ~~~~    
 
-The only problem is that the page break is not handled well when the command output is long. To remove the page break, you can add a switch command that sets the terminal length to 0 before all other commands. 
 
 ~~~~    
  xdsh <switch_names> --devicetype EthSwitch "command-to-set-term-length-to-0;cmd1;cmd2..."
@@ -133,8 +131,6 @@ You can add this command to the configuration file to avoid specifying it for ea
 ~~~~    
 
 where XXX is the name of the new switch type. You can give it any name. 
-Then add the command for set terminal length to 0 to the "pre-command" line.
-The new configuration  file will look like this: 
 
 ~~~~    
       # cat /var/opt/xcat/EthSwitch/XXX/config
@@ -149,7 +145,6 @@ For BNT switches, the command-to-set-term-length-to-0 is "terminal-length 0".
 
 Please make sure to add a semi-colon at the end of the "pre-command" line. 
 
-Then you can run the xdsh like this: 
 
 ~~~~    
        xdsh <switch_names> --devicetype EthSwitch::XXX "cmd1;cmd2..."

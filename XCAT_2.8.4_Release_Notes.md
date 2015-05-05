@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
@@ -15,7 +15,6 @@
 
 ## Overview
 
-This page documents all of the changes and notes for 
 
      xCAT 2.8.4 
 
@@ -54,7 +53,6 @@ A combined summary of all recent xCAT release notes can be viewed at [XCAT Relea
 
 ## Test Environment
 
-The following list summarizes the specific details of the test environments used for this release of xCAT. Although not specifically tested, xCAT will continue to be supported and work correctly for other environments. We just do not have the resources to test all possible operating systems and hardware for each release. 
 
 For a combined summary of all test environments for recent releases of xCAT, see: [XCAT Test environment Summary](XCAT_Test_environment_Summary) 
 

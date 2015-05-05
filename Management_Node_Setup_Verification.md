@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Overview**](#overview)
   - [**General**](#general)
@@ -15,7 +15,6 @@
 
 ## **Overview**
 
-This design is for a routine that will verify the Management Node installation and database setup after install or upgrade. It is expect that the routine will continuously be updated with new checks as we find they are needed. The following checks are needed and appropriate warnings will be display. 
 
 ### **General**
 

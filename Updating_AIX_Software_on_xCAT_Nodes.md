@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Updating software for AIX diskless nodes](#updating-software-for-aix-diskless-nodes)
@@ -62,11 +62,9 @@
 
 ## Overview
 
-There are various techniques that can be used to update the nodes of an xCAT cluster. This document describes some of the basic support that is provided for AIX nodes.
 
 XCAT provides support for distributing configuration files, updating software and running customization scripts on the cluster nodes.
 
-These will be described in separate sections although, in some cases, you could do all three by running one command (**updatenode**).
 
 See the **updatenode** man page for for details and examples.
 
@@ -75,7 +73,6 @@ See the **updatenode** man page for for details and examples.
 
 <u>To update an AIX diskless node with new or additional software you must modify the NIM SPOT resource (operating system image) that the node is using and then reboot the node with the new SPOT. You cannot install software on a running diskless node directly.</u>
 
-This section describes how AIX diskless nodes can be updated using xCAT and AIX/NIM commands. It covers both the switching of the node to a completely different image or updated the current image. It is not meant to be an exhaustive presentation of all options that are available to xCAT/AIX system administrators.
 
 Since you cannot modify a SPOT while a node is using it, you have basically two options. You can either stop all the nodes and then update the existing OS image, or, you can create a new updated image to use to boot the nodes.
 
@@ -99,7 +96,6 @@ For example, to create a diskless image called "61dskls", using the AIX installa
 
 (This operation could take a while to complete!)
 
-The command will create new NIM lpp_source and SPOT resources. It will also create dump, paging, and root resources if needed. A new xCAT osimage definition will also be created, (called "61dskls"), which will contain the names of these resources.
 
 You could also use the name of an existing NIM lpp_source resource as the source of a new osimage definition. For example, you could use a resource created for a previous osimage called 61dskls_lpp to create a whole new osimage called 61dskls_updt as follows.
 
@@ -107,9 +103,7 @@ You could also use the name of an existing NIM lpp_source resource as the source
   mknimimage -t diskless -s 61dskls_lpp 61dskls_updt
 ~~~~
 
-The **mknimimage** command will display the contents of the new xCAT osimage definition when it completes.
 
-This new image can now be updated and used to boot the node.
 
 
 #### **Copy an existing image**
@@ -122,7 +116,6 @@ You can use the **mknimimage** command to create a copy of an image. For example
 
 If an "-i " value is provided then all the resources from the xCAT osimage definition (61dskls) will be used in the new osimage definition except the SPOT resource. The new SPOT resource will be copied from the one specified in the original definition and renamed using the new osimage name provided (61dskls_updt). A new xCAT osimage definition will also be created, called "61dskls_updt", which will contain the names of these resources.
 
-This new image can now be updated and used to boot the node.
 
 
 ### **Update the image - SPOT**
@@ -135,9 +128,7 @@ You should not attempt to update a SPOT resource that is currently allocated to 
   lsnim -l <spot_name>
 ~~~~
 
-To shut down the nodes you can use **xdsh** to run "shutdown -F &amp;" on the nodes. You can use the xCAT **rmdsklsnode** command to deallocate the nodes resources and remove the node from the NIM database. This command will not remove the node from the xCAT database.
 
-There are basically three types of updates you can do to a SPOT.
 
   1. Add or update software
   2. Modify system files.
@@ -149,7 +140,6 @@ You can use the xCAT "**mknimimage -u**" command to install **installp** fileset
 
 Before running the **mknimimage **command you must add the new filesets and/or RPMs and/or epkg files to the lpp_source resource used to create the SPOT. If we assume the lpp_source location for 61dskls is /install/nim/lpp_source/61dskls_lpp_source.  The **installp** packages would go in: /install/nim/lpp_source/61dskls_lpp_source/installp/ppc, the RPM packages would go in: /install/nim/lpp_source/61dskls_lpp_source/RPMS/ppc, the epkg files will go in: /install/nim/lpp_source/61dskls_lpp_source_/emgr/ppc.
 
-The easiest way to copy the software to the correct locations is to use the "**nim -o update** .." command. Just provide the directory that contains your software and the NIM lpp_source resource name. (ie. "61dskls_lpp_source").
 
 If your new packages are in /tmp/myimages then you could run:
 
@@ -159,19 +149,13 @@ If your new packages are in /tmp/myimages then you could run:
 
 **Note:** If you do not use this command to update the lpp_source then make sure you update the .toc file by running "inutoc .".
 
-Once the lpp_source has been updated you can use the **mknimimage** command to install the updates in the SPOT resource for this xCAT osimage.
 
-There are two methods that may be used to specify the software to update.
 
-The first is to set the "installp_bundle" and/or the "otherpkgs" attributes of the xCAT osimage definition you are using for the node.
 
-The second is to specify one or both of these attribute values on the **mknimimage** command line.
 
 Using the first method provides a record of what was updated which is stored in the xCAT database. This can be useful when managing a large cluster environment. The second method is more "ad hoc" but also can be more flexible.
 
-The **mknimimage** command will either use the information in the database or the information on the command line - BUT NOT BOTH. If you specify information on the command line it will use that, otherwise it will use what is in the database.
 
-The "installp_bundle" value can be a comma separated list of (previously defined) NIM installp_bundle resource names. The "otherpkgs" value can be a comma separated list of **installp** filesets and/or **rpm** package names and/or **epkg** file names. The packages must have prefixes of 'I:', 'R:', or 'E:', respectively. The "synclists" value is described below.
 
 <u>If using the first method</u> you would add these values to an xCAT osimage using the xCAT **chdef** command. For example, to update the xCAT osimage definition called "my61dskls" you could run a command similar to the following:
 
@@ -180,7 +164,6 @@ The "installp_bundle" value can be a comma separated list of (previously defined
       otherpkgs="I:openssh.base,R:popt-1.7-2.aix5.1.ppc.rpm"
 ~~~~
 
-Once the osimage definition is updated you can use the **mknimimage** command to apply those updates to the SPOT associated with that osimage.
 
 ~~~~
   mknimimage -u my61dskls
@@ -197,7 +180,6 @@ In this case you would run the **mknimimage** command similar to the following.
 ~~~~
 
 
-The difference here is that the information the osimage definition is not used and this information is not saved.
 
 Any additional software that is needed can be installed in a similar manner.
 
@@ -209,7 +191,6 @@ You can also specify **installp** flags on the **mknimimage** command line by se
 
 You can also specify **rpm** flags on the **mknimimage** command line by setting the "rpm_flags" attribute to the value you want to be used. **The default flags, if not specified, are "-Uvh ".**
 
-The mknimimage command will check each rpm to see if it is installed. It will not be reinstalled unless you specify the appropriate rpm option, such as '--replacepkgs'.
 
 Note: The "-Uvh" default and the checking of the rpms is new function available in xCAT 2.6.11 and beyond. The previous default was "-Uvh --replacepkgs".
 
@@ -232,7 +213,6 @@ You can <u>update files</u> in the SPOT manually or by using the xCAT **mknimima
 
 ##### **Manually**
 
-The root file system for a diskless node will be created by copying the "inst_root" directory contained in the SPOT. In the SPOT we created for this example the "inst_root" directory would be:
 
 ~~~~
   /install/nim/spot/61dskls/usr/lpp/bos/inst_root/
@@ -255,11 +235,8 @@ XCAT supports the concept of a synclists file. This is a file that can be used t
 
 For more information on using the synchronization file function see the document: [Sync-ing Config Files to Nodes](Sync-ing_Config_Files_to_Nodes)
 
-To use the **mknimimage** command to update files in the SPOT you must create a synclists file and pass the full path name to the command. One advantage of using the synclists file is that you have a record of what was done for a particular osimage and the update can be repeated easily if needed.
 
-Once the synclists file is create you can either add it to the xCAT osimage definition or specify it on the **mknimimage** command line.
 
-To add it to an osimage definition you could run a command similar to:
 
 ~~~~
   chdef -t osimage -o 61dskls synclists="/full-path/mysyncfile"
@@ -273,7 +250,6 @@ You could then run mknimimage as follows:
 
 (Do not specify "installp_bundle", "otherpkgs", or "synclists" on the command line.)
 
-Or, you could do a one time update by specifying the synclists file on the command line as follows:
 
 ~~~~
   mknimimage -u 61dskls synclists="/full-path/mysyncfile"
@@ -284,7 +260,6 @@ Or, you could do a one time update by specifying the synclists file on the comma
 
 Starting with xCAT 2.5 and AIX 6.1.6 the **xcatchroot** command can be used to modify the SPOT using the **chroot** command.
 
-The **xcatchroot** command will take care of any of the required setup so that the command you provide will be able to run in the spot chroot environment. It will also mount the lpp_source resource listed in the osimage definition so that you can access additional software that you may wish to install.
 
 For example, to set the root password to "cluster" in the spot so that when the diskless node boots it will have a root password set you could run a command similar to the following.
 
@@ -314,19 +289,16 @@ When you are done updating a NIM spot resource you should always run the NIM che
 
 ### **Verify the new image (optional)**
 
-To display the xCAT image definition run the xCAT **lsdef** command.
 
 ~~~~
   lsdef -t osimage -l -o 61dskls
 ~~~~
 
-To get details for the NIM resource definitions use the AIX **lsnim** command. For example, if the name of your SPOT resource is "61dskls" then you could get the details by running:
 
 ~~~~
   lsnim -l 61dskls
 ~~~~
 
-To see the actual contents of a resource use "nim -o showres <resource name>".
 
 For example, to get a list of the software installed in your SPOT you could run:
 
@@ -338,7 +310,6 @@ For example, to get a list of the software installed in your SPOT you could run:
 
 <u>Any software that is specified in the "otherpkgs" or the "installp_bundle" attributes of the osimage definition must be available in the lpp_source directories.</u>
 
-To find the location of the lpp_source directories run the "lsnim -l &lt;lpp_source_name&gt;" command.
 
 ~~~~
   lsnim -l 61dskls_lpp_source
@@ -346,7 +317,6 @@ To find the location of the lpp_source directories run the "lsnim -l &lt;lpp_sou
 
 If the location of your lpp_source resource is "/install/nim/lpp_source/61dskls_lpp_source/" then you would find rpm packages in "/install/nim/lpp_source/61dskls_lpp_source/RPMS/ppc" and you would find your installp and emgr packages in "/install/nim/lpp_source/61dskls_lpp_source/installp/ppc".
 
-To find the location of the installp_bundle resource files you can use the NIM "lsnim -l" command. For example,
 
 ~~~~
   lsnim -l xCATaixSSH
@@ -384,26 +354,22 @@ For example, to switch the node named "node29" to a new image named "611spot" yo
   mkdsklsnode -f -i 611spot node29
 ~~~~
 
-The name of the image ("611spot") is the xCAT osimage name which is also the name of the SPOT resource that was created for this osimage definition.
 
 
 #### Re-initializing a diskless node with minimal downtime
 
 In the second scenario we want to do the initialization step while the node is running to reduce the amount of time that the node is unavailable.
 
-The problem with trying to do this is that NIM will not allow you to initialize a client machine while it is currently running, and has resources allocated to it. However, there is a way to work around this limitation.
 
 It turns out that NIM actually allows you to create multiple machine definitions for one actual system. We can use this feature to create an alternate machine definition to do the initialization. This can be done while the node is running. When the initialization has completed we can simply reboot the node.
 
 Since all the NIM initialization of the alternate machine definition can be done while the node is running, the <u>downtime for the node is reduced to the time it takes to reboot</u>.
 
-The xCAT [mkdsklsnode](http://xcat.sourceforge.net/man1/mkdsklsnode.1.html) and [rmdsklsnode](http://xcat.sourceforge.net/man1/rmdsklsnode.1.html) commands have been enhanced to help implement this work around.
 
 ##### Creating alternate NIM machine definitions
 
 Normally when you run **mkdsklsnode** it will create a NIM machine definition using the xCAT node name (short hostname). However, if you use the "-n" option it will create an alternate name for the NIM client machine definition.
 
-The naming convention for the new NIM machine name is "&lt;xcat_node_name&gt;\_&lt;image_name&gt;", (Ex."_node42_61dskls").
 
 **Note**: You could create alternate NIM machine definitions for each new image you wish to use for the node.
 
@@ -413,18 +379,15 @@ For example, to initialize the xCAT node named "node42" to use the xCAT osimage 
   mkdsklsnode -n -i 61dskls node42
 ~~~~
 
-Once the **mkdsklsnode** command completes you can reboot the nodes. <u>The last NIM machine name that is initialized will determine what the node will use for the next boot.</u>
 
 **Debug tip**: If you have forgotten which machine name you last initialized with NIM, and want to verify which image will actually be loaded on the next boot, you can look at the /tftpboot/&lt;hostname&gt;.info file that contains mount information for the SPOT and other resources. You can check what will be mounted for the next boot of the node.
 
 
 ##### Cleaning up old NIM definitions and resources
 
-Over time using the "-n" option could leave you with multiple alternate NIM machine definitions for the same node.
 
 Before you can remove the resources (using the **rmnimimage** command) you need to clean up the old alternate NIM client definitions.
 
-To remove the old alternate NIM client definitions you can use the **rmdsklsnode** command.  See the man page: [rmdsklsnode](http://xcat.sourceforge.net/man1/rmdsklsnode.1.html)
 
 You must either use the "-f" or the "-r" options when removing alternate client definitions. The "-f" option will attempt to <u>shut down the node</u> before removing the NIM client definition. If you don't want the nodes shut down then use the "-r" option.
 
@@ -434,7 +397,6 @@ You must either use the "-f" or the "-r" options when removing alternate client 
 
 Example:
 
-To remove the NIM alternate client definition for xCAT node "node02" and the osimage "61aix". (i.e. NIM machine name "node02_61aix".)
 
 ~~~~
   rmdsklsnode -r -i 61aix node02
@@ -446,11 +408,9 @@ To remove the NIM alternate client definition for xCAT node "node02" and the osi
   mkdsklsnode -f -i 611dskls node42
 ~~~~
 
-Once you have removed your old client definitions you can remove the old NIM resources. You can do this using the xCAT **rmnimimage** command. (Or by running local "nim -o remove .." commands directly.) See the man page for details. [rmnimimage](http://xcat.sourceforge.net/man1/rmnimimage.1.html)
 
 Example:
 
-To remove all the NIM resources listed in the xCAT osimage named "aixdskls" on all the service nodes in the cluster.
 
 ~~~~
   rmnimimage -s service aixdskls
@@ -461,7 +421,6 @@ Be careful not to remove any NIM resources that will still be needed.
 
 ### **Verify node readiness (optional)**
 
-To verify that NIM has allocated the required resources for a node and that the node is ready for a network boot you can run the "**lsnim -l**" command. For example, to check node "node01" you could run the following command.
 
 ~~~~
   lsnim -l node01
@@ -492,7 +451,6 @@ Initiate a remote network boot request using the xCAT **rnetboot** command. For 
 
 ### **Node OS update and backout with minimal downtime**
 
-This is a process that may be used to update the cluster nodes with a new OS image and then back it out if needed. Most of these steps can be done while the nodes are currently running and therefore the process can be completed with a minimal of total downtime for the system.
 
 #### **Update nodes with a new OS image**
 
@@ -506,7 +464,6 @@ Assume the nodes are currently running and have been booted using an osimage cal
 
 2) Copy the node /tftpboot files to a backup directory.
 
-These files will be used if you need to back out the new osimage quickly. (This example assumes you are using xCAT service nodes.)
 
 ~~~~
   xdsh service "mkdir -p  /tftpboot/tftpbak"
@@ -528,7 +485,6 @@ Using the "-n" option will create and initialize alternate NIM client definition
   rpower compute reset
 ~~~~
 
-The nodes will boot with 71dsklsB.
 
 Your system downtime is essentially the time it takes for the nodes to reboot.
 
@@ -537,7 +493,6 @@ Your system downtime is essentially the time it takes for the nodes to reboot.
 
 1) Restore the tftpboot files.
 
-Copy back the /tftpboot files that were saved in an earlier step.
 
 ~~~~
   xdsh service  "cp /tftpboot/tftpbak/*   /tftpboot "
@@ -551,7 +506,6 @@ Copy back the /tftpboot files that were saved in an earlier step.
   rpower compute reset
 ~~~~
 
-The nodes boot with the old 71dsklsA OS image.
 
 3) Update the xCAT database
 
@@ -561,7 +515,6 @@ By copying back the old /tftpboot files you are actually switch back to the old 
   chdef  compute  provemethed=71dsklsA
 ~~~~
 
-Once you decide the osimage must be backed out you can do it in the time it takes to copy the /tftpboot files and reboot the nodes.
 
 
 
@@ -571,7 +524,6 @@ Once you decide the osimage must be backed out you can do it in the time it take
 
 Fix whatever problems you were having with the new osimage that you backed out.
 
-This might involve updating the SPOT or making changes to other NIM resources.
 
 You could use the existing osimage definition or create a new one.
 
@@ -597,13 +549,11 @@ Again, the only downtime for the nodes would be the time it takes to reboot them
 
 #### **Cleanup**
 
-Over time using the "-n" option could leave you with multiple alternate NIM machine definitions for the same node.
 
 Also, you may want to remove old nim resources that are just taking up space.
 
 Before you can remove the resources (using the **rmnimimage** command) you need to clean up the old alternate NIM client definitions.
 
-To remove the old alternate NIM client definitions you can use the **rmdsklsnode** command. See the man page: [rmdsklsnode](http://xcat.sourceforge.net/man1/rmdsklsnode.1.html)
 
 You must either use the "-f" or the "-r" options when removing alternate client definitions. The "-f" option will attempt to <u>shut down the node</u> before removing the NIM client definition. If you don't want the nodes shut down then use the "-r" option.
 
@@ -613,7 +563,6 @@ You must either use the "-f" or the "-r" options when removing alternate client 
 
 Example:
 
-To remove the NIM alternate client definition for xCAT node "node02" and the osimage "61aix". (i.e. NIM machine name "node02_61aix".)
 
 ~~~~
   rmdsklsnode -r -i 61aix node02
@@ -625,11 +574,9 @@ To remove the NIM alternate client definition for xCAT node "node02" and the osi
   mkdsklsnode -f -i 611dskls node42
 ~~~~
 
-Once you have removed your old client definitions you can remove the old NIM resources. You can do this using the xCAT **rmnimimage** command. (Or by running local "nim -o remove .." commands directly.) See the man page for details. [rmnimimage](http://xcat.sourceforge.net/man1/rmnimimage.1.html)
 
 Example:
 
-To remove all the NIM resources listed in the xCAT osimage named "aixdskls" on all the service nodes in the cluster.
 
 ~~~~
   rmnimimage -s service aixdskls
@@ -640,9 +587,7 @@ Be careful not to remove any NIM resources that will still be needed.
 
 ## Synchronizing configuration files
 
-The xCAT **updatenode** command can be used to distribute and synchronize files on the cluster nodes.
 
-The basic process for distributing and synchronizing nodes is:
 
   * Create a synclist file. (File containing a list of files to sysnchronize.)
   * Indicate the location of the synclist file.
@@ -653,7 +598,6 @@ Files may be distributed and synchronized for both diskless and diskfull nodes. 
 
 ### **Create the synclist file**
 
-The synclist file contains the configuration entries that specify where the files should be synced to. In the synclist file, each line is an entry which describes the location of the source files and the destination location for the files on the target node.
 
 See the following documentation for setting up your synclist file: [Sync-ing Config Files to Nodes]([Sync-ing_Config_Files_to_Nodes)
 
@@ -668,7 +612,6 @@ You can use the **lsdef** command to get the value of "provmethod" for a node. F
   lsdef -t node -o node321 -i provmethod
 ~~~~
 
-Once you have the name of the xCAT osimage definition then you can update it using the **chdef** command.
 
 ~~~~
   chdef -t osimage -o myosimage synclists=/mydir/syncfile1
@@ -692,7 +635,6 @@ You can use the **updatenode** command to run customization scripts on the clust
 
 <u>To run scripts on a node you must either specify them on the command line or you must add them to the "postbootscripts" attribute for the node.</u>
 
-To set the "postbootscripts" attribute of the node (or group) definition you can use the xCAT **chdef** command. Set the value to be a comma separated list of the scripts that you want to be executed on the nodes. The order of the scripts in the list determines the order in which they will be run. You could also set the "postbootscripts" value by directly editing the xCAT "postscripts" database table using the xCAT **tabedit** command.
 
 Scripts may be run on both diskless and diskfull nodes.
 
@@ -727,11 +669,9 @@ It is also possible to use the **xdsh** command to update software on diskfull c
 
 ### **Using the updatenode command**
 
-The xCAT **updatenode** command can be used to perform software maintenance operations on AIX/NIM standalone machines. This command uses underlying AIX commands to perform the remote customization of AIX diskfull (standalone) nodes. It supports the AIX **installp**, **rpm**, and **emgr** software packaging formats.
 
 #### **Copy software to the appropriate directories**
 
-The xCAT support for maintaining software on cluster nodes encourages a structured approach that will make it easier to manage software levels in large cluster environments.
 
 As part of this approach the recommended process is to <u>copy the software packages and/or updates that you wish to install on the nodes to the appropriate directory locations in the NIM lpp_source resource that you are using for the nodes.</u>
 
@@ -743,13 +683,11 @@ Note: If you wish to use some other directory to store your software you can use
 
 For example, assume all your software has been saved in the temporary location /tmp/images.
 
-To add all the packages to the lpp_source resource named "61image_lpp_source" you could run the following command:
 
 ~~~~
   nim -o update -a packages=all -a source=/tmp/images 610image_lpp_source
 ~~~~
 
-The NIM command will find the correct directories and update the lpp_source resource.
 
 <u>To find the correct lpp_source for the node</u> you must first get the name of the xCAT osimage definition from the "provmethod" attribute of the xCAT node definition and then get the name of the lpp_source_ resource from the osimage definition. You can use the xCAT **lsdef** command to display the node and osimage definitions.
 
@@ -759,7 +697,6 @@ For example.
   lsdef -l clstrn01
 ~~~~
 
-This would display the node definition which will contain an entry for "provmethod". If the value is "61image" then you would run:
 
 ~~~~
   lsdef -t osimage -o 61image -l
@@ -778,21 +715,15 @@ If the location of your lpp_source resource is "/install/nim/lpp_source/61image_
 
 #### **Specify the names of the software to update**
 
-There are two methods that may be used to specify the software to update.
 
-The first is to set the "installp_bundle" and/or the "otherpkgs" attributes of the xCAT _osimage definition you are using for the node.
 
-The second is to specify one or both of these attribute values on the **updatenode** command line.
 
 Using the first method provides a record of what was updated which is stored in the xCAT database. This can be useful when managing a large cluster environment. The second method is more "ad hoc" but also can be more flexible.
 
-The **updatenode** command will either use the information in the database or the information on the command line - BUT NOT BOTH. If you specify information on the command line it will use that, otherwise it will use what is in the database.
 
 When specifying the information on the command line you must use the "attr=val" format. You may include one or more "attr=val" pairs at the end of the command line. They must be separated by a space. ( i.e. `[attr=val [attr=val ...]]` )
 
-The "installp_bundle" attribute value may be set to a comma separated list of one or more NIM installp_bundle resource names. These NIM resources must be created using standard NIM interfaces. See the section titled "Creating a NIM installp_bundle resource" later in this document for details.
 
-The "otherpkgs" attribute value may be set to a comma separated list of **installp**, **emgr** or **rpm** packages.
 
 <u>When specifying RPM names you must use a prefix of "R:"</u>. (ex. "R:foo.rpm").
 
@@ -814,7 +745,6 @@ As mentioned above, if you specify software names or a different location on the
 
 You may also specify alternative **installp, emgr** and **rpm** flags for updatenode to use when calling the underlying AIX commands. Use the "installp_flags", "emgr_flags", and "rpm_flags" attributes to provide this information. Make sure you specify the exact string you want used in quotes. For example: installp_flags="-apXY" rpm_flags="-i -nodeps".
 
-The default value for installp_flags is "-agQX" and the default value for rpm_flags is "-Uvh -replacepkgs". No flags are used by default in the call to **emgr**.
 
 When doing software maintenance on AIX nodes you may also find the "-c" flag useful. When you specify this flag on the **updatenode** command line the command will know to use the command line information ONLY, even if there is no software specified (i.e. It won't go look in the database.). This option would be needed when using **installp, emgr **or **rpm** options that do not require a list of software.
 
@@ -908,19 +838,16 @@ Another method for updating a diskfull node would be to mount a directory contai
 
 For example:
 
-To mount a directory you could run something like-
 
 ~~~~
   xdsh <nodename> "mount <servername>:/my-inst-images /mnt"
 ~~~~
 
-To install an **installp** fileset-
 
 ~~~~
   xdsh <nodename> "installp -agQX -d /mnt <fileset name>"
 ~~~~
 
-To unmount the directory-
 
 ~~~~
   xdsh <nodename> "umount /mnt"
@@ -931,10 +858,8 @@ To unmount the directory-
 
 ### **Using the sinv command**
 
-The sinv command is designed to check the configuration of the nodes in a cluster. The command takes as input command line flags, and one or more templates which will be compared against the output of the xdsh command, designated to be run by the -c or -f flag, on the nodes in the noderange.
 
 
-The nodes will then be grouped according to the template they match and a report returned to the administrator in the output file designated by the -o flag, or to stdout.
 
 
 **sinv** supports checking the output from the rinv or xdsh command.
@@ -947,7 +872,6 @@ Also see the following doc: [Parallel Commands and Inventory](Parallel_Commands_
 
 ## Creating a NIM installp_bundle resource
 
-To define a NIM installp_bundle resource you must create a bundle file in an exportable directory and then create the NIM definition.
 
 
 In an xCAT cluster the default location for NIM resources is "/install/nim" and typically the installp_bundle files are in "/install/nim/installp_bundle".
@@ -964,7 +888,6 @@ A bundle file contains a list **installp** filesets and/or **rpm** package names
     I:openssh.license
 ~~~~
 
-To create a NIM installp_bundle definition you can use the "nim -o define" operation. For example, to create a definition called "mypkgs" for a bundle file located at "/install/nim/mypkgs.bnd" you could issue the following command.
 
 
 ~~~~
@@ -976,16 +899,13 @@ See the AIX documentation for more information on using NIM installp_bundle reso
 
 ## Using the rolling update support
 
-The **rollupdate** command creates and submits scheduler jobs that will notify xCAT to shutdown a group of nodes, run optional out-of-band commands from the xCAT management node, and reboot the nodes. Currently, only LoadLeveler is supported as a job scheduler with **rollupdate**.
 
 
 Input to the **rollupdate** command is passed in as stanza data through STDIN. Information such as the sets of nodes that will be updated, the name of the job scheduler, a template for generating job command files, and other control data are required. See /opt/xcat/share/xcat/rollupdate/rollupdate.input.sample for stanza keywords, usage, and examples.
 
 
-The **rollupdate** command will use the input data to determine each set of nodes that will be managed together as an update group. For each update group, a job scheduler command file is created and submitted. When the group of nodes becomes available and the scheduler runs the job, the job will send a message to the xCAT daemon on the management node to begin the update process for all the nodes in the update group. The nodes will be stopped by the job scheduler (for LoadLeveler, the nodes are drained), an operating system shutdown command will be sent to each node, out-of-band operations can be run on the management node, and the nodes are powered back on.
 
 
-The **rollupdate** command assumes that, if the update is to include rebooting stateless nodes to a new operating system image, the image has been created and tested, and that all relevant xCAT commands have been run for the nodes such that the new image will be loaded when xCAT reboots the nodes.
 
 See the following doc for complete details on setting up to use rollupdate: [Rolling_Update_Support].
 
@@ -994,7 +914,6 @@ See the following doc for complete details on setting up to use rollupdate: [Rol
 
 ### **Download and install the prerequisite Open Source Software (OSS)**
 
-Check if the latest version of the dep-aix-*.tar.gz tar file is newer than what you have installed. If it is then download it and install it on your management node.
 
 
 * Download the latest dep-aix-*.tar.gz tar file from http://xcat.sourceforge.net/#download and copy it to a convenient location on your xCAT management node.
@@ -1044,7 +963,6 @@ Check if the latest version of the dep-aix-*.tar.gz tar file is newer than what 
 
 ### **Define an xCAT software bundle.**
 
-Copy the sample service node bundle to a SN_updatexCAT.bnd file in the installp_bundle directory. The sample bundle files shipped with xCAT contain the names of rpm packages using a wildcard (*) instead of specific versions.
 
 ~~~~
   cp /opt/xcat/share/xcat/installp_bundles/xCATaixSN71.bnd /install/nim/installp_bundle/SN_updatexCAT.bnd
@@ -1111,7 +1029,6 @@ Remove filesets so that only xCAT core and dep RPMs remain. Comment out the ODBC
 
 Download the latest xCAT dep-aix-*.tar.gz and core-aix-*.tar.gz tar files as mentioned in the previous section.
 
-CAUTION: The xCAT management node and the xCAT service nodes are installed with different xCAT packages. Refer to the installp_bundle file mentioned below for a list of the software required for service nodes.
 
 ### **Copy the new rpms to the NIM lpp_source directories**
 

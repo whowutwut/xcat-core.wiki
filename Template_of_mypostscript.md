@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Using the mypostscript template](#using-the-mypostscript-template)
   - [site table precreatemypostscripts attribute](#site-table-precreatemypostscripts-attribute)
@@ -18,7 +18,6 @@
 
 As of the xCAT 2.8 release, xCAT provides a way for the admin to customize the information that will be provide to the post*scripts when they run on the node. This is done by editing the mypostscript.tmpl file. The attributes that are provided in the shipped mypostscript.tmpl file should not be removed. They are needed by the default xCAT postscripts.
 
-The mypostscript.tmpl, is shipped in the /opt/xcat/share/xcat/templates/mypostscript directory.
 
 If the admin customizes the mypostscript.tmpl, they should copy the mypostscript.tmpl to /install/postscripts/mypostscript.tmpl, and then edit it. The mypostscript for each node will be named mypostscript.&lt.nodename&gt.. The generated mypostscript.&lt.nodename&gt. will be put in the /tftpboot/mypostscripts directory.
 
@@ -34,14 +33,12 @@ When you run nodeset or updatenode, it will search the /install/postscripts/mypo
 
 **The attributes that are defined in the shipped mypostscript.tmpl file** should not be removed. The xCAT default postscripts rely on that information to run successfully.** The following will explain the entries in the mypostscript.tmpl file.**
 
-The SITE_TABLE_ALL_ATTRIBS_EXPORT line in the file directs the code to export all attributes defined in the site table. Note the attributes are not always defined exactly as in the site table to avoid conflict with other table attributes of the same name. For example, the site table master attribute is named SITEMASTER in the generated mypostscript file.
 
 ~~~~
      #SITE_TABLE_ALL_ATTRIBS_EXPORT#
 
 ~~~~
 
-The following line exports ENABLESSHBETWEENNODES by running the internal xCAT routine (enablesshbetweennodes).
 
 ~~~~
      ENABLESSHBETWEENNODES=#Subroutine:xCAT::Template::enablesshbetweennodes:$NODE#
@@ -57,7 +54,6 @@ tabdump(<TABLENAME>) is used to get all the information in the <TABLENAME> table
 ~~~~
 
 
-These line export the node name based on its definition in the database.
 
 ~~~~
      NODE=$NODE
@@ -65,7 +61,6 @@ These line export the node name based on its definition in the database.
 ~~~~
 
 
-These lines get a comma separated list of the groups to which the node belongs.
 
 ~~~~
     GROUP=#TABLE:nodelist:$NODE:groups#
@@ -74,7 +69,6 @@ These lines get a comma separated list of the groups to which the node belongs.
 ~~~~
 
 
-These lines reads the nodesres table, the given attributes (nfsserver,installnic,primarynic,xcatmaster,routenames) for the node ($NODE), and exports it.
 
 ~~~~
      NFSSERVER=#TABLE:noderes:$NODE:nfsserver#
@@ -91,7 +85,6 @@ These lines reads the nodesres table, the given attributes (nfsserver,installnic
 ~~~~
 
 
-The following entry exports multiple variables from the routes table. Not always set.
 
 ~~~~
      #ROUTES_VARS_EXPORT#
@@ -99,7 +92,6 @@ The following entry exports multiple variables from the routes table. Not always
 ~~~~
 
 
-The following lines export nodetype table attributes.
 
 ~~~~
      OSVER=#TABLE:nodetype:$NODE:os#
@@ -113,7 +105,6 @@ The following lines export nodetype table attributes.
 ~~~~
 
 
-The following adds the current directory to the path for the postscripts.
 
 ~~~~
      PATH=`dirname $0`:$PATH
@@ -121,7 +112,6 @@ The following adds the current directory to the path for the postscripts.
 
 ~~~~
 
-The following sets the NODESETSTATE by running the internal xCAT getnodesetstate script.
 
 ~~~~
      NODESETSTATE=#Subroutine:xCAT::Postage::getnodesetstate:$NODE#
@@ -129,7 +119,6 @@ The following sets the NODESETSTATE by running the internal xCAT getnodesetstate
 
 ~~~~
 
-The following says the postscripts are **not** being run as a result of updatenode. This is changed =1, when updatenode runs.
 
 ~~~~
      UPDATENODE=0
@@ -137,7 +126,6 @@ The following says the postscripts are **not** being run as a result of updateno
 
 ~~~~
 
-The following sets the NTYPE to compute,service or MN.
 
 ~~~~
      NTYPE=$NTYPE
@@ -145,7 +133,6 @@ The following sets the NTYPE to compute,service or MN.
 ~~~~
 
 
-The following sets the mac address.
 
 ~~~~
      MACADDRESS=#TABLE:mac:$NODE:mac#
@@ -178,7 +165,6 @@ If monitoring is setup, then the #MONITORING_VARS_EXPORT# line will provide:
 
 ~~~~
 
-The OSIMAGE_VARS_EXPORT# line will provide, for example:
 
 ~~~~
      OSPKGDIR=/install/rhels6.2/ppc64
@@ -191,7 +177,6 @@ The OSIMAGE_VARS_EXPORT# line will provide, for example:
 ~~~~
 
 
-The #NETWORK_FOR_DISKLESS_EXPORT# line will provide diskless networks information, if defined.:
 
 ~~~~
      NETMASK=255.255.255.0
@@ -206,7 +191,6 @@ The #NETWORK_FOR_DISKLESS_EXPORT# line will provide diskless networks informatio
 
 Note: the #INCLUDE_POSTSCRIPTS_LIST# and the #INCLUDE_POSTBOOTSCRIPTS_LIST# sections in /tftpboot/mypostscript* on the Management Node will contain all the postscripts and postbootscripts defined for the node. When running an updatenode command for only some of the scripts , you will see in the /xcatpost/mypostscript file on the node, the list has been redefined during the execution of updatenode to only run the requested scripts. For example, if you run updatenode &lt;nodename&gt; -P syslog.
 
-The #INCLUDE_POSTSCRIPTS_LIST# flag provides a list of postscripts defined for this $NODE.
 
 ~~~~
     #INCLUDE_POSTSCRIPTS_LIST#
@@ -228,7 +212,6 @@ For example, you will see in the generated file the following stanzas:
 ~~~~
 
 
-The #INCLUDE_POSTBOOTSCRIPTS_LIST# provides a list of postbootscripts defined for this $NODE.
 
 ~~~~
     #INCLUDE_POSTBOOTSCRIPTS_LIST#
@@ -317,7 +300,6 @@ Note: Type 3 is not an open interface to add extensions to the template.
 
 For the #SITE_TABLE_ALL_ATTRIBS_EXPORT# flag, the related subroutine will get the attributes' values and deal with the special case. such as&nbsp;: the site.master should be exported as ""SITEMASTER". And if the noderes.xcatmaster exists, the noderes.xcatmaster should be exported as "MASTER", otherwise, we also should export site.master as the "MASTER".
 
-Other examples are:
 
 ~~~~
     #VLAN_VARS_EXPORT#  - gets all vlan related itesm
@@ -334,7 +316,6 @@ Note: Type4 is not an open interface to add extensions to the templatel.
 
 **Type 5:** Get all the data from the specified table. The &lt;TABLENAME&gt; should not be a node table, like nodelist. This should be handles with TYPE 2 syntax to get specific attributes for the $NODE. tabdump would result in too much data for a nodetype table. Also the auditlog, eventlog should not be in tabdump for the same reason. site table should not be specified, it is already provided with the #SITE_TABLE_ALL_ATTRIBS_EXPORT# flag. It can be used to get the data from the two key tables (like switch).
 
-The syntax is:
 
 ~~~~
     tabdump(<TABLENAME>)
@@ -375,7 +356,6 @@ If you want to remove an attribute **that you have added**, you should remove al
 
 #### Test the new template
 
-There are two quick ways to test the template. ****
 
 If the node is up:
 
@@ -384,7 +364,6 @@ If the node is up:
 
 ~~~~
 
-Check your generated template
 
 ~~~~
     vi /tftpboot/mypostscripts/mypostscript.<nodename>
@@ -399,14 +378,12 @@ Another way, is set the precreate option
 
 
 
-Then run
 
 ~~~~
     nodeset <nodename> ....
 ~~~~
 
 
-Check your generated template
 
 ~~~~
     vi /tftpboot/mypostscripts/mypostscript.<nodename>
@@ -415,7 +392,6 @@ Check your generated template
 
 #### Sample /xcatpost/mypostscript 
 
-This is an example of the generated postscript for a servicenode install. It is found in /xcatpost/mypostscript on the node.
 
 ~~~~
     # global value to store the running status of the postbootscripts,the value

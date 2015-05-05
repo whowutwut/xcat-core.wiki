@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction: Scalable User Authentication with LDAP](#introduction-scalable-user-authentication-with-ldap)
   - [LDAP Installation Requirements](#ldap-installation-requirements)
@@ -58,10 +58,8 @@ LDAP is a client/server directory service that can be used to distribute just ab
 LDAP may be configured as flat (one-to-many), i.e. all LDAP clients will use the same LDAP server. Or, LDAP may be configured as hierarchical (one-to-many, many-to-many), i.e. all LDAP clients can use the primary LDAP server or a shadow (replicated) LDAP server. The 2nd option increases scalability. 
 
   
-Throughout this document the primary LDAP server will be referred to as the _management_ node. Shadow (or replication) LDAP servers will be referred to as _service_ nodes. All LDAP client nodes will be referred to as _compute_, _user_, or _head_ nodes. 
 
   
-There are four configuration files that need to be maintained (not all nodes need all configuration files): 
 
   
 
@@ -82,7 +80,6 @@ All nodes should have the LDAP clients installed (i.e. the ldap* commands):
     
 
   
-Only the management and service nodes need to have the LDAP servers installed: openldap-* 
     
        openldap-servers-*
     
@@ -112,7 +109,6 @@ or download from:
     
 
   
-The following rpms should be installed: 
 
   
 
@@ -134,7 +130,6 @@ The following rpms should be installed:
 
 ### **Configure LDAP on the Primary Server**
 
-Throughout this document the LDAP suffix **dc=cluster,dc=net** will be used. You can use any value you like. The convention is to match your domain name. e.g. foo.bar.org becomes dc=foo,dc=bar,dc=org. 
 
   
 All nodes should have /etc/openldap/ldap.conf defined. This LDAP client configuration file tells the ldap* commands what node is the LDAP server. This file requires the following two lines: 
@@ -147,7 +142,6 @@ All nodes should have /etc/openldap/ldap.conf defined. This LDAP client configur
     
 
   
-The BASE is the default suffix and the URI is the location of the LDAP server. 
 
 **For nodes that run as LDAP servers **(e.g. service and management) then URI should be set to 'ldap://127.0.0.1'. This setup will aid with troubleshooting server problems, i.e. if you cannot talk to yourself, then nobody can talk to your either. 
 
@@ -155,7 +149,6 @@ The BASE is the default suffix and the URI is the location of the LDAP server.
 
 #### **Edit /etc/openldap/ldap.conf**
 
-On LDAP primary Server or master node , edit /etc/openldap/ldap.conf as follows: 
 
   
 
@@ -173,7 +166,6 @@ Backup /etc/openldap/slapd.conf.
     cp /etc/openldap/slapd.conf  /etc/openldap/slapd.conf.ORIG
     
 
-The following /etc/openldap/slapd.conf is a good base for the LDAP primary server node, i.e. the node that will manage the LDAP data. Create a new /etc/openldap/slapd.conf file containing the following lines: 
 
   
 
@@ -215,10 +207,8 @@ The following /etc/openldap/slapd.conf is a good base for the LDAP primary serve
     
 
   
-The values in **bold** should be changed to match your environment. With the exception of the LDAP rootpw, the changes are limited to the suffix. 
 
   
-The big picture explanation for this LDAP server configuration file: 
 
   
 
@@ -279,7 +269,6 @@ start ldap to make sure "OK"
     service ldap start
     
 
-Check the syntax of your slapd.conf file 
     
     slaptest -v -f /etc/openldap/slapd.conf
     _may get hdb_monitor_db_open: monitoring disabled; configure monitor database to enable  - ignore_
@@ -405,7 +394,6 @@ Run:
      ldapsearch -x -v -D  "cn=root,dc=cluster,dc=net" -w cluster  -b "ou=People,dc=cluster,dc=net" "uid=ibm"
     
 
-Output should be as follows: 
     
      ldap_initialize( &lt;DEFAULT&gt; )
      filter: uid=ibm
@@ -564,7 +552,6 @@ For Hierarchical LDAP the Service Node(s) will be set as a shadow server(s) to t
 
 ### **Setup Service node(s) as LDAP Shadow Server**
 
-The installation and setup of LDAP on the service nodes described below will be either done into the diskless image or on the service node files, if using diskfull installation. For diskfull, you may choose to create the appropriate edited files on the Primary Server in a temporary directory and then xdcp them to the Service node (s), since the files will be the same for all shadow servers. 
 
   
 
@@ -672,17 +659,14 @@ sldap.conf looks similar to the management or primary LDAP server configuration 
     
 
   
-The fields in **bold** should be customized for your environment. Most should be obvious with the exception of credentials and rid. rid should be a unique number per service node. credentials should be the plain text (ouch!) rootpw password. Make sure ldap owns this file and the permissions are 600. 
 
   
-The last two configurations files (/etc/ldap.conf and /etc/nsswitch) go hand-in-hand. Nodes that require user, group, and password name services will need both files setup (e.g. _compute, user_, _head_, and _login_ nodes). 
 
 ##### **Edit /etc/ldap.conf**
 
 Edit the $SNIMAGE/etc/ldap.conf file or /etc/ldap.conf for diskfull. 
 
   
-The following ldap.conf should provide anonymous access to _ldap_server_. 
 
   
 
@@ -741,7 +725,6 @@ Make ldap userid id the owner and group for the /var/lib/ldap directory
 
 ##### **Setup LDAP tuning options**
 
-Copy the configuration tuning file into the image or on the Service Node 
 
   
 
@@ -900,25 +883,20 @@ If hierarchical:
     URI     ldap://rra000 
 
   
-The BASE is the default suffix and the URI is the location of the LDAP server. In our example the server is mn20. For client nodes the URI should be point to a management node or the service node of the client, if using hierarchy. 
 
   
 
 
 ##### Update /etc/ldap.conf
 
-The last two configurations files (/etc/ldap.conf and /etc/nsswitch) go hand-in-hand. Nodes that require user, group, and password name services will need both files setup (e.g. compute, user, head, and login nodes). 
 
   
-The following /etc/ldap.conf should provide anonymous access to _ldap_server_. This is sufficient, if using hierarchical xCAT support for LDAP and the Service Node is setup as a shadow server with anonymous access to the LDAP server. See [Setup Hierarchical LDAP](#setup-hierarchical-ldap). 
 
 If diskless: 
 
-Create $CPIMAGE/etc/ldap.conf with the following lines: 
 
 If diskfull 
 
-Create /etc/ldap.conf with the following lines: 
 
   
 host **&lt;management_node or Service node&gt;**
@@ -950,7 +928,6 @@ bindpw **cluster**
 rootbinddn **cn=root,dc=cluster,dc=net**
 
   
-This is because the management node setup above is not setup for anonymous access. The service node setup for anonymous access because it is read-only replica of the management node. The fields in **bold** should be customized for your environment. 
 
   
 
@@ -1041,7 +1018,6 @@ Run:
     ldapsearch -x -v -D  "cn=root,dc=cluster,dc=net" -w cluster  -b "ou=People,dc=cluster,dc=net" "uid=ibm"
     
 
-Check to see if you get output from the LDAP server as in section [Migrate Users on the Master Node into LDAP](#migrate-users-on-the-master-node-into-ldap). 
 
 Now authenticate the ibm users from LDAP by changing it's password and su to ibm. 
     

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [iSCSI Anywhere with xCAT for RHEL5.3](#iscsi-anywhere-with-xcat-for-rhel53)
 - [Assumptions](#assumptions)
@@ -70,4 +70,3 @@ Note that if the system hosting the iSCSI targets is rebooted, the "setupiscside
     
     tgtadm --mode target --op show
 
-To remotely access the node from linux, use rdesktop version 1.60 or later 

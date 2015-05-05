@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
     - [Overview](#overview)
     - [Install xCAT MN and discover p8le node](#install-xcat-mn-and-discover-p8le-node)
@@ -88,7 +88,6 @@ A local package repo will contain all of the cuda packages.
 #scp -r <username>@<ubuntu_host>/<cuda_extract_dir> /install/cuda-repo/
 ~~~~
 
-The source.list entry for a local repo will be similar to:
 
 ~~~~
 deb http://<MN_IP_ADDRESS>/install/cuda-repo/var/cuda-repo-7-0-local/ /
@@ -115,17 +114,14 @@ deb http://<MN_IP_ADDRESS>/install/cuda-repo/var/cuda-repo-7-0-local/ /
 
 #### Prepare diskfull cudafull installation osimage object
 
-The following command can be used to add internet mirror and cuda repo for the pkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-install-cudafull -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main,http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"
 ~~~~
 
-The osimage object will be like this:
 
 ~~~~
 # lsdef -t osimage ubuntu14.04.2-ppc64el-install-cudafull
-Object name: ubuntu14.04.2-ppc64el-install-cudafull
     imagetype=linux
     osarch=ppc64el
     osname=Linux
@@ -140,17 +136,14 @@ Object name: ubuntu14.04.2-ppc64el-install-cudafull
 
 #### Prepare diskfull cudaruntime installation osimage object
 
-The following command can be used to add internet mirror and cuda repo for the pkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-install-cudaruntime -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main,http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"
 ~~~~
 
-The osimage object will be like this:
 
 ~~~~
 # lsdef -t osimage ubuntu14.04.2-ppc64el-install-cudaruntime                          
-Object name: ubuntu14.04.2-ppc64el-install-cudaruntime
     imagetype=linux
     osarch=ppc64el
     osname=Linux
@@ -165,22 +158,18 @@ Object name: ubuntu14.04.2-ppc64el-install-cudaruntime
 
 #### Prepare diskless cudafull installation osimage object
 
-The following command can be used to add internet mirror for the pkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"
 ~~~~
 
-The following command can be used to modify the otherpkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull otherpkgdir="http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"
 ~~~~
 
-The osimage object will be like this:
 ~~~~
 # lsdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudafull     
-Object name: ubuntu14.04.2-ppc64el-netboot-cudafull
     imagetype=linux
     osarch=ppc64el
     osname=Linux
@@ -196,23 +185,19 @@ Object name: ubuntu14.04.2-ppc64el-netboot-cudafull
 
 #### Prepare diskless cudaruntime installation osimage object
 
-The following command can be used to add internet mirror for the pkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"
 ~~~~
 
-The following command can be used to modify the otherpkgdir attribute of the osimage object.
 
 ~~~~
 # chdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime otherpkgdir="http://10.3.5.10/install/cuda-repo/var/cuda-repo-7-0-local /"
 ~~~~
 
-The osimage object will be like this:
 
 ~~~~
 #lsdef -t osimage ubuntu14.04.2-ppc64el-netboot-cudaruntime
-Object name: ubuntu14.04.2-ppc64el-netboot-cudaruntime
     imagetype=linux
     osarch=ppc64el
     osname=Linux
@@ -303,17 +288,14 @@ Follow the instructions in [provisioning ubuntu14xx for powerNV](https://sourcef
 
 ### Verification of cuda installation 
 
-The command below can be used to display GPU or Unit info on the node.
 ~~~~
 # nvidia-smi -q
 ~~~~
 
-The result on a test node were:
 ~~~~
 # nvidia-smi -q
 ==============NVSMI LOG==============
 
-Timestamp                           : Thu Apr  9 03:47:14 2015
 Driver Version                      : 346.46
 
 Attached GPUs                       : 1
@@ -575,7 +557,6 @@ cp deviceQuery ../../bin/ppc64le/linux/release
 make: Leaving directory `/usr/local/cuda-7.0/samples/1_Utilities/deviceQuery'
 ~~~~
 
-The verification results from this example on a test node were:
 
 ~~~~
 # bin/ppc64le/linux/release/deviceQuery 

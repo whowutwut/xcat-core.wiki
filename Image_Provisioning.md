@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Requirement/Restriction](#requirementrestriction)
@@ -69,7 +69,6 @@ Provide sysclone.&lt;osname&gt;.&lt;arch&gt;.otherpkgs.pkglists to help install 
 
 ### imgcapture changes
 
-The existing imgcapture command is used to capture an osimage from a diskful Linux node, then install stateless/statelite nodes. Since **sysclone** is different than the original imgcapture usage, so add a new flag -t|--type. -t diskless(or some other word) is used to keep the original logic, -t sysclone is used for the new logic. We can reduce the effect to the existing logic by this. 
 
 usage change: 
     
@@ -114,7 +113,6 @@ Here is an example of sysclone osimage definition:
 
 ### sysclone osimage repository
 
-The sysclone osimage repository is located in /install/sysclone/images/&lt;osimage&gt; by default, it's specified in /etc/systemimager/systemimager.conf: 
     
       DEFAULT_IMAGE_DIR = /install/sysclone/images 
       DEFAULT_OVERRIDE_DIR = /install/sysclone/overrides 
@@ -127,7 +125,6 @@ The sysclone osimage repository is located in /install/sysclone/images/&lt;osima
 
 ### nodeset not changed
 
-This implementation does not impact the external interface of nodeset, just use it as before. 
 
 ## Internal Implementation
 
@@ -189,7 +186,6 @@ Add a new subroutine mksysclone(), similar with mkinstall() except:
 
 ### xcat-sysclone rpm
 
-This feature brings new otherpkgs.pkglists(so far sysclone.rhels6.x86_64.otherpkgs.pkglist, will add other pkglists for other os and arch) and new postscripts(efibootloader, update_network), so maybe it's ok to build a separate rpm, let's say xcat-sysclone, to ship these new files, we can specify systemimager rpms as xcat-sysclone dependencies in spec file, so when xcat-sysclone installed, the corresponding systemimager rpms can be installed automatically on xcat management node. 
 
 But there are other code changes not included in the new files, such as imgcapture.pm, anaconda.pm(maybe sles.pm, etc..later), so not sure if we really need to build this new rpm or just merge the changes to existing xcat core. 
 

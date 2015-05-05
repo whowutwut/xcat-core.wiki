@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [The example that used in this document](#the-example-that-used-in-this-document)
@@ -43,7 +43,6 @@
 
 ## Introduction
 
-The Kernel-based Virtual Machine (KVM) is the way forward for virtualization technology for Enterprise Linux distributions. For this reason we recommend KVM over other open source technologies like Xen (Although there is support for Xen in xCAT)  
 KVM is included in RedHat 5 as well as SLES 11 and later version. KVM is included in the Linux kernel as of 2.6.20 . The xCAT based KVM solution offers users the ability to:  
 \- provision bare metal hypervisors  
 \- provision virtual machines  
@@ -76,7 +75,6 @@ For best use with xCAT our architecture has the following components:
 
 ### **Check the ability of the kvm hypervisor machine**
 
-To run KVM you need a newer Intel or AMD processor with virtualization technology. (Intel VT or AMD-V).  
 Following command can be run to check whether the kvm is supported by a machine. If it has output, that means it has the ability.  
 
     
@@ -84,8 +82,6 @@ Following command can be run to check whether the kvm is supported by a machine.
 
 ### **Setup the kvm storage directory on the management node**
 
-The easiest way to get up and running is to use the /install directory and share it out via NFS to the other hypervisors in the node farm. That is what we'll do in the example.  
-Create a directory to store the virtual disk files.  
 
     
     # mkdir -p /install/vms
@@ -141,14 +137,12 @@ xCAT has a postscript named mkhyperv (MN:/install/postscript/mkhyperv) which can
 
 ### **Export shared directory (Optional, you can work around it if you create the images your** self)
 
-To run the xCAT commands to create virtual machines, the nodes and the management server require a shared file system viewable in the same directory. An easy way to do this is to create another post install script to mount this directory. We made one and called it mountvms: 
     
     #!/bin/sh
     logger -t xcat "Install: setting vms mount in fstab"
     mkdir -p /install/vms
     echo "$MASTER:/install/vms /install/vms nfs rsize=8192,wsize=8192,timeo=14,intr,nfsvers=2 1 2" &gt;&gt;/etc/fstab
 
-The above script just creates a directory called /install/vms and then mounts this from the management server. If you have a file or another storage device where you want all your virtual machines to go, then you can change the scripts according to your needs. 
     
     # chmod 755 mountvms
     # chdef x01 -p postscripts=mountvms
@@ -235,11 +229,9 @@ After the installing and configuring of kvm hypervisor, you can start to create 
 
 ### **Define virtual machines**
 
-The virtual machine kvm1 will be defined. First to add following entry in /etc/hosts: 
     
     192.168.0.10 kvm1
 
-Then add it to xCAT under the vm group: 
     
     # nodeadd kvm1 groups=kvm,vm,all
 
@@ -273,7 +265,6 @@ Define 1M memory to the kvm1:
 
   * Define the storage for the kvm1 
 
-The default format is 'nfs://&lt;IP&gt;/dir', that means the kvm disk files will be created at 'nfs://&lt;IP&gt;/dir'. 
     
     # chdef kvm1 vmstorage=nfs://&lt;IP of MN&gt;/install/vms/ 
 
@@ -307,7 +298,6 @@ Note: The mac address will be created automatically when running the mkvm if you
 
 ### **Create the virtual machine**
 
-Create the virtual machine kvm1 with 20G hard disk. &lt;/br&gt;
     
     # mkvm kvm1 -s 20G
 
@@ -360,21 +350,17 @@ Now, you get a node which is ready to be installed. So, from here you can just i
     
     # rinstall kvm1
 
-Then the node will automatically reboot and install. You'll have a normal node! 
 
   
 
 
 ## **Clone a kvm node**
 
-Clone is a concept that create a new node from the old one by reuse most of data that has been installed on the old node. Before creating a new node, a vm (virtual machine) master must be created first. The new node will be created from the vm master. The new node can attach to the vm master or not.   
-The node can NOT be run without the vm master if choosing to make the node attach to the vm master. The advantage is that the less disk space is needed.  
 
 
 ### **In attaching mode**
 
 In this mode, all the nodes will be attached to the vm master. Lesser disk space will be used than the general node.  
-Create the vm master kvmm from a node (kvm2) and make the original node kvm2 attaches to the new created vm master:  
 
     
     # clonevm kvm2 -t kvmm
@@ -388,19 +374,16 @@ After the performing, you can see the following entry has been added into the vm
     #name,os,arch,profile,storage,storagemodel,nics,vintage,originator,comments,disable
     "kvmm","rhels6","x86_64","compute","nfs://192.168.5.73/vms/kvm",,"br0","Tue Nov 23 04:18:17 2010","root",,
 
-Clone a new node kvm4 from vm master kvmm: 
     
     clonevm kvm4 -b kvmm
 
 ### **In detaching mode**
 
-Create a vm master that the original node detaches with the created vm master. 
     
     # clonevm kvm2 -t kvmmd -d
     kvm2: Cloning kvm2.hda.qcow2 (currently is 1049.4765625 MB and has a capacity of 4096MB)
     kvm2: Cloning of kvm2.hda.qcow2 complete (clone uses 1042.21875 for a disk size of 4096MB)
 
-Clone the kvm3 from the kvmmd with the detaching mode turn on: 
     
     clonevm kvm3 -b kvmmd -d
     kvm3: Cloning kvmmd.hda.qcow2 (currently is 1042.21875 MB and has a capacity of 4096MB)
@@ -412,12 +395,10 @@ Clone the kvm3 from the kvmmd with the detaching mode turn on:
 
 ### **libvirtd run into problem**
 
-One error we saw on occasion was the following message: 
     
     # rpower kvm1 on
     kvm1: internal error no supported architecture for os type 'hvm'
 
-This error was fixed by restarting libvirtd on the host machine 
     
     # xdsh kvmhost1 service libvirtd restart
 

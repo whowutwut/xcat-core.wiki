@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Basic Idea](#basic-idea)
 - [xCAT Interface](#xcat-interface)
@@ -13,13 +13,11 @@
 
 {{:Design Warning}} 
 
-This feature aims to capture the image from running node to create a stateless/statelite image. Currently it support Linux only. 
 
 [TOC]
 
 ## Basic Idea
 
-There're many available capture utility candidates, including **cpio**, **tar**, **pax** and **afio**. These utilites handle the files as the targets to be archieved and they are capable of _excluding specific files and/or directories from the targets_. They are even create a single archive which contains files from multiple file systems. 
 
 **Note**: the _cpio_ utility was standardized in POSIX. 1-1988, and was dropped from the later version, starting with POSIX. 1-2001 due to its 8 GB filesize limit. The POSIX standardized _pax_ utility can be used to read and write cpio archives instead. 
 
@@ -80,7 +78,6 @@ Some files/directories should be excluded when capturing the diskful Linux image
      /dev/
     
 
-The next steps will be documented. 
 
   * Run the _genimage_ command with the_&lt;osver&gt;_, _&lt;arch&gt;_, _&lt;profile&gt;_ option. 
   * Run the _liteimg_/_packimage_ command 

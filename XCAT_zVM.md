@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Document Abstract](#document-abstract)
 - [Terminology](#terminology)
@@ -40,11 +40,9 @@
 
 ## Document Abstract
 
-This document provides an overview and a quick start guide on basic z/VM and Linux on System z administration using xCAT. For technical support, please post your question(s) on the [mailing-list](https://lists.sourceforge.net/lists/listinfo/xcat-user). 
 
 ## Terminology
 
-This section outlines the terminology used within this document. 
 
   * **DirMaint**: CMS application that helps manage an installation's VM directory. 
   * **Ganglia**: _"Ganglia consists of two unique daemons (gmond and gmetad), a PHP-based web frontend and a few other small utility programs. Gmond is a multi-threaded daemon which runs on each cluster node you want to monitor. Gmetad is the daemon that monitors the other nodes by periodically polling them, parsing the collected XML, and saving all the numeric, volatile metrics to the round-robin databases."_ \- Ganglia Development Team 
@@ -60,7 +58,6 @@ This section outlines the terminology used within this document.
 
 ## Support on z/VM and Linux on System z
 
-This section provides a list of supported functionalities on xCAT for z/VM and Linux on System z. 
 
   
 
@@ -97,7 +94,6 @@ This section provides a list of supported functionalities on xCAT for z/VM and L
 
 ## Design Architecture
 
-This section provides an architectural overview of xCAT on z/VM and Linux on System z. 
 
   
 
@@ -112,11 +108,9 @@ Before continuing, you should have gone through the [xCAT Setup on zVM and Linux
 
 ## xCAT Commands
 
-This section lists the current xCAT commands supported on z/VM and Linux on System z. 
 
   
 `rpower` \- Controls the power for a node or noderange.  
-The syntax is: `rpower &lt;node&gt; [on|off|softoff|stat|reset|reboot|pause|unpause]`
     
     
     # rpower gpok3 stat
@@ -127,14 +121,12 @@ Note: You should cleanly shutdown the node by issuing `rpower &lt;node&gt; softo
 
   
 `mkvm` \- Creates a new virtual server with the same profile/resources as the specified node (cloning). Alternatively, creates a new virtual server based on a directory entry.  
-The syntax is: `mkvm &lt;new node&gt; /tmp/&lt;directory_entry_text_file&gt;`
     
     
     # mkvm gpok3 /tmp/dirEntry.txt
     gpok3: Creating user directory entry for LNX3... Done
     
 
-The directory entry can also be piped into stdin, using `cat` or `echo`. 
     
     
     cat /tmp/dirEntry.txt | mkvm gpok3 -s
@@ -169,7 +161,6 @@ For cloning, the syntax is: `mkvm &lt;target Linux&gt; &lt;source Linux&gt; pool
 
   
 `rmvm` \- Removes a virtual server.  
-The syntax is: `rmvm &lt;node&gt;`. 
     
     
     # rmvm gpok3
@@ -178,7 +169,6 @@ The syntax is: `rmvm &lt;node&gt;`.
 
   
 `lstree` \- Display VM hierarchy. It is important to run `rscan -w &lt;hcp&gt;` to populate the `zvm` table before trying this command.  
-The syntax is: `lstree &lt;hcp&gt;`. 
     
     
     CEC: 1ABCD
@@ -194,7 +184,6 @@ The syntax is: `lstree &lt;hcp&gt;`.
 `lsvm` \- List a virtual server's configuration. Options supported are: 
 
   * Show the directory entry.   
-The syntax is: `lsvm &lt;node&gt;`
         
         
         # lsvm gpok3
@@ -204,7 +193,6 @@ The syntax is: `lsvm &lt;node&gt;`
         
 
   * List the defined network names available for a given node.  
-The syntax is: `lsvm &lt;node&gt; --getnetworknames`
         
         
         # lsvm gpok3 --getnetworknames
@@ -219,7 +207,6 @@ The syntax is: `lsvm &lt;node&gt; --getnetworknames`
         
 
   * List the configuration for a given network.  
-The syntax is: `lsvm &lt;node&gt; --getnetwork [network_name]`
         
         
         # lsvm gpok3 --getnetwork GLAN1
@@ -230,7 +217,6 @@ The syntax is: `lsvm &lt;node&gt; --getnetwork [network_name]`
         
 
   * List the disk pool names available.  
-The syntax is: `lsvm &lt;node&gt; --diskpoolnames`
         
         
         # lsvm gpok3 --diskpoolnames
@@ -240,7 +226,6 @@ The syntax is: `lsvm &lt;node&gt; --diskpoolnames`
         
 
   * List the configuration for a given disk pool.  
-The syntax is: `lsvm &lt;node&gt; --diskpool [pool_name] [space (free or used)]`
         
         
         # lsvm gpok3 --diskpool POOL1 free
@@ -259,10 +244,8 @@ Note this command will work only if the z/VM hypervisor definition is created:
 
 Here, `pokdev61` is the z/VM system name, `zvm6.1` is the z/VM version, and `gpok2.endicott.ibm.com` is the full domain name of the zHCP. 
 
-Options supported are: 
 
   * Add a disk to a disk pool defined in the EXTENT CONTROL. The disk has to already be attached to SYSTEM and formatted using CPFMTXA or CPFORMAT.  
-The syntax is: `chhypervisor &lt;node&gt; --adddisk2pool [function] [region] [volume] [group]`. Function type can be either: (4) Define region as full volume and add to group OR (5) Add existing region to group. If the volume already exists in the EXTENT CONTROL, use function 5. If the volume does not exist in the EXTENT CONTROL, but is attached to SYSTEM, use function 4.  
 
         
         
@@ -276,7 +259,6 @@ The syntax is: `chhypervisor &lt;node&gt; --adddisk2pool [function] [region] [vo
         
 
   * Dynamically add an ECKD disk to a running z/VM system.  
-The syntax is: `chhypervisor &lt;node&gt; --addeckd [device_number]`
         
         
         # chhypervisor pokdev61 --addeckd DM1234
@@ -284,7 +266,6 @@ The syntax is: `chhypervisor &lt;node&gt; --addeckd [device_number]`
         
 
   * Dynamically add a SCSI disk to a running z/VM system. The SCSI disk is added to the system as an EDEV.  
-The syntax is: `chhypervisor &lt;node&gt; --addscsi [device_number] [device_path] [option] [persist]`. 
     * `device_number` is the device number.
     * `device_path` is a comma separated string containing the FCP device number, WWPN, and LUN.
     * `option` can be: (1) add new SCSI (default), (2) add new path, or (3) delete path.
@@ -296,7 +277,6 @@ The syntax is: `chhypervisor &lt;node&gt; --addscsi [device_number] [device_path
         
 
   * Create a virtual network LAN  
-The syntax is: `chhypervisor &lt;node&gt; --addvlan [name] [owner] [type] [transport]`. 
     * `type` must be: (1) unrestricted simulated HiperSockets NIC, (2) unrestricted simulated QDIO NIC, (3) restricted simulated HiperSockets NIC, or (4) restricted simulated QDIO NIC.
     * `transport` must be: (0) unspecified, (1) IP, or (2) ethernet.
         
@@ -306,7 +286,6 @@ The syntax is: `chhypervisor &lt;node&gt; --addvlan [name] [owner] [type] [trans
         
 
   * Create a virtual switch  
-The syntax is: `chhypervisor &lt;node&gt; --addvswitch [name] [osa_device_address] [port_name] [controller] [connect (0, 1, or 2)] [memory_queue] [router] [transport] [vlan_id] [port_type] [update] [gvrp] [native vlan]`. 
     * `name` is the name of the virtual switch.
     * `osa_device_address` is the real device address of a real OSA-Express QDIO device used to create the switch.
     * `port_name` is name used to identify the OSA Expanded adapter.
@@ -327,7 +306,6 @@ The syntax is: `chhypervisor &lt;node&gt; --addvswitch [name] [osa_device_addres
         
 
   * Add a zFCP device to a device pool defined in xCAT. The device must have been carved up in the storage controller and configured with a WWPN/LUN before it can be added to the xCAT storage pool. z/VM does not have the ability to communicate directly with the storage controller to carve up disks dynamically.  
-The syntax is: `chhypervisor &lt;node&gt; --addzfcp2pool [pool] [state (free or used)] [wwpn] [lun] [size] [range (optional)] [owner (optional)]`. Multiple WWPNs can be specified for the same LUN (multi-pathing), each separated with a semi-colon. 
         
         
         # chhypervisor pokdev61 --addzfcp2pool zfcp1 free 500501234567C890 4012345600000000 8G
@@ -335,7 +313,6 @@ The syntax is: `chhypervisor &lt;node&gt; --addzfcp2pool [pool] [state (free or 
         
 
   * Remove a disk from a disk pool defined in the EXTENT CONTROL.  
-The syntax is: `chhypervisor &lt;node&gt; --removediskfrompool [function] [region] [group]`. Function type can be either: (1) Remove region, (2) Remove region from group, (3) Remove region from all groups, OR (7) Remove entire group   
   
 Remove a region from the EXTENT CONTROL: 
         
@@ -366,7 +343,6 @@ Remove group POOL1 in the EXTENT CONTROL (The second argument has no significanc
         
 
   * Delete a real SCSI disk (EDEV).  
-The syntax is: `chhypervisor &lt;node&gt; --removescsi [device number] [persist (YES or NO)]`. 
     * `persist` can be: (NO) SCSI device is deleted on the active system, or (YES) SCSI device is deleted from the active system and permanent configuration for the system.
         
         
@@ -375,7 +351,6 @@ The syntax is: `chhypervisor &lt;node&gt; --removescsi [device number] [persist 
         
 
   * Delete a virtual network LAN.  
-The syntax is: `chhypervisor &lt;node&gt; --removevlan [name] [owner]`. 
         
         
         # chhypervisor pokdev61 --removevlan GLAN1 SYSTEM
@@ -383,7 +358,6 @@ The syntax is: `chhypervisor &lt;node&gt; --removevlan [name] [owner]`.
         
 
   * Delete a virtual switch.  
-The syntax is: `chhypervisor &lt;node&gt; --removevswitch [name]`. 
         
         
         # chhypervisor pokdev61 --removevswitch VSW1
@@ -391,7 +365,6 @@ The syntax is: `chhypervisor &lt;node&gt; --removevswitch [name]`.
         
 
   * Remove a zFCP device from a device pool defined in xCAT.  
-The syntax is: `chhypervisor &lt;node&gt; --removezfcpfrompool [pool] [lun] [wwpn (optional)]`
         
         
         # chhypervisor pokdev61 --removezfcpfrompool zfcp1 4012345600000000
@@ -399,7 +372,6 @@ The syntax is: `chhypervisor &lt;node&gt; --removezfcpfrompool [pool] [lun] [wwp
         
 
   * Execute a SMAPI function.  
-The syntax is: `chhypervisor &lt;node&gt; --smcli [function_name] [args]`
         
         
         # chhypervisor pokdev62 --smcli Image_Query_DM -T LNX3
@@ -423,7 +395,6 @@ If an API is not supported in the level of SMAPI, you will receive:
 `chvm` \- Changes the virtual machine's configuration. Note some option specifics are only in the development build. Options supported are: 
 
   * Adds a 3390 (ECKD) disk to a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --add3390 [disk pool] [device address (or auto)] [size (G, M, or cylinders)] [mode] [read password (optional)] [write password (optional)] [multi password (optional)]`. If 'auto' is specified in place of a device address, xCAT will find a freely available device address. 
         
         
         # chvm gpok3 --add3390 POOL1 0101 3338 MR
@@ -434,7 +405,6 @@ The syntax is: `chvm &lt;node&gt; --add3390 [disk pool] [device address (or auto
         
 
   * Adds a 3390 (ECKD) disk that is defined in a virtual machine's directory entry to that virtual machine's active configuration.  
-The syntax is: `chvm &lt;node&gt; --add3390active [device address] [mode]`
         
         
         # chvm gpok3 --add3390active 0101 MR
@@ -442,7 +412,6 @@ The syntax is: `chvm &lt;node&gt; --add3390active [device address] [mode]`
         
 
   * Adds a 9336 (FBA) disk to a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --add9336 [disk pool] [virtual device (or auto)] [size (blocks)] [mode] [read password (optional)] [write password (optional)] [multi password (optional)]`. If 'auto' is specified in place of a device address, xCAT will find a freely available device address. 
         
         
         # chvm gpok3 --add9336 POOL3 0101 4194272 MR
@@ -453,7 +422,6 @@ The syntax is: `chvm &lt;node&gt; --add9336 [disk pool] [virtual device (or auto
         
 
   * Adds a network adapter to a virtual machine's directory entry (case sensitive).  
-The syntax is: `chvm &lt;node&gt; --addnic [address] [type] [device count]`
         
         
         # chvm gpok3 --addnic 0600 QDIO 3
@@ -461,7 +429,6 @@ The syntax is: `chvm &lt;node&gt; --addnic [address] [type] [device count]`
         
 
   * Adds a virtual processor to a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --addprocessor [address]`
         
         
         # chvm gpok3 --addprocessor 01
@@ -469,7 +436,6 @@ The syntax is: `chvm &lt;node&gt; --addprocessor [address]`
         
 
   * Adds a virtual processor to a virtual machine's active configuration (case sensitive).  
-The syntax is: `chvm &lt;node&gt; --addprocessoractive [address] [type]`
         
         
         # chvm gpok3 --addprocessoractive 01 IFL
@@ -477,7 +443,6 @@ The syntax is: `chvm &lt;node&gt; --addprocessoractive [address] [type]`
         
 
   * Adds a v-disk to a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --addvdisk [device address] [size] [mode]`
         
         
         # chvm gpok3 --addvdisk 0300 2097120 MR
@@ -485,8 +450,6 @@ The syntax is: `chvm &lt;node&gt; --addvdisk [device address] [size] [mode]`
         
 
   * Adds a zFCP device to a virtual machine. This command is only available in the development build of xCAT at this time.  
-The syntax is: `chvm &lt;node&gt; --addzfcp [pool] [device_address] [loaddev (0 or 1)] [size] [tag (optional)] [wwpn (optional)] [lun (optional)]`.  
-The device address must be a dedicated FCP channel attached to the virtual server. Use `dedicatedevice` option to dedicate the FCP channel. The loaddev option allows the virtual server to boot from the zFCP device that is to be attached. 
         
         
         # chvm gpok3 --addzfcp zfcp1 b15a 0 2g
@@ -496,7 +459,6 @@ The device address must be a dedicated FCP channel attached to the virtual serve
         
 
   * Connects a given network adapter to a GuestLAN.  
-The syntax is: `chvm &lt;node&gt; --connectnic2guestlan [address] [lan] [owner]`
         
         
         # chvm gpok3 --connectnic2guestlan 0600 GLAN1 LN1OWNR
@@ -504,7 +466,6 @@ The syntax is: `chvm &lt;node&gt; --connectnic2guestlan [address] [lan] [owner]`
         
 
   * Connects a given network adapter to a vSwitch.  
-The syntax is: `chvm &lt;node&gt; --connectnic2vswitch [address] [vswitch]`
         
         
         # chvm gpok3 --connectnic2vswitch 0600 VSW1
@@ -512,7 +473,6 @@ The syntax is: `chvm &lt;node&gt; --connectnic2vswitch [address] [vswitch]`
         
 
   * Copy a disk attached to a given virtual machine.  
-The syntax is: `chvm &lt;node&gt; --copydisk [target_address] [source_node] [source_address]`
     * `target_address` is the virtual address of the disk you are going to copy into.
     * `source_node` is the node where the source disk resides.
     * `source_address` is the virtual address of the disk you are going to copy from.
@@ -520,7 +480,6 @@ The syntax is: `chvm &lt;node&gt; --copydisk [target_address] [source_node] [sou
         # chvm gpok3 --copydisk 0100 gpok2 0101
 
   * Adds a dedicated device to a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --dedicatedevice [virtual device] [real device] [read-only (0 or 1)]`. Specify 1 for `read-only` if the virtual device is to be in read-only mode, otherwise, specify a 0. 
         
         
         # chvm gpok3 --dedicatedevice 0101 637F 0
@@ -528,7 +487,6 @@ The syntax is: `chvm &lt;node&gt; --dedicatedevice [virtual device] [real device
         
 
   * Deletes the IPL statement from the virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --deleteipl`
         
         
         # chvm gpok3 --deleteipl
@@ -536,7 +494,6 @@ The syntax is: `chvm &lt;node&gt; --deleteipl`
         
 
   * Disconnects a given network adapter.  
-The syntax is: `chvm &lt;node&gt; --disconnectnic [address]`
         
         
         # chvm gpok3 --disconnectnic 0600
@@ -544,7 +501,6 @@ The syntax is: `chvm &lt;node&gt; --disconnectnic [address]`
         
 
   * Formats a disk attached to a given virtual machine using dasdfmt (only ECKD disks supported). The disk should not be linked to any other virtual server, and the virtual server should be powered off. This command is best used after add3390().  
-The syntax is: `chvm &lt;node&gt; --formatdisk [disk address] [multi password (optional)]`
         
         
         # chvm gpok3 --formatdisk 0100
@@ -555,14 +511,12 @@ The syntax is: `chvm &lt;node&gt; --formatdisk [disk address] [multi password (o
         
 
   * Grant vSwitch access for given virtual machine.  
-The syntax is: `chvm &lt;node&gt; --grantvswitch [vSwitch]`
         
         
         # chvm gpok3 --grantvswitch VSW1
         gpok3: Granting VSwitch (VSW1) access for LNX3... Done
 
   * Purge the reader contents of a virtual machine.  
-The syntax is: `chvm &lt;node&gt; --purgerdr`
         
         
         # chvm gpok3 --purgerdr
@@ -570,7 +524,6 @@ The syntax is: `chvm &lt;node&gt; --purgerdr`
         
 
   * Removes a minidisk from a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --removedisk [virtual device]`
         
         
         # chvm gpok3 --removedisk 0101
@@ -578,7 +531,6 @@ The syntax is: `chvm &lt;node&gt; --removedisk [virtual device]`
         
 
   * Removes a network adapter from a virtual machine's directory entry.  
-The syntax is: `chvm &lt;node&gt; --removenic [address]`
         
         
         # chvm gpok3 --removenic 0700
@@ -586,7 +538,6 @@ The syntax is: `chvm &lt;node&gt; --removenic [address]`
         
 
   * Removes a processor from an active virtual machine's configuration.  
-The syntax is: `chvm &lt;node&gt; --removeprocessor [address]`
         
         
         # chvm gpok3 --removeprocessor 01
@@ -594,7 +545,6 @@ The syntax is: `chvm &lt;node&gt; --removeprocessor [address]`
         
 
   * Removes the LOADDEV statement from a virtual machines's directory entry.  
-The syntax is: `chvm &lt;node&gt; --removeloaddev [wwpn] [lun]`
         
         
         # chvm gpok3 --removeloaddev 500501234567C890 4012345600000000
@@ -603,7 +553,6 @@ The syntax is: `chvm &lt;node&gt; --removeloaddev [wwpn] [lun]`
         
 
   * Removes a zFCP device from a virtual machine. This command is only available in the development build of xCAT at this time.  
-The syntax is: `chvm &lt;node&gt; --removezfcp [device address] [wwpn] [lun]`
         
         
         # chvm gpok3 --removezfcp b15a 500501234567C890 4012345600000000
@@ -612,7 +561,6 @@ The syntax is: `chvm &lt;node&gt; --removezfcp [device address] [wwpn] [lun]`
         
 
   * Replaces a virtual server's directory entry.  
-The syntax is: `chvm &lt;node&gt; --replacevs [directory entry]`. The directory entry can also be piped into stdin, using `cat` or `echo`. 
         
         
         # cat /tmp/dirEntry.txt | chvm gpok3 --replacevs 
@@ -620,7 +568,6 @@ The syntax is: `chvm &lt;node&gt; --replacevs [directory entry]`. The directory 
         
 
   * Sets the IPL statement for a given virtual server.  
-The syntax is: `chvm &lt;node&gt; --setipl [ipl target] [load parms] [parms]`
         
         
         # chvm gpok3 --setipl CMS
@@ -628,7 +575,6 @@ The syntax is: `chvm &lt;node&gt; --setipl [ipl target] [load parms] [parms]`
         
 
   * Sets the LOADDEV statement for a given virtual server. This command is only available in the development build of xCAT at this time.  
-The syntax is: `chvm &lt;node&gt; --setloaddev [wwpn] [lun]`
         
         
         # chvm gpok3 --setloaddev 5005076306138411 4014403000000000
@@ -638,7 +584,6 @@ The syntax is: `chvm &lt;node&gt; --setloaddev [wwpn] [lun]`
         
 
   * Sets the password for a given virtual server.  
-The syntax is: `chvm &lt;node&gt; --setpassword [password]`
         
         
         # chvm gpok3 --setpassword PSSWD
@@ -646,7 +591,6 @@ The syntax is: `chvm &lt;node&gt; --setpassword [password]`
         
 
   * Delete a dedicated device from a virtual machine's active configuration and directory entry.  
-The syntax is: `chvm &lt;node&gt; --undedicatedevice [virtual device]`
         
         
         # chvm gpok3 --undedicatedevice 1B89
@@ -655,7 +599,6 @@ The syntax is: `chvm &lt;node&gt; --undedicatedevice [virtual device]`
 
   
 `rscan` \- Collects the node information from one or more hardware control points.  
-The syntax is `rscan &lt;zhcp&gt; [-w]`. The `-w` option will populate the database with details collected by rscan. 
     
     
     # rscan gpok2
@@ -675,7 +618,6 @@ The syntax is `rscan &lt;zhcp&gt; [-w]`. The `-w` option will populate the datab
 `rinv` \- Remote hardware and software inventory. Options supported are: 
 
   * Collect the hardware and software inventory of a virtual machine.  
-The syntax is: `rinv &lt;node&gt; &lt;all|config&gt;`. 
         
         
         # rinv gpok3 all
@@ -716,7 +658,6 @@ The syntax is: `rinv &lt;node&gt; &lt;all|config&gt;`.
 Note the complete inventory can only be retrieved when the node is online. 
 
   * Collect the hardware and software inventory of a z/VM system.  
-The syntax is: `rinv &lt;node&gt; &lt;all|config&gt;`. 
         
         
         # rinv pokdev61 all
@@ -735,7 +676,6 @@ The syntax is: `rinv &lt;node&gt; &lt;all|config&gt;`.
         
 
   * List the configuration for a given disk pool.  
-The syntax is: `rinv &lt;node&gt; --diskpool [pool name] [space (free or used)]`
         
         
         # rinv pokdev61 --diskpool POOL1 free
@@ -745,7 +685,6 @@ The syntax is: `rinv &lt;node&gt; --diskpool [pool name] [space (free or used)]`
         
 
   * List the disk pool names available.  
-The syntax is: `rinv &lt;node&gt; --diskpoolnames`
         
         
         # rinv pokdev61 --diskpoolnames
@@ -755,7 +694,6 @@ The syntax is: `rinv &lt;node&gt; --diskpoolnames`
         
 
   * List the state of real FCP adapter devices on the z/VM system.  
-The syntax is: `rinv &lt;node&gt; --fcpdevices [state]`. The state can be either: active, free, or offline. 
         
         
         # rinv pokdev61 --fcpdevices free
@@ -770,7 +708,6 @@ The syntax is: `rinv &lt;node&gt; --fcpdevices [state]`. The state can be either
         
 
   * List the defined network names available on the z/VM system.  
-The syntax is: `rinv &lt;node&gt; --networknames`
         
         
         # rinv pokdev61 --networknames
@@ -785,7 +722,6 @@ The syntax is: `rinv &lt;node&gt; --networknames`
         
 
   * List the configuration for a given network.  
-The syntax is: `rinv &lt;node&gt; --network [networkname]`
         
         
         # rinv pokdev61 --network GLAN1
@@ -796,7 +732,6 @@ The syntax is: `rinv &lt;node&gt; --network [networkname]`
         
 
   * Obtain the SSI and system status.  
-The syntax is: `rinv &lt;node&gt; --ssi`
         
         
         # rinv pokdev62 --ssi
@@ -835,7 +770,6 @@ The syntax is: `rinv &lt;node&gt; --ssi`
         
 
   * List the devices in a given zFCP device pool.  
-The syntax is: `rinv &lt;node&gt; --zfcppool [pool name] [space (free or used)]`
         
         
         # rinv pokdev61 --zfcppool zfcp1
@@ -856,7 +790,6 @@ The syntax is: `rinv &lt;node&gt; --zfcppool [pool name] [space (free or used)]`
         
 
 `rmigrate` \- Migrate VM from one z/VM member to another in an SSI cluster (only in z/VM 6.2). This command is only available in the development build of xCAT at this time.  
-The syntax is: `rmigrate &lt;node&gt; destination=[zvm member] action=[MOVE, TEST, or CANCEL] force=[ARCHITECTURE, DOMAIN, or STORAGE] immediate=[YES or NO] max_total=[total in seconds (optional)] max_quiesce=[quiesce in seconds(optional)]`. The key value pairs can be specified in any order. 
 
   * `destination` is the name of the destination z/VM system to which the specified virtual machine will be relocated.
   * `action` can be: (MOVE) initiate a VMRELOCATE MOVE of the VM, (TEST) determine if VM is eligible to be relocated, or (CANCEL) stop the relocation of VM.
@@ -871,7 +804,6 @@ The syntax is: `rmigrate &lt;node&gt; destination=[zvm member] action=[MOVE, TES
     
 
 `xdsh` \- Concurrently runs commands on multiple nodes.  
-The syntax is: `xdsh &lt;node&gt; -e &lt;script&gt;`. 
     
     # xdsh gpok3 /tmp/myScript.sh
     
@@ -887,10 +819,8 @@ In some cases, a return code of 596 may be returned. In this case, take the reas
 
 ## Installing Linux Using AutoYast or Kickstart
 
-This section provides details on the installation of Linux using autoyast or kickstart. 
 
   
-There are two ways to install Linux onto a z/VM virtual server, depending on which Linux distribution you want. One is through autoyast, which is used to install SUSE Linux Enterprise Server (SLES) releases. The other is through kickstart, which is used to install Red Hat Enterprise Linux (RHEL) releases. 
 
   
 Before you begin, make sure the following is done. 
@@ -932,14 +862,12 @@ Set the node's IP address and hostname (only if a regex is not set for the group
         COMMAND COUPLE 0800 SYSTEM VSW2
         
 
-Once you have defined the directory entry in a text file, create the virtual server by issuing the following command (the full file path must be given): 
         
         
         # mkvm gpok3 /tmp/dirEntry.txt
         gpok3: Creating user directory entry for LNUX3... Done
         
 
-The directory entry text file should not contain any extra new lines (/n). A MAC address will be assigned to the user ID upon creation. 
 
   6. Copy the default autoyast/kickstart template and package list available in xCAT (if not already). Customize this template and package list (the ones you copied) to how you see fit. For more information on how to customize the template, see Appendix B.  
   
@@ -953,7 +881,6 @@ If you want to install a SUSE Linux Enterprise Server:
         # cp /opt/xcat/share/xcat/install/sles/compute.sles11.s390x.pkglist /install/custom/install/sles
         
 
-There are two templates available for SLES, one for SLES 10 (compute.sles10.s390x.tmpl) and the other for SLES 11 (compute.sles11.s390x.tmpl). It is recommended that you copy both templates into /install/custom/install/sles. 
 
   
 If you want to install a Red Hat Enterprise Linux: 
@@ -966,10 +893,8 @@ If you want to install a Red Hat Enterprise Linux:
         # cp /opt/xcat/share/xcat/install/rh/compute.rhels6.s390x.pkglist /install/custom/install/rh/compute.rhel6.s390x.pkglist
         
 
-There are also two templates available for RHEL, one for RHEL 5 (compute.rhel5.s390x.tmpl) and the other for RHEL 6 (compute.rhels6.s390x.tmpl). It is recommended that you copy both templates into /install/custom/install/rh. 
 
   
-The default templates are configured to use one 3390-mod9 with / mounted and use DHCP. The package lists (.pkglist) are configured to install the base software package. You should only customize the disks, partitioning, and install packages, and leave the network configuration alone. xCAT will handle the network configuration based on the xCAT hosts and networks table. 
 
   7. Add disks to the new node (the default autoyast/kickstart template available in xCAT requires 1 3390-MOD9 disks attached at 0100). 
         
@@ -1006,7 +931,6 @@ If you want to install a Red Hat Enterprise Linux:
         
         # nodech gpok3 noderes.xcatmaster=192.168.100.1
 
-This is assuming 192.168.100.1 is the IP address of the xCAT MN on the 192.168.100.0/24 network. You only need to run the command if the node is on a different network than the one specified in site.master. This allows the autoyast/kickstart template and the software repository to be found for installation. 
 
   10. Verify the definition 
         
@@ -1059,7 +983,6 @@ It should look similar to this:
         
         # vncviewer gpok3:1
 
-The default VNC password is 12345678. If you have trouble connecting to the vncviewer, open a 3270 console to the node, try steps 11 and 12 again, and look at the progress on the console. 
 
   15. (Only for SLES 10 SP2 or older) Once the first phase of installation is complete, restart the virtual server to complete the final phase of installation 
         
@@ -1069,7 +992,6 @@ The default VNC password is 12345678. If you have trouble connecting to the vncv
 
 ## Installing Linux Using SCSI/FCP
 
-This section provides details on the installation of Linux using SCSI/FCP. This feature is only available in the development build of xCAT at this time. xCAT has limited support for SCSI/FCP devices. Features such as NPIV are not currently supported, but will be in subsequent releases. 
 
   1. Logon the xCAT MN as root using a Putty terminal
   2. Create the z/VM hypervisor definition (if not already) 
@@ -1107,14 +1029,12 @@ Set the node's IP address and hostname (only if a regex is not set for the group
         COMMAND SET VSWITCH VSW2 GRANT LNX4
         
 
-Once you have defined the directory entry in a text file, create the virtual server by issuing the following command (the full file path must be given): 
         
         
         # mkvm gpok4 /tmp/dirEntry.txt
         gpok4: Creating user directory entry for LNX4... Done
         
 
-The directory entry text file should not contain any extra new lines (/n). A MAC address will be assigned to the user ID upon creation. 
 
   7. Copy the default autoyast/kickstart template and package list available in xCAT (if not already). Customize this template and package list (the ones you copied) to how you see fit. For more information on how to customize the template, see Appendix B.  
   
@@ -1128,7 +1048,6 @@ If you want to install a SUSE Linux Enterprise Server:
         # cp /opt/xcat/share/xcat/install/sles/zfcp.sles11.s390x.pkglist /install/custom/install/sles
         
 
-There are two templates available for SLES, one for SLES 10 (zfcp.sles10.s390x.tmpl) and the other for SLES 11 (zfcp.sles11.s390x.tmpl). It is recommended that you copy both templates into /install/custom/install/sles. 
 
   
 If you want to install a Red Hat Enterprise Linux: 
@@ -1141,10 +1060,8 @@ If you want to install a Red Hat Enterprise Linux:
         # cp /opt/xcat/share/xcat/install/rh/zfcp.rhels6.s390x.pkglist /install/custom/install/rh/zfcp.rhel6.s390x.pkglist
         
 
-There are also two templates available for RHEL, one for RHEL 5 (zfcp.rhel5.s390x.tmpl) and the other for RHEL 6 (zfcp.rhels6.s390x.tmpl). It is recommended that you copy both templates into /install/custom/install/rh. 
 
   
-The default templates are configured to use one SCSI device with / mounted and use DHCP. The package lists (.pkglist) are configured to install the base software package. You should only customize the disks, partitioning, and install packages, and leave the network configuration alone. xCAT will handle the network configuration based on the xCAT hosts and networks table. 
 
   8. Find a suitable FCP channel to dedicate to the virtual server. 
         
@@ -1199,7 +1116,6 @@ If you want to install a Red Hat Enterprise Linux:
         
         # nodech gpok4 noderes.xcatmaster=192.168.100.1
 
-This is assuming 192.168.100.1 is the IP address of the xCAT MN on the 192.168.100.0/24 network. You only need to run the command if the node is on a different network than the one specified in site.master. This allows the autoyast/kickstart template and the software repository to be found for installation. 
 
   13. Verify the definition 
         
@@ -1253,7 +1169,6 @@ It should look similar to this:
         
         # vncviewer gpok4:1
 
-The default VNC password is 12345678. If you have trouble connecting to the vncviewer, open a 3270 console to the node, try steps 11 and 12 again, and look at the progress on the console. 
 
   18. (Only for SLES 10 SP2 or older) Once the first phase of installation is complete, restart the virtual server to complete the final phase of installation 
         
@@ -1263,7 +1178,6 @@ The default VNC password is 12345678. If you have trouble connecting to the vncv
 
 ## Adding Software Packages
 
-This section shows how to add other software packages (ones available outside the OS distribution) into the autoyast/kickstart installation process. 
 
   
 In the following example, we will add Ganglia (packaged with xCAT) and configure it during the autoyast/kickstart installation. 
@@ -1296,7 +1210,6 @@ In the following example, we will add Ganglia (packaged with xCAT) and configure
         ganglia-gmond
         
 
-The autoyast/kickstart install process picks up the RPMs listed in the otherpkgs.pkglist and installs them on to the nodes. 
 
   4. Most software packages require some kind of configuration. In the case of Ganglia, gmond needs to be configured to advertise to gmetad (on the xCAT MN). The configuration can be done using postscripts.  
 Place the following script under /install/postscripts. 
@@ -1409,7 +1322,6 @@ Place the following script under /install/postscripts.
 
 ## Cloning Virtual Servers
 
-This section shows how to clone a virtual server running Linux. Cloning is only supported on ECKD and FBA devices. 
 
   
 In the following example, we will clone the virtual server that we created (gpok3) in the previous section _Installing Linux Using Autoyast or Kickstart_. The new virtual server will have the node name (gpok4) and user ID (LNX4) respectively, and managed by the same zHCP (gpok2). You will need to substitute the node name, user ID, and zHCP name with appropriate values. 
@@ -1450,11 +1362,9 @@ Set the node's IP address and hostname (only if a regex is not set for the group
   8. In order to clone a virtual server running Linux, the partition must be mounted by path. This is done by default for the node (gpok3) that we created in the previous section and in general, for nodes provision by xCAT using the default templates.  
   
 For SUSE Linux Enterprise Server:  
-The root directory under /etc/fstab, which contains information on the system partitions and disks, should be similar to this: 
         
         /dev/disk/by-path/ccw-0.0.0100-part1  /  ext3  acl,user_xattr  1 1
 
-The parameters under /etc/zipl.conf, which specifies which disks to bring online when the system is IPLed, should be similar to this: 
         
         parameters = "root=/dev/disk/by-path/ccw-0.0.0100-part1 TERM=dumb"
 
@@ -1483,7 +1393,6 @@ If you happen to edit zipl.conf, you must run `zipl` after you made the changes 
         gpok4: Done
         
 
-This will create a virtual server (gpok4) identical to gpok3. It will use disks in disk pool POOL1. 
 
 If FLASHCOPY is not enabled on your z/VM system, then this will take several minutes to complete depending on the number of nodes you want to clone. Also, FLASHCOPY will not work if the disks are not on the same storage facility. 
 
@@ -1507,7 +1416,6 @@ If the node returns a ping, then it is fully booted and you can start using it. 
 
 ## Setting Up Ganglia on xCAT
 
-This section details how to the set up Ganglia on Linux on System z. 
 
   
 
@@ -1736,7 +1644,6 @@ If you have SUSE Linux, follow the instructions below.
 
 ## Ganglia Monitoring on xCAT
 
-This section details how to use Ganglia on Linux on System z. 
 
   
 
@@ -1750,7 +1657,6 @@ This section details how to use Ganglia on Linux on System z.
         # xdcp &lt;node&gt; /install/post/otherpkgs/&lt;os&gt;/s390x/libganglia-3.1.1-1.s390x.rpm
         
 
-The command transfers the files into /root directory on the target nodes. 
 
   3. Install the RPMs 
         
@@ -1774,13 +1680,11 @@ Make sure the target node has _libapr1_ (SLES) or _apr_ (RHEL) package installed
         
         # moncfg gangliamon -r
 
-This runs the ganglia configuration script on all the nodes. 
 
   7. If you want to start gangliamon: 
         
         # monstart gangliamon -r
 
-The command will start the gmond daemon on all the nodes. The -r flag is required to ensure the gmond daemon is started on each node. You may also specify a particular node to start: 
         
         # monstart gangliamon gpok3 -r
 
@@ -1790,7 +1694,6 @@ If you want to stop gangliamon on all nodes:
 
 ## Statelite
 
-This section details how to configure an NFS read-only root filesystem. For more details, refer to [xCAT Linux Statelite](http://sourceforge.net/apps/mediawiki/xcat/index.php?title=XCAT_Linux_Statelite). Note that you can only create statelite nodes that is of the same Linux distribution as your management node. For example, if your xCAT MN is SLES 11 SP1, you can only create SLES 11 SP1 statelite nodes. 
 
   
 
@@ -1815,7 +1718,6 @@ If you have Red Hat Linux, follow the instructions below.
         
         # tabedit litefile
 
-Copy the following defaults into the litefile table. This is the minimal list of files you need. 
         
         
         #image,file,options,comments,disable
@@ -1842,7 +1744,6 @@ Copy the following defaults into the litefile table. This is the minimal list of
         
         # tabedit litetree
 
-Copy the following into the litetree table. You will need to determine the Linux distribution you want. In our example, RHEL 5.4 is used. 
         
         
         #priority,image,directory,comments,disable
@@ -1853,7 +1754,6 @@ Copy the following into the litetree table. You will need to determine the Linux
         
         # tabedit statelite
 
-Copy the following into the statelite table. You will need to determine the statelite node range and the IP address of the xCAT MN. In our example, the node range is _all_ and the IP address is _10.1.100.1_. 
         
         
         #node,image,statemnt,comments,disable
@@ -1901,7 +1801,6 @@ For example, if you have a RHEL 5.4 ISO:
         Which kernel do you want to use? [default] [Enter]
         
 
-This command creates a _RHEL 5.4_ image with an _eth1_ interface, _qeth_ network driver, and uses the _compute_ profile. The interface used must match the xCAT MN interface that DHCP listens on. The genimage command creates an image under /install/netboot/rhel5.4/s390x/compute/rootimg. It also creates a ramdisk and kernel that is used to boot the statelite node. 
 
   12. Modify the statelite image by creating symbolic links with all the files listed under the litetree table 
         
@@ -1944,11 +1843,9 @@ For our example, we will create a new node (gpok6) with a userID (LINUX6) that i
         LINK MAINT 019E 019E RR
         
 
-To create the virtual server, copy the directory entry above into a text file (dirEntry.txt) and issue the following command (the full file path must be given): 
         
         # mkvm gpok6 /tmp/dirEntry.txt
 
-The new virtual server should be attached to the same VSWITCH as the one used by the hardware control point (in our case, VSW2) and have the same network adapter address (in our case, 0800) for the interface given in step 12 (in our case, eth1). 
 
   17. Add the new node to DHCP 
         
@@ -2028,7 +1925,6 @@ Make sure nfs is listed, e.g.
         # tabedit litefile
         
 
-Copy the following defaults into the litefile table. This is the minimal list of files you need. 
         
         
         #image,file,options,comments,disable
@@ -2064,7 +1960,6 @@ Copy the following defaults into the litefile table. This is the minimal list of
         
         # tabedit statelite
 
-Copy the following into the statelite table. You will need to determine the statelite node range and the IP address of the xCAT MN. In our example, the node range is _all_ and the IP address is _10.1.100.1_. 
         
         
         #node,image,statemnt,comments,disable
@@ -2112,7 +2007,6 @@ For example, if you have a SLES 11 SP1 ISO:
         Which kernel do you want to use? [default] [Enter]
         
 
-This command creates a _SLES11 SP1_ image with an _eth1_ interface, _qeth_ network driver, and uses the _compute_ profile. The interface used must match the xCAT MN interface that DHCP listens on. The genimage command creates an image under /install/netboot/sles11sp1/s390x/compute/rootimg. It also creates a ramdisk and kernel that is used to boot the statelite node. 
 
   14. Modify the statelite image by creating symbolic links with all the files listed under the litetree table 
         
@@ -2154,13 +2048,11 @@ For our example, we will create a new node (gpok6) with a userID (LNX6) that is 
         LINK MAINT 019E 019E RR
         
 
-To create the virtual server, copy the directory entry above into a text file (dirEntry.txt) and issue the following command (the full file path must be given): 
         
         
         # mkvm gpok6 /tmp/dirEntry.txt
         
 
-The new virtual server should be attached to the same vswitch as the one used by the hardware control point (in our case, VSW2) and have the same network adapter address (in our case, 0800) for the interface given in step 12 (in our case, eth1). 
 
   19. Add the new node to DHCP 
         
@@ -2190,7 +2082,6 @@ where xxx is the node name.
 where xxx is the node name. 
 
   
-Caution: Do no try to boot more than 20 nodes at one time. The xCAT MN will be bogged down as all the nodes are trying to access the NFS server at once. Try booting 20 or less at a time and waiting till those nodes are pingable before booting the next batch. 
 
   23. Check the boot status of the nodes by pinging them: 
         
@@ -2202,7 +2093,6 @@ Substitute xxx with the node name. If the node returns a ping, then it is fully 
 
 ## Updating Linux
 
-This section details how to update the Linux operating system. 
 
   
 
@@ -2241,14 +2131,12 @@ For example, if you want to update gpok5 to RHEL5.4 (assuming gpok5 has RHEL 5.3
         
         # updatenode gpok5 -o rhel5.4
 
-The command requires the node to be online. It will take several minutes to complete the update. You can only update to the next release. For example, you can only update RHEL5.3 to RHEL5.4. You cannot skip releases, e.g. updating RHEL5.3 to RHEL5.5. 
 
   
 **Warning**: You cannot update SLES10.3 to SLES11. There is a bug in `rug` where you cannot add a repository/service. 
 
 ## Limitations
 
-This section highlights the limitations of xCAT on z/VM and Linux on System z. 
 
   
 
@@ -2265,7 +2153,6 @@ This section highlights the limitations of xCAT on z/VM and Linux on System z.
 
 ## Appendix A: Setting Up a Second Network
 
-This section details how to setup a second network based on a layer 2 VSWITCH. 
 
   
 
@@ -2278,7 +2165,6 @@ SSH to the desire Linux where you want to setup the private network. A network s
 In the following example, we will configure an ethernet interface (_eth1_) for a layer 2 VSWITCH (_VSW2_) attached to _0800_. We will assume there is an existing ethernet interface (_eth0_) for a network card attached to _0600_. 
 
   
-Copy the hardware settings from the existing network /etc/sysconfig/network-scripts/ifcfg-eth0. 
     
     # cp /etc/sysconfig/network-scripts/ifcfg-eth0 /etc/sysconfig/network-scripts/ifcfg-eth1
     
@@ -2318,7 +2204,6 @@ Load the qeth driver
     
 
   
-Create a qeth group device 
     
     # echo 0.0.0800,0.0.0801,0.0.0802 &gt; /sys/bus/ccwgroup/drivers/qeth/group
     
@@ -2342,7 +2227,6 @@ Verify the state of the device (1 = online)
     
 
   
-Check to see what interface name was assigned to the device 
     
     # cat /sys/bus/ccwgroup/drivers/qeth/0.0.0800/if_name
     
@@ -2372,7 +2256,6 @@ SSH to the desire Linux where you want to setup the private network. Two configu
 In the following example, we will configure an ethernet interface (_eth1_) for a layer 2 VSWITCH (_VSW2_) attached to _0800_. We will assume there is an existing ethernet interface (_eth0_) for a network card attached to _0600_. 
 
   
-Copy the hardware settings from the existing network /etc/sysconfig/hardware/hwcfg-qeth-bus-ccw-0.0.0600. Both interfaces will use the qdio/qeth drivers, therefore, the configuration files can be identical except for the virtual addresses. The existing file is copied to specify the new NIC. The only difference needed is to change the _060X_ values to _080X_. 
     
     # cd /etc/sysconfig/hardware/
     
@@ -2399,7 +2282,6 @@ It should look similar to the following:
     
 
   
-Copy the network settings from the existing network /etc/sysconfig/network/ifcfg-qeth-bus-ccw-0.0.0600. 
     
     # cd /etc/sysconfig/network
     # cp ifcfg-qeth-bus-ccw-0.0.0600 ifcfg-qeth-bus-ccw-0.0.0800
@@ -2442,7 +2324,6 @@ SSH to the desire Linux where you want to setup the private network. A configura
 In the following example, we will configure an ethernet interface (_eth1_) for a layer 2 VSWITCH (_VSW2_) attached to _0800_. We will assume there is an existing ethernet interface (_eth0_) for a network card attached to _0600_. 
 
   
-Copy the hardware settings from the existing network /etc/udev/rules.d/51-qeth-0.0.0600.rules. Both interfaces will use the qdio/qeth drivers, therefore, the configuration files can be identical except for the virtual addresses. The existing file is copied to specify the new NIC. The only difference needed is to change the _060X_ values to _080X_. 
     
     # sed /etc/udev/rules.d/51-qeth-0.0.0600.rules -e 's/060/080/g' &gt; /etc/udev/rules.d/51-qeth-0.0.0800.rules
     
@@ -2470,7 +2351,6 @@ It should look similar to the following:
 You must also enable layer2 for the device. Take note of `ATTR{layer2}="1"`. 
 
   
-Copy the network settings from the existing network /etc/sysconfig/network/ifcfg-eth0. 
     
     # cp /etc/sysconfig/network/ifcfg-eth0 /etc/sysconfig/network/ifcfg-eth1
     
@@ -2499,7 +2379,6 @@ Reboot the virtual server to have the changes take effect.
 
 ## Appendix B: Customizing Autoyast and Kickstart
 
-This section details how to customize the autoyast and kickstart templates. It should only serve as a quick guide on configuring the templates. It is beyond the scope of this document to go into details on configuring autoyast and kickstart. You need to go to the links provided below to get more information. 
 
   
 Autoyast and kickstart allows you to customize a Linux system based on a template. While you would typically go through various panels to manually customize your Linux system during boot, you no longer have to with autoyast and kickstart. This allows you to configure a vanilla Linux system faster and more effectively. 
@@ -2515,7 +2394,6 @@ Autoyast and kickstart allows you to customize a Linux system based on a templat
         
         # cp /opt/xcat/share/xcat/install/rh/compute.rhel5.s390x.tmpl /install/custom/install/rh/custom.rhel5.s390x.tmpl
 
-The default templates are configured to use one 3390-mod9 with the root filesystem (/) mounted, install the base software package, and use DHCP. You can use it as a starting point and customize the disks, partitioning, install packages, and network configuration. 
 
   4. Add this template to the osimage table. For our example, we customized the kickstart template for RHEL 5.4 and added it to the osimage table using: 
         
@@ -2548,7 +2426,6 @@ For more information, refer to [Red Hat Enterprise Linux Installation Guide](htt
 
 An autoyast generator is available for SLES 10 and SLES 11. It will help create an autoyast template with the desired DASD, partition layout, and software. It will create an autoyast template that can be consumed by xCAT. For more advance configurations (e.g. LDAP), the autoyast template has to be configured manually. 
 
-To generate an autoyast template: 
 
   1. Run mkay4z script under /opt/xcat/share/xcat/tools 
         
@@ -2614,7 +2491,6 @@ To generate an autoyast template:
         Done! See autoyast template under /tmp/custom.sles11.s390x.tmpl
         
 
-The script will ask you several questions concerning the configuration in the autoyast template. It is designed to help you configure the disks, partitions, and networking in the autoyast template for xCAT. It is important to note that the template name is significant. The name should be in the following order: &lt;profile&gt;.&lt;osvers&gt;.s390x.tmpl. For more advanced configurations, you should manually edit the autoyast template. 
 
   2. Place the custom template generated by the mkay4z script under /install/custom/install/sles/. 
         
@@ -2638,11 +2514,9 @@ For more information, refer to [openSUSE AutoYast](http://www.suse.de/~ug/autoya
 
 ## Appendix C: Setting up Network Address Translation
 
-This section details how to setup network address translation (NAT) on a Linux host. NAT supports both layer 2 and 3 network devices. The setup below uses iptables and port forwarding to allow hosts on a private network to gain access to a public network. It is important to note that the Linux host must have both external (public) and internal (private) interfaces. NAT will route packets appropriately between the public and private networks using iptables. It is also important to note that a host on the private network cannot be reached via the public network because it does not have a unique public IP address. However, this can be solved by assigning a unique port number on the Linux host (setup with NAT), so that packets sent to this port will be forwarding to the private host. 
 
 ### Red Hat Enterprise Server
 
-This section details how to setup NAT on Red Hat Enterprise Server. It is assumed that the Linux host (10.1.100.1) already has both external and internal interfaces. The external interface (eth0) is on the 9.10.11.0/24 network. The internal interface (eth1) is on the 10.1.100.0/24 network. 
 
   1. Allow forwarding for the internal interface (eth1) 
         
@@ -2733,7 +2607,6 @@ For more information, refer to [Red Hat Enterprise Linux 6 Security Guide](http:
 
 ### SUSE Linux Enterprise Server
 
-This section details how to setup NAT on SUSE Linux Enterprise Server. It is assumed that the Linux host (10.1.100.1) already has both external and internal interfaces. The external interface (eth0) is on the 9.10.11.0/24 network. The internal interface (eth1) is on the 10.1.100.0/24 network. 
 
   1. Enable the SuSEfirewall2 boot scripts 
         

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Terminology](#terminology)
@@ -34,13 +34,11 @@
 
 ## Introduction
 
-This cookbook will provide information about shutting down the xCAT HPC system Power 775 hardware and software along with verification steps as the system is being shutdown. 
 
 Please refer to the start-up process to review the Overview and Dependencies sections as they describe the general hardware roles and inter dependencies which affect starting and shutting down the cluster. 
 
 [XCAT_775_Startup_Procedure]
 
-The examples in this document are for a Linux environment. All commands assume root access on the EMS. 
 
 Everything described in this document is only supported in xCAT 2.6.6 and above. If you have other system p hardware, see XCAT System p Hardware Management . 
 
@@ -52,13 +50,11 @@ https://www.ibm.com/developerworks/wikis/display/hpccentral/IBM+HPC+Clustering+w
 
 ## Terminology
 
-To make this document consistent with the cluster start-up process the terminology section will be shared and can be found at: 
 
 [XCAT_775_Startup_Procedure/#terminology](XCAT_775_Startup_Procedure/#terminology)
 
 ## Cluster Shutdown Assumptions
 
-This section will document the assumptions that are being made regarding the state of the cluster prior to shutting it down. 
 
 Shutting down an HPC cluster is a task which requires planning and preparation. Care must be taken to inform users that this cluster shutdown operation is going to take place. Removing user access to the cluster and stopping the jobs in the LoadLeveler queue are critical first steps in the shutdown of the cluster. 
 
@@ -66,13 +62,10 @@ Note: When timing the shutdown process for any shutdown benchmarking the drainin
 
 ## Cluster Shutdown Process
 
-The sections below will describe the steps necessary to shutdown the cluster. Each step will outline the process and verifications steps needed to complete the step prior to moving to the next step. 
 
-The cluster shutdown process is generally faster than the start-up process. During the start-up process it is necessary to manually start some daemons and the hardware verification during start-up is a longer process then shutting down the system. 
 
 ## User access
 
-Care must be taken to make sure that any users of the cluster are logged off and that their access has been stopped during this process. 
 
 ## Site utility functions
 
@@ -96,13 +89,11 @@ Shutdown scheduling and preparation for this task in advance is needed especiall
 
 Draining the jobs is the preferred method but is only attainable when there is time to allow the jobs to complete before the cluster needs to be shutdown. To drain all jobs in the cluster perform the following steps: 
 
-To begin draining the jobs on compute and service nodes: 
 
 ~~~~    
     $ xdsh compute -v -f 999 -l loadl llrctl drain
 ~~~~
 
-To monitor the status of the jobs issue llstatus to one of the service nodes. in this example a service node called f01sv01 is being used: 
 
 ~~~~    
     $ xdsh f01sv01-v llstatus
@@ -112,7 +103,6 @@ Note: Since the draining process is allowing the jobs to complete this step will
 
 ### Method 2 - Stopping LoadLeveler jobs
 
-To keep any new jobs from starting in Loadleveler: 
 
 ~~~~    
     $ xdsh compute -v-f 999 -l loadl llrctl drain
@@ -128,7 +118,6 @@ Wait for running jobs to complete, or alternately, if the jobs can be terminated
 
 Note: In the job command file, 'restart=yes' has to be specified. Otherwise, it will be similar to llcancel. The jobs running on a node will be gone forever after you flush that node. 
 
-To monitor the status of the jobs issue llstatus to one of the service nodes. in this example a service node called f01sv01 is being used: 
 
 ~~~~    
     $ xdsh f01sv01-v llstatus
@@ -151,7 +140,6 @@ LoadLeveler needs to be stopped on all compute node and service node.
 
 ## Stop GFPS and unmount the filesystem
 
-Once Loadleveler has been stopped GPFS can also be stopped. **It is important to make sure that all applications that need to access files within GPFS are stopped prior to performing this step.** A single command can be run on any storage node to complete this step. For this example we will use a storage node called f01st01 (for frame one storage node one): 
 
 ~~~~    
     $ xdsh f01st01 -v mmshutdown -a
@@ -177,7 +165,6 @@ Verify CNM has successfully contacted all BPAs and FSPs by issuing the following
 
 ~~~~
 
-The following should match the number of CEC drawers that are in the cluster. 
 
 ~~~~    
     $ lsnwloc | grep -v EXCLUDED | wc -l
@@ -197,7 +184,6 @@ WIth both LoadLeveler and GPFS stopped the next step is to shutdown the compute 
     $ xdsh compute -v -f 999 shutdown -h now 
 ~~~~ 
 
-To verify that the compute nodes have been shutdown: 
 
 ~~~~     
     $ rpower compute state
@@ -205,7 +191,6 @@ To verify that the compute nodes have been shutdown:
 
 ## Other Utility nodes
 
-This is the step where any utility nodes (login, backup, etc...) are shutdown. This example shuts down the login nodes. 
 
 ~~~~     
     $ xdsh login -v shutdown -h now 
@@ -225,7 +210,6 @@ At this point Loadleveler, GPFS, and the compute nodes are down. This means that
     $ xdsh storage -v shutdown -h now
 ~~~~ 
 
-To verify that the storage nodes have shutdown: 
 
 ~~~~     
     $ rpower storage state
@@ -239,7 +223,6 @@ With the compute and storage nodes are down there are no more dependencies on th
     $ xdsh service -v shutdown -h now 
 ~~~~ 
 
-To verify that the service nodes have been shutdown: 
 
 ~~~~     
     $ rpower service state
@@ -247,15 +230,12 @@ To verify that the service nodes have been shutdown:
 
 ## Power off the CECs
 
-This section will describe the process for shutting the CECs down. 
 
-Once the compute, utility nodes (if any), storage, and service nodes are shutdown the cecs can be powered off. 
 
 ~~~~     
     $ rpower cec off
 ~~~~ 
 
-To verify that the cec are off: 
 
 ~~~~     
     $ rpower cec state
@@ -263,13 +243,11 @@ To verify that the cec are off:
 
 ## Place the frames in rack standby mode
 
-Once all of the CECs are powered off and the Central Network Manager is off the frames can be placed in rack standby mode. 
 
 ~~~~     
     $ rpower frame rackstandby
 ~~~~ 
 
-To validate the frames are in rack standby issue: 
 
 ~~~~     
     $ rpower frame state 
@@ -277,13 +255,11 @@ To validate the frames are in rack standby issue:
 
 ## Turn off the frames
 
-Once the frames have entered rack standby they are ready for power off. 
 
 Manually turn of the red switch for each frame 
 
 ## Shutdown EMS and HMCs
 
-Once the all nodes and cecs are down and the frames are in rack standby the EMS and HMCs can be shutdown. Depending on the goal for this shutdown process this step may be skipped. 
 
 If the goal was to shutdown only the 775 servers and attached storage, then those steps are complete and you can stop here. 
 
@@ -309,7 +285,6 @@ Start with the backup EMS by issuing shutdown
     $ shutdown -h now
 ~~~~ 
 
-On the primary EMS shutdown the following deamons in order: 
 
 Stop Teal 
 
@@ -368,7 +343,6 @@ Now shutdown the primary EMS
     $ shutdown -h now 
 ~~~~ 
 
-Once the primary is shutdown, the backup can be shutdown. Login on to the backup EMS and issue: 
 
 ~~~~     
     $ shutdown -h now 
@@ -376,7 +350,6 @@ Once the primary is shutdown, the backup can be shutdown. Login on to the backup
 
 ## Turn off the external disks attached to the EMS
 
-Once the primary and backup EMS are shutdown you can turn of the external disk drives. 
 
 ## Optional - Turn off breakers or disconnect power
 

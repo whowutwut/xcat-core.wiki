@@ -1,8 +1,5 @@
-The **configeth** sample postscript can be used to automatically configure additional ethernet adapters on nodes as they are being deployed. ("Additional adapters" means adapters other than the primary adapter that the node is being installed/booted over.) 
 
-The way the configeth postscript decides what IP address to give the secondary adapter is by forming the hostname of the adapter using a convention of &lt;hostname&gt;-&lt;interfacename&gt; and then using name resolution to determine the IP address of that hostname. For example, if the node being installed/booted is sn2 and configeth is trying to configure the eth1 adapter, it will look up the IP address for sn2-eth1 and use that to configure the eth1 NIC. (You can use configeth even if you use a different naming convention, but you will have to modify the postscript more.) 
 
-To use the configeth postscript to define a secondary adapter on one or more nodes, follow these steps: 
 
 ** Define Hostnames for the Secondary Adapters **
 
@@ -12,7 +9,6 @@ If you are defining secondary adapters on a whole range of nodes, it can be easi
 
 If you have a group called **sn** that includes sn1, sn2, sn3, the above chdef command will give sn1 an IP address of 10.1.1.1 and an otherinterfaces setting of "-eth1:10.2.1.1". It will give sn2 an IP address of 10.1.1.2 and an otherinterfaces setting of "-eth1:10.2.1.2", etc. For a more detailed explanation of regular expressions in xCAT tables, see http://xcat.sf.net/man5/xcatdb.5.html . 
 
-Once you have this entry in the xCAT hosts table, you can run: 
     
     makehosts sn
     
@@ -62,7 +58,6 @@ If one of your nodes is already installed/booted, you can test your postscript u
     
     updatenode sn1 -V -P snconfigeth1
 
-Once your postscript is working correctly, you can install or diskless boot your nodes and the secondary adapter will get configured automatically. 
 
 Note: Do not forget that the new adapter interface hostnames must be resolvable on the node. To accomplish this on AIX you can use the NIM resolve.conf resource to automatically create a resolv.conf file on the nodes when they are installed/booted. On linux, DHCP will create the resolv.conf file. 
 

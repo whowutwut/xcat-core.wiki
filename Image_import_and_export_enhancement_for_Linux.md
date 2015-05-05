@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [The previous support for imgexport/imgimport](#the-previous-support-for-imgexportimgimport)
 - [New enhancements](#new-enhancements)
@@ -20,7 +20,6 @@
 
 ## The previous support for imgexport/imgimport
 
-Currently with imgexport command, we get the following files in the tar file (bundle) by default for stateless. 
 
   * initrd.gz 
   * kernel 
@@ -44,7 +43,6 @@ In addition, one can choose to add additional files by using the _\--extra &lt;f
 
 ## New enhancements
 
-The following enhancements will be added: 
 
 ### **postscripts**
 
@@ -53,12 +51,10 @@ Since the postscripts are not associated with the image, we can let user specify
          imgexport &lt;img_name&gt; [-p &lt;nodename&gt;]
     
 
-The postscript names will be saved in the manifest.xml file. When import the image, user can specify a node name or a group name like this: 
     
         imgimport &lt;bundle_file_name&gt; [-p &lt;nodelist&gt;]
     
 
-The postscripts will be entered into the postscripts table for the nodes specified. By postscripts, it means both _postscripts_ and _postbootscripts_ from the **postscripts** table. 
 
   
 
@@ -75,7 +71,6 @@ We'll add the _.pkglist, .otherpkgs.pkglist, .postinstall .synclist and .exlist_
 We also need to add more detailed imgage defs into the **manifest.xml** such as _primary nic, additonal nics, kernel versions_ etc. **imgexport** command will create a row for the new image on **osimage** and **linuximage** tables. 
 
   
-The new **manifest.xml** file will look like this after the above 3 enhancements: 
     
      &lt;xcatimage&gt;
        &lt;exlist&gt;/install/custom/netboot/sles/test.exlist&lt;/exlist&gt;
@@ -119,12 +114,10 @@ The new **manifest.xml** file will look like this after the above 3 enhancements
 
 ### **copy image to a new profile**
 
-This function is needed for the user who wants to create a image with a different profile on the same xCAT mn. They want to modify the new image for some other purpose. In this case, **imgexport** will work the same, **imgimport** will support the following option: 
     
        imgimport &lt;bundle_file_name&gt; --profile &lt;new_profile_name&gt;
     
 
-The ._pkglist, .otherpkgs.pkglist, .postinstall_ files will be copyed into _/install/custom/netboot/&lt;os&gt;_ with the new profile name. A new image def will be created on the **osimage** and **linuximage** table with details. User make modifications and run 
     
         genimage &lt;image_name&gt;    
     
@@ -139,7 +132,6 @@ to work on the new image. Question: do we have any files in the image that is pr
       imgexport  --extra s&lt;rc_file_name:dest_dir&gt;
     
 
-The file specified will be saved in the bundle file by **imgexport** command. The the file will be copied to the _dest_dir_ by the **imgimport** command. If _dest_dir_ is omitted, the file will be copied to the same directory as the source. 
 
 ### **litefile table for statelite**
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Linux](#linux)
@@ -24,9 +24,7 @@
 
 ##Overview
 
-This document assumes that you have already purchased your Parallel Environment product, have the Linux rpms available, and are familiar with the PE documentation: [http://publib.boulder.ibm.com/infocen.../pebooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe.doc/pebooks.html)
 
-These instructions are based on PE 5.2.1, PE 1.1.0.0 and PE RTE 1.2.0.0. If you are using a different version of ParallelEnvironment, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 
@@ -39,7 +37,6 @@ PE requires that you have a working C compiler installed before installing the P
 
 ## Linux
 
-To set up IBM Compilers and PE in a stateful cluster, follow these steps:
 
 
 
@@ -369,7 +366,6 @@ If you are installing multiple PE releases on AIX diskless nodes, additional set
 
 If your nodes are already installed with the correct OS, and you are adding Compiler and PE software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
-The updatenode command will be used to synchronize configuration files, add the Compiler and PE software and run the postscripts using the pkglist and otherpkgs.pkglist files created above. Note that support was added to updatenode in xCAT 2.5 to install packages listed in pkglist files (previously, only otherpkgs.pkglist entries were installed). If you are running an older version of xCAT, you may need to add the pkglist entries to your otherpkgs.pkglist file or install those packages in some other way on your existing nodes.
 
 You will want updatenode to run zypper or yum to install all of the packages. Make sure their repositories have access to the base OS rpms:
 
@@ -542,7 +538,6 @@ When the node is installed or 'updatenode &lt;noderange&gt; -F' is run, these fi
 
 If your nodes are already installed with the correct OS, and you are adding PE software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
-The updatenode command will be used to synchronize configuration files, add the PE software and run the postscripts. To have updatenode install both the OS prereqs and the base PE packages, complete the previous instructions to add PE software to your image.
 
 Synchronize configuration files to your nodes (optional):
 
@@ -586,11 +581,9 @@ As a workaround, after your nodes have been installed and rebooted, use xCAT to 
 ~~~~
 
 
-This will correctly install the failed packages since SRC should now be active on your nodes.
 
 ## Starting PE on cluster nodes
 
-The PNSD daemon is started from xinetd on your compute nodes. This daemon should start automatically at node boot time. Verify that xinetd is running on your nodes and that your PNSD daemon is active.
 
 ## POE hostlist files
 

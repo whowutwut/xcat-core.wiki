@@ -1,15 +1,13 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
 - [Restrictions and Known Problems](#restrictions-and-known-problems)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-This is the summary of what's new in this release. Or you can go straight to [Download_xCAT]. 
 
-These are the changes since the xCAT 2.6.2 release. Note: for reasons too difficult to explain here, the xCAT version number went straight from 2.6.2 to 2.6.6. There were no releases named 2.6.3, 2.6.4, or 2.6.5. 
 
 ## New Function and Changes in Behavior
 

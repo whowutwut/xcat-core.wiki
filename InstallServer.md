@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Intro](#intro)
 - [Make A diskless Install Server Image](#make-a-diskless-install-server-image)
@@ -30,7 +30,6 @@ Here is the code I used to make a diskless install image. To run it just run:
 
 ~~~~
 
-This is not tested anywhere but on my cluster. YMMV.
 
 **mkinstall**
 
@@ -322,8 +321,6 @@ So since that's the image I made, I want to boot to it.
 
 ## Installing
 
-The rest is all just done using normal xCAT commands. Run: nodeset &lt;servicenodes&gt; netboot.
-The biggest problem I had when doing this initially was that the 10GbE card runs at 9000MTU by default and my switch wasn't set to handle that. So when I added the MTU in there it made everything work fine.
 
 Hopefully this helps someone else.
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Granting Users xCAT privileges &amp; Setting Up a Remote Client](#granting-users-xcat-privileges-&amp-setting-up-a-remote-client)
 - [Create SSL certificate so that user can be authenticated to xCAT](#create-ssl-certificate-so-that-user-can-be-authenticated-to-xcat)
@@ -27,7 +27,6 @@ By default, only root on the management node can run xCAT commands. But xCAT can
 
 ## Create SSL certificate so that user can be authenticated to xCAT
 
-This is done by running the following command on the Management node as root: 
 
 ~~~~    
     /opt/xcat/share/xcat/scripts/setup-local-client.sh <username>
@@ -35,7 +34,6 @@ This is done by running the following command on the Management node as root:
 
 By running this command you'll see SSL certificates created. Enter yes where prompted and take the defaults. 
 
-This will create the following files in the $HOME/.xcat directory of your userid: 
 
 ~~~~     
     ca.pem
@@ -45,13 +43,11 @@ This will create the following files in the $HOME/.xcat directory of your userid
     client-req.pem
 ~~~~ 
 
-This causes xCAT to recognize this userid, so that it can be specified in the policy table in the next step. 
 
 ### Change the policy table to allow the user to run commands
 
 For information on the policy table. See man the man the manpage: http://xcat.sourceforge.net/man5/policy.5.html 
 
-To give a user all xCAT command privileges, run "tabedit policy", and add a line: 
 
 ~~~~     
     6,"username",,,,,,allow,,
@@ -104,11 +100,9 @@ Make sure the directories that contain the xcat commands are in the user's path.
 
 ## Setup remote commands for user
 
-To give a user the ability to run remote commands (xdsh,xdcp,psh,pcp), as the username run: 
 ~~~~    
     xdsh <noderange> -K
 ~~~~
-This will setup the user and root ssh keys for the user under the $HOME/.ssh directory of the user on the nodes. The root ssh keys are needed for the user to run the xCAT commands under the xcatd daemon, where the user will be running as root. Note: the uid for the user should match the uid on the Management Node and a password for the user must have been set on the nodes. 
 
 If your userid's $HOME directory is mounted from the Management Node, you can just do the following on the Management Node instead of using xdsh -K: 
 
@@ -137,7 +131,6 @@ Using visudo command. On any node, where you want to run xdsh or updatenode, com
     #Defaults    requiretty
 ~~~~    
 
-The non-root user must be able to execute commands in /tmp without being prompted for a password as a minimum 
 requirement. Using visudo create the following entry, where admin is the group name of your non-root userid. 
     
 ~~~~
@@ -164,7 +157,6 @@ In xCAT 2.8.1, we have added sudo support for scp and rsync in xdcp and updateno
 ## Setup Login Node (remote client)
 
 In some cases, you many not want your non-root user to login to the Management Node, but to use a Login Node and run the xCAT commands from the Login Node.  
-To setup a Linux or AIX Login Node, first install the following rpms: 
  
 ~~~~
 perl-xCAT-*  
@@ -186,7 +178,6 @@ When running on the Login Node, the environment variable XCATHOST must be export
     export XCATHOST=myManagmentServer:3001
 ~~~~
 
-The userids and groupids of the non-root users should be kept the same on the Login Node, the Management Node, Service Nodes and compute nodes. 
 
 As in the first step, setup the credentials on the Management node by running the /opt/xcat/share/xcat/scripts/setup-local-client.sh <username> command as root. The credentials are placed in $HOME/.xcat directory. These file must be copied to the $HOME/.xcat directory of the username on the Login Node. 
 
@@ -198,7 +189,6 @@ If any remote shell commmands (psh,xdsh) are needed, then you need to follow the
 
 ## Setting Up Mounted User Home Directory
 
-This process is to setup the userid's in order to be able to run xcat commands from the login node. The additional work to be done here is to setup ssh such that the user can run the xcat commands from a login node to the Management Node , and the user home directory is nfs mounted from the login node on the Management Node and nodes. 
 
 First, the root admin must define the user and it's group and ensure that the uid and gid are the same across the cluster. It is also desirable to assign a password and distribute this across the cluster. We will be using ssh keys, but if the keys are not there, you can always login with a password. 
 
@@ -208,9 +198,7 @@ Since the home directory of all the users will be mounted on the nodes from the 
     /nfs01 -sec=sys:krb5p:krb5i:krb5:dh,rw
 ~~~~     
 
-This ensures that only a user can write to their own directory ( not even root). This is required for the ssh keys in $HOME/.ssh to work. The user's home directory must have permission set to 0700 for ssh. 
 
-On the Management Node, for each user, root must generate the needed credentials for the user. Since root cannot write to the $HOME directory of the user, we must put the credentials in a directory where root can write, and then have the user copy them to their $HOME/,xcat directory. 
 
 So as root: 
 
@@ -221,7 +209,6 @@ So as root:
     /opt/xcat/share/xcat/scripts/setup-local-client.sh <user> /u/xcat/<user>
 ~~~~     
 
-On the login node as root: 
 
 ~~~~    
     chown -R <user>:usr /u/xcat/<user>
@@ -232,12 +219,10 @@ On the login node as root:
 
 Mount the user home directories on the Management Node and nodes. 
 
-On the Management Node, root must update the policy table to indicate which users are able to run which 
 commands. One way is to just have all users run a subset of xcat commands, like xdsh, xdsh,psh, nodels, lsdef,xcoll,xdshbak, rpower, nodestat, rnetboot, tabdump, sinv,rinv.etc. 
 
 Make sure that in the site table the attribute "useSSHonAIX","yes", if your logon node or your Management Node is AIX. 
 
-To setup ssh so the user can run as root under the xcatd daemon, we need the root ssh authorized_key files from the Managment node added to the users authorized_key files. Root needs to copy to the Login node, the /install/postscripts/_ssh from the Management node: 
 
 ~~~~    
     mkdir /u/xcat/c906mgrs1/_ssh
@@ -288,7 +273,6 @@ Verify your setup, as non-root user on the login node run:
 ## Setting up a non-root userid for passwordless ssh access (no xCAT privileges) ##
     
 
-To setup a userid to be able to ssh without being prompted for a password do the following: 
     
 ~~~~
     login as userid or su - userid
@@ -310,7 +294,6 @@ Note: the userid must exist and have a password on the node. You will be prompte
 
 ## Set up to run xdsh to the node running as root but authenticating as a non-root userid.
 
-To have root run a command like the one below, where it authenticates to the node as lissatest.
  
 ~~~~    
     xdsh  node -l lissatest date

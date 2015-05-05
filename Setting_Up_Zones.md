@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Migration](#migration)
@@ -27,9 +27,7 @@ Although this is one xCAT Cluster managed by one Management Node (MN) using the 
 
 Each defined zone has it own root's ssh RSA keys, so that any node assigned to that zone can be setup for root on a node in the zone to be able to ssh without a password to any other node in the same zone. The idea is that nodes in one zone cannot ssh without being prompted for a password to nodes in another zone. 
 
-Currently xCAT changes root ssh keys on the service nodes (SN) and compute nodes (CN) that are generated at install time to the root ssh keys from the Management node. It also changes the ssh hostkeys on the SN and CN to a set of pre-generated hostkeys from the MN. Putting the RSA public key in the authorized-keys file on the service nodes and compute nodes allows passwordless ssh to the Service Nodes (SN) and the compute nodes from the Management Node (MN). Today, by default, all nodes in the xCAT cluster are setup to be able to passwordless ssh to other nodes except when using the site sshbetweennodes attribute. More on that later. The pre-generated hostkey makes all nodes look like the same to ssh, so you are never prompted for updates to known_hosts 
 
-The new support only addresses the way we generate and distribute root's ssh RSA keys. Hostkey generation and distribution is not affected. It only supports setting up zones for the root userid. Non-root users are not affected. The Management node (MN) and Service Nodes (SN) are still setup so that root can ssh without password to the nodes from the MN and SN's for xCAT command to work. Also, the SN's should be able to ssh to each other with a password. Compute nodes and Service Nodes are **not** setup by xCAT to be able to ssh to the Management Node without being prompted for a password. This is to protect the Management Node. 
 
 In the past, the setup allowed compute nodes to be able to ssh to the SN's without a password. Using zones, will no longer allow this to happen. Using zones only allows compute nodes to ssh without password to compute node, unless you add the service node into the zone which is not considered a good idea. 
 
@@ -47,7 +45,6 @@ Setting up zones only applies to nodes. We will still use the MN root ssh keys o
 
 ### ssh key path
 
-The ssh keys will be generated and store in /etc/xcat/sshkeys/&lt;zonename&gt;/.ssh directory. You must not change this path. xCAT will manage and sync this directory to the service nodes as need for hierarchy. 
 
 #### **sshbetweennodes**
 
@@ -55,19 +52,16 @@ When using zones, the site table sshbetweennodes attribute is no longer use. You
 
 ## Using Zone Commands
 
-There are three new commands to support zones: 
 
   * mkzone - Creates the zones 
   * chzone - changes a previously created zone 
   * rmzone - removes a zone 
 
-There is a lot of information in the man page for each of these commands which you should reference. 
 
 **Note**: It is highly recommended that you only use the zone commands for creating and maintaining your zones. They do a lot of maintaining of tables and directories for the zones when they are run. 
 
 ### Making a zone
 
-The first time you run mkzone, it is going to create two zones. It will create the zone you request, but automatically add the xCAT default zone. This command creates the two zones , but does not assign it to any nodes. There is a new attribute on the nodes called zonename. As long as it is not defined for the node, then the node will use what is currently defined in the database as the defaultzone. In our case above, you see that xcatdefault is the default zone and the ssh keys will come from /root/.ssh. 
 
 **Note:** if zones are defined in the zone table, there must be one and only one default zone. If a node does not have a zonename defined and there is no defaultzone in the zone table, it will get an error and no keys will be distribute. 
 
@@ -134,20 +128,17 @@ After you create a zone, you can use the chzone command to make changes. Some of
   * change sshbetweennodes setting 
   * make it the default zone 
 
-The following command will add node1-node10 to zone1 and create a group called zone1 on each of the nodes. 
  
 ~~~~    
     chzone zone1 -a node1-node10 -g
 ~~~~     
 
-The following command will remove node20-node30 from zone1 and remove the group zone1 from those nodes. 
 
 ~~~~     
     chzone zone1 -r node2--node30 -g
 ~~~~     
 
   
-The following command will change zone1 such that root cannot ssh between the nodes without entering a password. 
  
 ~~~~    
     chzone zone1 -s no
@@ -161,7 +152,6 @@ The following command will change zone1 such that root cannot ssh between the no
 ~~~~     
 
   
-The following command will change zone1 to the default zone. Note, you must use the -f flag to force the change. There can only be one default zone in the zone table. 
    
 ~~~~  
     chzone zone1 -f --defaultzone
@@ -208,7 +198,6 @@ or
 
 ### Removing zones
 
-The rmzone command will remove a zone from the database. It will also remove the zone name from the zonename attribute on all the nodes currently defined in the zone and as an option (-g) will remove the group zonename from the nodes. The zonename attribute will be undefined, which means the next time the keys are distributed, they will be picked up from the defaultzone. It will also remove the /etc/xcat/sshkeys/&lt;zonename&gt; directory. 
 
 **Note:** rmzone will always remove the zonename defined on the nodes in the zone. If you use other xCAT commands and end up with a zonename defined on the node that is not defined in the zone table, when you try to distribute the keys you will get errors and the keys will not be distributed. 
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [First section](#first-section)
   - [Common xCAT Features](#common-xcat-features)
@@ -49,14 +49,10 @@ blah blah
 
 ### Common xCAT Features
 
-These features can be used in most xCAT environments. 
 
-This is to test out some mediawiki features. 
 
-This is a simple reference to a section in this doc.  See
 [#fifth-section](#fifth-section)
 
-This is a longer ref to the same:
 [XCAT_Doc_Test_Page#fifth-section](XCAT_Doc_Test_Page#fifth-section)
 
 
@@ -98,7 +94,6 @@ see my Linda Test Page:  [Linda_Test_Page](Linda_Test_Page)
 
 ## Introduction
 
-This cookbook provide 
 
 ### Downloading and Installing DFM
 
@@ -110,11 +105,9 @@ Download DFM and the pre-requisite hardware server from [Fix Central](http://www
   * ISNM-hdwr_svr RPM (linux) 
   * isnm.hdwr_svr installp package (AIX) 
 
-Once you have downloaded these packages, install the hardware server package, and then install DFM using: 
 
 ### Terminology
 
-The following terms will be used in this document: 
 
 **xCAT DFM**: Direct FSP Management is the name that we will use to describe the ability for xCAT software to communicate directly to the System p server's service processor without the use of the HMC for management. 
 

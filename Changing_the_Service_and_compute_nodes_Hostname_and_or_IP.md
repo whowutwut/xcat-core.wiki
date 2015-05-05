@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Changing the Hosthame/IP address on the Linux nodes managed by xCAT](#changing-the-hosthameip-address-on-the-linux-nodes-managed-by-xcat)
   - [Changing nodes that are Service Nodes](#changing-nodes-that-are-service-nodes)
@@ -12,13 +12,11 @@
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 
-This document is a general process for Linux and may not cover all cluster configuration.
 
 [TOC]
 
 ## Changing the Hosthame/IP address on the Linux nodes managed by xCAT
 If you need to change the hostname and/or the ip address of a compute node, you need to do the following on the Management Node.  If the node is a Service Node, you still do  the following and then also the additional steps outlined below.
-Change your networks table definitions, to match the new cluster setup.
 
 ~~~~
 
@@ -48,14 +46,12 @@ makeconservercf -d <noderange>
 
 ~~~~
 
-Change the hostname in the xCAT database (This command only supports one at a time). For many nodes you will have to write a script.
 
 ~~~~
  chdef -t node -o node1 -n node2  (changes node1 to node2 in the database)
 
 ~~~~
 
-Change the name and ip address in the /etc/hosts file
 If you do not use the hosts table in xCAT to create the /etc/hosts file, then edit the /etc/hosts file and change your hostnames/ipaddresses.
 If you use the xCAT hosts table, and  your nodes are defined by name in the hosts table, the hosts table will have been updated with the new names when we changed the node name using  chdef command.  If the hosts tables contains a reqular expression, you will have to rework the regular expression to match your new hostnames/ip addresses.
 If not using a regular expression in the hosts table, then you can run
@@ -66,21 +62,18 @@ nodech <newnodename> hosts.ip="x.xx.xx.xx" - will change the ip address for the 
 
 ~~~~
 
-Configure the new names into the DNS setup
 
 ~~~~
 makedns -n
 
 ~~~~
 
-Configure the new names into the DHCP setup
 
 ~~~~
 
 makedhcp -a
 ~~~~
 
-Configure the new names for conserver
 
 ~~~~
 
@@ -143,7 +136,6 @@ You will need to do the same for any other attributes assigned the old ip addres
 #### Database Changes for Service Nodes
 If the ip address that changes for the Service Nodes, is the address facing the Management Node, then there are required database changes on the Management Node. The database server on the Management Node has been setup to allow access from the service nodes which are database clients.  This access is by hostname and/or ip address.  You will need to change that access for the new hostnames and/or ip address.  This affects MySQL and PostgreSQL database servers.   You probably want to remove the access allowed by the old address or hostname.
 
-The following links tell you how to setup the new access:
 
 For MySQL:
 

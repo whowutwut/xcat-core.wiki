@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Detection](#detection)
   - [PXE detection](#pxe-detection)
@@ -14,14 +14,12 @@
 
 [Design_Warning](Design_Warning)
 
-Confluent should expand the discovery facility present in xCAT 2.  The general flow is that things are divided into two pieces:
 
 1. detection.  Something being detected simply causes confluent to take note of it under the /detected/ collection and notify any 'discovery' handles of the new or updated entry
 2. discovery.  Classifiying a detected object as a known entity.  This could be an automated action due to switch or enclosure matching.  It could be a client application implementing a first-come, first-serve scheme to assign detected to existing nodes, or a client application creating nodes and then assigning them based on what is seen.   The first come, first serve model I think best implemented as a client utility rather than a server capability (shouldn't be full-time automatic)
 
 Detection
 =======================
-To the extent reasonable, this should be a non-intrusive collection of information about relevant targets.  A detected node is not told to boot anything or reconfigured at all.  Sometimes multiple sources will indicate different facets of a single node (e.g. PXE and service processor).  Those sources will merge into a single source of data.
 
 PXE detection
 ---------------------

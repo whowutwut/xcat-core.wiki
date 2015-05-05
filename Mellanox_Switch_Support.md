@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Overview**](#overview)
 - [Mellanox Switch SSH, syslog and SNMP Configuration](#mellanox-switch-ssh-syslog-and-snmp-configuration)
@@ -32,7 +32,6 @@
 
 ## **Overview**
 
-This design is for a xCAT configuration and support of the Mellanox Switch, UFM, and Mellanox adapters. The function planned is: 
 
   * Mellanox switches: 
     * set up ssh 
@@ -72,7 +71,6 @@ Add the ssh user name and password to the **switches** table:
      tabch switch=mswitch switches.sshusername=admin switches.sshpassword=admin switches.switchtype=MellanoxIB
     
 
-The switches table will look like this: 
     
     #switch,snmpversion,username,password,privacy,auth,linkports,sshusername,sshpassword,switchtype,comments,disable
      "mswitch",,,,,,,"admin","admin","MellanoxIB",,
@@ -89,7 +87,6 @@ If there is one admin and one password for all the switches then put an entry in
 
 #### switches Table
 
-Three new attributes will be added to the switches table: 
 
 sshuserid -- ssh user name. 
 
@@ -123,17 +120,14 @@ Use "switch" as the key for he default username and password for all the switche
 
 xdsh must create a special ssh command for the switch. 
 
-The syntax of a working command to the switch is the following: 
     
     ssh admin@9.114.54.129 'cli "enable" "configure terminal" "show ssh server host-keys"'
     
 
-The input to xdsh will be the following: 
     
     xdsh mswitch -l admin --devicetype IBSwitch::Mellanox  'enable;configure terminal;show ssh server host-keys'
     
 
-Then xdsh should be able to construct the correct syntax of the command. Note" cli is required on all commands, so xdsh should add it. For example, xdsh will send: 
     
     ssh admin@mswitch cli "enable" "configure terminal" "show ssh server host-keys" 
     
@@ -168,29 +162,23 @@ Use the following command to consolidate the syslog to the MN or the SN:
 
 ### Trap SNMP alerts on MN/SN
 
-This will be done through the monitoring plugin called snmpmon. New code will be added to support Mellanox IB swith. The code will use rspconfig under the cover. Supported rspconfig commands are described in next section. 
 
 First, get http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-MIB.zip, unzip it. Copy the mib file MELLANOX-MIB.txt to /usr/share/snmp/mibs directory on the mn and sn (if the sn is the snmp trap destination.) 
 
-Then, 
 
-To configure, run: 
     
      monadd snmpmon &lt;mswitch&gt;
      moncfg snmpmon &lt;mswitch&gt;
     
 
-To start monitoring, run: 
     
      monstart snmpmon &lt;mswitch&gt;
     
 
-To stop monitoring, run: 
     
      monstop snmpmon &lt;mswitch&gt;
     
 
-To deconfigure, run: 
     
      mondecfg snmpmon &lt;mswitch&gt;
     
@@ -244,7 +232,6 @@ Assume we have two hosts with UFM installed, called host1 and host2. First defin
      mkdef -t node -o host1,host2 groups=ufm,all os=sles11.1 arch=x86_64 servicenode=10.0.0.1 xcatmaster=10.0.0.1
     
 
-Then exchange the SSH key so that it can run xdsh. 
     
      xdsh host1,host2 -K
     
@@ -264,7 +251,6 @@ Run the following command to make the UFM hosts to send the syslogs to the xCAT 
      updatenode ufm -P syslog
     
 
-To test, runt the following commands on the UFM hosts and see if the xCAT mn receives the new messages in /var/log/messages 
     
      logger xCAT "This is a test"
     
@@ -311,7 +297,6 @@ the default port is 162. For example:
 
 ### consolidate all UFM logs
 
-There are different logs on a UFM hosts besides syslogs. It's better to consolidate them to the xCAT mn. This item has low priority for now. It will be implemented later. 
 
 ### feed node names to UFM
 

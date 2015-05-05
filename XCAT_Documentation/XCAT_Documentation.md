@@ -1,16 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [xCAT Linux Cluster with System p Servers](#xcat-linux-cluster-with-system-p-servers)
-- [xCAT Linux Cluster with zVM &amp; zLinux](#xcat-linux-cluster-with-zvm-&amp-zlinux)
-- [xCAT AIX Cluster with System p Servers](#xcat-aix-cluster-with-system-p-servers)
-- [xCAT Cluster with iDataPlex](#xcat-cluster-with-idataplex)
-- [xCAT Cluster with IBM Flex](#xcat-cluster-with-ibm-flex)
-- [xCAT Cluster with other IPMI Hardware](#xcat-cluster-with-other-ipmi-hardware)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 
 **Don't know where to start?**
 

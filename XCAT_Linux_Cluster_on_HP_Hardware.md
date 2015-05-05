@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [USING HP BL BLADES WITH XCAT2](#using-hp-bl-blades-with-xcat2)
 - [USING HP BLADES WITH XCAT2](#using-hp-blades-with-xcat2)
@@ -14,7 +14,6 @@ Note: this document needs updating! Post to the xCAT mailing list if you want to
   
 Follow the instructions in [XCAT_iDataPlex_Cluster_Quick_Start], but use the adaptations below. 
 
-The 1350 templates referred to in the above document likely won't apply to this environment, although they could be adapted. Or you can define the attributes explicitly as described in 
 [XCAT_iDataPlex_Advanced_Setup/#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery](XCAT_iDataPlex_Advanced_Setup/#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery).
  
 

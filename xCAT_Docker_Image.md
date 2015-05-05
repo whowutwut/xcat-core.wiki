@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [Overview](#overview)
 - [apt-get install docker.io](#apt-get-install-dockerio)
@@ -61,7 +61,6 @@ An experimental xCAT docker image **daniceexi/xcat** has been pushed to docker h
 
 * **Search the xcat repository from docker hub**
 
-Try to search 'xcat' repository on docker hub repository.
 
 ~~~~
 # docker search xcat
@@ -97,7 +96,6 @@ Start a Linux container from xCAT docker image, then you will get an xCAT enviro
 # docker run -it --privileged daniceexi/xcat:centos6_xcat2.9
 ....
 =================================================================================
-This is a Linux container with xCAT service.
 You can follow below steps to experience how to use xCAT to manage a x86 server.
 For any question, send to <xcat-user@lists.sourceforge.net>
 
@@ -124,11 +122,9 @@ bash-4.1#
 
 * **Try xCAT commands**
 
-The running container from image 'daniceexi/xcat:centos6_xcat2.9' displays a simple guide of how to experiment some xCAT commands and enabled an interactive bash shell. In this shell, you try any xCAT command.
 
 ~~~~
 # lsdef compute1
-Object name: compute1
     bmc=192.168.1.1
     bmcpassword=PASSW0RD
     bmcusername=USERID
@@ -139,11 +135,9 @@ Object name: compute1
 ~~~~
 
 ##Create a xCAT Docker Image
-This section will describe how to use 'Dockerfile' to create xCAT docker image. The selected base docker image is 'centos6' and xCAT release is 'xCAT2.9'.
 
 * **Create a directory to perform the docker build**
 
-Create a working directory on docker host.
 
 ~~~~
 mkdir /xcatdocker/
@@ -174,7 +168,6 @@ gpgkey=https://sourceforge.net/projects/xcat/files/yum/xcat-dep/rh6/x86_64/repod
 
 * **Create a startup file to enable and configure xCAT service**
 
-This script file will be run at the beginning of running an xCAT container. It will try to start services and display a simple xCAT usage guide.
 
 ~~~~
 #! /bin/bash
@@ -240,7 +233,6 @@ echo "==========================================================================
 
 * **Create a Dockerfile**
 
-This is the docker configure file for docker builder to know how to build xCAT docker image.
 
 ~~~~
 # cat Dockerfile
@@ -249,8 +241,6 @@ FROM centos:centos6
 
 MAINTAINER wxp@cn.ibm.com
 
-COPY xCAT-core.repo /etc/yum.repos.d/
-COPY xCAT-dep.repo /etc/yum.repos.d/
 
 RUN yum -y install openssh-server.x86_64
 RUN yum -y install rsyslog
@@ -258,7 +248,6 @@ RUN yum -y install xCAT
 
 VOLUME ["/iso/", "/iso"]
 
-COPY startservice.sh /startservice.sh
 ENTRYPOINT ["/startservice.sh"]
 ~~~~
 * **Execute the docker build process**
@@ -273,9 +262,7 @@ docker images
 ~~~~
 
 ##Configure xCAT Container to Enable OS Deployment Function
-The xCAT image which you downloaded from docker hub is using the default dynamic assigned IP. If you want to enable xCAT OS deployment service for compute node (physical machines or virtual machine), you need to configure a static public IP for the xCAT container.
 
-The configuration example that will be used in this section:
 
 ~~~~
     Docker host: dhost1
@@ -287,7 +274,6 @@ The configuration example that will be used in this section:
 ~~~~
 
 ###Create my Customized Bridge
-On the docker host 'dhost1', create the new bridge 'mydocker0' and move the IP '192.168.1.100/16' from eth0 to mydocker0.
 
 ~~~~
     brctl addbr mydocker0
@@ -325,7 +311,6 @@ In the running xCAT container, manipulate the files:
 ~~~~
 umount /etc/hosts
 umount /etc/resolv.conf
-Change /etc/hosts as you wanted.
 ~~~~
  
 ###Confgiure xCAT Service

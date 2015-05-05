@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [Debugging general issues](#debugging-general-issues)
     - [Verify xcatd is running.](#verify-xcatd-is-running)
@@ -98,7 +98,6 @@ Make sure you have name resolution for every defined ip address for the Manageme
    run ifconfig -a | grep inet
 ~~~~
 
-Take the list of ips that are output and run getent hosts &lt;ipaddres&gt;
    make sure each comes back with a resolved hostname
 If not add the ip address to /etc/hosts
    See [Cluster_Name_Resolution]
@@ -174,7 +173,6 @@ xcatdebug offers two trace facilities to debug the xCAT:
 
 Display the calling trace for subroutine when it is called.
 
-The flag -c is used to specify the subroutine list for subroutine calling trace, it can only work with -f. The value of -c can be a configuration file or a subroutine list.
 
      configuration file: a file contains multiple lines of SUBROUTINE_DEFINITION
      subroutine list:    SUBROUTINE_DEFINITION|SUBROUTINE_DEFINITION|...
@@ -182,20 +180,17 @@ The flag -c is used to specify the subroutine list for subroutine calling trace,
 
 SUBROUTINE_DEFINITION: is the element for the -c to specify the subroutine list.
 
-The format of SUBROUTINE_DEFINITION: [plugin](subroutine1,subroutine2,...)
 
 If ignoring the [plugin], the subroutines in the () should be defined in the xcatd.
 
        e.g. (daemonize,do_installm_service,do_udp_service)
 
 
-Otherwise, the package name of the plugin should be specified.
 
        e.g. xCAT::Utils(isMN,Version)
        e.g. xCAT_plugin::DBobjectdefs(defls,process_request)
 
 
-The trace log will be written to /var/log/xcat/subcallingtrace. The log file subcallingtrace will be backed up for each running of the xcatdebug -f enable.
 
 Enable the subroutine calling trace for all the subroutines in the xcatd and plugin modules.
 
@@ -213,11 +208,8 @@ Enable the subroutine calling trace for the plugin_command in xcatd and defls,pr
 
 ### Commented trace log
 
-The trace log code is presented as comments in the code of xCAT. In general mode, it will be kept as comments. But in debug mode, it will be commented back as common code to display the trace log.
 
-This facility offers two formats for the trace log code:
 
-Trace section
 
 ~~~~
     ## TRACE_BEGIN
@@ -226,7 +218,6 @@ Trace section
 ~~~~
 
 
-Trace in a single line
 
 ~~~~
      ## TRACE_LINE print "In the trace line\n";
@@ -240,7 +231,6 @@ Enable the commented trace log
 ~~~~
 
 
-This facility also can be enabled by passing the ENABLE_TRACE_CODE=1 global variable when running the xcatd.
 
 ~~~~
     ENABLE_TRACE_CODE=1 xcatd -f
@@ -267,7 +257,6 @@ Look at /etc/dhcpd.conf and /var/lib/dhcpd/dhcpd.leases
    *  /etc/dhcpd.conf (on RHEL6, this is in /etc/dhcp/dhcpd.conf) - Verify it has the correct stanza for the MN/SN's installation nic. (The dynamic rage should only be used for the discovery process.) This stanza was created by [makedhcp -n](http://xcat.sourceforge.net/man8/makedhcp.8.html) and is also affected by the [site.dhcpinterfaces](http://xcat.sourceforge.net/man5/site.5.html) attribute.
    *  /var/lib/dhcpd/dhcpd.leases - verify it has the correct section for each node. the mac and assigned IP should be included. These entries were created by [makedhcp -a](http://xcat.sourceforge.net/man8/makedhcp.8.html) (or makedhcp &lt;noderange&gt;).
 
-The files in the /tftpboot
 
     * The bootloader, configuration file of bootloader, initrd and osimage are located in the /tftpboot. Make sure they have been generated successfully before the starting of installation.
 
@@ -280,7 +269,6 @@ Look in the log of the http server
 
 During the OS deployment, some files will be transported by http. Monitoring the http log could help for debugging.
 
-The location of http log - For readhat: /var/log/httpd/access_log; For sles: /var/log/apache2/access_log
 If you use the xnba as boot method, the kernel, image will be gotten from http.
 If you failed to get xnba file and get error messages such as "Filename: http://172.20.0.11/tftpboot/xcat/xnba/nodes/cn
 
@@ -290,11 +278,8 @@ http://172.20.0.11/tftpboot/xcat/xnba/nodes/cn... Connection reset" . Try to che
 
 For diskfull, the kickstart configuration and installed packages will be gotten from http.
 
-The installation configuration file /install/autoinst/&lt;node&gt;
 
-This file will be generated for diskfull installation after the running of 'nodeset &lt;node&gt; install'.
 
-Check the following part to work out possible problems:
 
 ~~~~
        url
@@ -306,7 +291,6 @@ Check the following part to work out possible problems:
 
 ###Setup Domain Name Resolution DNS
 
-The hostname of SN/CN should can be resolved from MN. And the hostname of MN/SN should can be resolved from CN.  See [Cluster_Name_Resolution]
 
 You should can run the command 'nslookkup node' to see whether the dns setup for the node has been done. If you don't want to use dns, just run 'ping node' to see the IP of node has been worked out by ping command.
 
@@ -375,7 +359,6 @@ If you node are system x node, you may hit error "@localhost: Connection refused
 
 Run 'service conserver reset' to resolve the certificate key issue.
 
-Check the validation of attributes in the tables
 
 If you encountered some issues that do not have hit to figure out the cause, try to check the attributes in following tables.
 
@@ -418,7 +401,6 @@ As default, the syslog message from the node will be redirected to the managemen
 Look into configuration file of syslog: /etc/(r)syslog.conf (rh), /etc/syslog-ng/syslog-ng.conf (sles).
 
 ### ssh key setup problem
-Cannot login the node  without entering a password.
 
      Usually, the 'remoteshell'(linux) or 'aixremoteshell'(AIX) was not run correctly for the node. Make sure node can be resolved from management, and management node can be resolved from node.
 
@@ -438,7 +420,6 @@ Make sure the installp_bundle or otherpkgs has been configured to the nimimage. 
 Make sure the installp and rpm packages have been updated to the nimimage.
 
 ### Syncing  files does not work
-The files listed in the synclist are not synced to the node
 
 Make sure the synclist configuration file has correct format. Refer to the doc [Sync-ing_Config_Files_to_Nodes].
 
@@ -456,7 +437,6 @@ Make sure the process 'xcatd: install monitor' has been started correctly.
 
 ### updateflag.awk failure - port 3002 closed
 
-Check to see if the install monitor pid is running on the MN.
 
 ~~~~
     ps axf|grep -i xcatd
@@ -484,7 +464,6 @@ You can stop xcatd and then run the tool and see if it can open the port
 ~~~~
 
 
-Then if you can start xcatd and see it cannot open the port:
 
 ~~~~
     /opt/xcat/sbin/xcatd -f
@@ -503,14 +482,12 @@ Some specific postscripts are not run
 
      There are several postscripts will be run for the service node: servicenode, xcatserver (only for Linux) and xcatclient (only for Linux). If you found certain of these postscript was not run, check whether the node has been added into the 'service' group. Or check whether the scirpts have been added into the 'postscripts' attribute.
 
-The xCAT rpm packages are not installed on the service node
 
 
 
 For linux, make sure you have used the 'service' as the profile for the node. And copy the xcat-core and xcat-dep which untared from the xCAT installation packages into the path: /install/post/otherpkgs/&lt;os&gt;/&lt;arch&gt;/xcat.
    For AIX, make sure the correct installp_bundle for service node has been added for the node. And updated the related installp or rpm packages for the nimimage.
 
-The xcatd cannot start
 
      For service node, only the database which supporting the remote access can be used. The supported database: Mysql, Postgresql, DB2. The database on service node should be setup correctly to access the xCAT DB on the management node, otherwise the xcatd cannot start up correctly. Refer to the database configuration doc for the verification.
 
@@ -631,7 +608,6 @@ menuentry "xCAT OS Deployment" {
 ~~~~
 ### ssh keys setup on Node do not work
 
-Check to make sure SELinux is disable on the node.
 
 ## How to debug a virtual machine management issue
 
@@ -639,7 +615,6 @@ Check to make sure SELinux is disable on the node.
 
 Using the xnba instead of pxe as the netboot method.
 
-Check the xCAT DB
 
 Following xCAT tables are have definition information for virtual machine:
 
@@ -649,7 +624,6 @@ Following xCAT tables are have definition information for virtual machine:
 
    Check the location and permission of storage (nfs://)
 
-The nfs server can be set on MN or KVM hypervisor, pay attention to the permission of the storage path.
 
    Set the model of storage and nic
 
@@ -680,12 +654,10 @@ Use the virsh to debug
    virsh destroy <dom> \- destroy a vm
 ~~~~
 
-Check the network process
 
 
 
 Look into the definition of bridge, as default it is br0.
-The configuration file /etc/sysconfig/network-scripts/ifcfg-br0 should includes following lines:
 
 ~~~~
            DEVICE=br0
@@ -700,7 +672,6 @@ The configuration file /etc/sysconfig/network-scripts/ifcfg-br0 should includes 
 
 
 Look into the definition of nic which configured for bridge.
-The configuration file /etc/sysconfig/network-scripts/ifcfg-eth0 (Use eth0 as example) should includes following lines:
 
 ~~~~
            DEVICE=eth0
@@ -758,7 +729,6 @@ From the log, you can figure out which command is running when creating the virt
 
 ### Discovery for system x
 
-The discovery of the node can be used to map the node definition of xCAT to the physical node. After discovery the following attributes will be set for the node definition: bmcpassword,mac,mtm,serial.
 
 After the discovery, if the mac was not filled automatically, check the switch and switches tables has been configured correctly
 
@@ -773,7 +743,6 @@ Show the switch related attributes for the node. If not set, try to set it corre
 
 Add the correct access entry for the switch in the 'switches' table. The attributes snmpversion,username,password should be set at least.
 
-Check snmp has been enabled for the switches
 
 Run following command try to get the 'description information of this switch'. If failed, you need to check the configuration of the switch.
 
@@ -782,7 +751,6 @@ Run following command try to get the 'description information of this switch'. I
 ~~~~
 
 
-Check the dynamic range has been added into the dhcpd.conf for the correct network interface. If not:
 
 ~~~~
     chdef -t network <networkname> dynamicrange=startip-endip
@@ -791,7 +759,6 @@ Check the dynamic range has been added into the dhcpd.conf for the correct netwo
 ~~~~
 
 
-Check the fixed IP configured in the configuration file dhcpd.leases has been removed
 
 If not removed, run:
 
@@ -802,7 +769,6 @@ If not removed, run:
 ~~~~
 
 
-Check the nbk.&lt;arch&gt; and nbfs.&lt;arch&gt; have been created in the /tftpboot/xcat
 
 ###How to perform the discovery
 
@@ -810,17 +776,12 @@ Monitoring the status of the discovery from syslog: tail -f /var/log/messages
 
 Walk over to systems, hit power buttons, then monitoring the following messages from /var/log/messages:
 
-The discovery has been triggered for the node:    xcatd: Processing discovery request from &lt;dynamic IP of the node&gt;
-The discovery for the node has succeeded:    &lt;node&gt; has been discovered
 
 
 After the discovery
 
-Check the attributes have been updated for the node. Especially the mac.mac.
 
-Check the command 'rpower &lt;node&gt; stat' can get the correct status output.
 
-Then run the makedhcp/nodeset/rpower to boot the node.
 
 ## How to boot up a node with debug kernel for Linux
 
@@ -888,7 +849,6 @@ For example:
 
 ## Enable KDB for AIX Power 775 nodes
 
-This procedure has been used to enable KDB for AIX Power 775 lpars:
 
 ~~~~
    xcatchroot -i <osimage> "bosdebug -D"

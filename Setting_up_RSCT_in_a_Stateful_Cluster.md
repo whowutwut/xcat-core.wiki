@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Linux](#linux)
@@ -17,7 +17,6 @@
 
 ## Overview
 
-This document assumes that you have already purchased your RSCT product, have the Linux rpms available, and are familiar with the RSCT documentation: [http://publib.boulder.ibm.com/infocen.../rsctbooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/index.jsp?topic=/com.ibm.cluster.rsct.doc/rsctbooks.html)
 
 
 For HPC clusters, RSCT support is optional:
@@ -26,7 +25,6 @@ For HPC clusters, RSCT support is optional:
   * RSCT can be installed by customers that wish to use the RMC plugin option of the xCAT monitoring support. See the xCAT document for more information: [Monitoring_an_xCAT_Cluster].
 
 
-These instructions are based on RSCT 2..5.5. If you are using a different version of of this product, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 
@@ -162,7 +160,6 @@ and the xCAT default postscripts have run, but before the node reboots for the f
 
 If your nodes are already installed with the correct OS, and you are adding RSCT software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
-The updatenode command will be used to synchronize configuration files, add the RSCT software and run the postscripts using the pkglist and otherpkgs.pkglist files created above. Note that support was added to updatenode in xCAT 2.5 to install packages listed in pkglist files (previously, only otherpkgs.pkglist entries were installed). If you are running an older version of xCAT, you may need to add the pkglist entries to your otherpkgs.pkglist file or install those packages in some other way on your existing nodes.
 
 You will want updatenode to run zypper or yum to install all of the packages. Make sure their repositories have access to the base OS rpms:
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Install xCAT-cisco RPM](#install-xcat-cisco-rpm)
@@ -40,19 +40,15 @@
   * put the service profile names into the mp.tab next to the node name you want. 
   * run getmacs &lt;usc nodes&gt;
 
-The current B-series configuration uses IPMI. We are working on a native plugin that will use XML to communicate with the fabric interconnects to manage service profiles and mac addresses. The current package is being hosted on github: [xCAT-cisco](http://github.com/vallard/xCAT-cisco) binary distributions for RHEL will be available soon as well as instructions on how to configure. 
 
 Questions can be addressed to the xCAT mailing list or to [xcat@cisco.com](mailto:xcat@cisco.com)
 
 ## Install xCAT-cisco RPM
 
-This has been tested on rhel5.5-rhel6.2. 
 
-The easiest way to install xCAT-cisco code is to download the latest RPM. If you want to be sure you have the latest, you are also welcome to build it from the github repo. 
 
 ### Install from latest binary builds
 
-Obtain the latest xCAT-cisco.rpm from [Cisco xCAT plugin](http://benincosa.com/cisco/ucs/xCAT)
    
 ~~~~ 
       # rpm -ivh xCAT-cisco-0.1-snap201205111247.noarch.rpm 
@@ -71,7 +67,6 @@ Obtain the latest xCAT-cisco.rpm from [Cisco xCAT plugin](http://benincosa.com/c
       # ./build-xCAT-cisco-RPM
 ~~~~     
 
-The RPM will then be placed in /usr/src/redhat/RPMS/noarch/ 
 
 ### Verify that xCAT-cisco RPM was installed correctly
 

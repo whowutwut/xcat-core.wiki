@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Problems](#problems)
 - [Enhancements](#enhancements)
@@ -12,7 +12,6 @@
 
 ## Problems
 
-The current xcat rest api has several deficiencies that need correcting: 
 
   * not all xcat functionality is covered, or even the most commonly used function 
   * the documentation was poor and incomplete 
@@ -22,7 +21,6 @@ The current xcat rest api has several deficiencies that need correcting:
 
 ## Enhancements
 
-This is the list of what should be done to correct these problems (in approximate priority order): 
 
   * **test, fix, &amp; document the api calls for the resources that are currently in the document: images, networks, site, table, vms.**
     * i've completed most of the node api calls as a model for how the code should be structured, for how the json input and output should be structured, and what the documentation should be like. The rest of the resources should follow this example. 

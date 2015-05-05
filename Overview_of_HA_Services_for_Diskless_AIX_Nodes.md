@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Option 1: Manual Service Node Fail Over and Readonly File Replication](#option-1-manual-service-node-fail-over-and-readonly-file-replication)
@@ -28,7 +28,6 @@ AIX diskless nodes depend on their service nodes for many services: bootp, tftp,
 
 ## Option 1: Manual Service Node Fail Over and Readonly File Replication
 
-The most basic capability is that xCAT makes it easy to manually move compute nodes to another service node (SN) when their SN fails. Without any other provisions, this means that the compute nodes serviced by the failed SN go down, and they are rebooted when they are moved to the other SN. This is achieved by the following xCAT commands: 
 
   * The [mkdsklsnode](http://xcat.sourceforge.net/man1/mkdsklsnode.1.html) command will copy NIM resources, the OS image, and statelite files to both the primary SN and secondary SN, so when you move computes nodes to the secondary SN, everything will be there that they need. 
   * Service nodes can be monitored so you can be alerted quickly when they fail. See [Monitor and Recover Service Nodes](https://sourceforge.net/apps/mediawiki/xcat/index.php?title=Monitor_and_Recover_Service_Nodes#Monitoring_Service_Nodes). 
@@ -89,7 +88,6 @@ In this approach, the SNs are all FC connected to 2 DS3524 external disks which 
 
 In this approach, it is best to also have the EMS connected to the external disks, so that it can write image files directly into /install on the external disks. (Although this is not an absolute requirement.) Then mkdsklsnode doesn't have to copy the OS files to any of the SNs, since they will already be on the external disks for all SNs to see. (Use the new -d mkdsklsnode flag for this.) mkdsklsnode still has to create the NIM resources on each SN (because NIM definitions are stored in the ODM and not in /install). It is not necessary to sync the statelite files between SNs, because they all see the same copy of them. The client is configured for NFSv4 client fail over using the mkdsklsnode --setuphanfs flag and the setupnfsv4replication postscript. For more details about this approach, see the [HA NFS on AIX service nodes](https://sourceforge.net/apps/mediawiki/xcat/index.php?title=HA_NFS_on_AIX_service_nodes) mini-design. Some additional information can be found in the [HA Service Nodes for AIX](https://sourceforge.net/apps/mediawiki/xcat/index.php?title=HA_Service_Nodes_for_AIX) mini-design. 
 
-The layout of the file systems on the external disks will be similar to what is described in the previous section, but with the following differences: 
 
   * There only needs to be one copy of the /install file system (not one per SN). This file system will be written by the EMS and read by all the SNs. 
   * There only needs to be one file system for the statelite persistent files. So instead of having /nodedata1, /nodedata2, etc., there can be a single file system /nodedata (or if you want to keep it in the /install file system, /install/nodedata) that has a subdirectory for each node. This way you don't need a separate entry in the statelite table for each SN's set of nodes. Instead, the statelite table can look like this: 
@@ -101,13 +99,11 @@ The layout of the file systems on the external disks will be similar to what is 
 
 ### Affect on Other Software Components
 
-There are a few components that normally run on the service nodes that under certain circumstances need access to the application GPFS cluster. Since a node can't be (directly) in 2 GPFS clusters at once, some changes in the placement or configuration of these components must be made, now that the SNs are in their own GPFS cluster. The components that can be affected by this are: 
 
   * LL schedd daemons - need to store the spool files in a common file system. This could be the SN GPFS cluster if all the schedd's run on the SNs. But the schedd's normally need a file system that is common with the compute nodes where the application executables are stored. If you want this in GPFS, it has to be in the application GPFS cluster. Also, if you use C/R, it needs access to the application GPFS cluster. 
   * LL central mgr, regional mgr, and schedd's - need access to the database if using the database option for LL. The following LL features need the database option: rolling updates, C/R, and the future energy aware scheduling feature 
   * TEAL GPFS monitoring - needs to run on the GPFS monitoring collector node of the application GPFS cluster and needs access to the database 
 
-There are a few different ways to satisfy these requirements: 
 
   1. Run LL with the traditional config files, not the database option. If you don't need any of the LL features that require the DB option (listed above), then you can run the central mgr, resource mgr, regional mgrs, and schedd's on other utility nodes, not the SNs. If you want TEAL GPFS monitoring, you still need to find a place for that, which means you have to set up another utility lpar that is part of the application GPFS cluster and has a disk so it can have the db2 client on it, or run with the new DB2 lite client that can run diskless. Either way, the utility node needs to contact the EMS, so it either needs an ethernet adapter in it, or routing has to be set up through the SNs. 
   2. If you are not using C/R and you don't need more schedd's than the number of SNs, you can run your LL daemons on the SNs. In this option, you also need a different common file system between the SNs and computer nodes for the application executables to be stored. You still have the same issue with the TEAL GPFS monitoring. 
@@ -148,21 +144,18 @@ Some Power HA documentation for further details:
   * http://publib.boulder.ibm.com/infocenter/aix/v7r1/topic/com.ibm.aix.clusteraware/clusteraware_pdf.pdf 
   * http://publib.boulder.ibm.com/infocenter/aix/v7r1/index.jsp?topic=%2Fcom.ibm.aix.powerha.plangd%2Fha_plan_shared_lvm.htm 
 
-The following is old but has good information. It does not match the current interface. 
 
   * http://www.ibm.com/developerworks/aix/library/au-powerhaintro/index.html?ca=dgr-lnxw06POWER-HACMPdth-AIX 
 
   
 
 
-The LV/file system layout on the external disks will be similar to what is described in the Manual Service Node Fail Over section, with a few differences: 
 
   * Each SN will have its own copy of the OS image files, mounted at /install. Since each SN's copy of /install is identical, this file system does **not** need to be failed over to the other SN by Power HA. 
   * The statelite persistent files will be the same: a SN-specific name for each SN, for example /nodedata1 or /install/nodedata1. This file system needs to be failed over to the new SN. 
   * The paging file system is a little more difficult, because it has to be failed over to the new SN, so it should have a SN-specific name like /install/nim/paging1 (so it doesn't go on top of the paging space already on the new SN). But currently xCAT configures the paging space to be in the same path for all nodes that use the same OS image. But a way around this is for the postscript that is creating the 64 GB paging spaces to put them in a directory specific to the SN (e.g. /install/nim/paging1) and then remove the paging space that NIM created in the common location, e.g. /install/nim/paging. The /install/nim/paging1 file system needs to be failed over by Power HA. 
   * For the dump location, you can use a non-SN-specific location (e.g. /install/nim/dump) if you don't need to have Power HA to fail it over, because you don't need to support a compute node successfully failing over while it is dumping. If you do need to support that, then you need to play some naming games like you did for paging. 
 
-This solution is still being investigated. 
 
 ### Advantages of using PowerHA
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [1\. Overview](#1%5C-overview)
 - [2\. NFSv3 and NFSv4 coexistence?](#2%5C-nfsv3-and-nfsv4-coexistence)
@@ -40,7 +40,6 @@ I did not find any formal statements in the AIX docs to indicate if the NFSv3 NI
   * Considering the shared_root configuration, it will not be possible to share the shared_root between NFSv3 clients and NFSv4 clients. 
   * From xCAT users perspective, there are several xCAT predefined NIM resources bosinst_data, resolve_conf and scripts, these NIM resources will be created, shared and assigned by xCAT internally, should we have the user to specify different NFSv3/NFSv4 resources or have xCAT code handle the NFSv3/NFSv4 resources internally? Either way will make the configuration or code very complicated. 
 
-Think it from another side, is it really necessary to have both NFSv3 and NFSv4 clients in the same cluster? I can not think of any scenario other than AIX 5.3/AIX 6.1/AIX7.1 coexistence, the AIX 5.3 clients do not support NFSv4 mounts, but the AIX 5.3 is fairly old and xCAT does not support it any more, so this is not a problem for xCAT. 
 
 Based on the considerations mentioned above, xCAT will not support the NFSv3 NIM resources and NFSv4 NIM resources coexistence in the same cluster. If the user want to use NFSv4 in his cluster, he will have to update all existing NIM resources to NFSv4 using xCAT commands or NIM commands, or start the NIM NFSv4 setup from scratch. 
 
@@ -49,7 +48,6 @@ Based on the considerations mentioned above, xCAT will not support the NFSv3 NIM
 
 ## 3\. External Interface
 
-There are two major scenarios for NFSv4 NIM resources operation: migrate NFSv3 NIM resources to NFSv4 and create new NFSv4 NIM resources. The user interfaces for these two operations are listed below: 
 
 ### 3.1 Migrate NFSv3 NIM resources to NFSv4
 
@@ -90,7 +88,6 @@ Before creating new NFSv4 NIM resources, there are some global NFSv4 settings sh
 
 ### 4.2 Migrate NFSv3 NIM resources to NFSv4
 
-Command "nim -o change -a -a nfs_vers=4 &lt;nim_resource_name&gt;" can be used to update the NIM resource. 
 
   
 

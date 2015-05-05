@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Get the Requisite Packages From the Distro**](#get-the-requisite-packages-from-the-distro)
 
@@ -13,14 +13,12 @@ xCAT depends on several packages that come from the Linux distro. Follow this se
   
 **\[RHEL\] Setup repository**
 
-To make the necessary RHEL RPM prereqs available to the xCAT install process, mount the RHEL CD/DVD or ISO and then create a repo file in /etc/yum.repos.d that points to it. 
 
   
 **If you have the RHEL iso files:**
 
 **If the RHEL distro only has one iso file:**
 
-Copy the iso file to any directory, such as /iso 
     
     mkdir /iso
     cp RHEL5.2-Server-20080430.0-ppc-DVD.iso /iso/
@@ -33,7 +31,6 @@ Mount the iso file to a directory such as /iso/rhels5.2
     mount -o loop RHEL5.2-Server-20080430.0-ppc-DVD.iso /iso/rhels5.2
     
 
-Create a YUM repository file, for example, rhel-dvd.repo, under directory /etc/yum.repos.d. The YUM repository contents should look like: 
     
     [rhe-5-server]
     name=RHEL 5 SERVER packages
@@ -71,7 +68,6 @@ change directory to where the RHEL CD image is and run
     rpm --import RPM-GPG-KEY-redhat-release
     
 
-Check that the repo is set up correctly by looking for one rpm: 
     
     yum list screen
     
@@ -101,7 +97,6 @@ If you have a SLES ISO:
     zypper ar file:///iso/1  sles11
     
 
-Check that the repo is set up correctly by looking for one rpm: 
     
     zypper search --match-exact -s screen
     
@@ -123,7 +118,6 @@ If your management node _has access_ to the internet, you can simply create a fi
     file:///etc/pki/rpm-gpg/RPM-GPG-KEY]
     
 
-Check that the repo is set up correctly by looking for one rpm: 
     
     yum list screen
     

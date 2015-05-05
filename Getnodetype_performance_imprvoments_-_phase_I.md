@@ -3,7 +3,6 @@
   
 We think the following could be done and could gain a lot of performance improvement with minimal impact on the existing code. If I am missing something in the PPC code logic that will make this not work, please let me know. 
 
-The DBobjUtils-&gt;getnodetype routine would have a new and optional input flag which would allow the calling routine to tell it what table to check first for it's nodetype. If the flag is not input, the logic will stay the same as today. The logic will be the following for both the array and single node processing: 
 
 If the flag is not set 
     
@@ -30,7 +29,6 @@ If new flag is set to a table ( like PPC)
               return nothing
     
 
-The plan would be to only modify the calling code to set this flag, if it can. This would mean we would not change a lot of calls to additionally read the nodetype parameter on the PPC table read. So for example, the following code would only be changed to add the new flag in PPCconn.pm 
 
   
 

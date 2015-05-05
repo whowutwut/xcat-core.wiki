@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [iSCSI Windows using xCAT software initiator](#iscsi-windows-using-xcat-software-initiator)
   - [Introduction](#introduction)
@@ -43,25 +43,21 @@ During copycds the % complete will probably hang for a while on 52%. Don't be al
 ### Windows Netboot Image
 
 You'll also need to download a netboot image file for the Windows install to boot.  
-On an existing Windows Vista/Server 2008 node: (or whatever node type you are booting)  
 Download the Automated Install Kit (AIK) ISO [here](https://www.microsoft.com/downloads/details.aspx?displaylang=en&FamilyID=94bb6e34-d890-4932-81a5-5b50c657de08)  
 Mount the ISO with a tool like Daemon Tools, or burn it to a disk and put it in the system  
 Install the AIK  
-Copy the contents of /opt/xcat/share/xcat/netboot/windows/ on the headnode to a Windows node (genimage.bat and startnet.cmd) 
 
 **For 64-bit:**  
 At the Windows command prompt, run: 
     
     genimage.bat amd64
 
-Copy the contents of the C:\WinPE_64\pxe folder to /tftpboot/ on the xCAT headnode 
 
 **For 32-bit:**  
 At the Windows command prompt, run: 
     
     genimage.bat x86
 
-Copy the contents of the C:\WinPE\pxe folder to /tftpboot/ on the xCAT headnode 
 
 ### Setup Samba on the headnode
 

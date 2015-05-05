@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [Adding the Management Node](#adding-the-management-node)
@@ -24,7 +24,6 @@ As of the xCAT 2.8 release, you can add the Management Node to the xCAT database
 
 ### Adding the Management Node
 
-To add the Management Node, use the xcatconfig -m interface. This will add it to the xCAT database such that xCAT code can recognize it as the Management Node. 
   
 ~~~~  
     xcatconfig -m
@@ -41,7 +40,6 @@ To add the Management Node, use the xcatconfig -m interface. This will add it to
 
 As of 2.8.1, on Linux the servicenode tftpserver attribute will be set on by default. The servicenode ftpserver will be set based on the setting of the site table vsftp setting. If changed the servicenode setting will override the site table vsftp setting. 
 
-On AIX, the Management Node is put in the servicenode table but no attributes are set to start services by default. 
 
 ### xdsh/xdcp
 
@@ -51,7 +49,6 @@ You can use xdsh/xdcp on the Management Node without setting up ssh keys. The co
 
 You can run updatenode -P,-S,-F on the Management Node to itself. More setup may be required. 
 
-TBD: Talk about Management Node image creation. 
 
 ### Restrictions and limitations
 

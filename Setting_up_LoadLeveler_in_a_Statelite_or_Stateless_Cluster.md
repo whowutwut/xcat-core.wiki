@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Prepare for the LoadLeveler Installation](#prepare-for-the-loadleveler-installation)
@@ -24,9 +24,7 @@
 
 ## Overview
 
-This document assumes that you have already purchased your LoadLeveler product, have the install packages available, and are familiar with the LoadLeveler documentation: [Tivoli Workload Scheduler LoadLeveler library](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.loadl.doc/llbooks.html)
 
-These instructions are based on LoadLeveler 4.1 and 5.1. If you are using a different version of LoadLeveler, you may need to make adjustments to the information provided here.
 
 When installing LoadLeveler in an xCAT cluster, it is assumed that you will be using the xCAT MySQL or DB2 database to store your LoadLeveler configuration data. Different versions of Loadleveler support different operating systems, hardware architectures, and databases. Refer to the LoadLeveler documentation for the support required for your cluster. For example, Power 775 requires LoadLeveler 5.1 on AIX 7.1 or RedHat ELS 6 with DB2.
 
@@ -44,7 +42,6 @@ Note: For Linux statelite or stateless clusters, a problem exists when updating 
 
 ## Prepare for the LoadLeveler Installation
 
-Copy the LoadLeveler packages from your distribution media onto the xCAT management node (MN). Suggested target location to put the packages on the xCAT MN:
 
 ~~~~
     /install/post/otherpkgs/<os>/<arch>/loadl
@@ -71,7 +68,6 @@ If the createrepo command is not found, you may need to install the createrepo r
 
 Following the LoadLeveler Installation Guide, create the loadl group and userid:
 
-On Linux:
 
 ~~~~
       groupadd loadl
@@ -87,7 +83,6 @@ For rhels6 ppc64 .
 ~~~~
 
 
-On AIX:
 
 ~~~~
       mkgroup -a loadl
@@ -97,7 +92,6 @@ On AIX:
 
 
 
-Commonly, the &lt;use_home&gt; is "home" directory. When creating the loadl group and userid, the administrator can change it as needed. It is assumed that you have already created a common home directory in the cluster for all users either in NFS, GPFS, or some other shared filesystem. LoadLeveler requires that its administrative userid have either rsh or ssh access across all nodes in the cluster and to the LL central manager. Make sure you have set this up for the loadl userid. For example, to create a .rhosts file (as root):
 
 ~~~~
         nodels compute > /<user_home>/loadl/.rhosts
@@ -108,7 +102,6 @@ Commonly, the &lt;use_home&gt; is "home" directory. When creating the loadl grou
 
 
 
-Or, if you are using ssh for LoadLeveler communications, follow your ssh documentation to set up .ssh keys for the userid.
 
 Note: xCAT does not provide any general function for just setting up a user's ssh keys. However, if the user will also be running xCAT xdsh and other commands, the xCAT wiki page on [Granting_Users_xCAT_privileges] includes instructions on how to provide the user with this access, including automatically setting up ssh keys for that user.
     If the user will not be authorized to run xCAT commands, you can still "cheat" and take advantage of a side-effect of the xdsh command to set up your ssh keys:
@@ -147,7 +140,6 @@ See the step below on "(Optional) Synchronize system configuration files" for mo
 
 ## Linux
 
-To continue to set up LoadLeveler in a Linux statelite or stateless cluster, follow these steps:
 
 ### Add LoadLeveler to your diskless image
 
@@ -155,7 +147,6 @@ Include LoadLeveler in your diskless image:
 
 Install the optional xCAT-IBMhpc rpm on your xCAT management node. This rpm is available with xCAT and should already exist in your zypper or yum repository that you used to install xCAT on your managaement node. A new copy can be downloaded from: [Download xCAT](Download_xCAT).
 
-To install the rpm in SLES:
 
 ~~~~
       zypper refresh
@@ -163,7 +154,6 @@ To install the rpm in SLES:
 ~~~~
 
 
-To install the rpm in Redhat:
 
 ~~~~
       yum install xCAT-IBMhpc
@@ -284,7 +274,6 @@ Network boot your nodes:
 
 ## AIX
 
-To continue to set up LoadLeveler in an AIX diskless, follow these steps:
 
 ### Add LoadLeveler to your diskless image
 
@@ -307,7 +296,6 @@ If you skipped the previous optional step of installing LoadLeveler on your mana
 ~~~~
 
 
-The packages that will be installed by the xCAT HPC Integration support are listed in sample bundle files. Review the following file to verify you have all the product packages you wish to install (instructions are provided below for copying and editing this file if you choose to use a different list of packages):
 
 ~~~~
       /opt/xcat/share/xcat/IBMhpc/loadl/loadl.bnd
@@ -331,7 +319,6 @@ Some of the HPC products require additional AIX packages that may not be part of
 ~~~~
 
 
-To list the contents of your lpp_source, you can use:
 
 ~~~~
       nim -o showres <lpp_source_name>
@@ -340,7 +327,6 @@ To list the contents of your lpp_source, you can use:
 
 And to add additional packages to your lpp_source, you can use the nim update command similar to above specifying your AIX distribution media and the AIX packages you need.
 
-Create NIM bundle resources for base AIX prerequisites and for your LoadLeveler packages:
 
 ~~~~
      cp /opt/xcat/share/xcat/IBMhpc/IBMhpc_base.bnd /install/nim/installp_bundle
@@ -423,7 +409,6 @@ Follow the instructions in the xCAT AIX documentation [XCAT_AIX_Diskless_Nodes] 
 
 Note:Before start LoadLeveler on your cluster nodes, the HPC admin should need to validate that LoadL configuration files are properly setup.Please refer to the Installation Guide on the page link[http://publib.boulder.ibm.com/infocen.../llbooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.loadl.doc/llbooks.html) . Please choose the correct Installation Guide version for Different OS.
 
-There are several ways you can start LoadLeveler on your cluster nodes.
 
 ##### Manually start LoadLeveler
 

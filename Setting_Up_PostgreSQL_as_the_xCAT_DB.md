@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Switching to PostgreSQL Database on Management Node](#switching-to-postgresql-database-on-management-node)
   - [Installing PostgreSQL](#installing-postgresql)
@@ -32,14 +32,11 @@
 
 ## Switching to PostgreSQL Database on Management Node
 
-One reason to migrate from the xCAT default SQLite database to PostgreSQL is for xCAT hierarchy using Service Nodes. PostgreSQL provides the ability for remote access to the database on the xCAT Management Node; a requirement for Service Nodes. PostgreSQL also support IPV6. 
 
 **Note: If using postgresql-9.0, the paths have changed from /var/lib/pgsql/... to /var/lib/pgsql/9.0/...  
-The postgresql service name has changed to postgresql-9.0 (service postgresql-9.0 stop/start)**
 
 
   
-This following documentation assumes: 
 
   * 11.16.0.1 : IP of management node (cluster-facing NIC) 
   * xcatdb    : database name 
@@ -53,7 +50,6 @@ Substitute your IP addresses, userid, password, and database name as appropriate
 
 #### **Install Postgresql on Linux**
 
-The PostgreSQL rpms are part of the base Linux OS. Please verify the following rpms are installed:
 
 ~~~~    
     postgresql-libs-*
@@ -73,7 +69,6 @@ You may also want to install the following:
     postgresql-plperl
 ~~~~    
 
-On Debian/Ubuntu. Should install following packages: 
 
 ~~~~    
     postgresql
@@ -114,9 +109,7 @@ http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_AIX
   
 See the pgsqlsetup man page for more information on the script. The script will complete all actions described in the "Manually setup PostgreSQL" section, including the addition of the Management Nodes IP address in the pg_hba.conf file. 
 
-The script will prompt you for an xCAT admin password for the database.  As of xCAT2.8, you can bypass this prompt by setting XCATPGPW=<password> in the environment.
 
-To setup the PostgreSQL database, run 
 
 ~~~~    
      pgsqlsetup -i -V
@@ -239,7 +232,6 @@ You should get the following message "Success. You can now start the database...
   
 Setup the PostgreSQL configuration files 
 
-On AIX or Linux as root: 
 
 
 ~~~~
@@ -270,7 +262,6 @@ For example, where 11.16.0.1 is the MN and 11.16.1.230 and 11.16.2.230 are servi
 
 **Note: be sure and un-comment the line.**
 
-The following logging setup is the default on Linux, but should be set on AIX also. 
  
 ~~~~   
     logging_collector = on
@@ -340,7 +331,6 @@ Note: you can get the message $ LOG: could not bind IPv6 socket: Address already
 ~~~~    
 
   
-Create the xcatadm userid in the database and set to own xcatdb 
 
 AIX: 
 
@@ -358,7 +348,6 @@ Linux:
 ( Will prompt for a password, use the same one that you input for the AIX xcatadm id. Note: this xcatadm unix id does not have to exist on Linux, only in the database.). 
 
   
-Create the xcatdb database owned by xcatadm 
 
 AIX: 
 
@@ -453,7 +442,6 @@ You can then run sql commands on the database.
     Run \g so SQL commands can end in ;
 ~~~~    
 
-Then 
  
 ~~~~   
     select * from nodelist; to see table entries
@@ -470,12 +458,10 @@ During the migration:
 
 Backup your xcat database ( dumpxCATdb) 
 
-The xcatd daemon should be stopped. 
 
   
 After the OS migration: 
 
-The new rpms can be obtained from the xcat postgresql package on the web: 
 
   
 http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_AIX/xcat-postgresql-snap201007280900.tar.gz/download 
@@ -552,7 +538,6 @@ Install:
     unixODBC-*
 ~~~~    
 
-On Debian/Ubuntu install: 
 
 ~~~~    
     unixodbc
@@ -617,7 +602,6 @@ As of xCAT 2.8, the pgsqlsetup script will automatically setup the ODBC interfac
 
 ## Removing  Postgresql  Database
 
-To remove the database, first run a backup:
 
 ~~~~
     mkdir -p ~/xcat-dbback
@@ -626,13 +610,11 @@ To remove the database, first run a backup:
 
 Stop the xcatd daemon  on the Management Node.   Note if you are  using Service Nodes, they will no longer work. SQLite does not support Service Node.  You should stop xcatd on the service node.  After you run this process which takes you to SQLite, you will need to pick another database such as MySQL and follow the procedure for setting up MySQL for xCAT. 
 
-On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
-On Linux:
 
 ~~~~
 service xcatd stop
@@ -666,13 +648,11 @@ XCATBYPASS=1 restorexCATdb -p ~/xcat-dbback
 
 Start xcatd
 
-On AIX:
 
 ~~~~
 restartxcatd
 ~~~~
 
-On Linux:
 
 ~~~~
 service xcatd start
@@ -680,4 +660,3 @@ service xcatd start
 
 
 ## Document Test Record
-Tested by Ting Ting Li on Aug. 6 2014 against xCAT 2.8.5 

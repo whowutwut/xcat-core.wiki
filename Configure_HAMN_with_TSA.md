@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Install TSA](#install-tsa)
@@ -24,19 +24,14 @@
 
 ## Overview
 
-This documentation describes how to configure an HA xCAT management node with IBM Tivoli System Automation(TSA). This document is also meant as an example of the types of steps that would be necessary to configure an HA management node with another HA tool. If manual failover of your management node is sufficient for you situation, see [Setting_Up_an_HA_Mgmt_Node] and [Shared_Disks_HA_Mgmt_Node]. 
 
-The specific package we are using is IBM Tivoli System Automation for Multiplatform(SAM), the terms TSA and SAM are used interchangeably throughout this documentation. For more details about IBM Tivoli System Automation, refer to the IBM Tivoli System Automation homepage [http://www-01.ibm.com/software/tivoli.../sys-auto-multi](http://www-01.ibm.com/software/tivoli/products/sys-auto-multi)
 
 System Automation for Multiplatforms provides a high-availability environment, in which systems are continuously available and whose self-healing infrastructure prevents downtime caused by system problems, it could be used to provide high-availability environment for different applications, in this documentation, we will use TSA to automate the xcatd failover in HAMN environment. 
 
-The structure of the HAMN with TSA is to have two management nodes running simultaneous, there will only be one active xcatd instance on any of the management node using a single IP address(serviceIP) at any given point in time, in case of a failure, the xcatd must be restarted on the same management node or on another management node. 
 
 It is recommended to plan and configure the HAMN from the very beginning of the cluster initial setup, it will reduce the effort on handling some configuration complexities such as xCAT database migration and hostname resolution changes. Since we are not using shared storage to provide data synchronization between the two management nodes, so the database replication and files synchronization steps described in documentation [Setting_Up_an_HA_Mgmt_Node] have to be used together with steps and procedure in this documentation. Generally speaking, all the steps before the **Failover** section in documentation [Setting_Up_an_HA_Mgmt_Node] should be performed before the steps in this documentation. 
 
-This documentation does not cover the shared disks configuration scenario, if you are using shared disks in your cluster, the configuration procedure will be different, you can refer to IBM TSA documentation on how to configure and use shared disk in IBM TSA environment. 
 
-The examples in this documentation are based on the following AIX and DB2 cluster environment, the steps can be applied to None-DB2 and Linux clusters with some modifications. 
 
 _Primary Management Node: aixmn1(9.114.47.103) running AIX 7.1 and DB2 9.7.SP3_
 
@@ -48,7 +43,6 @@ You need to substitute the hostnames and ip address with your own values when se
 
 ## Install TSA
 
-TSA needs to be installed on both managment nodes. To install TSA, you can use the TSA installation script installSAM, the installSAM can be found in either of the product CD or the electronic distribution. TSA also provides a script prereqSAM to check the prerequisite packages, for example, if the packages Java* are not installed, the prereqSAM will returns error message like "_Fileset Java* not installed_". 
     
     aixmn1:/xcat/sam/SAM3210MPAIX#./installSAM
     prereqSAM: All prerequisites for the ITSAMP installation are met on operating system:  AIX 7100-00
@@ -74,7 +68,6 @@ When the installation is completed successfully, you will see some message like 
 
 ## Install TSA License
 
-TSA requires that a valid product license is installed on each system it is running on. The license is contained on the installation medium in the 'license' sub directory. The installation of the license is usually performed during the product installation process. In case this did not succeed, issue the following command to install the license: 
     
     samlicm –i license_file
     
@@ -107,7 +100,6 @@ If the full product license has been installed successfully, the samlicm -s will
     aixmn1:/#CT_MANAGEMENT_SCOPE=2 /usr/bin/mkrpdomain xcathadomain aixmn1 aixmn2
     
 
-To look up the status of the peer domain, issue the _lsrpdomain_ command, since the peer domain is not started, so the peer domain status is "Offline". 
     
     aixmn1:/#lsrpdomain
     Name         OpState RSCTActiveVersion MixedVersions TSPort GSPort
@@ -130,7 +122,6 @@ After a short while, the cluster will be started, so when you issue the lsrpdoma
 
 ## Setup a Tie Breaker
 
-The tie breaker is required for a two node peer domain, the tie breaker ensures the situation can be resolved when the peer domain is split. In this documentation, we will use a network tie breaker. The network tie breaker uses an external IP address to resolve the tie status, the external IP address must be reachable from the two management nodes and it responses for ping requests. When selecting the network tie breaker external IP address, you should also make sure that the following situation will NOT occur: both the two management nodes can ping the network tie breaker while they can not communicate with each other. You can choose any ip address which can only be reached via a single path from each management node as the network tie breaker, if the default gateway is not virtualized by the network infrastructure, it will be good network tie breaker. 
 
 Issue command mkrsrc to create the network tie breaker. 
     
@@ -265,16 +256,13 @@ You can modify the MonitorCommandTimeout according to your expection on how quic
     aixmn1:/xcat/sam#
     
 
-The "start" script will be run when the xcatd is started or failovered to any management node, the "stop" script will be run when the xcatd is stopped or failed on any management node. The "monitor" script will be run periodically to check the xcatd status. The "stop" and "monitor" script is quite easy in this example, it simply run a command to check the xcatd status or stop xcatd. The "start" script is a little bit complex, because it has to handle the DB2 HADR failover and setup the master attribute in site table to the service ip address before trying to start xcatd. You can add any operations before the xcatd is started or stopped, but please be aware that it will cause the failover process to be longer, for example, you can add the xcat commands makedns, makedhcp or makeconservercf in the "start" script. 
 
-The command mkrsrc can be used to create the xcatd application resource: 
     
     aixmn1:/#CT_MANAGEMENT_SCOPE=2 /usr/bin/mkrsrc -f /xcat/sam/xcatd.def IBM.Application
     
 
 ## Create Service IP Resource
 
-The xcatd should be addressable with the same IP address, regardless of which management node it runs on. The IP address is called a "Service IP", the serivce IP will be configured as an alias IP address on the management node that the xcatd runs on, the service IP address can be any unused ip address that all the compute nodes and service nodes could reach. In this example, the service IP address is 9.114.47.97, netmask is 255.255.255.192, it can be configured on aixmn1 and aixmn2, the following command will create the service IP resource: 
     
     aixmn1:/#CT_MANAGEMENT_SCOPE=2 mkrsrc IBM.ServiceIP NodeNameList="{'aixmn1','aixmn2'}" Name="xcatip" NetMask=255.255.255.192 IPAddress=9.114.47.97
     
@@ -286,7 +274,6 @@ Besides the IP address and subnet, we should also specify the network adapters i
 
 ## Create Resource Group
 
-TSA resources needs to be grouped together before defining relationships between the resources, after the resource group is created, operations can be performed against all the resources in the resource group as a single unit. The resource group is created with the mkrg command. 
     
     aixmn1:/#CT_MANAGEMENT_SCOPE=2 mkrg xcatdrg
     
@@ -299,7 +286,6 @@ Both resources "xcatd" and "xcatip", will be added to the resource group "xcatdr
 
 ## Define Relationship Between the Resources
 
-The resources "xcatd", "xcatip" and "netequ" can not be treated separately, there are some kind of relationships between them. For example, it does not make sense if the xcatd is started on one management node and the service IP is configured on another management node node. We need to define two relationships between "xcatd", "xcatip" and "netequ": 
 
 1\. "xcatd" depends on "xcatip", i.e., the resource "xcatd" and "xcatip" must be started on the same management node. 
     
@@ -332,7 +318,6 @@ After all the above configuration steps are done, we are ready to go...
 
 ## Failover
 
-There are two kinds of failover, planned failover and unplanned failover. The planned failover can be useful for updating the management nodes or any scheduled maintainance activities; the unplanned failover covers the unexpected hardware or software failures. 
 
 1\. Planned failover 
 

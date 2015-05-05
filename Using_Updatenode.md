@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Add Additional Software (Linux Only)](#add-additional-software-linux-only)
@@ -37,7 +37,6 @@
 
 ## Introduction
 
-The xCAT platform-specific cookbooks explain how to initially deploy your nodes. (See the [XCAT_Documentation] page for a list of the cookbooks.) But after initial node deployment, you inevitably need to make changes/updates to your nodes. The [updatenode](http://xcat.sourceforge.net/man1/updatenode.1.html) command is for this purpose. It allows you to add or modify the following things on your nodes: 
 
   * Add additional software 
   * Synchronize new/updated configuration files 
@@ -52,12 +51,10 @@ In addition to the information in this document, check out the [updatenode man p
 
 ## Add Additional Software (Linux Only)
 
-The name of the rpms that will be installed on the node are stored in the packages list files. There are **two kinds of package list files**: 
 
   * The **package list file** contains the names of the rpms that comes from the os distro. They are stored in **.pkglist** file. 
   * The **other package list file** contains the names of the rpms that do **NOT** come from the os distro. They are stored in **.otherpkgs.pkglist** file. 
 
-The path to the package lists will be read from the osimage definition. Which osimage a node is using is specified by the provmethod attribute. To display this value for a node: 
   
 ~~~~  
      lsdef node1 -i provmethod
@@ -140,7 +137,6 @@ Run the updatenode command to push the new software to the nodes:
     updatenode <noderange> -S
 ~~~~    
 
-The -S flag updates the nodes with all the new or updated rpms specified in both .pkglist and .otherpkgs.pkglist. 
 
 If you have a configuration script that is necessary to configure the new software, then instead run: 
  
@@ -150,7 +146,6 @@ If you have a configuration script that is necessary to configure the new softwa
     updatenode <noderange> ospkgs,otherpkgs,myconfigscript
 ~~~~     
 
-The next time you re-install these nodes, the additional software will be automatically installed. 
 
 ### Update Stateless Nodes
 
@@ -160,7 +155,6 @@ Run the updatenode command to push the new software to the nodes:
     updatenode <noderange> -S
 ~~~~     
 
-The -S flag updates the nodes with all the new or updated rpms specified in both .pkglist and .otherpkgs.pkglist. 
 
 If you have a configuration script that is necessary to configure the new software, then instead run: 
   
@@ -192,19 +186,16 @@ You can use the updatenode command to perform the following functions after the 
   * Rerun postscripts defined in the postscripts table. You might want to do this, for example, if you changed database attributes that affect the running of the postscripts. 
   * Run any additional postscript one time. (If you want it run every time the node is deployed, you should add it to the postscript or postbootscript attribute of the nodes or node group.) The reason you might want to run a postscript on the nodes once, instead of running a script via xdsh or psh, is that the former approach will make a lot of environment variables available to the postscript that contain the node database values. See [Postscripts_and_Prescripts] for more information. 
 
-To rerun all the postscripts for the nodes. (In general, xCAT postscripts are structured such that it is not harmful to run them multiple times.) 
   
 ~~~~   
     updatenode <noderange> -P
 ~~~~     
 
-To rerun just the syslog postscript for the nodes: 
   
 ~~~~   
     updatenode <noderange> -P syslog
 ~~~~     
 
-To run a list of your own postscripts, make sure the scripts are copied to /install/postscripts directory, then: 
 
 ~~~~     
     updatenode <noderange> -P "script1,script2"
@@ -251,7 +242,6 @@ If after install, you would like to sync files to the nodes, use the instruction
 
 ## Appendix A: File Format for otherpkgs.pkglist File
 
-The otherpkgs.pklist file can contain the following types of entries: 
 
 
 ~~~~
@@ -266,7 +256,6 @@ The otherpkgs.pklist file can contain the following types of entries:
   * rpms to remove after installing marked with a "--" 
 ~~~~
 
-These are described in more details in the following sections. 
 
   
 
@@ -283,7 +272,6 @@ For example, if you put the following three rpms under /install/post/otherpkgs/&
     src-1.3.0.4-09118.ppc.rpm
 ~~~~    
 
-The otherpkgs.pkglist file will be like this: 
 
 ~~~~    
     src
@@ -322,7 +310,6 @@ Note the trailing "#" character at the end of the line. It is important to speci
 
 ### Multiple Install Lists
 
-The #NEW_INSTALL_LIST# statement is supported in xCAT 2.4 and later.
 
   
 You can specify that separate calls should be made to the rpm install program (zypper, yum, rpm) for groups of rpms by specifying the entry #NEW_INSTALL_LIST# on a line by itself as a separator in your pkglist file. All rpms listed up to this separator will be installed together. You can have as many separators as you wish in your pkglist file, and each sublist will be installed separately in the order they appear in the file. 
@@ -344,7 +331,6 @@ For example:
 
 ### Environment Variable List
 
-The #ENV statement is supported on Redhat and SLES in xCAT 2.6.9 and later.
 
   
 You can specify environment variable(s) for each rpm install call by entry "#ENV:&lt;variable list&gt;#". The environment variables also apply to rpm(s) remove call if there is rpm(s) needed to be removed in the sublist. 
@@ -372,7 +358,6 @@ Be same as,
 
 ### Remove RPMs Before Installing
 
-The "-" syntax is supported in xCAT 2.3 and later.
 
   
 You can also specify in this file that certain rpms to be removed before installing the new software. This is done by adding '-' before the rpm names you want to remove. For example: 
@@ -390,7 +375,6 @@ If you have #NEW_INSTALL_LIST# separators in your pkglist file, the rpms will be
 
 ### Remove RPMs After Installing
 
-The "--" syntax is supported in xCAT 2.3 and later.
 
   
 You can also specify in this file that certain rpms to be removed after installing the new software. This is done by adding '--' before the rpm names you want to remove. For example: 
@@ -406,7 +390,6 @@ If you have #NEW_INSTALL_LIST# separators in your pkglist file, the rpms will be
 
 ## Appendix B: File Format for .pkglist File
 
-The .pklist file is used to specify the rpm and the group/pattern names from os distro that will be installed on the nodes. It can contain the following types of entries: 
 
 ~~~~
   * rpm name without version numbers 
@@ -414,7 +397,6 @@ The .pklist file is used to specify the rpm and the group/pattern names from os 
   * rpms to removed after the installation marked with a "-" (for full install only) 
 ~~~~
 
-These are described in more details in the following sections. 
 
   
 
@@ -434,7 +416,6 @@ For example,
 
 ### Include pkglist Files
 
-The #INCLUDE statement is supported in the pkglist file.
 
   
 You can group some rpms in a file and include that file in the pkglist file using #INCLUDE:&lt;file&gt;# format. 
@@ -462,7 +443,6 @@ In Linux, a groups of rpms can be packaged together into one package. It is call
     yum grouplist
 ~~~~     
 
-On SLES, it is called a **pattern**. To list all the available patterns, run 
 
 ~~~~     
     zypper se -t pattern

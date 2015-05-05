@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT 2.0.2 Release Notes](#xcat-202-release-notes)
     - [Behavior Change](#behavior-change)
@@ -13,7 +13,6 @@
 
 # xCAT 2.0.2 Release Notes
 
-Changes from 2.0.1: 
 
 ### Behavior Change
 
@@ -22,7 +21,6 @@ xCAT noderange syntax behavior has changed. Previously, commas and @ were evalua
   * **compute,[storage@rack1](mailto:storage@rack1)** was evaluated like **(compute,storage)@rack1**, but now is evaluated like **compute,([storage@rack1](mailto:storage@rack1))**
   * **[compute@rack1](mailto:compute@rack1),[storage@rack2](mailto:storage@rack2)** was evaluated like **(([compute@rack1](mailto:compute@rack1)),storage)@rack2**, but now is evaluated like **([compute@rack1](mailto:compute@rack1)),([storage@rack2](mailto:storage@rack2))**
 
-This change is to be more xCAT 1.x like with respect to noderange expansion. 
 
 ### Feature enhancements
 

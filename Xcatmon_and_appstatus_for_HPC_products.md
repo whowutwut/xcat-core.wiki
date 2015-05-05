@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Summary](#summary)
 - [Symbols](#symbols)
@@ -16,7 +16,6 @@
 
 ## Summary
 
-This LI is used to monitor the HPC product status, we support two models: 
 
 1.&nbsp;&nbsp;&nbsp; Pull models: 
 
@@ -26,13 +25,11 @@ Using the existing xcatmon mechanism, it will provide ongoing status of the appl
 
 Writing a new postscript called "HPCbootstatus", it will check the initial appstatus when nodes first boot and report the appstatus to xcatd daemon on xCAT Management Node. We call it "push" model so that we could see the initial status immediately. 
 
-To run the status query script every time the node boots, we should specify "HPCbootstatus" in the node attribute "postscripts" if we need this monitor function. For diskfull nodes, this postscript will set up an entry in /etc/init.d or /etc/inittab to make sure it's run in the sequent reboot after the installation. 
 
 It's not enough to just set HPCbootstatus as the last postscript, because the app startup may be slow, so when our HPCbootstatus script is running, the app might not complete the start yet. So we plan to use a loop/sleep to query the app status in HPCbootstatus script, and set a timeout value (e.g. 5 mins) for waiting. If in this time period, once we get the status for a certain application, we will report to xcatd, instead of waiting for all status ready to report, this can let the user know app status in time. 
 
 ## Symbols
 
-The status of applications will be presented as the format "&lt;keyword&gt;=&lt;value&gt;" in node attribute "appstatus", the users can customarize the &lt;keyword&gt; and the &lt;value&gt; as they want. Change xcatmon configuration or monsetting table to customerize the &lt;keyword&gt;, change the output of "cmd"/"dcmd" script to customerize the &lt;value&gt;. 
 
 Here is an example for your reference. 
 
@@ -103,7 +100,6 @@ lssrc -s pnsd
 
 ## Pull model implementation
 
-To support the "pull" model, we need to update xCAT2-Monitoring.pdf and give some examples about how to set up xCAT monsetting table to monitor the status of HPC applications, including the status calls listed in the table above. 
 
 Since the calls is very simple, so I think we do not need to ship these sample scripts (e.g. /xcat/xcatmon/loadl-schedd, etc) in xCAT packages, we can write them in xCAT2-Monitoring documentation as a simple example so that the user can get sense of how we use it. 
 
@@ -111,7 +107,6 @@ No code change is needed for "pull" support.
 
 ## Push model implementation
 
-To support the "push" model, we need to write a new postscript called "HPCbootstatus" to check the initial application status when the node first boots. That is the last script to run which runs local commands to query each application's status. Query in the order listed above, since each application is dependent on the previous one running correctly. 
 
 In this script, after we get the application's status locally, we need to do communication with xcatd on MN to update xCAT Database. For AIX, we can use a similar subroutine as "updateflag" in "xcataixpost" script to report the status, e.g. "hpcbootstatus $state\n"; For Linux, we can call "updateflag.awk" to report the status. 1
 
@@ -123,6 +118,5 @@ In xcatd, we need to add a new case when handling "$text" message, that is "elsi
 
 Beside, in this script, we need to add an entry in /etc/init.d or /etc/inittab to make sure it's run in the sequent reboot after the installation. 
 
-The "push" model will not depend on Ling's condition-response mechanism, only depends on xcatd daemon, it looks more flexible. 
 
 If the administrator configures both pull model and push model, then we can accept the overlap. 

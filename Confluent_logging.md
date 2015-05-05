@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Log structure](#log-structure)
 - [Logging performance](#logging-performance)
@@ -22,7 +22,6 @@ For every log, there are two files.  A plaintext file that should provide roughl
 
 Logging performance
 ==============================
-Conventionally log files are written with as much assurance as possible.  This has caused issues with overwhelming IO load for console servers with large numbers of managed targets.  In confluent, effort is made to aggregate writes and in fact combine log entries in console log when metadata would match.  The thought is that unlike most logging (where the thing logging data is self-monitoring and failing to commit log to disk fast enough has a high chance of missing important clues), confluent is monitoring other entities.  If the other entity has a kernel panic, there is no threat to our log due to caching, so we can cache more aggressively than conventional situtations.
 
 Log files
 =======================

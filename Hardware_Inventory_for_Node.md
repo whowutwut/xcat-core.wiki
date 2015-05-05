@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Requirement](#requirement)
 - [Basic Idea](#basic-idea)
@@ -56,13 +56,11 @@ A new table will be created for storing this kind of data. It will be named 'hwi
   * comments 
   * disable 
 
-These attributes will also be added to the node definition so that they will be shown by lsdef command for a node. We can add more inventories in future releases. 
 
 Upon receiving the 'findme' command, xCAT will save the data in this new table. 
 
 ### Limitations
 
-The following shows the discovery types and if they support the node hardware inventory data collection for this release. 
 
   * switch discovery (yes) 
   * sequential discovery (yes) 

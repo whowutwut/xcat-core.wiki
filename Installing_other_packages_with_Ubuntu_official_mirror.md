@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [A1: Compute nodes can access the internet](#a1-compute-nodes-can-access-the-internet)
 - [A2: Compute nodes can not access the internet](#a2-compute-nodes-can-not-access-the-internet)
@@ -10,7 +10,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-The Ubuntu iso is being used to install the compute nodes only include packages to run a base operating system, it is likely that users will need to install additional Ubuntu packages from the internet Ubuntu repo or local repo, this section describes how to install additional Ubuntu packages.
 
 **Note: the procedure of updating Ubuntu kernel is a little bit different with the update of general Ubuntu packages, if you need to update Ubuntu kernel on the compute nodes, you need to either add the specific version of kernel packages like "linux-image-extra-3.13.0-39-generic linux-headers-3.13.0-39-generic linux-headers-3.13.0-39 linux-generic linux-image-generic" in the otherpkglist file, or write a user customized postscript to run "apt-get -y --force-yes dist-upgrade" on the compute nodes.**
 
@@ -57,7 +56,6 @@ run rsetboot to instruct them to boot from the network for the next boot:
     rsetboot <nodename> net
 ~~~~
 
-The nodeset command tells xCAT what you want to do next with this node, and powering on the node starts the installation process:
 
 ~~~~
     nodeset <nodename> osimage=<osimage name>

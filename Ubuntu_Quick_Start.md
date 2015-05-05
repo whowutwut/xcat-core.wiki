@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [xCAT on Ubuntu Server](#xcat-on-ubuntu-server)
   - [Preparing the Management Node](#preparing-the-management-node)
@@ -81,15 +81,12 @@
 
 ## xCAT on Ubuntu Server
 
-This documentation walk you through a very basic install of xCAT running on Ubuntu Linux.
 
-The following example will configure a single xCAT management node with two compute nodes. 
 
 * mn01 is the xCAT management node
 * cn01 is a compute node, installed stateful/diskful
 * cn02 is a compute node, installed stateless/diskless
 
-The Operating System used is Ubuntu Server 14.04 LTS (Trusty Tahr).
 
 ## Preparing the Management Node
 
@@ -99,7 +96,6 @@ _xCAT utilizes the /install directory on the management node to store various co
 &nbsp;
 ### Install the Operating System
 
-Obtain Ubuntu Server ISO from the Ubuntu download page and install onto the management node (mn01). 
 
 It is recommended that the management node have connectivity to the internet in order to access various external repositories for package management.  (Refer to Ubuntu's [Repositories/CommandLine](https://help.ubuntu.com/community/Repositories/CommandLine) page for more information).
 
@@ -136,7 +132,6 @@ iface eth0 inet static
 &nbsp;
 ### Configure domain name resolution
 
-The management node is the DNS server for the xCAT managed cluster.  Configure the /etc/resolv.conf file to use the IP address of the management node for the nameserver attribute.  
 
 ~~~~    
 search cluster.com
@@ -146,7 +141,6 @@ nameserver 192.168.1.1
 &nbsp;
 ### Configure the hosts file
 
-The management node performs hostname to IP address resolution.  Add IP address and hostname entries to the /etc/hosts file for all the machines in your xCAT managed cluster. 
 
 ~~~~ 
 127.0.0.1       localhost.localdomain localhost
@@ -175,7 +169,6 @@ If the dnsmasq is installed on Ubuntu, it will be started automatically. The dns
 
 xCAT provides internet hosted software repositories for xcat-core and xcat-dep (dependencies) software packages.  
 
-Create the xcat-core.list and xcat-deps.list files in /etc/apt/sources.list.d/ on your management node in the following format:
 
 ~~~~
 
@@ -185,7 +178,6 @@ Latest Released (Stable) xCAT:
 
     deb [arch=<arch>] http://sourceforge.net/projects/xcat/files/ubuntu/<xcat-version>/xcat-core <ubuntu-release-name> main
 
-Or Latest Snapshot Build(snapshot build that has not been tested thoroughly):
 
     deb [arch=<arch>] http://sourceforge.net/projects/xcat/files/ubuntu/<xcat-version>/core-snap <ubuntu-release-name> main
 
@@ -291,7 +283,6 @@ Download the key file from http://sourceforge.net/projects/xcat/files/ubuntu/apt
 &nbsp;
 ### Configure Ubuntu Package repositories
 
-The xCAT software has dependencies on various Ubuntu operating system packages and using apt-get will automatically pull in those dependencies.  The main and universe repositories must be configured for this to work well.  The following commands will add the necessary apt-repositories to the management node:
 
 **Has Internet Access**
 
@@ -357,7 +348,6 @@ tabdump site
 &nbsp;
 ### Upgrade xCAT
 
-To upgrade the xCAT software, point the xcat-core and xcat-dep repositories to a later version, then run the following commands:
 
 ~~~~    
 apt-get update
@@ -377,7 +367,6 @@ If there are additional networks that need to be configured, reference the follo
 &nbsp;
 ### passwd Table
 
-The xCAT passwd table needs to contain an entry for the "system" key.  The system key specifies the password that will be used for the root userid on and nodes that is installed by xCAT.  You will also need to add the userid/password for the hardware control being used.  (i.e "hmc" for Power Servers; "ipmi" for X Servers)
 
 ~~~~    
 tabedit passwd
@@ -402,7 +391,6 @@ makedhcp -n
 
 Download the ISO image for the operating system onto your management node and run copycds.
 
-Copycds will copy the contents of the iso image to /install/<os>/<arch> on the management node.  
 In addition, default osimages will be added to the osimage table.  
 
 ~~~~
@@ -445,7 +433,6 @@ mkdef -t node -o cn01,cn02 groups=compute,all
 ~~~~    
 
 &nbsp;
-To view the nodes defined: 
 
 ~~~~
 #
@@ -456,7 +443,6 @@ lsdef -t node
 ~~~~    
 
 &nbsp;
-To view specific information about the node object:
 
 ~~~~    
 lsdef -t node -o cn01
@@ -467,8 +453,6 @@ lsdef -t node -o cn01
 
 Ensure that ROOTDIR is not set in /etc/bind/named.conf 
 
-Configure the forwarders attribute in the xCAT site table to your site wide DNS servers.  
-The management node will forward any request that it cannot answer to these servers.
 
 ~~~~    
 chdef -t site forwarders=1.2.3.4,1.2.3.5
@@ -510,7 +494,6 @@ makedhcp cn01,cn02
 ### Use Ubuntu Local Mirror
 For ubuntu, the installation ISO only includes a quite limited subset of the packages in the ubuntu official mirror. To install some essential or latest packages included in the mirrors but not in the ISO during provisioning, you can add certain Internet ubuntu official mirror to the "pkgdir" attribute of osimage.
  
-Take ubuntu 14.04.1 LTS for example, this can be done with the following command:
 
 ~~~~
  chdef -t osimage -o ubuntu14.04.1-ppc64el-install-compute -p pkgdir="http://ports.ubuntu.com/ubuntu-ports trusty main,http://ports.ubuntu.com/ubuntu-ports trusty-updates main"
@@ -545,7 +528,6 @@ trusty-updates'.
 &nbsp;
 **Install Otherpkgs**
 
-There's doc to describe how to use Internet mirror to install otherpkgs. See [installing-other-packages-with-ubuntu-official-mirrors](https://sourceforge.net/p/xcat/wiki/Installing_other_packages_with_Ubuntu_official_mirror)
 
 You can replace the internet mirror with local http mirror to do the ohter packages install.
 
@@ -558,7 +540,6 @@ A stateful or diskful node is a node where the operating system is installed ont
 &nbsp;
 #### Begin Installation
 
-To install a stateful/diskful install of Ubuntu Server 14.04.1, we will use osimage=*ubuntu14.04.1-x86_64-install-compute*. 
 
 Use the **[rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html)** command to force the compute node to boot from network ("net") on the next reboot. 
 
@@ -611,13 +592,10 @@ A stateless or diskless node is a node where the operating system is installed i
 &nbsp;
 #### Prepare Images
 
-To install a stateless/diskless install of Ubuntu Server 14.04.1, we will use osimage=*ubuntu14.04.1-x86_64-netboot-compute*. 
 
-Take a look at the default osimage created for *netboot-compute*: 
 
 ~~~~
 # lsdef -t osimage -o ubuntu14.04.1-x86_64-netboot-compute
-Object name: ubuntu14.04.1-x86_64-netboot-compute
     exlist=/opt/xcat/share/xcat/netboot/ubuntu/compute.exlist
     imagetype=linux
     osarch=x86_64
@@ -643,7 +621,6 @@ Postinstall scripts for diskless images are analogous to postscripts for diskful
 
 
 &nbsp;
-The rootimgdir attribute points to the location on the management node where the stateless image will reside.  The first time you look at this location, it should not exist. 
 
 ~~~~
 ls /install/netboot/ubuntu14.04.1/x86_64/compute
@@ -729,7 +706,6 @@ Looking at the default osimage created for *netboot-compute*:
 
 ~~~~
 # lsdef -t osimage -o ubuntu14.04.1-x86_64-netboot-compute
-Object name: ubuntu14.04.1-x86_64-netboot-compute
     exlist=/opt/xcat/share/xcat/netboot/ubuntu/compute.exlist
     imagetype=linux
     osarch=x86_64
@@ -744,8 +720,6 @@ Object name: ubuntu14.04.1-x86_64-netboot-compute
 ~~~~
 
 &nbsp;
-The otherpkgdir specifies a directory that we can use as a base directory for the package repository.
-Create a directory under here to save all the packages in your local repository
 
 ~~~~
 mkdir -p /install/post/otherpkgs/ubuntu14.04.1/x86_64/<my_custom_dir>
@@ -789,7 +763,6 @@ dpkg-scanpackages . > Packages
 ~~~~    
 
 &nbsp;
-Create an otherpkgs package list file and add the <pkg_name> to the list 
 
 ~~~~    
 vi /install/custom/install/ubuntu14.04.1/compute.otherpkgs.pkglist
@@ -821,9 +794,7 @@ See the following for for [Installing other packages with Ubuntu official mirror
 
 Running Ubuntu Server 14.04 (ppc64el) VMs, rcons does not work:
 
-To get around this, open Kimchi at URL https://<PowerKVM_IP>:8001
 Under "Actions", click "connect" and input the password you set before running mkvm.  
 
-Then you should be able to get the console.
 
 ### X Servers

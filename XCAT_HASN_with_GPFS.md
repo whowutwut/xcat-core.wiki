@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**XCAT Highly Available AIX Service Nodes (HASN) with GPFS**](#xcat-highly-available-aix-service-nodes-hasn-with-gpfs)
 - [Overview of Hardware and Cluster Configuration](#overview-of-hardware-and-cluster-configuration)
@@ -100,9 +100,7 @@ If you experience a failure with one of your service nodes, and you have determi
 
 ## Overview of Hardware and Cluster Configuration
 
-The main premise of this support is to use a shared /install filesystem across all service nodes. This filesystem will reside in a separate GPFS cluster, and NFSv4 with defined replicas will be used to export that filesystem to the diskless nodes in the cluster.
 
-Optionally, future support may include allowing the xCAT EMS to also be connected to that same /install filesystem (this is not supported yet, and this document describes only the service node configuration).
 
 ### Using a shared filesystem
 
@@ -121,9 +119,7 @@ During normal cluster operation, if a compute node is no longer able to access i
 
 ### Considerations for Other Software Components
 
-There are a few components (e.g. LoadLeveler daemons) that normally run on the service nodes that under certain circumstances need access to the application GPFS cluster. Since a service node can't be directly in 2 GPFS clusters at once, some changes in the placement or configuration of these components must be made, now that the service nodes are in their own GPFS cluster. Our recommendation is that the service nodes remotely mount the GPFS application cluster file system so that the LL daemons can still have access to this file system even though the service node is primarily in the SN GPFS cluster.
 
-The only component this doesn't work for is the TEAL GPFS monitoring collector. This component needs to be on a node that is actually in the GPFS application cluster (remotely mounting it is not sufficient), but is also needs access to the DB. To solve this, the collector node can run the new db2driver package that uses a minimum DB2 client to run the required ODBC interface on a diskless node. This can be a utility node that has network access to the xCAT EMS either through appropriate routing or through an ethernet interface connected to the EMS network.
 
 For reference, in case you want to run the components on other nodes when you switch to HA SN, here are the components requirements:
 
@@ -214,7 +210,6 @@ For reference, in case you want to run the components on other nodes when you sw
 
 ### **Assumptions**
 
-This procedure assumes the following:
 
 
 
@@ -298,7 +293,6 @@ Since this process will remove all existing data from the local /install/nim dir
 
 #### **Migrate xCAT /install contents**
 
-The contents of the local /install filesystems on your SNs will need to be copied into the new shared GPFS /install-gpfs filesystem. You should NOT copy over the /install/nim directory -- this will need to be completely re-created in order to ensure NIM is configured correctly for each SN.
 
 Most of the xCAT data should be identical for each local SN /install directory in your cluster. This includes sub-directories such as:
 
@@ -331,7 +325,6 @@ Note: You do not need to worry about changing /etc/exports to correctly export y
 
 ##### **Statelite setup**
 
-The statelite table will need to be set up so that each service node is the NFS server for its compute nodes. You should use the "$noderes.xcatmaster" substitution string instead of specifying the actual service node so that when xCAT changes the service node database values for the compute nodes during an [snmove](http://xcat.sourceforge.net/man1/snmove.1.html) operation, this table will still have correct information. Also, you should specify NFS option "vers=4" as a mount option. The entry should look something like:
 
 ~~~~
     #node,image,statemnt,mntopts,comments,disable
@@ -439,7 +432,6 @@ NOTE: If any software changes you are making require you to reboot the service n
 
 #### **Configure SN startup and shutdown**
 
-On each service node, the AIX OS startup order has to be changed to start GPFS before NFS and xcatd, since both rely on the /install directory being active. Edit /etc/inittab on each service node.
 
 ~~~~
     vi /etc/inittab
@@ -447,7 +439,6 @@ On each service node, the AIX OS startup order has to be changed to start GPFS b
 
 Move the calls to /etc/rc.nfs and xcatd to AFTER the start of GPFS, making sure GPFS is active before starting these services.
 
-On each service node, the AIX OS shutdown order has to be changed to shutdown the NFS server before GPFS, so that NFS doesn't keep trying to serve files backed by GPFS. Add the following to /etc/rc.shutdown on each service node:
 
 ~~~~
     vi /etc/rc.shutdown and add:
@@ -463,18 +454,15 @@ You may wish to keep copies of these files on the EMS and add them to synclists 
 
 (There is nothing unique required in this step for HASN support)
 
-Create or update NIM installp_bundle files that you wish to use with your osimages.
 
 Also, if you are upgrading to a new version of xCAT, you should check any installp_bundles that you use that were provided as sample bundle files by xCAT. If these sample bundle files are updated in the new version of xCAT you should update your NIM installp_bundle files appropriately.
 
-The list of bundle files you have defined may include:
 
   1. xCATaixCN71
   2. xCATaixHFIdd
   3. IBMhpc_base
   4. IBMhpc_all
 
-To define a NIM installp_bundle resource you can run a command similar to the following:
 
 ~~~~
     nim -Fo define -t installp_bundle -a location=/install/nim/installp_bundle/xCATaixCN71.bnd \
@@ -502,7 +490,6 @@ If your cluster was setup with NFSv3 you will need to convert all existing NIM i
 
 You will need to build images with the correct version of AIX, all of the required fixes for NFS v4 client replcation failover support, and your desired HPC software stack. You can use existing xCAT osimage definitions or you can create new ones using the xCAT [mknimimage](http://xcat.sourceforge.net/man1/mknimimage.1.html) command.
 
-To create a new osimage you could run a command similar to the following:
 
 ~~~~
     mknimimage -V -r -s /myimages -t diskless <osimage name>
@@ -517,7 +504,6 @@ To create a new osimage you could run a command similar to the following:
 
 Whether you are using an existing lpp_source or you created a new one you must make sure you copy any new software prerequisites or updates to the NIM lpp_source resource for the osimage.
 
-The easiest way to do this is to use the "nim -o update" command.
 
 For example, to copy all software from the /tmp/myimages directory you could run the following command.
 
@@ -526,9 +512,7 @@ For example, to copy all software from the /tmp/myimages directory you could run
 ~~~~
 
 
-This command will automatically copy installp, rpm, and emgr packages to the correct location in the lpp_source subdirectories.
 
-Once you have copied all you software to the lpp_source it would be good to run the following two commands.
 
 ~~~~
     nim -Fo check <lpp_source name>
@@ -555,7 +539,6 @@ For example, to install the IV15048m03.120516.epkg.Z ifix you could run the foll
 ~~~~
 
 
-Check the spot.
 
 ~~~~
     nim -Fo check <spot name>
@@ -577,7 +560,6 @@ Some notes regarding spot updates:
 
 #### Remove resolv_conf resource
 
-This procedure recommends that you do not run your nodes with an /etc/resolv.conf file, and use a fully populated /etc/hosts file in your diskless image. See Limitations,Notes and Issues[XCAT_HASN_with_GPFS] above.
 
 If your OS image has a resolv_conf resource assigned to it then remove it.
 
@@ -613,7 +595,6 @@ Due to current NIM limitations a dump resource cannot be created in the shared f
 
 If you wish to define a dump resource to be included in an osimage definition you must use NIM directly to create the resource in a separate local file system on the EMS. (For example /export/nim.)
 
-Once the dump resource is created you can add its name to your osimage definition.
 
 ~~~~
     chdef -t osimage -o <osimage name> dump=<dump res name>
@@ -630,7 +611,6 @@ NOTE: NIM does not support paging space with NFSv4 client failover. Therefore, t
 
 NOTE 2: The mkps flags ':fur' are specific for failover support. If you previously created the postscript below prior to using the paging failover support, make sure to replace the old ':wam' flags with ':fur'.
 
-On one SN, create the paging files for all of the compute nodes in your cluster in the shared /install filesystem. Do NOT place the files in the same directory NIM will be using for the node's paging resource containing the initial swapnfs0 paging device (e.g. do NOT put swapnfs1 in /install/nim/paging/&lt;image&gt;_paging/&lt;node&gt;) since all the files in that directory are removed during rmdsklsnode.
 
 For example, to create 128G of swap space for each node do:
 
@@ -670,7 +650,6 @@ Add the postscript to your xCAT node definitions:
 ~~~~
 
 
-Typically to view paging configuration information on a node, you would use the 'lsps' command. The "Server Hostname" listed in the output of this command is the primary NFS server for the paging space. Even if NFSv4 client failover has occurred, the 'lsps' output will not reflect the actual NFS server that is servicing the mount. AIX does not provide a utility to view the current active NFS server for the paging space.
 
 #### **Clean out all old NIM resources on the service nodes**
 
@@ -725,7 +704,6 @@ NFSTIMEO is how long NFS will wait for a response from the server before timing 
 
     Note: If you have already migrated to the shared /install directory on your service, the target directory would be /install/postscripts instead.
 
-The following example assumes you are using a 'compute' nodegroup entry in your xCAT postscripts table.
 
 ~~~~
     chdef -t group compute -p postscripts=setupnfsv4replication
@@ -734,7 +712,6 @@ The following example assumes you are using a 'compute' nodegroup entry in your 
 
   * Set primary and backup SNs in node definition.
 
-The "servicenode" attribute values must be the names of the service nodes as they are known by the EMS. The "xcatmaster" attribute value must be the name of the primary server as known by the nodes.
 
 ~~~~
     chdef -t node -o <SNgroupname> servicenode=<primarySN>,<backupSN>  xcatmaster=<nodeprimarySN>
@@ -752,7 +729,6 @@ In the following example, "compute" is the name of an xCAT node group containing
 
 #### **Remove the NIM client definitions from the SNs**
 
-The following command will remove all the NIM client definitions from both primary and backup service nodes. See the [rmdsklsnode](http://xcat.sourceforge.net/man1/rmdsklsnode.1.html) man page for additonal details.
 
 ~~~~
     rmdsklsnode -V -f compute
@@ -761,7 +737,6 @@ The following command will remove all the NIM client definitions from both prima
 
 #### **Remove NIM resources from the SNs**
 
-The existing NIM resources need to be removed on each service node. (With the original /install filesystem still in place.)
 
 In the following example, "service" is the name of the xCAT node group containing all the xCAT service nodes, and "&lt;osimagename&gt;" should be substituted with the actual name of an xCAT osimage object.
 
@@ -777,7 +752,6 @@ When this command is complete it would be good to check the service nodes to mak
 
 #### **Clean up the NFS exports**
 
-On each service node, clean up the NFS exports.
 
 
 
@@ -800,7 +774,6 @@ Use **rsync** to copy all the persistent data from your current statelite direct
 
 #### **Switch to shared GPFS /install directory**
 
-On each service node, deactivate (in whatever way you choose: rename, overmount, etc.) the local /install filesystem. Change your GPFS cluster configuration so the mount point for your shared GPFS /install-gpfs filesystem is switched to /install. Depending on how the old local /install filesystem was originally created, this may also require updates to /etc/filesystems.
 
 #### **Additional SN software updates**
 
@@ -819,7 +792,6 @@ Make sure /etc/exports on service nodes do not contain any old entries. If so, r
 
 When using a shared file system across the SNs you must run the [mkdsklsnode](http://xcat.sourceforge.net/man1/mkdsklsnode.1.html) command on the backup SNs first and then run it for the primary SNs.
 
-This is necessary since there are some install-related files that are server-specific. The server that is configured last is the one the node will boot from first.
 
 **NOTE:** When running mkdsklsnode you may, in certain cases, see the following error:
 
@@ -852,16 +824,13 @@ For example:
 ~~~~
 
 
-To verify the setup on the SNs you could use **xdsh** to run the **lsnim** command on the SNs.
 
-To check for the resource and node definitions you could run:
 
 ~~~~
     xdsh <SN name> "lsnim"
 ~~~~
 
 
-To get the details of the NIM client definition you could run"
 
 ~~~~
     xdsh <SN name> "lsnim"
@@ -870,7 +839,6 @@ To get the details of the NIM client definition you could run"
 
 ##### **mkdsklsnode for primary SNs**
 
-To set up the primary service nodes run the same command you just ran on the backup SNs only use the "-p" option instead of the "-b" option.
 
 ~~~~
     mkdsklsnode -V -S -p -k -i <osimage name>  <noderange>
@@ -963,7 +931,6 @@ should show all nodes getting /usr from s2 now (depending on NFS caching, it may
 
 #### **Move nodes to the backup SN**
 
-The nodes will continue running after the primary service node goes down, however, you should move the nodes to the backup SN as soon as possible.
 
 Use the xCAT [snmove](http://xcat.sourceforge.net/man1/snmove.1.html) command to move a set of nodes to the backup service node.
 
@@ -986,9 +953,7 @@ You can also specify scripts to be run on the nodes by using the "-P" option.
 
 #### **Verify the move**
 
-The **snmove** command performs several steps to both keep the nodes running and to prepare the backup service node for the next time the nodes need to be booted.
 
-This includes the following:
 
   1. Update the "servicenode" and "xcatmaster" attributes in xCAT node definitions.
   2. Update the xCAT statelite tables in the case where the failed SN is specifically mentioned.
@@ -1036,7 +1001,6 @@ See if the server is the name of the new SN.
 
 #### **Reboot nodes - (optional)**
 
-The nodes should continue running after the primary SN goes down, however, it is adviseable to reboot the node at soon as possible.
 
 When the nodes are rebooted they will automatically boot from the new SN.
 
@@ -1070,7 +1034,6 @@ During development and testing of this support, we have gathered some diagnostic
 
 ### Reverting to the primary service node
 
-The process for switching nodes back will depend on what must be done to recover the original service node. Essentially the SN must have all the NIM resources and definitions restored and operations completed before you can use it.
 
 If you are using the xCAT statelite support then you must make sure you have the latest files and directories copied over and that you make any necessary changes to the statelite and/or litetree tables.
 
@@ -1080,14 +1043,12 @@ If the configuration must be restored then you will have to run the **mkdsklsnod
 
 Remember that this SN would now be considered the backup SN, so when you run **mkdsklsnode** you need to use the "-b" option.
 
-Once the SN is ready you can run the **snmove** command to switch the node definitions to point to it. For example, to move all the nodes in the "SN27group" back to the original SN you could run the following command.
 
 ~~~~
     **svmove -V SN27group**
 ~~~~
 
 
-The next time you reboot the nodes they will boot from the original SN.
 
 ### Working in a HASN environment
 
@@ -1112,7 +1073,6 @@ You will have to obtain the db2driver code and the required level of the teal.gp
 
 http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm/Information+Management&amp;product=ibm/Information+Management/IBM+Data+Server+Client+Packages&amp;release=9.7.*&amp;platform=All&amp;function=fixId&amp;fixids=*-dsdriver-*FP005&amp;includeSupersedes=0
 
-The following DB2 driver software package was tested and works with the DB2 9.7.4 or 9.7.5 WSER Server code.
 
 ~~~~
     v9.7fp5_aix64_dsdriver.tar.gz
@@ -1155,7 +1115,6 @@ Note the Data Server Client code requires unzip. Make sure it is available befor
   * **Setup Data Server Client**
 
 
-This script will only automatically setup the 64 bit driver. We must manually extract the 32 bit driver.
 
 ~~~~
     cd /db2client/dsdriver
@@ -1189,13 +1148,10 @@ Note: the package I downloaded had sub-directories not defined with the bin owne
 
 #### **Configure DB2 Data Server Client**
 
-The DB2 Data Server Client has several configuration files that must be setup.
 
 ##### **db2dsdriver.cfg**
 
-The db2dsdriver.cfg configuration file contains database directory information and client configuration parameters in a human-readable format.
 
-The db2dsdriver.cfg configuration file is a XML file that is based on the db2dsdriver.xsd schema definition file. The db2dsdriver.cfg configuration file contains various keywords and values that can be used to enable various features to a supported database through ODBC, CLI, .NET, OLE DB, PHP, or Ruby applications. The keywords can be associated globally for all database connections, or they can be associated with specific database source name (DSN) or database connection.
 
 ~~~~
     cd /db2client/dsdriver/cfg
@@ -1223,9 +1179,7 @@ Here is a sample setup for a node accessing the xcatdb database on the Managemen
 
 ##### **db2cli.ini**
 
-The CLI/ODBC initialization file (db2cli.ini) contains various keywords and values that can be used to configure the behavior of CLI and the applications using it.
 
-The keywords are associated with the database alias name, and affect all CLI and ODBC applications that access the database.
 
 ~~~~
     cd /db2client/dsdriver/cfg
@@ -1257,7 +1211,6 @@ For 32 bit, copy the /db2client/dsdriver/cfg files to /db2client/dsdriver/odbc_c
 
 ##### **Using unixODBC**
 
-The unixODBC files are still needed. The following are sample configurations files that must be created and added to the image (this step comes later). Substitute your database (xcatdb) password in for **db2root** below. The remaining information in the files should be the same.
 
 ~~~~
     cat /db2client/odbc.ini
@@ -1327,35 +1280,30 @@ With this additional bundle file, build the diskless image for the teal-gpfs uti
 
 ##### **Modify image with extra db2driver and odbc config files**
 
-Copy /db2client directory and subdirectories into the image, that were setup on the EMS.
 
 ~~~~
     cp -rp /db2client /install/nim/spot/<image name>/usr/lpp/bos/inst_root
 ~~~~
 
 
-Copy /db2client/odbc.init into the image.
 
 ~~~~
     cp /db2client/odbc.ini /install/nim/spot/<image name>/usr/lpp/bos/inst_root/etc
 ~~~~
 
 
-Copy /db2client/odbcinst.ini into the image.
 
 ~~~~
     cp /db2client/odbcinst.ini /install/nim/spot/<image name>/usr/lpp/bos/inst_root/etc
 ~~~~
 
 
-Copy /db2client/db2cli.ini into the image
 
 ~~~~
     cp /db2client/db2cli.ini /install/nim/spot/<image name>/usr/lpp/bos/inst_root
 ~~~~
 
 
-Copy /etc/xcat/cfgloc into the image
 
 ~~~~
     mkdir /install/nim/spot/<image name>/usr/lpp/bos/inst_root/etc/xcat
@@ -1365,7 +1313,6 @@ Copy /etc/xcat/cfgloc into the image
 
 #### **Configure Network for IP forwarding**
 
-Configure IP forwarding such that the Utility Node can access the DB2 Server on the EMS.
 
 #### Install the image and test DB connection
 

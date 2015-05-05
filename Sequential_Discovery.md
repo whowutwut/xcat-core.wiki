@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Interface](#interface)
@@ -23,7 +23,6 @@
 
 ## Overview
 
-The 'switch-port-based' discovery has been supported by xCAT for a long time, in which the physical location of the new discovered node is calculated and mapped by 'switch+port' that the node connected to. That means the switch and port information must be set correctly before the discovery. But many xCAT users said: the 'switch-port-based' discovery is powerful but hard to manage, is that possible to run the discovery without 'switch+port' for the cluster that don't care the physical location of the nodes (Or don't care accurate location like just need to know the discovered node in which rack). Then xCAT decide to implement the 'sequential discovery' which just simply assign a hostname and IP for the new discovered node but don't care the physical location, or the location information could be set in static. 
 
 PCM has implemented a similar discovery function in the xCAT, it named 'profile' discovery. There are four commands 'nodediscoverls, nodediscoverstart, nodediscoverstatus, nodediscoverstop' are designed to manage the discovery process. 
 
@@ -74,7 +73,6 @@ Syntax of the command:
 
     nodediscoverstop -v -h 
 
-This command will stop the discovery process and clean the environment like restore the dhcpd configuration. 
 
 Display how many nodes were discovery in the last discovery circle. 
 
@@ -132,7 +130,6 @@ For the node which sent request but did not handled by any plugin (The appearanc
 
 Define the entry which uuid is &lt;ifname&gt;!value,&lt;ifname&gt;!value,...' e.g. eth0!192.168.0.1,eth1!10.1.0.1 
 
-The columns definition for this table: 
 
     uuid - the key of the table 
     node - the node name which assigned to the discovered node 
@@ -168,13 +165,9 @@ PCM 'profile' discovery is using the 'site.__PCMDiscover' to specify that 'profi
 
 For nodediscoverstart command, if 'noderange=&lt;noderange&gt;' is specified, set 'site.__SEQDiscover=xxx'; if 'networkprofile/imageprofile/hostnameformat' is specified, set 'site.__PCMDiscover=xxx'. 'xxx' is the parameters which passed to the nodediscoverstart command. 'xxx' will be used for findme and nodediscoverstop/status. 
 
-Only one of the 'sequential discovery' and 'profile discovery' could be in running status. If 'site.__SEQDiscover' or 'site.__PCMDiscover' has been set, display an error message. 
 
-Check the dynamic IP range has been set for the corresponding network object. 
 
-Clean up the the entries that the 'discovery method' is 'sequential' from the discoverydata table. 
 
-Calculate the number of the available node name and available IP address. If number of IP address less than number of node names, display an error message. 
 
 [Algorithm] 
     
@@ -192,11 +185,9 @@ Looks like we need several places to store the parameters like noderange, iprang
 
 ### Stop the discovery process
 
-Clean the 'site.__SEQDiscover'; 
 
 Get the number of the discovered node from discoverydata table which 'discovery method' is 'sequential'. 
 
-The specific type of entries are removed when manually run nodediscoverstop. The entries should be kept when the discovery stopped automatically that I prefer that user could run 'nodediscoverls' to show the discovered node after the auto stop. 
 
 ### List the discovered nodes
 
@@ -214,7 +205,6 @@ When a node get into discovery process, it'll send a 'findme' request to xcatd. 
 
 When the findme of 'sequential discovery' is invoked: 
 
-Check the sequential discovery is running, otherwise try to add an entry to discoverydata table if no entry in the table with the 'uuid' of the node, this entry will be used to record the undefined node.&nbsp;? 
 
 Get a free node name: 
     
@@ -250,7 +240,6 @@ Record the discovery result in the discoverydata table.
 
 Go through the disocverydata table, if there's entry that the 'node' column is not defined, this entry is a undefined node. 
 
-The procedure inside: 
 
   * nodediscoverdef -u uuid -n node 
     

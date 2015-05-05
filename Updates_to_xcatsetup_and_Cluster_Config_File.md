@@ -2,7 +2,6 @@
 
 Several enhancements are being made to the xcatsetup command and the cluster config for xCAT 2.6. See the [xcatsetup man page](http://xcat.sourceforge.net/man8/xcatsetup.8.html) for the current documentation of the command and the cluster config file. 
 
-The enhancements being worked on are: 
 
   * Allow all ranges to start at something other than 1. E.g. your frame range could be frame[05-20]. Unit test all cases. (Yin Le) 
   * Allow chars after the number range. Combine the attach and non-attach code. Now the range formats supported are: (Yin Le) 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Note: This documentation is not tested, use it at your own risk!!!](#note-this-documentation-is-not-tested-use-it-at-your-own-risk)
 - [Setup your development/testing clusters on one physical machine](#setup-your-developmenttesting-clusters-on-one-physical-machine)
@@ -37,7 +37,6 @@ xCAT development/testing team has been using virtualization environment on syste
 
 5\. Performance of these virtual machines are fairly good. 
 
-The only problem I am seeing with the virtualization environment is that you will not be able to cover the hw ctrl capabilities testing and EFI boot testing. 
 
 Use the following procedure to setup your development/testing clusters, including RedHat/CentOS, SLES and Ubuntu(TBD) on one physical machine, as long as this physical machine has enough resource to run these virtual machines. These virtual machines are in a pure-private network that will not be affected by any DHCP servers in the development networks, these virtual machines could access internet through the NAT on the KVM host,and the performance of these virtual machines are fairly good. 
 
@@ -70,7 +69,6 @@ If you do not have a machine with only one or two network adapters, you could us
 
 ### 2\. Install the KVM hypervisor from another MN.
 
-On the MN: yum -y install iscsi-initiator-utils bridge-utils kvm perl-Sys-Virt 
 
 Define the node: 
     
@@ -114,7 +112,6 @@ rpower x3250m4n01 reset
 
 ### 3\. After the KVM hypervisor node is installed successfully
 
-On the KVM host, change the ip addresses to be static 
 
 \[root@x3250m4n01 network-scripts\]# cat ifcfg-eth5 
 
@@ -124,9 +121,7 @@ BOOTPROTO="static"
 
 HWADDR="34:40:B5:89:80:2D" 
 
-ONBOOT="yes" 
 
-TYPE="Ethernet" 
 
 UUID="4ce626ef-c78e-424a-bec2-c44978822e0c" 
 
@@ -138,9 +133,7 @@ NETMASK=255.255.255.0
 
 DEVICE=default 
 
-TYPE=Bridge 
 
-ONBOOT=yes 
 
 PEERDNS=yes 
 
@@ -156,14 +149,12 @@ NETMASK=255.255.0.0
 
 DEVICE=eth4 
 
-ONBOOT=yes 
 
 BRIDGE=default 
 
 HWADDR=34:40:b5:89:80:2c 
 
   
-Change the default gateway 
 
 \[root@idplex04 network-scripts\]# cat /etc/sysconfig/network 
 
@@ -183,9 +174,7 @@ brctl addbr private brctl addif private eth0 brctl setfd private 0
 
 DEVICE=private 
 
-TYPE=Bridge 
 
-ONBOOT=yes 
 
 PEERDNS=yes 
 
@@ -201,7 +190,6 @@ NETMASK=255.255.0.0
 
 DEVICE="eth0" 
 
-ONBOOT="yes" 
 
 BRIDGE=private 
 
@@ -236,9 +224,7 @@ update /etc/hosts
 
 /etc/init.d/network restart 
 
-Change the nameserver 
 
-Change the syslog redirection Remove the "# xCAT settings" section service rsyslog restart 
 
 (Optional) If the os and virtual machines are using the same disk, you need to make sure the partitions for virtual machines are not mounted. 
 
@@ -563,9 +549,7 @@ BOOTPROTO="static"
 
 HWADDR="42:5A:01:01:01:02" 
 
-ONBOOT="yes" 
 
-TYPE="Ethernet" 
 
 UUID="bb6f3500-ee40-4670-bb07-1ed7faad5d5b" 
 
@@ -581,9 +565,7 @@ BOOTPROTO="static"
 
 HWADDR="42:21:01:01:01:02" 
 
-ONBOOT="yes" 
 
-TYPE="Ethernet" 
 
 UUID="b1e1f7fa-ceed-4166-b957-8283d19010ef" 
 
@@ -683,7 +665,6 @@ makedns
 
 ### 11\. define and manage the vms on the new MN
 
-To use SLES MN manage kvm virtual machines, need to copy the SDK ISO, and install: 
 
 zypper ar file:///install/sles11.2/x86_64/1 sles11.2 
 
@@ -708,7 +689,6 @@ Enjoy...
 
 ### 12\. To add new machines
 
-On the KVM host: 
 
 1\. define new hosts in /etc/hosts 
 

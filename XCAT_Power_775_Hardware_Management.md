@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Terminology](#terminology)
@@ -73,7 +73,6 @@
 
 ## Introduction
 
-This cookbook provide information about initializing, discovering, defining, and managing the system **Power 775** hardware. **Everything described in this document is only supported in xCAT 2.6.6 and above.** If you have other system p hardware, see [XCAT_System_p_Hardware_Management] .
 
 If you are setting up a Power 775 cluster hierarchical cluster, it's better to get an overview about the hardware and software management of the SN and CN from the doc:
 
@@ -91,7 +90,6 @@ More information about the Power 775 related software can be found at:
 
 ### Terminology
 
-The following terms will be used in this document:
 
 **xCAT DFM**: Direct FSP Management is the name that we will use to describe the ability for xCAT software to communicate directly to the System p server's service processor without the use of the HMC for management.
 
@@ -125,7 +123,6 @@ And
   * ISNM-hdwr_svr RPM (linux)
   * isnm.hdwr_svr installp package (AIX)
 
-The downloaded packages contains the installable rpm which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package:
 
 **[RH]:**
 
@@ -159,7 +156,6 @@ When setting up a new cluster, you can use the xCAT commands [xcatsetup](http://
 
 If you want to discover and define older system p hardware, read [XCAT_System_p_Hardware_Management].
 
-The hardware discovery should be performed after the Management Node is installed and configured with xCAT as indicated by this flow:
 
   1. Install the OS on the management node
   2. Install the xCAT prereqs and xCAT software on the management node
@@ -211,7 +207,6 @@ xCAT uses [SLP](http://en.wikipedia.org/wiki/Service_Location_Protocol) to disco
 
 #### **Enable SLP on Juniper Switches **
 
-The P775 cluster may be using the Juniper ethernet switch to support the BPA/FSP HW service VLANS. The information below was provided by P775 network administrator on how to enable Juniper switch working with igmp-snooping for SLP support. We recommend to remove the HW service vlans from igmp-snooping protocol settings. The default configuration for igmp-snooping on the IBM J48E switch is to enable igmp-snooping for all VLANs:
 
 ~~~~
     protocols {
@@ -229,7 +224,6 @@ Assuming there are multiple ethernet vlans being supported(HW service and manage
 ~~~~
 
 
-The Juniper administrator commands to make this change are the following after entering into edit mode:
 
 ~~~~
     {master:0}[edit]
@@ -252,7 +246,6 @@ The Juniper administrator commands to make this change are the following after e
 
 #### **Configure xCAT Service VLANs **
 
-This section provide the commands used to setup the xCAT HW service VLANs into the the xCAT database and dhcp server environment.
 
 **Note**: if you are adding new additional hardware to an existing cluster (not initially creating the cluster) then you can skip this section. If you are adding new networks to the cluster, then you will need to execute some steps in this section.
 
@@ -300,7 +293,6 @@ See [Hints_and_Tips_for_Large_Scale_Clusters].
 ~~~~
 
 
-On AIX, you have to stop the bootp daemon before starting dhcp, because they listen on the same port number:
 
     Stop bootp from starting on reboot or restart of inetd by commenting out the bootps line in /etc/inetd.conf file:
 
@@ -365,7 +357,6 @@ After you change the change the consoleondemand=yes, you should run makeconserve
 
 ### Power On and Configure the HMCs
 
-There is a new work item to support remote discovery and connectivity to the HMC from xCAT MN. This section is currently TBD, but will cover some of the following:
 
   * Manually collect MACs of HMCs and create database definitions manually (including the ipmi table)
   * makedhcp hmc
@@ -373,7 +364,6 @@ There is a new work item to support remote discovery and connectivity to the HMC
   * Disable DHCP
   * Configure the IMM
 
-The xCAT admin will manually need to connect the HMC at this time.
 
 **Setting up the HMC network for use by xCAT**
 
@@ -393,7 +383,6 @@ Reference the HMC website and documentation for more knowledge. The following ar
 
 #### **Discover HMCs and define them in xCAT DB**
 
-This section will describe the hardware discovery of the HMCs and their requirement to support Service Focal Point (SFP) working with Power 775 clusters. You will execute xCAT commands "lsslp" and "mkdef" to define the HMC nodes in xCAT DB. See man page of lsslp for details.
 
 Note: Even if you use xCAT Direct FSP Management, you still need to discover the HMC, and make the connections between HMC and the xCAT MN. The HMC will always be used for Service Focal Point, Service Repair and Verify procedures.
 
@@ -442,7 +431,6 @@ If you change hscroot password on the HMC, you should update the xCAT database p
 
 SLP gives xCAT a list of hardware components on the network, without telling it the physical location of each. This means that xCAT does not have a way to give each component a sensible name without getting a little bit of information from you: the mapping between the name you want each frame to have and its MTMS (machine type, model, and serial #).
 
-To provide this information, first manually power on the frames. (If the frames are being powered on (EPO'ed), the BPAs will come up in rack standy mode. At this point there will not be any power to the CEC FSPs so they will not yet be able to be discovered. So we must first discover the frames, get them defined in the database, and make connections to them, so we can get them out of rack standby mode. This process will be accomplished in the next several sections.)
 
 **At this point, you should do one of the next 2 sections, but not both. If you want to use xcatsetup to define nodes, follow the steps in the green section entitled "Use xcatsetup to Create Initial Definitions in the Database". If you want to create the nodes manually, follow the steps in the blue section entitled "Creating Initial Node Definitions Manually". After following either the green or blue section, continue with the section "Discover the BPAs, Modify Their Network Information, and Connect To Them".**
 
@@ -451,10 +439,8 @@ To provide this information, first manually power on the frames. (If the frames 
 
 ### Use xcatsetup to Create Initial Definitions in the Database
 
-The [xcatsetup](http://xcat.sourceforge.net/man8/xcatsetup.8.html) command creates initial node definitions in the xCAT database, based on naming conventions and IP address ranges that you provide via a cluster configuration file. In a later step, xCAT will combine this information with the SLP information discovered on the service network to create a complete picture of your cluster hardware components. **Note:** If the xcatsetup command does not apply well to your cluster because your naming patterns have too many exceptions, you can instead create node definitions manually. See the section
 [XCAT_Power_775_Hardware_Management/#creating-initial-node-definitions-manually](XCAT_Power_775_Hardware_Management/#creating-initial-node-definitions-manually) for instructions on how to do that.
 
-Create a cluster config file with information about the hardware components that should be defined. Note that you are not only specifying the naming pattern for the HMCs, frames, and CECs, but also the permanent IP addresses you want the BPAs and FSPs to have. (When the BPAs and FSPs initially power on, they will get dynamic IP addresses from DHCP. Once you are done with this whole discovery chapter, DHCP will always provide the IP addresses you define in the cluster config file. We call these the "permanent" IP addresses.) For a detailed description of the cluster config file, see the [xcatsetup man page](http://xcat.sourceforge.net/man8/xcatsetup.8.html). Here's a sample config file:
 
 Have xCAT generate a stanza file of frame definitions (with MTMS) so you can easily give each one a name:
 
@@ -467,7 +453,6 @@ Note: -m won't be used and multicast will be the one of the default way of lsslp
 
 Edit the stanza file to give the desired node name to each frame object, identifying the frames by MTMS. (The node name is the identifier before the colon. See the [xcatstanzafile man page](http://xcat.sourceforge.net/man5/xcatstanzafile.5.html) for details.) The node names should help indicate frame position (e.g. frame01, frame02, etc.) because xCAT will use that information to understand the physical order of the hardware.
 
-Create a file called supernodelist.txt that specifies the supernode numbers for all of the CECs. For example,
 
 ~~~~
      frame61: 0,1,16
@@ -513,7 +498,6 @@ Run xcatsetup to create the initial node definitions:
     xcatsetup <config-file-name>
 ~~~~
 
-This writes the following essential attributes to the database (more attributes are written, but these are the attributes that are necessary for running lsslp later on):
 
   * frames: nodelist.node, nodelist.groups, ppc.nodetype, vpd.serial, vpd.mtm nodetype.nodetype
   * bpas: nodelist.node, nodelist.groups, ppc.nodetype, ppc.parent, nodetype.nodetype
@@ -605,7 +589,6 @@ In the above example, the attribute meanings are:
   * mac - the mac address of the BPA, which is got from lsslp.
   * hidden - set to 1 means that xCAT will hide the node by default in nodels and lsdef output. Normally BPA nodes are hidden because you usually only have to use the frame nodes for management. To see the BPA nodes in the nodels or lsdef output, use the -S flag.
 
-Create the frame and BPA objects in the xCAT database:
 
 ~~~~
     cat frames.stanza | mkdef -z
@@ -655,7 +638,6 @@ In above example, the attributes:
   * sfp - the HMC that is connected to this CEC for the purpose of collecting hardware serviceable events.
   * supernode - the HFI network supernode number that this CEC is part of. See the ISNM documentation for what to set this to.
 
-To go along with the CEC supernode numbers, set the HFI switch topology value in the xCAT site table. See the ISNM documentation for the correct value.
 
 ~~~~
     chdef -t site topology=32D
@@ -682,7 +664,6 @@ To go along with the CEC supernode numbers, set the HFI switch topology value in
   * mac - the mac address of the FSP, which is got from lsslp.
   * hidden - set to 1 means that xCAT will hide the node by default in nodels and lsdef output. Normally FSP nodes are hidden because you usually only have to use the CEC nodes for management. To see the FSP nodes in the nodels or lsdef output, use the -S flag.
 
-Create the CEC and FSP objects in the xCAT database:
 
 ~~~~
     cat cecs.stanza | mkdef -z
@@ -714,14 +695,12 @@ Verify that:
   * The frame id attribute is set to the frame number you would like it to have
   * The frame parent is set to the building block number it is in (optional)
 
-Configure DHCP with the permanent ip/mac pairs so that it will always give the BPAs their permanent IP address from now on:
 
 ~~~~
     makedhcp bpa
 ~~~~
 
 
-Create nodename/ip mapping for BPAs:
 
 ~~~~
     makehosts bpa
@@ -737,7 +716,6 @@ Verify that the proper IP/MAC pairs were configured in dhcp:
 
 ~~~~
 
-To enable xCAT to connect to the BPAs, you must add the current passwords for the frames/BPAs in the xCAT database. If the password for all of the frames is the same, you can set the username/password in the passwd table:
 
 ~~~~
     chtab key=bpa,username=HMC passwd.password=xxx
@@ -753,7 +731,6 @@ If the passwords for some of the frames/BPAs are different, you can set the pass
 ~~~~
 
 
-The BPAs will send their DHCP request to the DHCP server about every five minutes. So after the DHCP configured, the BPAs will get their permanent IP addresses about five minutes later. The [pping](http://xcat.sourceforge.net/man1/pping.1.html) can be a help to see if the BPAs has got new IP addresses. If the BPA has got its permanent IP address, the pping result will be: "bpa1:ping".
 
 ~~~~
     pping bpa
@@ -776,7 +753,6 @@ Have xCAT's DFM daemon (hdwr_server) on the xCAT EMS establish connections to al
 ~~~~
 
 
-The support for Dual hardware service VLANs is not currently supported for the P775 cluster in xCAT 2.6.6. If the admin needs to work with a 2nd hardware service VLAN, they need to specify the -T lpar and --port 1 options to establish connections to the second service VLAN for each BPA of the frames.
 
 ~~~~
     mkhwconn frame -t -T lpar --port 1
@@ -812,7 +788,6 @@ Verify the hardware control setup is correct for the frames. If this is the init
     frame14(20.0.0.168): Connection not found
 ~~~~
 
-There is a possibility that you will need to update the frame power code firmware as part of the P775 installation. Make sure you locate and down load the supported P775 power code and firmware from IBM Fix Central to a directory on your xCAT MN. The rflash command references this GFW directory and updates the frame power code for your frames. Make sure that there is space available in /tmp file system since rflash temporarily places GFW tracking files under /tmp/fwupdate. You will update the CECs firmware at a later time. Before do the firmware update, make sure the pending power on side of the Frames' BPAs are temp. If not, set it to temp.
 
 ~~~~
     rspconfig frame pending_power_on_side
@@ -839,7 +814,6 @@ Set the system name of the frame to match the node name in the xCAT database. Th
 
     rspconfig frame 'sysname=*'
 
-To enable xCAT to connect Frames to the target HMC, you must add the current HMC username password for the frame nodes in the xCAT database. If the password for all of the frames are the same, you can set the username/password in the passwd table; if unique passwords are used, they must be updated in the ppcdirect table.
 
 ~~~~
     chtab key=frame,username=HMC passwd.password=xxx
@@ -909,14 +883,12 @@ Verify that:
   * The parent of the CECs are set to the frame they are in
   * The supernode attribute is set for each CEC
 
-Configure DHCP with the permanent ip/mac pairs so that it will always give the FSPs their permanent IP address from now on:
 
 ~~~~
     makedhcp fsp
 ~~~~
 
 
-Create nodename/ip mapping for FSPs:
 
 ~~~~
     makehosts fsp
@@ -932,7 +904,6 @@ Verify that the proper IP/MAC pairs were configured in dhcp:
 ~~~~
 
 
-The FSPs will send their DHCP request to the DHCP server about every five minutes. So after the DHCP configured, the FSPs will get their permanent IP addresses about five minutes later. The [pping](http://xcat.sourceforge.net/man1/pping.1.html) can be a help to see if the FSPs has got new IP addresses. If the FSP has got its permanent IP address, the pping result will be: "FSP1:ping".
 
 ~~~~
     pping fsp
@@ -970,7 +941,6 @@ If you want to verify that all the BPAs and FSPs now have the correct IP address
 
 ~~~~
 
-To enable xCAT to connect to the FSPs, you must add the current passwords for the CEC/FSPs in the xCAT database. If the password for all of the CECs is the same, you can set the username/password in the passwd table:
 
 ~~~~
     chtab key=fsp,username=HMC passwd.password=xxx
@@ -1016,7 +986,6 @@ Set the system name of the CEC to match the node name in the xCAT database. This
 ~~~~
 
 
-To enable xCAT to connect CECs to the target HMC, you must add the current HMC username password for the cec nodes in the xCAT database. If the password for all of the cecs are the same, you can set the username/password in the passwd table; if unique passwords are used, they must be updated in the ppcdirect table.
 
 ~~~~
     chtab key=cec,username=HMC passwd.password=xxx
@@ -1054,7 +1023,6 @@ Verify the hardware control setup is correct for the CECs:
 
 ### Update the CEC firmware, and Validate CECs Can Power Up
 
-The admin should plan to upgrade the firmware for both the Bulk Power Code (BPC), and the CEC firmware. This is accomplished by using the rflash xCAT command from the xCAT EMS. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT EMS.
 
 Use rinv command to get the current firmware levels of the frames and CECs:
 
@@ -1088,21 +1056,18 @@ Verify that the CECs are healthy:
 
 You may want to check that the CNM switch configuration data is properly defined in the xCAT DB prior to powering up the CECs and working with the Octant/LPAR definitions. This activity may save you some CEC reboot time later.
 
-Check that the correct HFI switch topology has been set in the site table. The topology definition is based on the the number of CECs and type of HFI network configured for your Power 775 cluster.
 
 ~~~~
      lsdef -t site -l -i topology     # should be one of supported configs: 8D, 32D, 128D
 ~~~~
 
 
-Check to make sure that the CEC node objects have the proper "supernode" attribute defined. The supernode will specify the HFI configuration being used by the CEC. You should also make sure the cage id is properly defined where the "id" attribute matches the cage position for the CEC node. The CNM daemon and configuration commands will setup the Master ISR identifier for each CEC. This will allow the HFI communications to work within the Power 775 cluster.
 
 ~~~~
      lsdef  cec     # check supernode and id attribute for each cec object
 ~~~~
 
 
-The P775 admin can now power on the CECs, and validate they come up to working state. You can monitor the power up of the CECs using the rpower and rvitals command. You are looking for the CECs to be "Operating" with a finished good state. If they are not in the "Operating" state, additional hardware debug will be necessary to understand the failure.
 
 ~~~~
     rpower cec on
@@ -1126,7 +1091,6 @@ And then put the all the cecs within one frame as a group, and power them on:
 
 For 12 CECs within one Frame, the rpower will take about 5m33s.
 
-Check the HMCs for any SFP service events that were generated during CEC boot. Then, make sure there are no unexpected deconfigured resources in the CECs:
 
 ~~~~
     rinv cec deconfig
@@ -1218,13 +1182,11 @@ Now run xcatsetup with this config file, telling it to just process the new stan
     xcatsetup -s xcat-lpars,xcat-service-nodes,xcat-storage-nodes,xcat-compute-nodes <config-file-name>
 ~~~~
 
-This will create definitions in the database for the service nodes, storage nodes, and compute nodes with the proper attributes and located in the proper LPARs/CECs. Use the [lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html) command to display the node definitions to confirm they were created the way you want them.
 
 By default, all of these LPARs already exist in the CECs themselves, with one exception: if you plan to split the service node octant into multiple LPARs (because you don't need all of the octant's resources for the service node), that must be done manually. An example of doing this will be covered in the next section.
 
 #### **Define LPAR Nodes with rscan**
 
-The [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command reads the actual LPAR configuration in the CEC and creates node definitions in the xCAT database to reflect them. Before use rscan, you should put the cec in operating or standby state. If you already used the xcatsetup command to create the LPAR node definitions, you can skip this section.
 
 Run the [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command against all of the CECs to create a stanza file of LPAR node definitions:
 
@@ -1459,11 +1421,9 @@ For the whole flow of setting up a Hierarchical Cluster, refer to the following 
 
 ### Defining xCAT DFM and HMC hardware connections to Frames and CECs
 
-The xCAT administrator can set up the xCAT cluster to connect the Frames and CECs to selected HMCs, xCAT management node, and xCAT service nodes that are attached to the xCAT cluster service VLAN. They can also setup a security environment with passwords used with the HMC, Frame, and CEC. This section will describe what is needed to make the connections to the system p hardware and how to use the mkhwconn, lshwconn, and rmhwconn commands.
 
   * **Set proper passwords for CEC/Frame/HMC**
 
-The passwords used with CEC/Frame userids 'HMC', 'general' and 'admin' needs to be set correctly in xCAT table **ppcdirect** or table **passwd**, if the cluster is not going to use the default passwords.
 
 Here is an example of table ppcdirect:
 
@@ -1478,7 +1438,6 @@ Here is an example of table ppcdirect:
 ~~~~
 
 
-The passwords used with the HMC nodes working with userid hscroot is located in the xCAT table ppchcp. If you are using xCAT Direct Managment, you need to make the connections between CEC/Frames and xCAT management node, instead of HMC, so you need to set passwords for HMCs.
 
 Here is an example of table ppchcp:
 
@@ -1492,7 +1451,6 @@ Here is an example of table ppchcp:
 
 Since the HMC is required for our Service Focal Point (SFP) support, it needs to be connected to the designated Frames and be connected on the xCAT MN. To allow the xCAT MN to support DFM and HMC at the same time, xCAT has provided a new attribute "sfp" in the ppc table that can get assigned to each Power 775 Frame node.
 
-The mkhwconn command allows the xCAT administrator to properly setup the BPA/FSP connection between the xCAT management node and Frames/Cecs working with DFM.
 
 ~~~~
     mkhwconn noderange -t [-T tooltype] [--port port_value]
@@ -1501,7 +1459,6 @@ The mkhwconn command allows the xCAT administrator to properly setup the BPA/FSP
 
 Note: For xCAT 2.6.6 code support, we only support P775 HW connections working with the primary HW service VLAN. The --port value specifies which service VLAN will be used to create the connection to the FSP/BPA. The value could be 0 or 1. The default value for port will be 0 which is the primary service VLAN. It will be listed in the vpd table where the side column should be as A-0 and B-0; If the port value is 1 this will make HW connections to the back up HW service VLAN, and will represent the side column as A-1 and B-1.
 
-This command will make the proper connections on the target xCAT management node if the Frame is not already connected. To work with xCAT DFM, you should have defined the HMC, admin, and general passwords for Frames in ppcdirect table, run mkhwconn to create the HW connections between xCAT management node and Frames using DFM.
 
 ~~~~
     mkhwconn frame1 -t -T lpar
@@ -1515,7 +1472,6 @@ For Dual VLAN (not supported in xCAT 2.6.6), we need to specify the --port optio
 ~~~~
 
 
-To assign the sfp attribute for the HMC, execute the "chdef" command to the target Frame node object. The admin then executes the "mkhwconn" to connect the target Frame and known CEC to the HMC node object that was previously defined.
 
 ~~~~
     chdef frame1 sfp=c76v1hmc02
@@ -1532,7 +1488,6 @@ See mkhwconn man page for details of this command
 
   * **List frames/CECs from HMC**
 
-There is the lshwconn command that will provide the current Frame/CEC connection data that is specified on a target HMC, xCAT management node if using xCAT Direct Managementsupport. This information currently provides the Frame/CEC nodes, the FSP/BPA IP address, and the connection status of the BPA/FSP used for the target HMC/xCAT management node.
 
 **Run the following to locate the Frame servers working with connections.**
 
@@ -1547,7 +1502,6 @@ See lshwconn man page for the details.
 
 #### **rspconfig to update password (optional)**
 
-The xCAT admin can run the rspconfig command to modify the HMC, admin, and general userid passwords on the Frame/CEC servers. The Frame/CEC servers are pre-set by System P manufacturing using default passwords.
 
 You can use the same password logic for all the System P frames and CECs in your xCAT cluster, or specify unique passwords for HMC, admin, and general userids for selected Frame or CEC server node. You can only execute one Frame/CEC userid one at a time with the rspconfig command in xCAT2.4 . The following contains the rspconfig changing the HMC userid password from access to abc123 used with the Frame and CEC.
 
@@ -1562,18 +1516,15 @@ You can use the same password logic for all the System P frames and CECs in your
 
 Note:
 
-The default password for userid HMC on Frame/CEC is empty, so if the frame or CEC is new or has been reset to manufactory setting, you can use the following command to initialize the userid HMC's password:
 
 ~~~~
     rspconfig <cec> HMC_passwd=,abc123
 ~~~~
 
 
-The defualt passwords for userids admin and general are admin and general, so there is no difference between initializing passwords and changing passwords for userids admin and general.
 
 #### **rspconfig to update frame number (optional)**
 
-The xCAT administratorcan run the rspconfig command to specify the frame number information when working with 24 inch frames that contain the BPA logic. This information is helpful for large System P clusters where many frames are being used. The rspconfig command will allow the xCAT admin to list the current frame number, or can set Frame server node to a specific frame number. The admin can work with the ppc table to setup the frame number or execute one Frame server at a time. Setting the frame number is a disruptive command which requires all CECs to be powered off prior to issuing the command.
 
 
 
@@ -1589,7 +1540,6 @@ The xCAT administratorcan run the rspconfig command to specify the frame number 
 
 #### **rspconfig to query or request huge page memory (optional)**
 
-The huge page memory can be used to increase performance for certain applications in specific customer environments, such as the running DB2 on AIX and applications using large mapping on Linux.
 
 You can use the same password logic for all the System P frames and CECs in your xCAT cluster, or specify unique passwords for HMC, admin, and general userids for selected Frame or CEC server node. You can only execute one Frame/CEC userid one at a time with the rspconfig command in xCAT2.4 . The following contains the rspconfig changing the HMC userid password from access to abc123 used with the Frame and CEC.
 
@@ -1610,27 +1560,22 @@ If no value specified, it means query huge page information for the specified CE
 
 Now that the definitions are in the database and the hardware connections have been made, the xCAT administrator can use the chvm and lsvm commands to define the LPARs within each CEC.
 
-THIS SECTION IS STILL UNDER CONSTRUCTION AND WILL BE UPDATED WITH MORE DETAIL ON THE USE OF THESE COMMANDS
 
 ##### **The Power 775 Partitioning Overview**
 
 #### Power 775 Manufacturing Defaults
 
-The Power 775 is configured with a default set of LPARs from manufacturing. These defaults are intended to support the HPC environment and are specific to the needs of the HPC clusters. The default rules are as follows:
 
   1. Any IO adapters in a CEC will be assigned to the first partition. This includes the disk drive adapters, Ethernet adapters, external storage adapters, etc.
   2. Any CEC with a disk drive will cause the first octant to have a 25/75 LPAR split with the first LPAR being assigned all the IO including the disk drive and giving it 25% of cores and memory. The second partition in this octant will have 75% of the cores and memory.
   3. All other octants will be defined as full partitions.
 
-These rules were defined to make the initial configuration match the cluster requirements for our HPC customers. This will allow the CECs with the disk drives and Ethernet adapters to be setup with the hardware needed to act as the service node while only using the minimal number of cores and memory. It also allows for the automatic assignment of the CEC with the external Disk drives to be assigned to a partition to be used as the GPFS NSD server. These defaults are intended to simplify the bring-up process by preconfiguring the CECs with a set of defaults which should meet most of our customers requirements. Should you need to change these default LPAR configurations we provide commands to do this which are discussed in this section.
 
 **Octant Overview**
 
-The Power 775 CEC contains up to eight octants with each octant containing up to four 8-core P7 processors, associated memory and a single Torrent hub. These octants are defined as octant 0 through octant 7.
 
 **Octant Partition Configurations**
 
-The octants can be logically partitioned into one of a preset number of configurations which define the split of resources for processors and memory per partition. The preset configurations are:
 
       1. One partition containing all resources [100]
       2. Two partitions with each containing equal resources [50, 50]
@@ -1643,7 +1588,6 @@ The octants can be logically partitioned into one of a preset number of configur
          of the resources. [25, 75]
 
 
-The lparid is fixed regardless of how many partitions are defined such that the first lpar in an octant will always have a fixed value. If other partitions are defined for the octant they are defined with the following lparid:
 
 ~~~~
     Octant ID 0 - lparid 1, lparid 2, lparid 3, lparid 4
@@ -1660,9 +1604,7 @@ With the default configuration of eight octants with one partition per octant, t
 
 **Octant Memory**
 
-The memory of an octant can also be configured to use interleaved or non-interleaved memory. Non-interleaved mode means that memory allocations are only interleaved across the two memory controllers on the local chip in an octant. This is also known as 2MC mode. Interleaved means memory allocations are interleaved across all eight memory controllers in the octant. If an octant is to be partitioned then its memory interleaving value MUST BE non-interleaved. For more information on this please see the Firmware Pervasive Level Design Document for PERCS P7IH and Torrent IO Hub.
 
-The Memory Interleaving Mode can be set to the following values:
 
      1 - interleaved (also 8MC mode)
      2 - non-interleaved (also 2MC mode)
@@ -1672,7 +1614,6 @@ You may see a value of "0" returned for the memory interleaving value in the lsv
 
 **Pump Mode and memory interleaving**
 
-The pump mode determines what is allowed for the interleaving of memory per CEC. The pump mode has 2 valid values:
 
 ~~~~
      0x01 - Node Pump Mode
@@ -1680,7 +1621,6 @@ The pump mode determines what is allowed for the interleaving of memory per CEC.
 ~~~~
 
 
-The default Pump Mode on the CEC is 0x01 (Node Pump Mode). This value allows the memory interleave value to be set to either interleaved or non-interleaved for the octant. A pump mode of Chip Pump Mode forces the memory interleave mode to be non-interleaved for the octant. However, the pump mode value can not be changed by customers and should always be 0x01 - Node Pump Mode.
 
 
 xCAT partition related commands for Power 775 The partition commands for Power 775 are different from P5 &amp; P6 implementation based on the unique hardware configuration in the Power 775:
@@ -1732,7 +1672,6 @@ options:
     ...
 ~~~~
 
-The chvm also supports that the file being piped to the command is in above profile format.
 
 #### **lsvm**
 
@@ -1786,7 +1725,6 @@ then:
     chvm lpar1 -i 1 -m 1 -r 0:1
 ~~~~
 
-Output is similar to:
 
 
 ~~~~
@@ -1807,7 +1745,6 @@ then:
     chvm lpar1-lpar2 -i 1 -m 2 -r 0:2
 ~~~~
 
-Output is similar to:
 
 
 ~~~~
@@ -1830,7 +1767,6 @@ then:
 ~~~~
 
 
-Output is similar to:
 
 
 ~~~~
@@ -1883,7 +1819,6 @@ then:
 ~~~~
 
 
-Output is similar to:
 
 
 ~~~~
@@ -1912,7 +1847,6 @@ then:
 ~~~~
 
 
-Output is similar to:
 
 
 ~~~~
@@ -1957,7 +1891,6 @@ then run the command:
     lsvm lpar1
 ~~~~
 
-Output is similar to:
 
 ~~~~
     1: 514/U78A9.001.0123456-P1-C17/0x21010202/2/1
@@ -1971,7 +1904,6 @@ Output is similar to:
     lsvm cec1
 ~~~~
 
-Output is similar to:
 
 ~~~~
     1: 514/U78A9.001.0123456-P1-C17/0x21010202/2/1
@@ -2008,7 +1940,6 @@ Output is similar to:
     lsvm cec1 -l
 ~~~~
 
-Output is similar to:
 
 ~~~~
     cec1:
@@ -2048,7 +1979,6 @@ Output is similar to:
 
 ### Using xCAT DFM rpower support to control the Frame, CEC, and LPAR power
 
-This section will outline the general xCAT DFM rpower support as well as new support for the P7IH servers. See the rpower man page for more detail for each option.
 
 Here is a list of xCAT DFM supported rpower options.
 
@@ -2061,7 +1991,6 @@ Administrators will need to control power for different hardware boundaries depe
 
 #### rpower actions on a Frame
 
-The following actions are supported for a nodelist of Frame
 
 ~~~~
     rpower <noderange> [rackstandby|exit_rackstandby|stat|state]
@@ -2070,7 +1999,6 @@ The following actions are supported for a nodelist of Frame
 
 #### rpower actions on an CEC
 
-The following actions are supported for a nodelist of CEC
 
 ~~~~
     rpower <noderange> [on|off|stat|state|lowpower]
@@ -2081,7 +2009,6 @@ For lowpower , turn CEC to low power state (state EOCT). This is a disruptive op
 
 #### rpower actions on an LPAR
 
-The following actions are supported for a nodelist of LPAR
 
 ~~~~
     rpower <noderange> [on|off|reset|stat|state|boot|of|sms]
@@ -2092,9 +2019,7 @@ The following actions are supported for a nodelist of LPAR
 
 #### **Overview**
 
-The xCAT DFM supoprt includes the ability to apply firmware updates to the Frame and CEC using the rflash command
 
-The xCAT DFM firmware related commands are rspconfig, rinv and rflash. And the noderange **MUST** be CEC and Frame.
 
 1\. use rspconfig to set the pending power on side
 
@@ -2127,9 +2052,7 @@ The xCAT DFM firmware related commands are rspconfig, rinv and rflash. And the n
 ~~~~
 
 
-The rflash command initiates Firmware updates for the CECs and Frames.
 
-The flash chip system P managed system or power subsystem stores firmware in two locations, referred to as the temporary side and the permanent side. By default, most system P systems boot from the temporary side of the flash. When the rflash command updates code, the current contents of the temporary side are written to the permanent side, and the new code is written to the temporary side. The new code is then activated. Therefore, the two sides of the flash will contain different levels of code when the update has completed.
 
 In Direct FSP/BPA Management, there is -d &lt;data_directory&gt; option. The default value is /tmp. When do firmware update, rflash will put some related data from rpm packages in &lt;data_directory&gt; directory, so the execution of rflash will require available disk space in &lt;data_directory&gt; for the command to properly execute:
 
@@ -2139,25 +2062,18 @@ For one GFW rpm packages and power code rpm package , if the GFW rpm package siz
 
 
 
-The --activate flag determines how the affected systems activate the new code. In currently Direct FSP/BPA Management, our rflash doesn't support concurrent option, and only support disruptive and deferred.
 
-The disruptive option will cause any affected systems that are powered on to be powered down before installing and activating the update. So we require that the systems should be powered off before do the firmware update.
 
-The deferred option will load the new firmware into the T (temp) side, but will not activate it like the disruptive firmware. The customer will continue to run the Frames and CECs working with the P (perm) side and can wait for a maintenance window where they can activate and boot the Frame/CECs with new firmware levels. Refer to the section [Perform_Deferred_Firmware_upgrades_for_frameFCEC_on_Power_775](XCAT_Power_775_Hardware_Management/#perform-deferred-firmware-upgrades-for-framecec-on-power-775) below to get more details.
 
 **Note**: When doing the firmware update on the frame's BPAs, rflash flashes the LIC code into the BPAs, and then reboots the BPAs to activate the new firmware, and then issues the ACDL action at last. ACDL means Auto Code Down Load of the Power/Thermal subsystem which updates other parts in the frame. All the actions of ACDL are done within the frame automatically. In most of the time, about 10 minutes later, the ACDL will finish automatically. During the ACDL, it doesn't affect any hardware control operations on the related CECs, and ACDL only pertains to power /thermal FRUs. That's the expected behavior.
 
-The --commit flag is used to copy the contents of the temporary side of the flash to the permanent side. This flag should be used after updating code and verifying correct system operation.
 
-The --recover flag is used to copy the permanent side of the flash chip back to the temporary side. This flag should be used to recover from a corrupt flash operation, so that the previously running code can be restored.
 
 For Power 775, the rflash command takes effect on the primary and secondary FSPs or BPAs almost in parallel.
 
-The detailed information will be added to the xCAT rflash manpage.
 
 #### **Preparing for a firmware upgrade**
 
-To prepare for the firmware upgrade download the Microcode update package and associated XML file from the IBM Web site:
 
 http://www-933.ibm.com/support/fixcentral/ .
 
@@ -2170,7 +2086,6 @@ Go to [Fix Central](http://www-933.ibm.com/support/fixcentral/) and use the foll
 
 #### **Perform disruptive Firmware update for Frame/CEC on Power 775**
 
-Check firmware level
 
 ~~~~
     rinv <noderange> firm
@@ -2191,7 +2106,6 @@ Go to [Fix Central](http://www-933.ibm.com/support/fixcentral/) and use the foll
 
 
 
-Create the /tmp/fw directory, if necessary, and copy the downloaded files to the /tmp/fw directory.
 
 Run the rflash command with the --activate flag to specify the update mode to perform the updates.Please see the "rflash" manpage for more information.
 
@@ -2212,9 +2126,7 @@ It takes more than 2 hours to finish the disruptive firmware update in a large P
 
 ##### **temp/perm side, pending_power_on_side attributes in Deferred firmware update**
 
-The deferred firmware update includes 2 parts: The first part (1) is to apply the firmware to the T (temp) sides of Frames' BPAs and CECs' FSPs when the cluster is up and running. The second part (2) is to activate the new firmware on the Frames and Cecs at a scheduled time.
 
-The default setting is that the CEC/FSPs are working from the temp side (current_power_on_side). During part(1) of the deferred firmware update implementation, the CEC will continue to run on the perm side while the rflash of the new firmware levels will installed to the temp side. It is very important that the perm side contains the current stable version of firmware. The perm side is usually only used as a recovery environment when working with firmware updates.
 
 When executing a reboot the CEC (FSPs), the CEC will run on the side which the pending_power_on_side attribute is set. After we finish the part (1), the admin will want to make sure the pending_power_on_side attribute is set to "perm" if the CECs want to be rebooted working with the older stable firmware. When you are ready to activate the new firmware and reboot the Cecs,you will want to make sure the pending_power_on_side attribute is set to "temp".
 
@@ -2233,9 +2145,7 @@ In this part, rflash command with --activate deferred is used to load the firmwa
 ~~~~
 
 
-Then, download the suitable power code for Frame or GFW code for CEC. For example, if the Release Level of the CEC is '01AFxxx', the code witch has the same perfix '01AF' is suitable for updating.
 
-To prepare for the firmware upgrade download the Microcode update package and associated XML file from the IBM Web site:
 
 http://www-933.ibm.com/support/fixcentral/ .
 
@@ -2282,7 +2192,6 @@ In part 1, the new firmware is now loaded on the temp side. If you need to keep 
 
 3.Activate the new firmware at schedule time
 
-The new firmware level has been loaded on the temp side, and it is time to activate the Frame and CECs with new firmware level. The admin should make sure the pending_power_on_side is now set back from perm to temp.
 
 3.1 Check if the pending power on side for Frame and CEC are T-side
 
@@ -2395,11 +2304,9 @@ And then the CECs will be running the T-side with the original firmware from P-s
 
 #### **Commit currently activated LIC update(copy T to P) for a CEC/Frame on Power 775**
 
-Check firmware level
 
 Refer to the environment setup in the section 'Firmware upgrade for CEC on Power 775' to make sure the firmware version is correct.
 
-Commit the firmware LIC
 
 Run the rflash command with the commit flag.
 
@@ -2423,7 +2330,6 @@ Before running the following steps, make sure the connections to both the primar
 ~~~~
 
 
-The following steps could be used to recover the system from the Current Boot Side P/P situation, if the system is on P/P side because of the failed firmware update. **All the steps should be run**:
 
 (1) check if the current power on side is perm(P-side):
 
@@ -2485,7 +2391,6 @@ If not, set the pending power on side to T:
 ~~~~
 
 
-The current power on side will be temp(T-side).
 
 ### Opening a remote console to the CEC LPAR using xCAT DFM
 

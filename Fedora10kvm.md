@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Pre-install](#pre-install)
   - [Network wiring](#network-wiring)
@@ -29,7 +29,6 @@ Before installing, these decisions need to be made:
 
 ### Network wiring
 
-This setup assumes your xCAT node has eth0 plugged into an existing network, connected to the internet and using DHCP. Eth1 is attached to the switch that the compute nodes are attached to. 
 
 ## Install the operating system
 
@@ -40,7 +39,6 @@ A basic Desktop install will do fine. Turn off the Firewall and SELinux to be ab
 Add the xCAT package repositories  
 Note: These are for the latest snapshot release which include all the necessary features. It is expected that full support for these features will be in the xCAT 2.2 stable release. See the [Download](http://xcat.sourceforge.net/yum/download.html) page for more info. 
 
-There is not yet a Fedora 10 repository, so we will use the redhat 5 repositroy. There is one dependancy that it does not fulfill, so it must be manually installed first: 
     
     wget http://xcat.sourceforge.net/yum/xcat-dep/fedora9/x86_64/conserver-8.1.16-8.x86_64.rpm
     rpm -i conserver-8.1.16-8.x86_64.rpm
@@ -59,7 +57,6 @@ If the tabdump command works, xCAT is installed.
 
 ## Setup Networking
 
-Configure the Ethernet interfaces 
     
     vi /etc/sysconfig/network-scripts/ifcfg-eth0
     
@@ -82,8 +79,6 @@ Configure the Ethernet interfaces
     
     ifdown eth1 && ifup eth1
 
-Configure the site table.  
-This will set the dns to forward requests for the 192.168.0.1 network, set the domain to cluster, set the master and nameserver to 192.168.0.1, and set eth1 to be the dhcp interface. 
     
     tabedit site
     
@@ -118,7 +113,6 @@ Setup the networks table
     
     tabedit networks
 
-There should be an entry for each network the nodes need to access. In this case, DNS is forwarded to the 192.168.0.1 server: 
     
     tabedit networks
     #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,dynamicrange,nodehostname,comments,disable
@@ -150,7 +144,6 @@ Build the DNS server
 
 ## Setup the xCAT tables
 
-The Site table - this table defines your xCAT environment 
 
 Setup the nodelist table 
     
@@ -178,7 +171,6 @@ Setup Images -do this for the DVD and ISO and '''NOT''' the cd!
     
     copycds CentOS-5.2-i386-bin-DVD.iso
 
-Create the PXE boot files 
     
     mknb x86_64
 
@@ -188,7 +180,6 @@ Install the node!
 
 ## Advanced features
 
-To create a netboot image:  
 cd /opt/xcat/share/xcat/netboot/centos  
 ./genimage -i eth0 -n e1000,bnx2 -o centos5.2 -p compute  
 cd /install/netboot/centos5.2/x86_64/compute/rootimg/etc/  

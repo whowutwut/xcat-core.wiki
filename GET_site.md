@@ -7,7 +7,6 @@ Example response data:
 
   * HTML format 
 
-Object name
 clustersite
 
 SNsyncfiledir

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [The Example Used Thoughout This Document](#the-example-used-thoughout-this-document)
@@ -49,7 +49,6 @@
 
 ## Introduction
 
-The Kernel-based Virtual Machine (KVM) is the way forward for virtualization technology for Enterprise Linux distributions. For this reason we recommend KVM over other open source technologies like Xen (Although there is support for Xen in xCAT) 
 
 KVM is included in RHEL 6 and SLES 11 (and later versions). **KVM was also available in RHEL 5, but not as stable, so we don't recommend using it in RHEL 5.** KVM is included in the Linux kernel as of 2.6.20 . The xCAT based KVM solution offers users the ability to: 
 
@@ -67,7 +66,6 @@ For the best KVM experience with xCAT, use the following components:
 
 ## The Example Used Thoughout This Document
 
-The following example node names are used in the rest of this document: 
 
   * One management node: mn1 
   * One kvm hypervisor machine: kvmhost1 (In this document, "kvm host" and "kvm hypervisor" mean the same thing.) 
@@ -79,7 +77,6 @@ The following example node names are used in the rest of this document:
 
 ### **Check the ability of the kvm hypervisor node**
 
-To run KVM you need a newer Intel or AMD processor with virtualization technology. (Intel VT or AMD-V). Run this command on the node to check whether kvm will be supported by the machine. If it has output, that means it has the capability: 
  
 ~~~~   
     egrep "flags.*:.*(svm|vmx)" /proc/cpuinfo
@@ -87,9 +84,7 @@ To run KVM you need a newer Intel or AMD processor with virtualization technolog
 
 ### **Set Up the kvm storage directory on the management node**
 
-The easiest method is to use the /install directory as the kvm storage directory and share it via NFS to the hypervisors. That is what we'll do in this example. 
 
-Create a directory to store the virtual disk files: 
  
 ~~~~    
     mkdir -p /install/vms
@@ -170,7 +165,6 @@ Add this postscript to your kvm host node:
 
 ### **Export shared directory (Optional, you can work around it if you create the images by yourself)**
 
-To run the xCAT commands to create virtual machines, the nodes and the management server require a shared file system viewable in the same directory. An easy way to do this is to create another post install script to mount this directory. We made one and called it mountvms: 
     
 ~~~~ 
     logger -t xcat "Install: setting vms mount in fstab"
@@ -180,7 +174,6 @@ To run the xCAT commands to create virtual machines, the nodes and the managemen
 
 ~~~~ 
 
-The above script just creates a directory called /install/vms and then mounts this from the management server. If you have a file or another storage device where you want all your virtual machines to go, then you can change the scripts according to your needs. 
  
 ~~~~    
     chmod 755 mountvms
@@ -285,13 +278,11 @@ After the installing and configuring of kvm hypervisor, you can start to create 
 
 ### **Define virtual machines**
 
-The virtual machine kvm1 will be defined. First to add following entry in /etc/hosts: 
 
 ~~~~     
     192.168.0.10 kvm1
 ~~~~ 
 
-Then add it to xCAT under the vm group: 
 
 ~~~~     
     nodeadd kvm1 groups=kvm,vm,all
@@ -354,11 +345,9 @@ Note: For diskless node, the vmmemory should be set larger than 2048, otherwise 
 
   * Define the storage for the kvm1 
 
-Three formats for the storage source are supported: 
 
 1\. Create storage on a nfs server 
 
-The format is 'nfs://&lt;IP&gt;/dir', that means the kvm disk files will be created at 'nfs://&lt;IP&gt;/dir'. 
 
 ~~~~    
      chdef kvm1 vmstorage=nfs://&lt;IP of nfs server&gt;/install/vms/ 
@@ -366,7 +355,6 @@ The format is 'nfs://&lt;IP&gt;/dir', that means the kvm disk files will be crea
 
 2\. Create storage on a device of hypervisor 
 
-The format is 'phy:/dev/sdb1'. 
 
 ~~~~    
     chdef kvm1 vmstorage=phy:/dev/sdb1 
@@ -374,7 +362,6 @@ The format is 'phy:/dev/sdb1'.
 
 3\. Create storage on a directory of hypervisor 
 
-The format is 'dir:/install/vms'. 
 
 ~~~~    
     chdef kvm1 vmstorage=dir:///install/vms 
@@ -417,7 +404,6 @@ Note: depending on your hypervisor type, the nics interface may actually be "vir
 
 ### **Create the virtual machine**
 
-Create the virtual machine kvm1 with 20G hard disk. &lt;/br&gt;
 
 ~~~~    
     mkvm kvm1 -s 20G
@@ -484,7 +470,6 @@ Now, you get a node which is ready to be installed. So, from here you can just i
     rpower kvm1 boot 
 ~~~~
 
-Then the node will automatically reboot and install. You'll have a normal node! 
 
 ## **Connecting to the virtual machine's vnc console**
 
@@ -548,14 +533,11 @@ Note: if you already created the VM, you will have to purge the existing VM (rmv
 
 ## **Clone a kvm node**
 
-Clone is a concept that create a new node from the old one by reuse most of data that has been installed on the old node. Before creating a new node, a vm (virtual machine) master must be created first. The new node will be created from the vm master. The new node can attach to the vm master or not.   
-The node can NOT be run without the vm master if choosing to make the node attach to the vm master. The advantage is that the less disk space is needed.  
 
 
 ### **In attaching mode**
 
 In this mode, all the nodes will be attached to the vm master. Lesser disk space will be used than the general node.  
-Create the vm master kvmm from a node (kvm2) and make the original node kvm2 attaches to the new created vm master:  
 
 ~~~~    
     clonevm kvm2 -t kvmm
@@ -573,7 +555,6 @@ After the performing, you can see the following entry has been added into the vm
     "kvmm","rhels6","x86_64","compute","nfs://192.168.5.73/vms/kvm",,"br0","Tue Nov 23 04:18:17 2010","root",,
 ~~~~
 
-Clone a new node kvm4 from vm master kvmm: 
 
 ~~~~    
     clonevm kvm4 -b kvmm
@@ -581,7 +562,6 @@ Clone a new node kvm4 from vm master kvmm:
 
 ### **In detaching mode**
 
-Create a vm master that the original node detaches with the created vm master. 
  
 ~~~~   
     clonevm kvm2 -t kvmmd -d
@@ -589,7 +569,6 @@ Create a vm master that the original node detaches with the created vm master.
     kvm2: Cloning of kvm2.hda.qcow2 complete (clone uses 1042.21875 for a disk size of 4096MB)
 ~~~~
 
-Clone the kvm3 from the kvmmd with the detaching mode turn on: 
 
 ~~~~    
     clonevm kvm3 -b kvmmd -d
@@ -602,14 +581,12 @@ Clone the kvm3 from the kvmmd with the detaching mode turn on:
 
 ### **libvirtd run into problem**
 
-One error we saw on occasion was the following message: 
 
 ~~~~    
     rpower kvm1 on
     kvm1: internal error no supported architecture for os type 'hvm'
 ~~~~
 
-This error was fixed by restarting libvirtd on the host machine 
 
 ~~~~    
     xdsh kvmhost1 service libvirtd restart
@@ -646,7 +623,6 @@ When running rpower on a kvm vm, rpower complains with the following error messa
     [root@xcat xCAT_plugin]#
 ~~~~    
 
-This might be caused by bad permissions in your NFS server / client (where clients will not mount the share with the correct permissions). 
 
 Solution: 
 
@@ -662,7 +638,6 @@ Note: if you are running a stateless hypervisor, we advise you to purge the VM (
 
 ### ** Error: Cannot communicate via libvirt to &lt;host&gt; **
 
-This error mostly caused by the incorrect setting of the ssh tunnel between xCAT management node and &lt;host&gt;. 
 
 **Solution:**
 
@@ -670,13 +645,11 @@ This error mostly caused by the incorrect setting of the ssh tunnel between xCAT
 
 ### Cannot ping to the vm after the first boot of stateful install
 
-The new installed stateful vm node is not pingable after the first boot, you may see the following error message in the console when vm booting: 
 
 ~~~~    
     ADDRCONF(NETDEV_UP): eth0 link is not ready.
 ~~~~    
 
-This issue may be caused by the incorrect driver for vm. You can try to change driver to 'virtio' by following steps: 
 
 ~~~~    
     rmvm kvm1

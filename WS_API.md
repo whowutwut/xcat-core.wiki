@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Set Up the WEB Service for REST API](#set-up-the-web-service-for-rest-api)
@@ -51,11 +51,9 @@ Post problems, suggestions, etc. to the xCAT mailing list.
 
 ## Set Up the WEB Service for REST API 
 
-The following steps describe how to setup the WEB Service to use the REST API
 
 ### Enable the HTTPS service for REST API 
 
-To improve the security between the REST API client and server, enabling the HTTPS service on the xCAT management is recommended. And the REST API client should use the 'https' to access web server instead of the 'http'. 
 
 #### RHEL 6 (x86_64/ppc64) and RHEL 5 (x86_64)
 
@@ -120,7 +118,6 @@ Rerun xcatconfig to generate a new server certificate with the correct hostname.
 
 Notes: If you had previously generated a certificate for non-root userids to use xCAT, you must regenerate them using: /opt/xcat/share/xcat/scripts/setup-local-client.sh <username>
 
-The steps to configure the certificate for https server: 
 
 ~~~~
     export sslcfgfile=/etc/httpd/conf.d/ssl.conf              # rhel
@@ -135,7 +132,6 @@ The steps to configure the certificate for https server:
 
 ~~~~
 
-The REST API client needs to download the xCAT certificate CA from the xCAT http server to 
       authenticate the certificate of the server. 
  
 ~~~~   
@@ -165,7 +161,6 @@ Some operations like 'create osimage' (copycds) need a long time (longer than 3 
 
 ### Set Up an Account for Web Service Access
 
-The REST API calls need to provide a username and password. When this request is passed to xcatd, it will first verify that this user/pw is in the xCAT [passwd](http://xcat.sourceforge.net/man5/passwd.5.html) table, and then xcatd will look in the [policy](http://xcat.sourceforge.net/man5/policy.5.html) table to see if that user is allowed to do the requested operation. 
 
 You can use the root userid for your API calls, but we recommend you create a new userid (for example wsuser) for the APi calls and give it the specific privileges you want it to have: 
 
@@ -180,7 +175,6 @@ Since the certificate and ssh keys for **root** account has been created during 
 
 #### Use non-root Account
 
-Create new user and setup the password and policy rules. 
  
 ~~~~    
     useradd wsuser
@@ -191,7 +185,6 @@ Create new user and setup the password and policy rules.
 
 Note: in the tabch command above you can put the salted password (from /etc/shadow) in the xCAT passwd table instead of the clear text password, if you prefer. 
 
-Create the SSL certificate under that user's home directory so that user can be authenticated to xCAT. This is done by running the following command on the Management node as root: 
   
 ~~~~   
     /opt/xcat/share/xcat/scripts/setup-local-client.sh <username>
@@ -199,7 +192,6 @@ Create the SSL certificate under that user's home directory so that user can be 
 
 When running this command you'll see SSL certificates created. Enter "y" where prompted and take the defaults. 
 
-To enable the POST method of resources like nodeshell,nodecopy,updating,filesyncing for the non-root user, you need to enable the ssh communication between xCAT MN and CN without password. Log in as <username> and run following command:
 
 ~~~~     
     xdsh <noderange> -K
@@ -229,7 +221,6 @@ You should see some output that includes your list of nodes.
 
 ### The Resource Categories
 
-The API lets you query, change, and manage the resources in following categories: 
 
   * Token Resources 
   * Node Resources 
@@ -250,7 +241,6 @@ xCAT REST API supports two ways to authenticate the access user: user account (u
 
 Follow the steps in [WEB Service Setup](WS_API#set-up-the-web-service-for-rest-api), you have created an account for yourself. Use this pair of username and password, you can access the https server. 
 
-The general format of the URL used in the REST API call is: 
 
 ~~~~
     https://<FQDN of xCAT MN>/xcatws/<resource>?userName=<user>&password=<pw>&<parameters>
@@ -286,10 +276,8 @@ xCAT also supports to use the Access Token to replace the using of username+pass
      }
 ~~~~    
 
-Then in the subsequent REST API access, the token can be used to replace the user account (username+password) 
     curl -X GET --cacert /root/ca-cert.pem -H X-Auth-Token:5cabd675-bc2e-4318-b1d6-831fd1f32f97 'https://<FQDN of xCAT MN>/xcatws/<resource>?<parameters> 
 
-The validity of token of 24 hours. If an used token has been expired, you will get a 'Authentication failure' error. Then you need reacquire a token with your account. 
 
 
 ### The Common Parameters for Resource URI
@@ -407,7 +395,6 @@ If the output is not object related, put all the output in a list (array):
 
 ##### For the PUT/DELETE methods
 
-There will be no output for operations that succeed. (We made this decision because the output for them is always not formatted, and no program will read it if xcat indicates the operation has succeeded.) 
 
 ##### For POST methods
 
@@ -440,7 +427,6 @@ It can be used as an initial script to make your xCAT REST API script to access 
 
 But for exploration and experimentation, you can make API calls from your browser or using the **curl** command. 
 
-To make an API call from your browser, use the desired URL from this document. To simplify the test step, all the examples for the resources uses 'curl -k' to use insecure http connection and use the 'username+password' to authenticate the user. 
 
 ~~~~    
     curl -X GET -k 'https://myserver/xcatws/nodes?userName=xxx&password=xxx&pretty=1'

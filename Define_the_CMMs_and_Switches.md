@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Define the CMMs](#define-the-cmms)
 - [Define the Switches](#define-the-switches)
@@ -35,7 +35,6 @@ Next define the attributes that vary for each CMM. There are 2 different ways to
 
 Note: The Flow for CMM IP addressing is 1) initially each CMM obtains a DHCP address from a dynamic range of IP addresses specified later, 2) This DHCP address will be listed when we do CMM discovery using lsslp 3) CMM configuration steps will change the CMM DHCP obtained ip address to the permanent static IP address which is specified here. 
 
-This chdef might look confusing at first, but once you parse it, it's not too bad. The regular expression syntax in xcat database attribute values follows the form: 
  
 ~~~~   
     |pattern-to-match-on-the-nodename|value-to-give-the-attribute|
@@ -47,7 +46,6 @@ You use parentheses to indicate what should be matched on the left side and subs
     |(.*)|($1)|
 ~~~~    
 
-This means match the entire nodename (.*) and substitute it as the value for mpa. This is what we want because for CMMs the mpa attribute should be set to itself. 
 
 For the ip attribute above, it is: 
   
@@ -55,7 +53,6 @@ For the ip attribute above, it is:
     |cmm(\d+)|10.0.50.($1+0)|
 ~~~~    
 
-This means match the number part of the node name and use it as the last part of the IP address. (Adding 0 to the value just converts it from a string to a number to get rid of any leading zeros, i.e. change 09 to 9.) So for cmm07, the ip attribute will be 10.0.50.7. 
 
 For more information on xCAT's database regular expressions, see http://xcat.sourceforge.net/man5/xcatdb.5.html . To verify that the regular expressions are producing what you want, run lsdef for a node and confirm that the values are correct. 
 
@@ -73,7 +70,6 @@ If you don't want to use regular expressions, you can create a stanza file conta
     ...
 ~~~~    
 
-Then pipe this into chdef: 
  
 ~~~~   
     cat <stanzafile> | chdef -z
@@ -104,7 +100,6 @@ When you are done defining the CMMs, listing one should look like this:
 
 #### The passwd Table
 
-There are several passwords required for management: 
 
   * **blade** \- The userid and password for the CMM. 
   * **ipmi** \- The userid and password used to communicate with the IPMI service on the IMM (BMC) of each blade. To avoid problems, this should be the same as the CMM userid and password above. 

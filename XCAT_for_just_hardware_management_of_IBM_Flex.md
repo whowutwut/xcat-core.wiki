@@ -20,7 +20,6 @@ In this example, IPv6 will be used.
  yum install perl-Socket6 perl-IO-Socket-INET6
 ~~~~    
 
-The IPv6 support may be skipped if the implementation will not be using IPv6, and IPv4 addresses are allocated for each and every IMM. If the IMMs must not have an IPv4 address, then IPv6 will be used behind the scenes to address them without administrator allocating them. This scenario is detailed later in this document. 
 
 Next, global configuration parameters are specified.. For this example, groups are declared with some parameters that make sense for an IBM Flex environment. The group representing the ITEs will be named 'flex' and the group representing the CMMs will be named 'cmm'. Because the xCAT metapackage was not installed, some configuration is going to be done manually: 
  
@@ -58,7 +57,6 @@ In general, xCAT configuration can be done in more complex ways on a group. This
 nodegrpch flex mp.mpa='|\D+(\d+)\z|cmm((($1-1)/14)+1)|' mp.id='|\D(\d+)\z|((($1-1)%14)+1)|'
 ~~~~    
 
-There are xCAT facilities for manipulating name resolution and easing this activity for at-scale configurations, but this is considered out of scope for this document. 
 
 For the cmms, this is straightforward, they are all set to be managed by themselves, slot 0: 
     
@@ -74,7 +72,6 @@ Systems management passwords must be specified. In this example, Passw0rd is cho
 
 Note that this is the password that you ultimately wish to use. It might not match the current password of the configuration. 
 
-The CMMs must then be declared to xCAT: 
   
 ~~~~  
      # nodeadd cmm1-cmm2 groups=cmm 
@@ -82,7 +79,6 @@ The CMMs must then be declared to xCAT:
 
 From here there are two likely scenarios. If manual configuration is done for the CMMs, rscan may be used to show what ITEs are available. This documentation is going to continue on the alternate path, that the CMMs still need configuration. 
 
-This example is going to locate the CMMs according to where they are plugged into a switch. In this case, the switch is configured to allow SNMPv1 community string 'public' to read. For other authentication scenarios (e.g. SNMPv3 authentication required), please see 'man switches' for further information. 
 
 If desired, a scheme resembling the mp.mpa/mp.id can be configured for CMM map to switches. However since this example contains only have two chassis, it suffices to specify each one individually: 
    
@@ -99,9 +95,7 @@ It is possible to either defer defining nodes until later after the CMMs are dis
 
 It is possible to defer this step and add later if, for example, there is a need to inventory the chassis to know how many systems are present before proceeding. Here it is known that there are 26 so it is declared ahead of time.. 
 
-There are two general options for how one may want to deal with the IMM addressing. The addresses may be pushed down to discovered IMMs using ipmi.bmc (ipv4 or ipv6) or take no action to let xCAT auto-fill the addresses it finds (IPv6 support required). Neither step requires the user to pre-configure the addresses on the IMMs, xCAT will handle it using the same command set. This example will proceed for now with the auto-detect support. 
 
-These CMMs already have been set with the password 'TestD3mo'. We specify that at the command line. After the command runs, TestD3mo will no longer work to log into the CMMs. 
     
 ~~~~
      # XCAT_CURRENTPASS=TestD3mo lsslp --flexdiscover                                                                 

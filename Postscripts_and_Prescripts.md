@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [Customizing Your Nodes Using Post*scripts](#customizing-your-nodes-using-postscripts)
     - [Types of Post*scripts](#types-of-postscripts)
@@ -30,7 +30,6 @@ xCAT automatically runs a few postscripts and postbootscripts that are delivered
 
 ### Types of Post*scripts
 
-There are two types of *scripts in the postscripts table ( postscripts and postbootscripts).  The types are based on when in the install process they will be executed. Run the following for more information: 
  
 ~~~~   
     man postscripts
@@ -51,9 +50,7 @@ There are two types of *scripts in the postscripts table ( postscripts and postb
 
 ### Adding your own postscripts
 
-To add your own *script, place it in /install/postscripts on the management node. Make sure it is executable and world readable. Then add it to the postscripts table for the group of nodes you want it to be run on (or the "all" group if you want it run on all nodes in the appropriate attribute, according to when you want it to run. 
 
-To check what scripts will be run on your node during installation: 
 
 ~~~~      
     lsdef node1 | grep scripts
@@ -83,7 +80,6 @@ Starting from xCAT 2.9, the postscripts could be placed in the subdirectories in
 
 If some of your postscripts will affect the network communication between the management node and compute node, like restarting network or configuring bond, the postscripts execution might not be able to be finished successfully because of the network connection problems, even if we put this postscript be the last postscript in the list, xCAT still may not be able to update the node status to be "booted". The recommendation is to use the Linux "at" mechanism to schedule this network-killing postscript to be run at a later time. Here is an example:
 
-The user needs to add a postscript to customize the nics bonding setup, the nics bonding setup will break the network between the management node and compute node, then we could use "at" to run this nic bonding postscripts after all the postscripts processes have been finished.
 
 We could write a script, say, /install/postscripts/nicbondscript, the nicbondscript simply calls the confignicsbond using "at":
 
@@ -98,7 +94,6 @@ at -f ./confignicsbond now + 1 minute
 
 ~~~~
 
-Then 
 
 ~~~~
 chdef <nodename> -p postbootscripts=nicbondscript
@@ -115,7 +110,6 @@ chdef <nodename> -p postbootscripts=nicbondscript
 
 When your script is executed on the node, all the attributes in the site table are exported as variables for your scripts to use. You can add extra attributes for yourself. See the sample mypostscript file below. 
 
-To run the postscripts, a script is built, so the above exported variables can be input. You can usually find that script in /tmp on the node and for example in the Linux case it is call mypostscript. A good way to debug problems it to go to the node and just run mypostscript and see errors. You can also check the syslog on the Management Node for errors. 
 
 When writing you postscripts, it is good to follow the example of the current postscripts and write errors to syslog and in shell. See Suggestions for writing scripts. 
 
@@ -255,14 +249,12 @@ As of xCAT 2.8, the mypostscript file is generated according to the mypostscript
 
 ## Prescripts
 
-The prescript table will allow you to run scripts before the install process. This can be helpful for performing advanced actions such as manipulating system services or configurations before beginning to install a node, or to prepare application servers for the addition of new nodes. Check the man page for more information. 
 
 ~~~~  
   man prescripts
 ~~~~
 
   
-The scripts will be run as root on the MASTER for the node. If there is a service node for the node, then the scripts will be run on the service node. 
 
   
 Identify the scripts to be run for each node by adding entries to the prescripts table: 
@@ -284,7 +276,6 @@ Identify the scripts to be run for each node by adding entries to the prescripts
 
 ### Format for naming prescripts:
 
-The general format for the prescripts-begin or prescripts-end attribute is: 
 
 ~~~~
 [action1:]s1,s2...[|action2:s3,s4,s5...] 
@@ -314,7 +305,6 @@ Examples:
   
 All the scripts should be copied to /install/prescripts directory and made executable for root and world readable for mounting. If you have service nodes in your cluster with a local /install directory (i.e. /install is not mounted from the xCAT management node to the service nodes), you will need to synchronize your /install/prescripts directory to your service node anytime you create new scripts or make changes to existing scripts. 
 
-The following two environment variables will be passed to each script: 
 
   * NODES - a comma separated list of node names on which to run the script 
   * ACTION - current nodeset action. 

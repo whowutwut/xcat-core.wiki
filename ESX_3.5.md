@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT &amp; ESX](#xcat-&amp-esx)
 - [1\. Install ESX Hypervisor](#1%5C-install-esx-hypervisor)
@@ -30,13 +30,11 @@ It requires a few changes. First, you'll need to copy the Media, then create a s
     
     copycds -n rh esx*.iso
 
-This will copy the ESX ISO into /install/rh/x86 
 
 ## 1.2. Set up kickstart file stuff
 
 ### **1.2.1 esx.tmpl**
 
-The latest release of xCAT comes with an esx.tmpl. You can download it [here](http://xcat.svn.sourceforge.net/viewvc/xcat/xcat-core/trunk/xCAT-server/share/xcat/install/rh/esx.tmpl) if its not in your version of xCAT and save it to: 
     
     /opt/xcat/share/xcat/install/rh/esx.tmpl
 
@@ -82,12 +80,10 @@ Now provided everything else is setup correctly, you can do an rinstall and inst
 
 # VMware Image Setup
 
-TODO!!! 
 
 # Miscellanious Fun
 
   
-Once ESX is installed on your machines, you are ready to install virtual machines. I recommend that you make your virtual machines have static IP addresses.  
 VMware shows the range that static generated IP addresses can have: 
 
 Generate a ton of static IP addresses as follows: 

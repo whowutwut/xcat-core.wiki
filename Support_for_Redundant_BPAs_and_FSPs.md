@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [**MiniDesign For Redundant FSP/BPA**](#minidesign-for-redundant-fspbpa)
 - [Definitions, Terms](#definitions-terms)
@@ -44,7 +44,6 @@ We have following naming conventions defined in this design:
 
   * Service Network 
 
-The Service Network is an Ethernet network connecting the HMCs, BPCs, and FSPs in a cluster. 
 
   * Building Block 
 
@@ -72,7 +71,6 @@ In the server with redundant BPA and FSP, there will be two BPAs in one frame an
 
   * port 
 
-There will be two ports on one BPA or FSP. 
 
   
 
@@ -86,7 +84,6 @@ In xCAT hardware discovery feature, the prerequisite information is the hostname
 
 ## Planning for hostnames and ip addresses
 
-The ip addresses for FSPs and BPAs are got from the DHCP server on xCAT management node, the DHCP service process in the hardware discovery is a little bit complex, there are two types of ip addresses allocation mechanism that can be used in the hardware discovery process: random ip addresses or permanent ip addresses. 
 
   
 **Random ip addresses:** When the FSPs and BPAs are brought up first time, since the MAC addresses for the FSPs and BPAs are not known yet, we can not specify the MAC address and ip address mapping in DHCP leases file, we can only specify a dynamic ip range in DHCP configuration file, so each FSP or BPA will get a random ip address. As mentioned above, the random ip address for each FSP or BPA may change in the future when the DHCP client on FSP or BPA restarts, however, if we specify a large enough dynamic ip range to aviod the ip addresses reuse, the random ip addresses can be similar as "permanent" ones. This solution has been validated in CSM CRHS solution. So the random ip address solution should be able to work. Please be aware that using the random DHCP ip addresses will increase the maintainance effort because you do not exactly know which hardware component has which ip address, at the same time, using random DHCP ip addresses opens an error windows that the FSPs/BPAs ip addresses may be changed during the FSPs/BPAs reboot, the FSPs/BPAs ip addresses change will result in HMC connection lost then you have to do some manual steps to recover. However, the random DHCP ip addresses solution should be able to work well for most of the scenarios, CSM CRHS has been using this solution for a long while. 
@@ -102,7 +99,6 @@ Either the solution "Random ip addresses" or solution "Permanent ip addresses" c
 Several tables need to be updated to specify the mapping between the hostnames and physical hardware components, the mapping will tell xCAT on which physical hardware component the hostname is referring to. For example, the hostname f1c1 can be actually pointing to the CEC 9125-F2A-SN027ACB4, or pointing to the CEC with cage id 3 connected to the first port in the core switch. 
 
   
-There are two ways to specify the mapping between the hostnames and physical hardware compoents: switch port and vpd. You can select either of the methods based on your cluster configuration; if you understand the network connections very well for each FSPs/BPAs and the switch supports SNMP protocol, use the switch port method is a good choice. If you do not quite understand the network connections or the switch does not support SNMP well, then using vpd information is another choice for you. xCAT currently supports vpd, and it is used by default. 
 
 For system p servers, we will only provide the vpd mode in this document. 
 
@@ -170,12 +166,10 @@ Since all the FSPs and BPAs have got ip addresses though the ip addresses are ra
   
 Run _lsslp -s BPA -z -i 192.168.200.205 &gt; /stanza/file/path_
 
-OR 
 
 Run _lsslp -s FSP -z -i 192.168.200.205 &gt; /stanza/file/path_
 
   
-This methods uses the Frame or CEC MTMS information to determine which hardware component that the hostname is pointing to. For high end servers environment, "vpd" table needs to be updated to include the Framenode MTMS information, For the low end servers environment, "vpd" table needs to be updated to contain the CEC MTMS information. All the MTMS information for the Frame or CEC can be got from the stanza file /stanza/file/path.For high end servers: 
 
 vpd table: 
 
@@ -204,7 +198,6 @@ Note: The frames MTMS information can be got from the stanza file. For low end s
 
 ## Discover HMCs/frame/CECs in order, and define them in xCAT DB.
 
-Till now, all the required hardware infromation to work with VPD method have been collected and defined in xCAT DB, issue lsslp to discovery HMC, Frame, and CEC seperately: 
 
 lsslp -s HMC -i 192.168.200.205 -w --makedhcp 
 
@@ -218,7 +211,6 @@ rspconfig frame --resetnet
 
 rspconfig cec --resetnet 
 
-The basic logic and actions with vpd method inside lsslp command are: 
 
 1) Run openslp command to get SLP responses from all the HMCs, BPAs or FSPs. 
 
@@ -238,7 +230,6 @@ Server-9A01-100-SN1021C3P: objtype=node groups=fsp,all hcp=Server-9A01-100-SN102
 
 Generate the BPAnode and FSPnode definition. 
 
-The nodenames will be IP addresses. In the case of redundant BPAs and FSPs, there are two BPAs in a frame and two FSPs in a CEC, and each BPA and FSP has two ports, so there will be four node definitions per BPA or FSP. 
 
 Each node will have attribute hidden=1 setting into nodelist table, which means these nodes will not be seen by nodels and lsdef commands. User still can see these nodes attribute with -S option in nodels and lsdef commands. 
 
@@ -261,10 +252,8 @@ An example of BPAnode and FSPnode definition:
 
 # Connect FSPS and BPAs to HMC
 
-There are two ways to specify the HMC for each FSP and BPA, use mkhwconn -t flag to use the setting inxCAT table or through the mkhwconn -p flag, either way can be used. 
 
   
-Changes in mkhwconn/lshwconn/rmhwconn command: 
 
   1. If the parameter 鈥渘oderange鈥?are Framenodes or CECnodes. xCAT needs to go to ppc table and find out the BPAnode and FSPnode whose鈥減arent鈥漚ttributes setting to the Framenode or CECnode. After getting all the corresponding BPAnodes and FSPnodes, xCAT could get all the ip addresses on the same Frame and CEC, and send them to fsp-api to take actions. 
   2. If the parameter 鈥渘oderange鈥?are BPAnodes or FSPnodes, it means users just want to work with the specified BPA or FSP ports, xCAT will only add/list/remove the connections for the specific ports. 
@@ -301,7 +290,6 @@ parent=Server-9A01-100-SN0P1P056
 type=frame 
 
   
-To list the BPAnode and FSPnode, a new flag -S needs to add for lsdef and nodels commands, for example: 
 
 #nodels -S bpa 
 
@@ -367,17 +355,14 @@ If user specified lsslp -n option to discover new hardwares, the existing data w
 mkhwconn/lshwconn/rmhwconn will accept the frame, bpa, cec, and fsp as the "node range" parameter. 
 
   
-The workflow to work with frame and cec nodes have been described above. 
 
   
-There are two reasons of why we need to accept bpa and fsp nodes as "node range" parameter: 
 
   1. Users might have the hardware data already and don't want to run lsslp to discover the hardwares, generate the hardware data with new DB design again. 
   2. It is possible that user wants to do more accurate control to any specific port. We can give this capability to users.  
 
 
   
-The workflow to work with bpa and fsp nodes is that xCAT will check the attribute "parent" of bpa and fsp nodes. If their parents are setting to frame or cec nodes, it means the data are generated by xCAT 2.6. Mkhwconn/lshwconn/rmhwconn will only work with this port. Otherwise, go to find and proceed with all other bpa and fsp nodes with the same MTMS. This is the same way with xCAT 2.4 and 2.5. 
 
 ## Migration in other hardware control commands:
 

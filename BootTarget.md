@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Boot Targets and Customized Installation Methods](#boot-targets-and-customized-installation-methods)
 
@@ -19,7 +19,6 @@ xCAT provides a table called boottarget (available in later releases of 2.1 and 
     "foobooter","kernel-2.8.myownkernel","secretinitd.gz",,,
     "test2","kernel-2.8",,"arg1 vale to ipsom lorum=wer",,
 
-There are 4 important fields:  
 bprofile: This is the name that you give your set of kernel and parameters.  
 kernel: This goes in the kernel field  
 initrd: If you put this in you'll get the initrd=&lt;whateveryou put in the field&gt;  
@@ -47,8 +46,6 @@ Now, you'll see your /tftpboot/pxelinux.cfg/&lt;nodehex&gt; file shows:
 
 now reboot your node and you're on your way! 
 
-Once you've done this - the next step that you might want to consider is setting up a notification trigger so that when you change a nodes' profile in the nodetype table or a parameter in an applicable boot target table entry that the appropriate pxelinux.cfg files are updated. To do this you simply: 
     
     #regnotif bootttmon.pm -o u
 
-Then whenever you use the **chdef** command to change a node (or nodegroup) profile in the nodetype table or any of the fields in the boottarget table the pxelinux.cfg files will be updated as appropriate. **Note well:** Use of the **tabedit** command will not cause this notification handler to be invoked. A log file /var/log/bootttmon is generated with timestamped entries showing changed data and actions taken as a result of the changes. 

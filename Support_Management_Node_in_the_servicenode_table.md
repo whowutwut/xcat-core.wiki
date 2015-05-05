@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [Adding the Management Node to the Service Node table](#adding-the-management-node-to-the-service-node-table)
@@ -27,7 +27,6 @@ In 2.8, we have a new attribute, dhcpinterfaces, to be defined for the serviceno
 
 ### Adding the Management Node to the Service Node table
 
-This change will be in xCAT 2.8.2 and covered by SF defect 3052. 
 
 #### Changes to xcatconfig
 

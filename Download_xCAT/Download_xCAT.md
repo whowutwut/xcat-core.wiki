@@ -1,22 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [Latest Released (Stable) xCAT](#latest-released-stable-xcat)
-    - [Linux - RPM Packages](#linux---rpm-packages)
-    - [Linux - Deb Packages (Ubuntu)](#linux---deb-packages-ubuntu)
-    - [AIX](#aix)
-- [Latest Snapshot Build](#latest-snapshot-build)
-    - [Linux - RPM Packages](#linux---rpm-packages-1)
-    - [Linux - Deb Packages (Ubuntu)](#linux---deb-packages-ubuntu-1)
-    - [AIX](#aix-1)
-- [Development Builds](#development-builds)
-    - [Linux - RPM Packages](#linux---rpm-packages-2)
-    - [Linux - Deb Packages (Ubuntu)](#linux---deb-packages-ubuntu-2)
-    - [AIX](#aix-2)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 
 **xCAT 2.9.1 is now released!** To run xCAT, you need **both** the xCAT package and the dependencies package. 
 

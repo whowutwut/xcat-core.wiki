@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [How to setup a GPFS stateless cluster (for xCAT 2.2 and greater)](#how-to-setup-a-gpfs-stateless-cluster-for-xcat-22-and-greater)
 - [Step 1: Setup GPFS on the management server](#step-1-setup-gpfs-on-the-management-server)
@@ -25,7 +25,6 @@ GPFS is a premier cluster filesystem. With a few tricks, you can run it stateles
 
 2\. Install an autogpfsc client daemon on the stateless node so that when it boots up it contacts the servers running autogpfsd and receives all the configuration files from them. 
 
-This listen mode can happen in two ways: If the autogpfsd is accepting 'new' connections then when a node boots up that has autogpfsc, the node running autogpfsd will check with GPFS to see if this node is already part of the cluster. If it is not, then it will add the node to the cluster. If autogpfsd is running in 'old' mode, then it will not automatically add new nodes to the cluster - you'll have to run mmaddnode manually. This is probably a safer way to do it, but requires more manual work. Once a stable environment is achieved, running the autogpfsd in 'old' mode is the recommended way to remain. 
 
 ## Step 1: Setup GPFS on the management server
 
@@ -70,7 +69,6 @@ Now start it up on the management node:
     chkconfig --add autogpfsd
     service autogpfsd start
 
-This is the code on the management server. Now you need to put code in the stateless servers. 
 
 ## Step 2: Put GPFS in your stateless image
 
@@ -87,7 +85,6 @@ When you create your stateless image put GPFS in it and three files.
 
 ### File 3: $IMGROOT/etc/sysconfig/autogpfsc
 
-This file you need to create that has the configurable parameters specific to your cluster.  
 SERVERS - these are nodes that are running GPFS that have the autogpfsd.pl command running.  
 PORT - this is the port that autogpfsc should run on  
 BLOCK - setting this to 'yes' means that the node will hold on boot up until GPFS is loaded before doing anything. This is useful if the rest of your startup scripts require GPFS to be active, such as /home mounted or job scheduler availability. 
@@ -96,4 +93,3 @@ BLOCK - setting this to 'yes' means that the node will hold on boot up until GPF
     PORT=3003
     BLOCK=no
 
-Once you have that in your stateless server it'll boot up, contact the GPFS server on the node and add itself in. 

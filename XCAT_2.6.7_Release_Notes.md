@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [New Function and Changes in Behavior](#new-function-and-changes-in-behavior)
 - [Defect fixes](#defect-fixes)
@@ -10,7 +10,6 @@
 
 **Note: 2.6.7 was released only for linux and only in the online yum repository (http://xcat.sourceforge.net/yum/xcat-core/). A tarball was not released for 2.6.7. The 2.6.8 release will be released for both linux and aix and for both online yum repository and the tarballs.**
 
-These are the changes since the xCAT 2.6.6 release. 
 
 ## New Function and Changes in Behavior
 

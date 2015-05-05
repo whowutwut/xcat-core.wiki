@@ -1,35 +1,5 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [BackGround](#background)
-- [Features](#features)
-- [](#)
-  - [1. Dockerize xCAT (Low Priority)](#1-dockerize-xcat-low-priority)
-    - [Discussion:](#discussion)
-    - [Conclusion:](#conclusion)
-    - [A experience of dockerizing xCAT from a customer](#a-experience-of-dockerizing-xcat-from-a-customer)
-- [](#-1)
-  - [2. Deploy docker host (High Priority)](#2-deploy-docker-host-high-priority)
-- [](#-2)
-  - [3. Container Management (High Priority)](#3-container-management-high-priority)
-- [](#-3)
-  - [4. Docker Image Management](#4-docker-image-management)
-- [](#-4)
-  - [5. Network Setting Cross Docker Host](#5-network-setting-cross-docker-host)
-- [](#-5)
-  - [6. Storage Management](#6-storage-management)
-- [](#-6)
-- [----------](#----------)
-- [Additional Discussion](#additional-discussion)
-  - [Enable Docker image in xCAT diskless system](#enable-docker-image-in-xcat-diskless-system)
-- [Other Design Considerations](#other-design-considerations)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 [Design_Warning](Design_Warning)
 ## BackGround
-The docker technology is very hot in 2014, xCAT is planning to support the docker too. Following are the proposal list that will be supported in xCAT
 
 ## Features
 
@@ -60,11 +30,9 @@ The docker technology is very hot in 2014, xCAT is planning to support the docke
 
 #### A experience of dockerizing xCAT from a customer
 
-The work was surprisingly easy. We have a Dockerfile of about 15 lines that does a a setup of xCAT inside a container. In the initialization we setup a default table configuration. Directories that contain state are exported as docker volumes. For process management we use supervisord. For image generation we inject iso files into the container at start time. Then on our login node we install the xCAT client package and we are done. 
 
 We have tested by running Docker with the guest host's network stack. 
 
-The details can be found https://github.com/clustervision/trinity/, notably in the ha-xcat folder.
 
 ----
 
@@ -81,7 +49,6 @@ After this step, the dock host is ready to initiate container.
 
 ### 3. Container Management (High Priority)
 
-Create, Remove, Start and Stop Containers on docker host. Also will support the status check and remote console for containers.
 
 *Comments*: We are arguing that using the 'mkvm, rmvm' which are used for virtual machine might NOT suitable for container management. 
 

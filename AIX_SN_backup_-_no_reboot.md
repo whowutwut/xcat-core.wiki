@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Service node takeover - no node reboot**](#service-node-takeover---no-node-reboot)
   - [**Set up an external NFS server**](#set-up-an-external-nfs-server)
@@ -17,15 +17,11 @@ By combining an external NFS server with a backup service node it is possible to
 
 With this combination you can switch nodes to a new backup SN without rebooting the nodes. 
 
-The basic idea is that the NIM resources that are needed for the compute nodes are placed on a separate highly available NFS server instead of the service nodes. If the SN goes down the node will continue to run. As soon as the SN failure is detected you can switch to the backup SN. It will not be necessary to reboot the diskless nodes when you switch them to the backup server. 
 
-The xCAT external NFS support is currently limited to the following NIM diskless resources: SPOT, shared_root, root, paging. It does not support other NIM diskless resources, such as dump, shared_home etc. However, if the node availability is a primary concern and you do not need these other resources then you can manage the service node takeover without rebooting the nodes. 
 
-The service node switch is initiated manually using the xCAT **snmove** command. 
 
 A service node takeover should be initiated as soon as possible after the the current service node failure is detected. 
 
-The service node takeover with no node reboot is supported for AIX diskless nodes including stateful, stateless and statelite configurations. 
 
 #### **Set up an external NFS server**
 

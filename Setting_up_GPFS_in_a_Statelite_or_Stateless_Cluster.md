@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [Linux](#linux)
@@ -27,9 +27,7 @@
 
 ## Overview
 
-This document assumes that you have already purchased your GPFS product, have the Linux rpms available, and are familiar with the GPFS documentation: [GPFS Library](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.gpfs.doc/gpfsbooks.html)
 
-These instructions are based on GPFS 3.3. GPFS 3.4 and GPFS 3.5. If you are using a different version of GPFS, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 
@@ -40,11 +38,9 @@ Before proceeding with these instructions, you should have the following already
 
 ### Linux
 
-To set up GPFS in a statelite or stateless cluster, follow these steps:
 
 #### Install/Build GPFS
 
-Copy the GPFS rpms from your distribution media onto the xCAT management node (MN), following the instructions you received and accepting the product licenses as required. Suggested target location to put the rpms on the xCAT MN:
 
 ~~~~
 
@@ -110,7 +106,6 @@ Include GPFS in your diskless image:
 
 Install the optional xCAT-IBMhpc rpm on your xCAT management node. This rpm is available with xCAT and should already exist in your zypper or yum repository that you used to install xCAT on your managaement node. A new copy can be downloaded from [Download xCAT](Download_xCAT).
 
-To install the rpm in SLES:
 
 ~~~~
       zypper refresh
@@ -125,7 +120,6 @@ To install the rpm in SLES:
 
 ~~~~
 
-TEAL GPFS Connector Feature (optional):
 
 If you have a hierarchical cluster with service nodes, and want to use the optional TEAL GPFS connector feature, please install teal-gpfs-sn rpm on the GPFS collector service node (and backup GPFS collector service nodes if possible) following the instruction below:
 
@@ -225,7 +219,6 @@ For rhels6 ppc64, edit the /install/custom/netboot/rh/compute.postinstall(please
 Review these sample scripts carefully and make any changes required for your cluster. Note that some of these scripts may change tuning values and other system settings. They will be run by genimage after all of your rpms are installed into the image. First the basic IBMhpc script will be run to create filesystems, turn on services, and set some tunables. Then the script to install the gpfs update rpms into the image will be run, and the script will also do some additional configuration work such as creating a non-functional nsddevices script and adding GPFS paths to the default profile. Verify that these scripts will work correctly for your cluster. If you wish to make changes to any of these scripts, copy it to /install/postscripts and adjust the above entry in the postinstall script to invoke your updated copy.
 NOTE: If you are creating an image that will be used for GPFS I/O nodes, you MUST make a local copy of the gpfs_updates script and comment out the lines that create a non-functional nsddevices script. You need a working copy of this script for your I/O server so that it can find the disks it needs to build your GPFS filesystems.
 
-Once your nodes have been added to the GPFS cluster (see below), you can add the following after the previous entry:
 
 ~~~~
      installroot=$installroot /install/postscripts/gpfs_mmsdrfs
@@ -280,7 +273,6 @@ Install the optional xCAT-IBMhpc rpm on your xCAT management node. This rpm is a
       rpm -Uvh xCAT-IBMhpc*.rpm
 
 ~~~~
-TEAL GPFS Connector Feature (optional):
 
 
 
@@ -306,7 +298,6 @@ Assume you have IBMhpc_base and gpfs NIM installp_bundle defined, if not, follow
 ~~~~
 
 
-Copy the GPFS product packages and PTFS from your distribution media onto the xCAT management node (MN). Suggested target location to put the packages on the xCAT MN:
 
 ~~~~
     /install/post/otherpkgs/aix/ppc64/gpfs
@@ -314,7 +305,6 @@ Copy the GPFS product packages and PTFS from your distribution media onto the xC
 
 
 Note: (optional) If you want to use the optional TEAL GPFS connector feature, copy teal.gpfs-sn package to /install/post/otherpkgs/aix/ppc64/gpfs on your xCAT management node. The teal.gpfs-sn package is shipped with the TEAL product.
-The packages that will be installed by the xCAT HPC Integration support are listed in sample bundle files. Review the following file to verify you have all the product packages you wish to install (instructions are provided below for copying and editing this file if you choose to use a different list of packages):
 
 ~~~~
       /opt/xcat/share/xcat/IBMhpc/gpfs/gpfs.bnd
@@ -347,7 +337,6 @@ Some of the HPC products require additional AIX packages that may not be part of
 
 And to add additional packages to your lpp_source, you can use the nim update command similar to above specifying your AIX distribution media and the AIX packages you need.
 
-Create NIM bundle resources for base AIX prerequisites and for GPFS packages:
 
 ~~~~
      cp /opt/xcat/share/xcat/IBMhpc/IBMhpc_base.bnd /install/nim/installp_bundle
@@ -386,9 +375,7 @@ Add base HPC and GPFS postscripts
 
 Review these sample scripts carefully and make any changes required for your cluster. Note that some of these scripts may change tuning values and other system settings. The scripts will be run on the node after it has booted as part of the xCAT diskless node postscript processing.
 
-Optionally update the GPFS mmsdrfs configuration file in your image.
 
-Once your nodes have been added to the GPFS cluster See [Setting_up_GPFS_in_a_Statelite_or_Stateless_Cluster/#build-your-gpfs-cluster](Setting_up_GPFS_in_a_Statelite_or_Stateless_Cluster/#build-your-gpfs-cluster) below, you can run the following script on the xCAT management node to update the GPFS mmsdrfs configuration file in your image.
 
 ~~~~
      cp -p /opt/xcat/share/xcat/IBMhpc/gpfs/gpfs_mmsdrfs /install/postscripts
@@ -416,7 +403,6 @@ GPFS installation documentation advises having all your nodes running and instal
 
 Follow the GPFS documentation to create your GPFS cluster, define manager nodes, quorum nodes, accept licenses, create NSD disk definitions, and create your filesystems. Once you have verified that your GPFS cluster is operational and that the GPFS filesystems are available to the currently active nodes, you can add your remaining compute nodes to the GPFS cluster.
 
-The mmaddnode command will accept a file containing a list of node names as input. xCAT can help you create this file. Simply run the xCAT nodels command against the desired noderange and redirect the output to a file. This file can then be used as input to GPFS commands. For example:
 
 ~~~~
        nodels compute > /tmp/gpfsnodes
@@ -433,7 +419,6 @@ GPFS stores its cluster definition in the file /var/mmfs/gen/mmsdrfs. When chang
 
 ~~~~
 
-This script uses rsync to keep the mmsdrfs file updated in your images. You will need to copy this script to your /install/postscripts directory and edit it to identify the correct SOURCE location of your master mmsdrfs file, the target IMAGEs to be updated, and if using xCAT hierarchy with local disks on the service node, the noderange of the SERVICE nodes to be kept current. When you invoke the script, you can specify if you also want to run packimage or liteimg for each of your Linux images, and if you want to sync your /install/netboot directory to your service nodes if updates have been made:
 
 ~~~~
       cp /opt/xcat/share/xcat/IBMhpc/gpfs/gpfs_mmsdrfs /install/postscripts
@@ -462,7 +447,6 @@ Note: If you have a copy of the mmsdrfs file in an image that is booted on a nod
 
 #### Starting GPFS on cluster nodes
 
-There are several ways you can start GPFS on your cluster nodes.
 
 ##### Manually start GPFS
 
@@ -470,14 +454,12 @@ Use the xCAT xdsh command to run the GPFS mmstartup command individually on all 
 
 ##### GPFS autoload option
 
-The mmchconfig command allows you to set a cluster-wide option to automatically start GPFS anytime a node is booted:
 
 ~~~~
       mmchconfig autoload=yes
 ~~~~
 
 
-The default setting for this option is "autoload=no". When you are first setting up GPFS across your cluster, you will probably choose NOT to turn this on until after you have initially installed all your nodes and done some cluster-wide verification.
 
 When changing this setting for your GPFS cluster, be sure to update the mmsdrfs file in all of your diskless images as described above to ensure the correct value is available when the node reboots.
 

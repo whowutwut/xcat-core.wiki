@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Distro-specific Steps](#distro-specific-steps)
@@ -37,7 +37,6 @@
 
 ## Introduction
 
-This document provides step-by-step instructions for setting up an example stateful or stateless cluster for a BladeCenter. 
 
 ### Distro-specific Steps
 
@@ -69,7 +68,6 @@ For a sample Networks Setup, see the following example: [Setting_Up_a_Linux_xCAT
 
 ### passwd Table
 
-The password should be set in the passwd table that will be assigned to root when the node is installed. You can modify this table using tabedit. To change the default password for root on the nodes, change the system line. To change the password to be used for the AMMs, change the blade line. 
  
 ~~~~   
     tabedit passwd
@@ -80,7 +78,6 @@ The password should be set in the passwd table that will be assigned to root whe
 
 ### Setup DNS
 
-To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN: 
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set 
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers. 
@@ -111,13 +108,11 @@ You usually don't want your DHCP server listening on your public (site) network,
     chdef -t site dhcpinterfaces=eth1
 ~~~~    
 
-Then this will get the network stanza part of the DHCP configuration (including the dynamic range) set: 
  
 ~~~~   
     makedhcp -n
 ~~~~    
 
-The IP/MAC mappings for the nodes will be added to DHCP automatically as the nodes are discovered. 
 
 ### Setup TFTP
 
@@ -204,7 +199,6 @@ After setting the network settings of the MM and switch module, then enable SNMP
     rpower mm reset
 ~~~~    
 
-Test the ssh set up to see if password-less ssh is enabled: 
   
 ~~~~  
     psh -l USERID mm info -T mm[1]
@@ -367,7 +361,6 @@ Note: For more information about the node attributes used in this section, see [
     rpower blade stat
 ~~~~    
 
-Test rcons for a few nodes: 
  
 ~~~~   
     rcons blade01
@@ -378,7 +371,6 @@ If you have problems with conserver:
   * Are you setting the blade bios versions correctly? 
   * Are you setting xCAT tables correctly ( check your nodehm table)? 
 
-To check the bios version, check your docs ( for example for a hs21 blade):_http://download.boulder.ibm.com/ibmdl/pub/systems/support/system_x_cluster/hs21-cmos-settings-v1.1.htm_
 
 If you want the MTM and serial numbers of the blades in the xCAT DB, you can run: 
   
@@ -388,7 +380,6 @@ If you want the MTM and serial numbers of the blades in the xCAT DB, you can run
 
 ### Get MAC Addresses for the Blades
 
-Collect the blade MACs from the MMs: 
 
 ~~~~    
     getmacs blade
@@ -396,7 +387,6 @@ Collect the blade MACs from the MMs:
 
 Note: The getmacs will get the mac address of the first network interface, to get the mac address of the other network interfaces, use getmacs &lt;nodename&gt; -i eth&lt;x&gt;. 
 
-To verify the mac addresses are set in the DB: 
   
 ~~~~  
     lsdef blade -i mac -c
@@ -429,14 +419,12 @@ To verify the mac addresses are set in the DB:
 
 ### Begin Installation
 
-The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html) tells the node hardware to boot from the network for the next boot, and powering on the node using[rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
    
 ~~~~ 
     nodeset compute osimage=mycomputeimage
     rpower compute boot
 ~~~~    
 
-Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
  
 [Monitor_Installation](Monitor_Installation)

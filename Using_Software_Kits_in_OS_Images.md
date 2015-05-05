@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction to Software Kits](#introduction-to-software-kits)
   - [Kit documentation](#kit-documentation)
@@ -40,7 +40,6 @@ xCAT supports a unique software bundling concept called kits. A software kit com
 
 A software kit is available as a tar file that is downloaded and added to your xCAT management node. The kit components resident in that kit can then be added to an existing xCAT OS image definition and then either be installed on a statefull node during node deployment, added to an active statefull node with the **updatenode** command, or built into a diskless OS image with the **genimage** command.
 
-Typically, a software kit will contain all of the product package files. However, in some instances, software kits may be delivered as partial or incomplete kits, and not be bundled with all of the product rpms. You will then need to obtain your product packages through your reqular distribution channels, download them to a server along with the partial kit, and run the **buildkit addpkgs** command to build a complete kit that can be used by xCAT.
 
 xCAT Kit support replaces the Linux IBM HPC Integration Support (xCAT-IBMhpc) previously shipped with xCAT 2.7.x and older releases.
 
@@ -90,7 +89,6 @@ You can then use the **genimage** command to install the kitcomponents into the 
 
 ### Kit frameworks
 
-Over time it is possible that the details of the Kit package contents and support may change. For example, there may be a need for additional information to be added etc. We refer to a particular instance of the kit support as its "framework". A particular framework is identified by a numerical value.
 
 In order for a kit command to process a kit properly it must be compatible with the level of code that was used to build the kit.
 
@@ -114,7 +112,6 @@ If the commands you are using are not compatible with the Kit you have, you will
 
 Software product Kits are available through the regular software distribution channels.
 
-Typically, a software kit will contain all of the product package files. However, in some instances, software kits may be delivered as partial or incomplete kits, and will not include all of the product rpms.
 
 Before you can use a partial kits you must convert it to a complete Kit by adding product software.
 
@@ -144,7 +141,6 @@ Follow these steps to complete the kit build process for a partial kit.
 ~~~~
 
 
-The complete kit tar file will be created in the working directory.
 
 #### Using partial Kits with newer software versions
 
@@ -152,7 +148,6 @@ If your product packages are for a newer version or release than what you see sp
 
 **Note**: Basically, the latest partial kit available online will work until there is a newer version available.
 
-To build a complete kit with the new software you can provide the new version and/or release of the software on the buildkit command line.
 
 ~~~~
      buildkit addpkgs <kit.NEED_PRODUCT_PKGS.tar.bz2> --pkgdir <product package directories> \
@@ -166,14 +161,12 @@ For example, if your partial kit was created for a product version of 1.3.0.2 bu
 
 A complete kit must be added to the xCAT management node and defined in the xCAT database before its kit components can be added to xCAT osimages or used to update diskful cluster nodes.
 
-To add a kit run the following command:
 
 ~~~~
      addkit <complete kit tarfile>
 ~~~~
 
 
-The [addkit](http://xcat.sourceforge.net/man1/addkit.1.html) command will expand the kit tarfile. The default location will be &lt;site.installdir&gt;/kits directory but an alternate location may be specified. (Where site.installdir is the value of the installdir attribute in the xCAT site definition.)
 
 It will also add the kit to the xCAT database by creating xCAT object definitions for the kit as well as any kitrepo or kitcomponent definitions included in the kit.
 
@@ -181,7 +174,6 @@ Kits are added to the kit table in the xCAT database keyed by a combination of k
 
 #### Listing a kit
 
-The xCAT kit object definition may be listed using the xCAT [lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html) command.
 
 Example.
 
@@ -190,7 +182,6 @@ Example.
 ~~~~
 
 
-The contents of the kit may be listed by using the [lskit](http://xcat.sourceforge.net/man1/lskit.1.html) command.
 
 Example.
 
@@ -207,7 +198,6 @@ Some kitcomponents have dependencies on other kitcomponents. For example, a kit 
 
 Note: A kit component in the latest product kit may have a dependency on a license kit component from an earlier kit version.
 
-To check if a kitcomponent is valid for an existing OS image definition run the [chkkitcomp](http://xcat.sourceforge.net/man1/chkkitcomp.1.html) command:
 
 ~~~~
     chkkitcomp -i <osimage> <kitcompname>
@@ -227,7 +217,6 @@ When a kitcomponent is added to an OS image definition, the **addkitcomp** comma
 
 #### Listing kit components
 
-The xCAT kitcomponent object definition may be listed using the xCAT [lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html) command.
 
 Example.
 
@@ -236,7 +225,6 @@ Example.
 ~~~~
 
 
-The contents of the kit component may be listed by using the [lskitcomponent](http://xcat.sourceforge.net/man1/lskitcomponent.1.html) command.
 
 Example.
 
@@ -254,7 +242,6 @@ xCAT allows you to have multiple versions/releases of a product software kit ava
 
 However, in some instances, you may need mulitple versions/releases of the same product available within a single OS image. This is only feasible if the software product supports the install of multiple versions or releases of its product within an OS image.
 
-Currently, it is not possible to install multiple versions of a product into an OS image using xCAT commands. xCAT uses yum on Redhat and zypper on SLES to install product rpms. These package managers do not provide an interface to install different versions of the same package, and will always force an upgrade of the package. We are investigating different ways to accomplish this function for future xCAT releases.
 
 Some software products have designed their packaging to leave previous versions of the software installed in an OS image even when the product is upgraded. This is done by using different package names for each version/release, so that the package manager does not see the new version as an upgrade, but rather as a new package install. In this case, it is possible to use xCAT to install multiple versions of the product into the same image.
 
@@ -305,7 +292,6 @@ For diskless OS images (stateless and statelite), run the [genimage](http://xcat
 ~~~~
 
 
-Once the osimage has been updated you may follow the normal xCAT procedures for packing and deploying the image to your diskless nodes.
 
 #### installing diskful (stateful) nodes
 
@@ -335,21 +321,18 @@ For existing active nodes, you may use the **updatenode** command to update the 
 
 ### Removing Kit Components from an OS Image Definition
 
-To remove a kit component from an OS image definition, first list the existing kitcomponents to get the name to remove:
 
 ~~~~
       lsdef -t osimage -o <image> -i kitcomponents
 ~~~~
 
 
-Then, use that name to remove it from the image definition:
 
 ~~~~
       rmkitcomp -i <image> <kitcomponent name>
 ~~~~
 
 
-Or, if you know the basename of the kitcomponent, simply:
 
 ~~~~
       rmkitcomp -i <image> <kitcompent basename>
@@ -363,11 +346,9 @@ Note that this ONLY removes the kitcomponent from the image definition in the xC
 ~~~~
 
 
-The next time you run genimage for the diskless image, or updatenode to the fulldisk nodes, the software product will be un-installed.
 
 ### Removing a Kit from the xCAT Management Node
 
-To remove a kit from xCAT, you must first make sure that no OS images are assigned any of the kitcomponents. To do this, run the following database queries:
 
 ~~~~
      lsdef -t kitcomponent -w 'kitname==<kitname>'

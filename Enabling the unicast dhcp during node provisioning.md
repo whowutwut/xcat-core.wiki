@@ -1,19 +1,8 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [Enabling the unicast dhcp during node provisioning](#enabling-the-unicast-dhcp-during-node-provisioning)
-- [netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable](#netnamenetmaskmgtifnamegatewaydhcpservertftpservernameserversntpserverslogserversdynamicrangestaticrangestaticrangeincrementnodehostnameddnsdomainvlaniddomaincommentsdisable)
-- [key,value,comments,disable](#keyvaluecommentsdisable)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 Enabling the unicast dhcp during node provisioning
 ==================================================
 
 **Overview:**
 
-The whole process of node deployment with xCAT usually involves several times of DHCP(BOOTP): 
 1.On the network devices activation, fetching the network information and the pxe/uefi/grub2/yaboot related binaries and configuration files
 2.Loading the linux kernel and initrd to start installation , request network information, i.e. IP address, network mask,gateway,hostname and nameserver
 3.On the 1st reboot after installation, request the network information of the installed system on the network device activation.  
@@ -42,7 +31,6 @@ domain,nameservers
 ~~~~
 
 [root@service-02 ~]# lsdef service-07
-Object name: service-07
 ...
 ip=9.114.34.52
 mac=00:21:5e:a6:3d:d7
@@ -60,7 +48,6 @@ xcatmaster=9.114.34.46
 [root@service-02 ~]# nodeset service-07 osimage=rhels6.4-ppc64-install-compute        
 service-07: install rhels6.4-ppc64-compute
 [root@service-02 ~]# lsdef service-07 -i kcmdline                                   
-Object name: service-07
     kcmdline=quiet repo=http://9.114.34.46:80/install/rhels6.4/ppc64 ks=http://9.114.34.46:80/install/autoinst/service-07 ksdevice=00:21:5e:a6:3d:d7  ip=9.114.34.52 netmask=255.255.255.0 gateway=9.114.34.254  hostname=service-07  dns=9.114.34.46
 [root@service-02 ~]# 
 

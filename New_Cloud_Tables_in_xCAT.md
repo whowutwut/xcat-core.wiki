@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Background](#background)
 - [Tables (in 2.8.2)](#tables-in-282)
@@ -51,14 +51,12 @@ We need to support xcat setting up more than one cloud. A typical case would be 
 
 ### cloud Table
 
-This is a node oriented table, storing cloud info for each node. 
 
   * **node** \- the node name. This is the key. 
   * **cloudname** \- the cloud this node is in. This points to the clouds.name attribute. 
 
 ## xCAT-openstack rpm (in 2.8.2)
 
-The xCAT-openstack rpm will be a meta-meta rpm. It would include the cloud tables and chef &amp; puppet recipes specific to openstack and then require the xCAT rpm so it would pull in all of xcat. 
 
 ## Use of the Table Data
 
@@ -80,7 +78,6 @@ Refer to [Adding_Chef_in_xCAT_Cluster] to get more information.
 
 2.1 Prepare the chef-cookbooks 
 
-The chef-cookbooks will be on the MN firstly, and then distribute them to each chef-server. The users can use scp or xdcp to do the distribution. After that, the cfgmgt.path which is used to specify the cookbooks/recipes paths on the chef-server should be updated. (jjh: I think we can put the chef-cookbooks in the /install/chef directory on MN. And the distribution could be done by the script config_ops_chef_server automatically . Considering there are not so much chef-server, so the performance will not be an issue. What do you think of it?) 
 
 And the mypostscript.tmpl file will include environment variables for the chef server. 
 
@@ -103,7 +100,6 @@ If we want to do only one action, we can specify the argument for config_ops_che
      xdsh &lt;computer-noderange&gt; -s chef-client 
     
 
-Currently, there are many outputs of chef-client. If there are many nodes, the output of xdsh may be not easy to read directly. 
 
 ### Workflow of Deploy Openstack with Puppet (in xCAT 2.8.3&nbsp;?)
 

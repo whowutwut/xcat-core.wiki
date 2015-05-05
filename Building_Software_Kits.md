@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Kit framework](#kit-framework)
@@ -39,19 +39,15 @@
 
 ## Introduction
 
-This document describes how to build a product Kit package that can be used to install software on the nodes of an xCAT cluster.
 
-The value of a Kit package is that it makes it much simpler for a user to install and update cluster software.
 
 A Kit contains the product software packages, configuration and control information, and install and customization scripts.
 
-The xCAT **buildkit** command provides a collection of subcommands that may be used build a product Kit
 
 You will need to run the **buildkit** command several times with different subcommands to step through the process of building a kit.
 
 See the [buildkit](http://xcat.sourceforge.net/man1/buildkit.1.html) manpage for details.
 
-The xCAT Kit support also includes commands that may be used to add Kit packages to existing OS images that may then be used to install or update cluster nodes.
 
 Note: The xCAT support for Kits is only available for Linux operating systems.
 
@@ -60,11 +56,8 @@ Note: The xCAT support for Kits is only available for Linux operating systems.
 
 ### Kit framework
 
-Over time it is possible that the details of the Kit package contents and support may change. For example, there may be a need for additional information to be added etc. We refer to a particular instance of the kit support as it's "framework". A particular framework is identified by a numerical value.
 
-Care must be taken to make sure the framework of the code that builds a Kit ([buildkit](http://xcat.sourceforge.net/man1/buildkit.1.html) ) is compatible with the framework of the code that uses the kit ([addkit](http://xcat.sourceforge.net/man1/addkit.1.html), [addkitcomp](http://xcat.sourceforge.net/man1/addkitcomp.1.html) etc.).
 
-The kit commands contain the framework value supported by this code and also a list of other frameworks it is compatible with. When you build a new Kit these values are placed in a configuration file that is included in the Kit tar file.
 
 You can view the framework values for the **buildkit** command by running:
 
@@ -78,11 +71,9 @@ You can view the framework values for the **buildkit** command by running:
 
 When this Kit is being used to update an osimage the Kit commands (**addkit**, **addkitcomp** etc.) will check to see if the Kit framework value is compatible. To be compatible at least one of the Kit compatible_frameworks must match one of the compatible frameworks the command supports.
 
-The Kit frameworks do not necessarily change with each new release of xCAT. The framework will only change when new kit support is required. For example, adding a new rpm to the kit would not require a framework change whereas adding a new attribute to the kit configuration file would.
 
 If possible a new product kit should always be built using use the latest xCAT (and therefore the latest framework supported).
 
-The xCAT kit support will be backward compatible. That is, the latest version of the xCAT kit commands will handle kits built with old frameworks (unless otherwise documented).
 
 When building a new Kit you should consider whether or not the user of the Kit will have (or need) compatible kit commands.
 
@@ -102,9 +93,7 @@ Using an HPC software Kit: [IBM_HPC_Software_Kits]
 
 Install the xCAT-buildkit RPM on your build server.
 
-This rpm does not have any other dependencies on xCAT, and does not necessarily have to be installed on an xCAT management node.
 
-The xCAT-buildkit RPM requires **rpmbuild** and **createrepo** which are available from the Linux distribution..
 
 Starting with xCAT version 2.8.2 the xCAT-buildkit RPM will be installed automatically as part of installing base xCAT.
 
@@ -117,9 +106,7 @@ If you are using an older version of xCAT or your build server is not an xCAT ma
     2) Install the RPM directly from the internet-hosted repository.
 
 
-This general process is decribed in: [Install_xCAT_on_the_Management_Node].
 
-Once the repositories are set up you would either:
 
 [RH]: Use **yum** to install xCAT-buildkit and all its dependencies:
 
@@ -138,18 +125,15 @@ Once the repositories are set up you would either:
 
 ### Create a Kit directory structure
 
-To create a Kit template directory structure use the **buildkit** command..
 
 ~~~~
     buildkit create <kit_basename>
 ~~~~
 
 
-This will create a sub-directory called "&lt;kit_basename&gt;" in your current directory.
 
 If you wish to have your Kit directory in a different location you can specify it on the **buildkit** command line by using the "-l" option. See the [buildkit](http://xcat.sourceforge.net/man1/buildkit.1.html) manpage for details.
 
-This Kit directory location will be automatically populated with additional subdirectories and samples.
 
 ~~~~
                                     <kit directory location>
@@ -196,20 +180,16 @@ This Kit directory location will be automatically populated with additional subd
 
 ### Edit the kit configuration file.
 
-To build a Kit, you need to modify the Kit build configuration file which is used to build the Kit tarfile, Kit Package Repositories, Kit Component Meta-Packages, and individual Kit Packages.
 
-The name of the file is "buildkit.conf" and the sample version is located in the Kit directory location that you just created.
 
 ~~~~
     <kit directory location>/buildkit.conf
 ~~~~
 
 
-The sample buildkit.conf file contains a description of all the supported attributes and an indication of whether or not they are required or optional. The information is provided in a stanza format.
 
 #### buildkit.conf stanzas
 
-The buildkit.conf file consists of the following stanza types.
 
     **kit**: This stanza defines general information for the Kit. There must be exactly one kit stanza
                     in a kit build file.
@@ -290,15 +270,12 @@ If a product ships a license RPM then they may be able to use the basic license 
 
 **Note**: If a product has a unique licensing requirement or process then that product kit will have to be modified to handle it as needed.
 
-The basic product license support uses the concept of a kitcomponent to define a license kitcomponent for the product. The license kitcomponent would include the license RPM.
 
 A kitcomponent definition is a way of specifying a subset of the product Kit that may be installed into an xCAT osimage. A kitcomponent may or may not be dependent on other kitcomponents. When you run the **addkit** command to add a Kit to the xCAT database the kitcomponents included in the Kit are automatically defined.
 
-To include the license RPM in an xCAT osimage you would simply use the **addkitcomp** command to add the license kitcomponent to the xCAT osimage.
 
 ##### Creating a license kitcomponent
 
-To create a license kitcomponent you must:
 
 (1) Create a "kitpackage" stanza for the license RPM in the buildkit.conf file.
 
@@ -348,7 +325,6 @@ A product kit that is created for a PTF should NOT include the license.
 
 If the product kit included the general release of the product included a license kit component then you must make sure you remove it.
 
-To remove the license from a kit:
 
 (1) Remove the "kitpackage" stanza for the license rpm from the buildkit.conf file.
 
@@ -361,7 +337,6 @@ To remove the license from a kit:
 
 #### Specific buildkit.conf example
 
-The following is the contents of the of the buildkit.conf file for building the Parallel Environment Developer Edition Kit. (Commented lines were left out of this example for easier readability.)
 
 ~~~~
     kit:
@@ -510,15 +485,12 @@ The following is the contents of the of the buildkit.conf file for building the 
 
 ~~~~
 
-The kitrepo stanzas define two Kit repos, one for RHEL and one for SLES, both for x86_64 architecture.
 
-There are four kitcomponent stanzas for each kitrepo: "ppedev_compute", "min_pperte_compute", "pperte_login", and "pperte_license".
 
 ### Copy Files into the Kit directory structure
 
 After editing the buildkit configuration file (buildkit.conf), you need to copy files into the Kit directory structure.
 
-The types of files you need to copy are:
 
 **Source Packages** \- IBM HPC Product RPM packages. \- These files should be copied to: &lt;Kit directory location&gt;/source_packages \- if building a complete kit
 
@@ -576,7 +548,6 @@ After you copy the files to your kit directories, you can use the "chkconfig" su
 ~~~~
 
 
-This will verify that all required fields are specified, that all internally referenced attributes are defined, and that all referenced files exist.
 
 Fix any errors that are reported.
 
@@ -590,14 +561,12 @@ For IBM HPC Products, since you are using pre-built rpms, you should be able to 
 
 **Note**: These examples assume you are running the commands in the &lt;Kit directory location&gt;/ directory.
 
-To list the repos defined in your buildkit configuration file run:
 
 ~~~~
     buildkit listrepo
 ~~~~
 
 
-To build the repositories you could either specify a particular repository or just build them all.
 
 ~~~~
     buildkit buildrepo <Kit Repo name>
@@ -611,7 +580,6 @@ or
 ~~~~
 
 
-The repository would be built in &lt;Kit directory location&gt;/build/kit_repodir/ subdirectory.
 
 If the Kit Package Repository is already fully built, then this command performs no operation.
 
@@ -631,7 +599,6 @@ After you build the Kit Package Repositories, you can build the final Kit tarfil
 ~~~~
 
 
-The tar file will be copied to the kit directory location.
 
 **Note**:
 
@@ -651,7 +618,6 @@ The tar file will be copied to the kit directory location.
 
 ### Test the Kit
 
-To test the Kit you just built you should verify that it can be used to update an xCAT osimage. Refer to [Using_Software_Kits_in_OS_Images] for details.
 
 ## Publish a PTF kit to Fix Central
 
@@ -674,14 +640,12 @@ For example:
 ~~~~
 
 
-Optionally, change the kit release and version values when building the new kit tarfile, for example:
 
 ~~~~
     buildkit addpkgs testkit-1.0-1.NEED_PRODUCT_PKGS.tar.bz2 -p testkit-1.0-2 -k 1.0 -r 2
 ~~~~
 
 
-The basic process is described in: [Using_Software_Kits_in_OS_Images/#completing-a-partial-kit](Using_Software_Kits_in_OS_Images/#completing-a-partial-kit)
 
 
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Content:](#content)
     - [**IBM Blades**](#ibm-blades)
@@ -12,7 +12,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Type in the content of your new page here. 
 
 [TOC]
 
@@ -24,7 +23,6 @@ Name
 Model 
 Min. Recomm. xCAT version 
 BIOS Setup (eg SoL, boot seq.) 
-Comments 
 
 HS21 
 8853 
@@ -63,7 +61,6 @@ Model
 Min. Recomm. xCAT version 
 BMC IP Setup 
 BIOS Setup (eg SoL, boot seq.) 
-Comments 
 
 dx340 
 
@@ -76,7 +73,6 @@ Model
 Min. Recomm. xCAT version 
 BMC IP Setup 
 BIOS Setup (eg SoL, boot seq.) 
-Comments 
 
 x336 
 8837 
@@ -109,7 +105,6 @@ Model
 Min. Recomm. xCAT version 
 &nbsp;? 
 &nbsp;? 
-Comments 
 
 add 
 
@@ -117,7 +112,6 @@ add
 
 Name 
 Model 
-Comments 
 
 add 
 
@@ -129,6 +123,5 @@ Model
 Minimum xCAT version 
 &nbsp;? 
 &nbsp;? 
-Comments 
 
 || add || || || || || || || || 

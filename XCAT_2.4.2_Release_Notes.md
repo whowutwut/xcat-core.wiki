@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [New Function in 2.4.2 Since 2.4.1](#new-function-in-242-since-241)
 - [Bugs Fixed in 2.4.2](#bugs-fixed-in-242)
@@ -8,7 +8,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-These are changes since the 2.4.1 release. Also see the [XCAT_2.4.1_Release_Notes]. 
 
 ## New Function in 2.4.2 Since 2.4.1
 
@@ -32,7 +31,6 @@ Many bugs were fixed in 2.4.2. For details see the [Tracker Bugs](http://sourcef
 
   * Problem with getmacs on PS701/702 
 
-The getmacs command does NOT work correctly. 
 
 For PS701, user can display the MAC address by rinv command, then select the correct mac address and set to attribute mac.mac for installation. 
 

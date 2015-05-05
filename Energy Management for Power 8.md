@@ -1,24 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-  - [Overview](#overview)
-  - [Interface](#interface)
-    - [For Query](#for-query)
-    - [For Setting](#for-setting)
-    - [The Node Definition](#the-node-definition)
-      - [For PowerBE](#for-powerbe)
-- [lsdef Server-8247-22L-SN10121BA](#lsdef-server-8247-22l-sn10121ba)
-- [lsdef 50.3.3.1 -S](#lsdef-50331--s)
-      - [For PowerLE](#for-powerle)
-- [lsdef test_ppcle](#lsdef-test_ppcle)
-  - [Implementation](#implementation)
-    - [A Common CIM Utils](#a-common-cim-utils)
-    - [A CIM specific plugin for energy](#a-cim-specific-plugin-for-energy)
-    - [To make renergy command for P8 node can route to energy.pm](#to-make-renergy-command-for-p8-node-can-route-to-energypm)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 {{:Design Warning}} 
 
 [TOC]
@@ -29,7 +8,6 @@ Energy Management for Power series (P6 and P7) and x86_64 serials (Refer to the 
 
 Now for the Energy Management support for Power 8, the situation has been changed that the original interface that xCAT used to query/set Energy for P6/P7 has been obsoleted. But another public CIM interface has been published by IBM for Power 8 machines. This means xCAT can make a open source version (use Perl language) of Energy Management feature for Power 8.
 
-The final decision is to make a new energy management implementation for P8 with CIM interface, the old implementation will be kept for old platforms like P6/P7 and x86_64.
 
 IBM uses Power 8 chip to make two types of Power 8 machine, one is the original one which is running with PowerVM hypervisor that the machine or Lpar will run in Big Endian mode, the other is the machine or virtual machine will run in Little Endian mode. Now we call them PowerBE and PowerLE machines.
 
@@ -74,7 +52,6 @@ For example:
 
 ~~~~
 # lsdef Server-8247-22L-SN10121BA
-Object name: Server-8247-22L-SN10121BA
     groups=cec,all
     hcp=Server-8247-22L-SN10121BA
     hwtype=cec
@@ -84,7 +61,6 @@ Object name: Server-8247-22L-SN10121BA
     serial=10121BA
 
 # lsdef 50.3.3.1 -S
-Object name: 50.3.3.1
     groups=fsp,all
     hcp=50.3.3.1
     hwtype=fsp
@@ -105,7 +81,6 @@ For example:
 
 ~~~~
 # lsdef test_ppcle
-Object name: test_ppcle
     arch=ppc64le
     bmc=50.3.3.1
     groups=cec,ppcle
@@ -132,7 +107,6 @@ A common CIM 'set_property' subroutine will be created to set property for a spe
 
 Since the implementation for P8 energy is totally different with P6/P7, we decide to create a new plugin module xCAT_plugin/energy.pm to implement the energy management feature for P8.
 
-This plugin will do following things:
 
 ~~~~
 

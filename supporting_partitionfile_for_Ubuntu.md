@@ -1,8 +1,7 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
-- [The mini-design of supporting partitionfile for Ubuntu](#the-mini-design-of-supporting-partitionfile-for-ubuntu)
   - [Background](#background)
 - [tabdump -d linuximage](#tabdump--d-linuximage)
   - [Design Consideration](#design-consideration)
@@ -19,7 +18,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-The mini-design of supporting partitionfile for Ubuntu
 ======================================================
 
  
@@ -27,7 +25,6 @@ Background
 ----------
 
 In xCAT, there is a attribute to specify the customized disk partition file for linux image provision. 
-The detail: 
 
 ~~~~
 
@@ -69,7 +66,6 @@ For ubuntu, the linuximage.partitionfile should include both the disks(or the sc
 Interface and Implementation
 ----------------------------
 
-The value of linuximage.partitionfile should include one or more of the following values delimited with “,” :
 
 ~~~~
 
@@ -81,7 +77,6 @@ sd:<absolute path to the disk script>
  
 ~~~~
  
-The **disk file** contains the names of the disks to partition in traditional, non-devfs format, delimited with space “ ”, for example, 
 
 ~~~~
 
@@ -89,11 +84,8 @@ The **disk file** contains the names of the disks to partition in traditional, n
 
 ~~~~
  
-The detailed information of the **recipe file** can be found in the files partman-auto-recipe.txt and partman-auto-raid-recipe.txt included in the debian-installer package. Both files are also available from the debian-installer source repository. 
  
-The **disk script** runs before partitioning and writes the **disk file** described above which containing the names of disks to partition,in traditional, non-devfs format and delimited with space “ ”, to a file /tmp/partitiondisk .
  
-The **recipe script** writes the **recipe file** described above to a file /tmp/partitionfile and sets other required “partman-auto” paramters  with “debconf-set”.  
  
 If the **disk file(script)** or the **recipe file(script)** is not specified in linuximage.partitionfile, the default partition scheme will be used. 
  

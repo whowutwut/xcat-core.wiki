@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Overview**](#overview)
   - [**Enable the subroutine calling trace**](#enable-the-subroutine-calling-trace)
@@ -36,7 +36,6 @@ We always concern about the trace code in the source code that it impacts the pe
 
 ## **External Interface**
 
-Offer a command named 'xcatdebug' (It already existed, adding the new functions) to enable/disable and configure the trace facility. 
 
 **xcatdebug [-f enable|disable [-c configuration file| subroutine list]**
 
@@ -74,7 +73,6 @@ Note: Since the enable process will be done before the compiling of source code,
 
 A typical trace log includes three parts: Subroutine name; Arguments; Calling stack. Following is a log example of the calling of xCAT_plugin::DBobjectdefs::process_request subroutine: 
 
-Calling *xCAT_plugin::DBobjectdefs::process_request; Argus[{'_xcat_clientfqdn' =&gt; ['localhost'],'_xcat_clientport' =&gt; [41891] ...; Calling stack [ at /opt/xcat/sbin/xcatd line 785#012#011main::__ANON__('HASH(0x32c9038)', 'CODE(0x2ed1b38)', 'CODE(0x2ee1820)') called at /opt/xcat/sbin/xcatd line 1539#012#011main::dispatch_request('HASH(0x32c9038)', 'CODE(0x2ed1b38)', 'DBobjectdefs') called at /opt/xcat/sbin/xcatd line 1349#012#011eval {...} called at /opt/xcat/sbin/xcatd line 1348#012#011main::plugin_command('HASH(0x32c9038)', 'IO::Socket::SSL=GLOB(0x30cefc0)', 'CODE(0x2ed1b38)') called at /opt/xcat/sbin/xcatd line 1842#012#011eval {...} called at /opt/xcat/sbin/xcatd line 1803#012#011main::service_connection('IO::Socket::SSL=GLOB(0x30cefc0)', 'root', 'localhost', 'localhost') called at /opt/xcat/sbin/xcatd line 1073#012] 
 
 main::dispatch_request('HASH(0x32c9038)', 'CODE(0x2ed1b38)', 'DBobjectdefs') 
     
@@ -90,9 +88,7 @@ main::service_connection('IO::Socket::SSL=GLOB(0x30cefc0)', 'root', 'localhost',
 
 ### **The location of trace log**
 
-The trace log (inside ## DEBUG_BEGIN - ## DEBUG_END) which added by the developer in the subroutine can be displayed to any place (output in cli; syslog, log file) base on how the trace code is written. 
 
-The trace log of subroutines calling trace can be put to syslog or log file; The current decision is put the log in the /var/log/xcat/subcallingtrace. 
 
   
 

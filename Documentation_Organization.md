@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Reference Material](#reference-material)
 - [Task-Oriented](#task-oriented)
@@ -12,7 +12,6 @@
 
 _**This is old info!**_
 
-The goal for xcat documentation is that we have a single source for each type of documentation. Then we can automatically convert it, or link to it from a bunch of places, but we only have one source to maintain. Here's where the source of each type of documentation should be: 
 
 [TOC]
 

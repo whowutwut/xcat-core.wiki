@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Using provmethod=install,netboot or statelite**](#using-provmethodinstallnetboot-or-statelite)
   - [**Setup the pkglist and exlis**t](#setup-the-pkglist-and-exlist)
@@ -19,16 +19,13 @@
 
 #### **Using provmethod=install,netboot or statelite**
 
-The provisioning method (provmethod) for node deployment determines the path for important files used during the image generation, install and updatenode process. The valid values for provmethod are install, netboot, statelite or an osimage name from the osimage table. 
 
-To determine the current provmethod of your node, run lsdef and look at the provmethod setting. 
  
 ~~~~   
 lsdef <nodename> | grep provmethod
 ~~~~    
 
 &nbsp;
-On Linux, if provmethod for the node is install, netboot, or statelite, the os, profile, and arch of that node are used to search for the files in /install/custom/<provmethod>/<platform>; first, and then in /opt/xcat/share/xcat/<provmethod>/<platform>.
     
     lsdef node1
     Object name: node1
@@ -59,10 +56,8 @@ and then if not found will search
 
 Before building your stateless image, you need to check the pkglists that will be used to build the image. 
 
-On Linux, the default list of rpms to added or exclude when building the image is shipped in the /opt/xcat/share/xcat/**netboot**/&lt;platform&gt; directory. Our example path is for **provmethod=netboot, replace netboot with install in the directory path**, for diskfull installs. 
 
   
-On the management node, check the compute node package list to see if it has all the rpms required. Check the exclude list to see if it excludes all packages we do not want. 
     
     cd /opt/xcat/share/xcat/netboot/rh/
     vi compute.pkglist
@@ -91,7 +86,6 @@ If you modify the current defaults for *.pkglist or *.exlist or *.postinstall, c
 
 Using postinstall files is optional. There are some examples shipped in /opt/xcat/share/xcat/netboot/&lt;platform&gt;. 
 
-There are rules for which * postinstall files will be selected to be used by genimage for by the diskfull install process. 
 
 If you are going to make modifications, copy the appropriate /opt/xcat/share/xcat/**netboot**/&lt;platform&gt;/*postinstall file to the 
 
@@ -138,7 +132,6 @@ Refer to the following documentation for setting up synclist files [Sync-ing_Con
     
 
   
-The genimage will create a default /etc/fstab in the image, for example: 
     
     devpts  /dev/pts devpts   gid=5,mode=620 0 0
     tmpfs   /dev/shm tmpfs    defaults       0 0
@@ -212,7 +205,6 @@ Another way to change the fstab during image generation is to use a postinstall 
     
 
   
-Create rhels6.repo: 
     
     cd /etc/yum.repos.d
     rm -f *.repo
@@ -228,10 +220,8 @@ Put the following lines in /etc/yum.repos.d/rhels6.repo:
     gpgcheck=0
     
 
-Test with: yum search gcc 
 
   
-Copy the executables and files needed from the Management Node: 
     
     mkdir /root/netboot
     cd /root/netboot
@@ -244,7 +234,6 @@ Copy the executables and files needed from the Management Node:
 
   * Generate the image: 
 
-To build the image on the node run: 
     
     ./genimage -i eth0 -n tg3 -o rhels6 -p compute
     

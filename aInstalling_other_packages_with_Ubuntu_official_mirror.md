@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Installing other packages with Ubuntu official mirror**](#installing-other-packages-with-ubuntu-official-mirror)
     - [A1: Compute nodes can access the internet](#a1-compute-nodes-can-access-the-internet)
@@ -12,7 +12,6 @@
 
 ## **Installing other packages with Ubuntu official mirror**
 
-The Ubuntu iso is being used to install the compute nodes only include packages to run a base operating system, it is likely that users will need to install additional Ubuntu packages from the internet Ubuntu repo or local repo, this section describes how to install additional Ubuntu packages.
 
 #### A1: Compute nodes can access the internet
 

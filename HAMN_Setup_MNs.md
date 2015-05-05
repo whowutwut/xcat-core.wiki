@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Setup xCAT on the Primary Management Node](#setup-xcat-on-the-primary-management-node)
 - [Setup xCAT on the Standby Management Node](#setup-xcat-on-the-standby-management-node)
@@ -9,11 +9,9 @@
 
 ## Setup xCAT on the Primary Management Node
 
-The procedure described in [Setting_Up_a_Linux_xCAT_Mgmt_Node] or [XCAT_AIX_Cluster_Overview_and_Mgmt_Node] can be used for the xCAT setup on the primary management node. If DB2 will be used as the xCAT database system, please refer to the doc [Setting_Up_DB2_as_the_xCAT_DB]. 
 
 ## Setup xCAT on the Standby Management Node
 
-The procedure described in [Setting_Up_a_Linux_xCAT_Mgmt_Node] or [XCAT_AIX_Cluster_Overview_and_Mgmt_Node] can also be used for the xCAT setup on the standby management node. The database system on the standby management node should be the same as the one running on the primary management node. 
 
 If shared disks are used between the two management nodes, when setting up the standby management node, the shared disks should not be mounted on the standby management node. Make sure the xcatd can be up and running with whatever database is used as part of the xCAT setup verification on the standby management node. 
 
@@ -35,14 +33,12 @@ After the xCAT setup is done on the standby management node, perform the followi
       * Use ntpq -p to show the peer status of the ntp server, should see * to left of server after successful association with server is established 
   * Stop the xcatd daemon and DHCP service, for example, using commands stopsrc -s xcatd and stoprsc -s dhcpsd on AIX. You also need to modify the system configuration to prevent the xcatd and DHCP from being started automatically after reboots. For example, use chkconfig command on Linux and use rmssys command on AIX: 
 
-On AIX: 
  
 ~~~~   
        stopsrc -s xcatd
        rmssys -s xcatd
 ~~~~     
 
-On Linux: 
 
 ~~~~     
        service xcatd stop

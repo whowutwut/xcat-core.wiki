@@ -1,4 +1,3 @@
-Currently, the osimage definition is as follows: 
 
 [root@hv32s5fp12 ~]# lsdef -t osimage -o full 
     
@@ -58,11 +57,9 @@ We can change the code in ./xCAT-server/share/xcat/netboot/rh/genimage for rhels
 
 2.1 Problem 
 
-Currently, for rhels, nodeset addes the repository of the pkgdir into the yaboot configuration file, such as: 
 
 append="quiet repo=http://11.10.3.1:80/install/rhels6.2/ppc64/ ks=http://11.10.3.1:80/install/autoinst/cn001 ksdevice=9a:ca:be:a9:ad:02" 
 
-The option repo= "tells anaconda where to find the packages for installation. This option must point to a valid yum repository. It is analagous to the older method= option, but repo= makes it more clear exactly what is meant. **This option may appear only once on the command line.** It corresponds to the kickstart command install (whereas kickstart command repo is used for additional repositories). " 
 
 for sles, nodeset addes the repository of the pkgdir into the yaboot configure file for ppc64 (xnba and the &lt;node&gt;.elilo for x86_64). 
 

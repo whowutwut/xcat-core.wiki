@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Get all defined network object](#get-all-defined-network-object)
 - [Get one network object's detail information](#get-one-network-objects-detail-information)
@@ -24,7 +24,6 @@ xxxx:xxxx:xxxx:xxxx::/64 (network)
 
 Retrun network object xxx_xxx_xxx_0-255_255_255_0's attribute name and value. 
 
-Object name
 xxx_xxx_xxx_0-255_255_255_0
 
 gateway
@@ -52,7 +51,6 @@ Return the attribute name and value map which specified in the url request. For 
 
 ". 
 
-Object name
 xxx_xxx_xxx_0-255_255_255_0
 
 gateway

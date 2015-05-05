@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Quick tips on xCAT commands](#quick-tips-on-xcat-commands)
@@ -26,14 +26,11 @@ IF you are not very familiar with setting up PLinux clusters, you probably need 
 
 ## Introduction
 
-This guide is a general quick reference for installing xCAT on IBM Power machines. xCAT provides full documentation for many different pLinux scenarios. Start with the information here first, then refer to the specific documentation for your environment if you need more information on commands and detailed setup. 
 
-Complete guide: 
 
   * [XCAT pLinux Clusters](XCAT_pLinux_Clusters)
 
   
-This guide was written using the following setup. Newer versions of Distros and xCAT and other PowerLinux servers should work correctly, but may not have been explicitly tested: 
 
   * Hardware: **Power7**
   * Hardware Control: **HMC**
@@ -43,7 +40,6 @@ This guide was written using the following setup. Newer versions of Distros and 
 
 ### Quick tips on xCAT commands
 
-Objects versus Tables: 
 
   * `lsdef, chdef, mkdef` are commands to change object definitions in the xCAT database. Since one object may reference more than one table, the preference is to use these commands 
   * `chtab, tabdump` will manage tables in the xCAT database. 
@@ -74,9 +70,7 @@ Add xCAT repositories (xcat-core and xcat-dep):
 ~~~~    
 
   
-Check network configuration 
 
-The MN will be configured with two interfaces: one facing the external network (LAN) and another facing the private network 
 
 Example: 
 
@@ -125,7 +119,6 @@ Important files to check:
 
 **Note:** you can skip this step in xCAT 2.8.1 and above, because xCAT does it automatically when it is installed. 
 
-To disable SELinux manually: 
 
 ~~~~    
     echo 0 &gt; /selinux/enforce
@@ -137,7 +130,6 @@ To disable SELinux manually:
 
 **Note:** you can skip this step in xCAT 2.8 and above, because xCAT does it automatically when it is installed. 
 
-The management node provides many services to the cluster nodes, but the firewall on the management node can interfere with this. If your cluster is on a secure network, the easiest thing to do is to disable the firewall on the Management Mode: 
 
 For RH: 
 
@@ -160,7 +152,6 @@ For SLES:
 
 ### DNS
 
-This quickstart uses DNS configuration setup through /etc/hosts. For other DNS configuration methods,refer to: {Cluster_Name_Resolution]
 
 ## Install and Configure xCAT on the Management Node
 
@@ -170,7 +161,6 @@ Install xCAT
     $ yum install xCAT
 ~~~~    
 
-Check running services. Restart services if necessary. 
     
 ~~~~    
     $ service <name> status
@@ -186,7 +176,6 @@ Check running services. Restart services if necessary.
 
 ~~~~
 
-Check site table 
 
 Important fields: 
 
@@ -196,13 +185,11 @@ Important fields:
   * forwarders: the external communication 
   * dhcpinterfaces: should have the xCAT network interface 
 
-To change the site table 
     
 ~~~~    
     $ chdef -t site master=192.168.0.100 domain=mine.austin.ibm.com nameservers=192.168.0.100 forwarders=9.0.7.1,9.0.6.11 dhcpinterfaces=eth1
 ~~~~    
 
-To check the site table configuration 
     
 ~~~~    
     $ tabdump site
@@ -217,7 +204,6 @@ To check the site table configuration
     
 ~~~~
   
-Check networks table 
 
 No changes needed if the setup above was correctly performed. 
     
@@ -231,7 +217,6 @@ No changes needed if the setup above was correctly performed.
 
 Define the dynamic range for dhcp server(Optional) 
 
-The dynamic range is only needed by the hardware discovery process, if you will not do the hardware discovery, setting dynamic range might bring in side-effects for the ip addresses assignment in the network. 
     
 ~~~~   
     $ chdef -t network -o 192_168_0_0-255_255_255_0 dynamicrange="192.168.0.1-192.168.0.99"
@@ -245,7 +230,6 @@ Add the default account for root, when nodes are installed.
 ~~~~    
 
   
-Configure the hmc node 
     
 ~~~~      
     $ mkdef -t node -o aphmc groups=hmc,all nodetype=ppc hwtype=hmc mgt=hmc username=hscroot password=abc1234
@@ -258,7 +242,6 @@ Configure the hmc node
 
 We assume the virtualized partitions (LPARs) are already set using HMC (or IVM). 
 
-Create nodes for systems and frames under the hmc. (See also stanza files for other ways to configure it. See:
 [XCAT_System_p_Hardware_Management_for_HMC_Managed_Systems/#discover-hmcsframececs-and-define-them-in-xcat-db](XCAT_System_p_Hardware_Management_for_HMC_Managed_Systems/#discover-hmcsframececs-and-define-them-in-xcat-db)
 
 
@@ -277,7 +260,6 @@ Run make* scripts
 
 See [Debugging_xCAT_Problems] for more debugging information on those commands. 
 
-Copy distro image to /install. You need to download the distro image (or mount it using NFS) to a directory in your disk. The example here is using RHEL6.2 (see that xCAT uses rhels6.2), and the ISO image is on /iso/ 
     
 ~~~~      
     $ copycds -n rhels6.2 -a ppc64 /iso/RHEL6.2-20111117.0-Server-ppc64-DVD1.iso
@@ -297,7 +279,6 @@ Add group to identify nodes that will be managed
         groups=lpar,all,cn
 ~~~~      
 
-Test if console is working for nodes 
     
 ~~~~      
     $ rcons junoltc03
@@ -355,7 +336,6 @@ For basic operating system installations, you can use one of these images withou
 
 ### Stateful (Diskfull) Install
 
-Choose and review a stateful osimage definition: 
  
 ~~~~     
       lsdef -t osimage -o rhels6.2-ppc64-install-compute -l
@@ -411,10 +391,8 @@ Set node to diskless install and network boot the node to load the image:
 ~~~~      
 
   
-Trouble with TFTP server, console, remote installation, configuration? See [Debugging_xCAT_Problems] 
 
   
-Complete guides: 
 
   * [XCAT_pLinux_Clusters]
   

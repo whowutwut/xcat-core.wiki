@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT imaging with Partimage](#xcat-imaging-with-partimage)
   - [Introduction](#introduction)
@@ -17,7 +17,6 @@
 
 NOTE: This is not quite finished yet and I don't know when I'll get time to fix it in xCAT. So if you want to try it now, email vallard at gmail dot com. 
 
-This is a port from xCAT 1.3 imaging to xCAT 2.1 and above. The nice thing about this method is that it requires little setup on the users part and can be run at anytime in a working xCAT environment. 
 
 ## Introduction
 
@@ -41,7 +40,6 @@ For example, you may wish to capture /dev/sda &amp; /dev/sdb. In which case, you
     
     export DISKS="sda"
 
-To be: 
     
     export DISKS="sda sdb"
 

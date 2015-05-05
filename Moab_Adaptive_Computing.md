@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Moab Adaptive Computing Installation](#moab-adaptive-computing-installation)
 
@@ -27,9 +27,7 @@ Moab Adaptive Computing Suite (Moab®) can dynamically provision compute machine
 
 Set up and configure xCAT correctly according to documentation (xcat.wiki.sourceforge.net/HowTos). 
 
-Test all nodes that Moab controls via xCAT to verify response to rpower, nodestat, and rinstall xCAT commands for all os/arch/profile combinations that jobs submitted to Moab use. 
 
-Currently known to work with nodes using the xCAT IPMI and ILO hardware management plugins. 
 
 Have a valid Moab license file (moab.lic) with provisioning and green enabled. For information on acquiring an evaluation license please contact [info@clusterresources.com](https://mail.clusterresources.com/zimbra/mail?view=compose&to=info@clusterresources.com). 
 
@@ -116,11 +114,8 @@ Moab stores its configuration in the moab.cfg file: /opt/moab/moab.cfg. A sample
 
 **5) Install Moab Service Manager (MSM) on the management node**
 
-Configuration in xCAT: 
 
-Create a node group with a name of your choosing (for example, moab) and add all nodes Moab will manage to that group. 
 
-Compile a list of combinations of OS, architecture, profile (as defined in the xCAT setup) plus node features that will be used. Generate a text file that contains these combinations in the format that follows (later refferred to as _IMAGESFNAME). 
     
     # Example image definition file
     #
@@ -157,12 +152,10 @@ DBD::SQLite
 Proc::Daemon  
 XML::Simple 
 
-Create an MSM directory (/opt/moab/tools/msm).  
 Extract msm.tgz to /opt/moab/tools/msm. 
 
 **6) Configure MSM using the msm.cfg file**
 
-Create an MSM configuration (/opt/moab/tools/msm/msm.cfg) as follows: 
     
     # Example msm.cfg
     
@@ -216,7 +209,6 @@ When a job is submitted, Moab determines whether nodes need to be provisioned to
 
 When a node has been idle for NODEIDLEPOWERTHRESHOLD Moab will create a power-off system job. This job communicates with xCAT to power off the nodes and remain active in the job queue until the nodes have powered off. Then the system job informs Moab that the nodes are powered off but are still available to run jobs. The power off system job then exits. 
 
-To verify correct communication between Moab and MSM run the mdiag -R –v msm command. 
     
     $ mdiag -R -v msm
     diagnosing resource managers
@@ -243,7 +235,6 @@ To verify correct communication between Moab and MSM run the mdiag -R –v msm c
       RM Languages:       NATIVE
       RM Sub-Languages:   -
 
-To verify nodes are configured to provision use the checknode -v &lt;nodeid&gt; command. Each node will have a list of available operating systems. 
     
     $ checknode n01
     node n01
@@ -269,7 +260,6 @@ To verify nodes are configured to provision use the checknode -v &lt;nodeid&gt; 
     
     Total Time: 00:02:30  Up: 00:02:19 (92.67%)  Active: 00:00:11 (7.33%)
 
-To verify nodes are configured for Green power management, run the mdiag –G command. Each node will show its power state. 
     
     $ mdiag -G
     NOTE:  power management enabled for all nodes
@@ -289,7 +279,6 @@ To verify nodes are configured for Green power management, run the mdiag –G co
       node n10 is in state Idle, power state On (green powerpolicy enabled)
     Partition SHARED:  power management enabled
 
-To submit a job that dynamically provisions compute nodes, run the msub –l os=&lt;image&gt; command. 
     
     $ msub -l os=computea job.sh
     
@@ -345,6 +334,5 @@ Notice that Moab created a provisioning system job named provision-4 to provisio
     
     Total job:  1
 
-The **checkjob** command shows information about the provisioning job as well as the submitted job. If any errors occur, run the **checkjob –v &lt;jobid&gt;** command to diagnose failures. 
 
 © 2009 Cluster Resources, Incorporated 

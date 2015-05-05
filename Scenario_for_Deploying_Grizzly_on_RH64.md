@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Scenario for Deploying Grizzly OpenStack on RH 6.4](#scenario-for-deploying-grizzly-openstack-on-rh-64)
   - [(optional) Reinstall nodes](#optional-reinstall-nodes)
@@ -33,7 +33,6 @@ Here are some notes on the cluster and this scenario:
     * xCAT management network 10.11.0.0 between the xCAT mn and the ops nodes used by xCAT to manage the cluster. Also used as the network for OpenStack services to communicate across. 
 
   
-The details listed here are a quick capture of the steps gleaned from [Deploying_OpenStack] interspersed with manual changes for RH6.4. 
 
 ### (optional) Reinstall nodes
 
@@ -63,7 +62,6 @@ If necessary, reinstall the nodes to start with a clean slate:
 
 ### (optional) Reset Chef
 
-On the MN, reset chef to clear out all previous definitions to start clean: 
     
      knife cookbook bulk delete '.*' -y
      knife role bulk delete '.*' -y
@@ -94,7 +92,6 @@ During one experiment, for some reason, lost all files in /etc/chef on the xCAT 
      [root@mn]# chef-client
     
 
-Cookbook fix for RH quantum package: 
     
      vi /install/chef-cookbooks/grizzly-xcat/cookbooks/openstack-network/attributes/default.rb
      [root@mn]# diff default.rb default.rb.ORIG
@@ -254,7 +251,6 @@ Standup OpenStack on compute node:
 
 ### Use OpenStack
 
-Continue following the Per Tenant example in the [Deploying_OpenStack] doc: 
 
      On the controller node, check all services and fix any not running: 
     

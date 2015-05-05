@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Current postscript process on Linux](#current-postscript-process-on-linux)
   - [Problem](#problem)
@@ -16,7 +16,6 @@
 
 ## Current postscript process on Linux
 
-On Linux, xCAT postscripts are executed during the init.d process via xcatdsklspost when a node boots up the first time. xcatdsklspost gets all the postscripts and environmental variables for the node from its master. It then runs the postscripts one by one. Node's DHCP server is used as its master. updatenode command also uses xcatdsklspost for running postscripts. 
 
 ### Problem
 
@@ -66,12 +65,9 @@ When the node is booted the script checks for the xcatinfo file, and if not ther
   
 Updatenode flow: 
 
-The updatenode support for running postscripts on AIX uses xdsh to call the "xcataixpost" script on the nodes. 
 
 (New support: ) 
 
-The updatenode command will be modified to support the "-s|--sn" option. This option will cause the the /etc/xcatinfo file on the node to be updated. 
 
 For AIX nodes the updatenode command will call the xcataixpost script with either the "-m &lt;servername&gt;" or "-M &lt;servername&gt;" option. The "-M" option will mean to reset the xcatinfo file. It will be used if the updatenode command is called with the "-s" option. The "-m" option will be used otherwise and will provide a backup server name that may be used if the server named in the xcatinfo file is not reachable. 
 
-The server name is determined when the process_request part of the updatenode command runs on the MN or SN. It will be the value of the "xcatmaster" attribute in the node definition or, if not set, it will default to the name of the server as known by the node. The name of the server as known by the node will be determined by calling the getFacingIP(&lt;nodename&gt;) routine. 

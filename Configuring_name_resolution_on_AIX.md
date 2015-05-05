@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [**Configuring name resolution on AIX**](#configuring-name-resolution-on-aix)
   - [**Add cluster nodes to the /etc/hosts file**](#add-cluster-nodes-to-the-etchosts-file)
@@ -25,9 +25,7 @@ Name resolution is required by xCAT. You can use a simple /etc/hosts mechanism o
 
 #### **Add cluster nodes to the /etc/hosts file**
 
-There are several ways to get entries for all the cluster nodes in the /etc/hosts file. 
 
-These include: 
 
   * Manually adding the entries. 
   * Running a custom script that uses some cluster naming convention to automate the adding of the node entries. (User-provided.) 
@@ -39,7 +37,6 @@ For an explanation of the regular expressions, see the [xCAT database man page](
 
 If you choose to use this process you will have to come back to this section after you have created the xCAT node definitions later in this process. You should read through this now and decide on naming conventions etc. for when you create your xCAT node definitions. 
 
-The basic process is: 
 
   * Decide on a node naming convention such that the node IP &amp; long hostname can be determined from the node name. 
   * Include all the nodes in a node "group" definition. 
@@ -50,17 +47,14 @@ As an example, suppose we decide on a node naming convention that includes the h
 
 With this example we can define a regular expression that, given a node name, could be used to derive a corresponding IP address and long hostname. 
 
-To do this, you need to first create an initial definition of the nodes in the database, if you haven't done that already. For example: 
     
     mkdef node[01-80] groups=compute,all
 
-To have this regular expression applied to each node you can make use of the xCAT node group support. Let's say that all your cluster nodes belong to the group "compute". I can add the following values to the "compute" group definition. 
     
     _**chdef -t group -o compute ip='|clstrf(\d+)c(\d+)p(\d+)|10.($1+0).($2+0).($3+0)|'**_
     hostnames='|(.*)|($1).cluster.com|'_****_
     
 
-This basically says that for any node in the "compute" group the "ip" can be derived by the regular expression '_|clstrf(\d+)c(\d+)p(\d+)|10.($1+0).($2+0).($3+0)|' _, and the hostname can be derived from the expression _|(.*)|($1).mycluster.com|'._
 
 Now you could display the node definition as follows: 
     
@@ -69,7 +63,6 @@ Now you could display the node definition as follows:
 
 Since this node belongs to the "compute" group, when I display the definition it will use the regular expressions to derive the "ip" and "hostnames" values. 
 
-The output might look something like the following: 
     
     _Object name: clstrf01c02p03_
     _cons=hmc_
@@ -97,7 +90,6 @@ For details on using the **makehosts** coomand see: [makehosts](http://xcat.sour
 
 #### **Set up a DNS nameserver**
 
-To set up the management node as the DNS name server you must set the "domain", "nameservers" and "forwarders" attributes in the xCAT "site" definition. 
 
 For example, if the cluster domain is "mycluster.com", the IP address of the management node is "_100.0.0.41_" and the site DNS servers are "9.14.8.1,9.14.8.2" then you would run the following command. 
     
@@ -140,13 +132,10 @@ Start DNS:
 
 ##### **Creating node resolv.conf files**
 
-The resolv.conf files could be created manually or you could use the xCAT support to automate the creation of the files when the nodes are installed. 
 
-This section provides an overview of the various ways you can set up resolv.conf files in the cluster using xCAT. Additional details will be covered in the xCAT installation documentation. 
 
 ###### **Providing "domain" and "nameservers" values**
 
-The resolv.conf file requires a "domain" value and a "nameservers" value. When using xCAT on AIX you must provide this information in one of three ways: 
 
 1) _Create a NIM resolv_conf resource and include it in your xCAT osimage definition._ To do this you must create a NIM reolv_conf resource on the xCAT management node and include it in the xCAT osimage definition you will use to install the cluster nodes. 
 
@@ -220,7 +209,6 @@ If you choose to use a fully populated /etc/hosts file on every node, you must e
     
     chdef -t site nameservers=
 
-There are several methods you can use to update the /etc/hosts files on the nodes. 
 
 1) Use the xCAT **xdcp** command to copy the new files to the nodes. 
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
   - [xCAT Installation on an iDataplex Configuration](#xcat-installation-on-an-idataplex-configuration)
     - [Example Configuration Used in This Document](#example-configuration-used-in-this-document)
@@ -62,17 +62,14 @@
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
-This document describes the steps necessary to quickly set up a cluster with IBM system x, rack-mounted servers. Although the examples given in this document are specific to iDataplex hardware (because that's the most common server type used for clusters), the basic instructions apply to any x86_64, IPMI-controlled, rack-mounted servers. 
 
 [TOC]
 
 ## xCAT Installation on an iDataplex Configuration
 
-This document is meant to get you going as quickly as possible and therefore only goes through the most common scenario. For additional scenarios and setup tasks, see [XCAT_iDataPlex_Advanced_Setup]. 
 
 ### Example Configuration Used in This Document
 
-This configuration will have a single dx360 Management Node with 167 other dx360 servers as nodes. The OS deployed will be RH Enterprise Linux 6.2, x86_64 edition. Here is a diagram of the racks: 
 
 [[img src=Idataplex-image1.png]] 
 
@@ -85,7 +82,6 @@ In our example, the management node is known as 'mgt', the node namess are n1-n1
   * The DHPC dynamic range for unknown nodes: 172.20.255.1 - 172.20.255.254 
 
   
-The network is physically laid out such that port number on a switch is equal to the U position number within a column, like this: 
 
 [[img src=Idataplex-image2.png]] 
 
@@ -130,7 +126,6 @@ For a sample Networks Setup, see the following example: [Setting_Up_a_Linux_xCAT
 
 ### **passwd Table**
 
-The password should be set in the passwd table that will be assigned to root when the node is installed. You can modify this table using tabedit. To change the default password for root on the nodes, change the system line. To change the password to be used for the BMCs, change the ipmi line. 
     
     tabedit passwd
     #key,username,password,cryptmethod,comments,disable
@@ -140,7 +135,6 @@ The password should be set in the passwd table that will be assigned to root whe
 
 ### **Setup DNS**
 
-To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN: 
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set 
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers. 
@@ -173,13 +167,11 @@ You usually don't want your DHCP server listening on your public (site) network,
     chdef -t site dhcpinterfaces=eth1
 ~~~~     
 
-Then this will get the network stanza part of the DHCP configuration (including the dynamic range) set: 
 
 ~~~~     
     makedhcp -n
 ~~~~     
 
-The IP/MAC mappings for the nodes will be added to DHCP automatically as the nodes are discovered. 
 
 ### **Setup TFTP**
 
@@ -210,7 +202,6 @@ Several xCAT database tables must be filled in while setting up an iDataPlex clu
     for i in *csv; do tabrestore $i; done
     
 
-These templates contain entries for a lot of different node groups, but we will be using the following node groups: 
 
   * **ipmi** \- the nodes controlled via IPMI. 
   * **idataplex** \- the iDataPlex nodes 
@@ -221,7 +212,6 @@ These templates contain entries for a lot of different node groups, but we will 
 
 In our example, ipmi, idataplex, 42perswitch, and compute will all have the exact same membership because all of our iDataPlex nodes have those characteristics. 
 
-The templates automatically define the following attributes and naming conventions: 
 
   * The iDataPlex compute nodes: 
     * node names are of the form &lt;string&gt;&lt;number&gt;, for example n1 
@@ -264,7 +254,6 @@ Now you can use the power of the templates to define the nodes quickly. By simpl
 
     
 
-To change the list of nodes you just defined to a shared BMC port: 
 
 ~~~~    
     chdef -t group -o ipmi bmcport="0"
@@ -272,22 +261,18 @@ To change the list of nodes you just defined to a shared BMC port:
 
 If the BMCs are configured in shared mode, then this network can be combined with the management network. The bmcport attribute is used by bmcsetup in discovery to configure the BMC port. The bmcport values are "0"=shared, "1"=dedicated, or blank to leave the BMC port unchanged. 
 
-To see the list of nodes you just defined: 
     
     nodels
     
 
-To see all of the attributes that the combination of the templates and your nodelist have defined for a few sample nodes: 
 
 ~~~~    
     lsdef n100,n100-bmc,switch2
 ~~~~    
 
-This is the easiest way to verify that the regular expressions in the templates are giving you attribute values you are happy with. (Or, if you modified the regular expressions, that you did it correctly.) 
 
 ### Configure conserver
 
-The xCAT rcons command uses the conserver package to provide support for multiple read-only consoles on a single node and the console logging. For example, if a user has a read-write console session open on node node1, other users could also log in to that console session on node1 as read-only users. This allows sharing a console server session between multiple users for diagnostic or other collaborative purposes. The console logging function will log the console output and activities for any node with remote console attributes set to the following file which an be replayed for debugging or any other purposes: 
 
 ~~~~    
     /var/log/consoles/<management node>
@@ -300,7 +285,6 @@ Note: conserver=&lt;management node&gt; is the default, so it optional in the co
 
 Each xCAT node with remote console attributes set should be added into the conserver configuration file to make the rcons work. The xCAT command **makeconservercf** will put all the nodes into conserver configuration file /etc/conserver.cf. The makeconservercf command must be run when there is any node definition changes that will affect the conserver, such as adding new nodes, removing nodes or changing the nodes' remote console settings. 
 
-To add or remove new nodes for conserver support: 
     
     makeconservercf
     service conserver stop
@@ -361,7 +345,6 @@ xCAT supports 3 approaches to discover the new physical nodes and define them to
 
   * Option 1: Sequential Discovery 
 
-This is a simple approach in which you give xCAT a range of node names to be given to the discovered nodes, and then you power the nodes on sequentially (usually in physical order), and each node is given the next node name in the noderange. 
 
   * Option 2: Switch Discovery 
 
@@ -371,7 +354,6 @@ With this approach, xCAT assumes the nodes are plugged into your ethernet switch
 
 If you don't want to use either of the automatically discovery processes, just follow the manual discovery process. 
 
-Choose just one of these options and follow the corresponding section below (and skip the other two). 
 
 ### Option 1: Sequential Discovery
 
@@ -387,7 +369,6 @@ Specify the node name pool by giving a noderange to the nodediscoverstart comman
     nodediscoverstart noderange=n[001-010]
 ~~~~     
 
-The value of noderange should be in the xCAT [noderange](http://xcat.sourceforge.net/man3/noderange.3.html) format. 
 
 Note: other node attributes can be given to nodediscoverstart so that xCAT will assign those attributes to the nodes as they are discovered. We aren't showing that in this document, because we already predefined the nodes, the groups they are in, and several attributes (provided by the e1350 templates). If you don't want to predefine nodes, you can give more attributes to nodediscoverstart and have it define the nodes. See the [nodediscoverstart man page](http://xcat.sourceforge.net/man1/nodediscoverstart.1.html) for details. 
 
@@ -397,7 +378,6 @@ At this point you can physically power on the nodes one at a time, in the order 
 
 #### **Display information about the discovery process**
 
-There are additional nodediscover commands you can run during the discovery process. See their [man pages](http://xcat.sourceforge.net/man1/xcat.1.html) for more details. 
 
   * Verify the status of discovery 
 
@@ -422,13 +402,10 @@ Note: The sequential discovery process will be stopped automatically when all of
 
 ### Option 2: Switch Discovery
 
-This method of discovery assumes that you have the nodes plugged into your ethernet switches in an orderly fashion. So we use each nodes switch port number to determine where it is physically located in the racks and therefore what node name it should be given. 
 
-To use this discovery method, you must have already configured the switches as described in (/#configure-ethernet-switches] 
 
 #### **Switch-related Tables**
 
-The table templates already put group-oriented regular expression entries in the switch table. Use lsdef for a sample node to see if the switch and switchport attributes are correct. If not, use chdef or tabedit to change the values. 
 
 If you configured your switches to use SNMP V3, then you need to define several attributes in the switches table. Assuming all of your switches use the same values, you can set these attributes at the group level: 
     
@@ -479,9 +456,7 @@ If you want to update node firmware when you discover the nodes, follow the step
 If you want to automatically deploy the nodes after they are discovered, follow the steps in 
 [XCAT_iDataPlex_Advanced_Setup#Automatically_Deploying_Nodes_After_Discovery](CAT_iDataPlex_Advanced_Setup/#automatically-deploying-nodes-after-discovery) before continuing. (But if you are new to xCAT, we don't recommend this.) 
 
-To initiate any of the 3 discover methods, walk over to systems and **hit the power buttons**. For the sequential discovery method power the nodes on in the order that you want them to be given the node names. Wait a short time (about 30 seconds) between each node to ensure they will contact xcatd in the correct order. For the switch and manual discovery processes, you can power on all of the nodes at the same time. 
 
-On the MN watch nodes being discovered by: 
 
 ~~~~     
     tail -f /var/log/messages
@@ -579,7 +554,6 @@ At this point, the BMCs should all be configured and ready for hardware manageme
 
 ### HW Settings Necessary for Remote Console
 
-To get the remote console working for each node, some uEFI hardware settings must have specific values. First check the settings, and if they aren't correct, then set them properly. This can be done via the ASU utility. The settings are slightly different, depending on the hardware type: 
 
   * For the **dx360-m3** and earlier machines create a file called asu-show with contents: 
 
@@ -618,7 +592,6 @@ To get the remote console working for each node, some uEFI hardware settings mus
     set DevicesandIOPorts.RemoteConsole Enable
 ~~~~    
 
-Then for **both** types of machines, use the [pasu](http://xcat.sourceforge.net/man1/pasu.1.html) tool to check these settings: 
 
 ~~~~    
     pasu -b asu-show ipmi | xcoll    # Or you can check just one node and assume the rest are the same
@@ -639,7 +612,6 @@ Now the remote console should work. Verify it on one node by running:
 ~~~~
     
 
-To verify that you can see the genesis shell prompt (after hitting enter). To exit rcons type: ctrl-shift-E (all together), then "c", the ".". 
 
 You are now ready to choose an operating system and deployment method for the nodes.... 
 
@@ -656,14 +628,12 @@ You are now ready to choose an operating system and deployment method for the no
 
 ### **Begin Installation**
 
-The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html) tells the node hardware to boot from the network for the next boot, and powering on the node using [rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
     
     nodeset compute osimage=mycomputeimage
     rsetboot compute net
     rpower compute boot
     
 
-Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
 [Monitor_Installation](Monitor_Installation) 
 
@@ -682,7 +652,6 @@ Tip: when nodeset is run, it processes the kickstart or autoyast template associ
 
 ## **Useful Applications of xCAT commands**
 
-This section gives some examples of using key commands and command combinations in useful ways. For any xCAT command, typing '**man &lt;command&gt;'** will give details about using that command. For a list of xCAT commands grouped by category, see [XCAT_Commands]. For all the xCAT man pages, see http://xcat.sourceforge.net/man1/xcat.1.html . 
 
 ### **Adding groups to a set of nodes**
 
@@ -730,7 +699,6 @@ You can also list all the attributes:
 
 xCAT provides parallel commands and the sinv (inventory) command, to analyze the consistency of the cluster. See (parallel-commands-and-inventory)
 
-Combining the use of in-band and out-of-band utilities with the xcoll utility, it is possible to quickly analyze the level and consistency of firmware across the servers: 
 
 ~~~~    
     mgt# rinv n1-n3 mprom|xcoll 
@@ -740,7 +708,6 @@ Combining the use of in-band and out-of-band utilities with the xcoll utility, i
     BMC Firmware: 1.18
 ~~~~    
 
-The BMC does not have the BIOS version, so to do the same for that, use psh: 
 
 ~~~~    
     mgt# psh n1-n3 dmidecode|grep "BIOS Information" -A4|grep Version|xcoll 
@@ -750,11 +717,9 @@ The BMC does not have the BIOS version, so to do the same for that, use psh:
     Version: I1E123A
 ~~~~    
 
-To update the firmware on your nodes, see [XCAT_iDataPlex_Advanced_Setup#Updating_Node_Firmware](XCAT_iDataPlex_Advanced_Setup/#updating-node-firmware). 
 
 ### Verifying or Setting ASU Settings
 
-To do this, see [XCAT_iDataPlex_Advanced_Setup#Using_ASU_to_Update_CMOS,_uEFI,_or_BIOS_Settings_on_the_Nodes](XCAT_iDataPlex_Advanced_Setup/#using-asu-to-update-cmos-uefi-or-bios-settings-on-the-nodes).
 
 ### Managing the IB Network
 
@@ -775,7 +740,6 @@ If the configuration is louder than expected (iDataplex chassis should nominally
 In this example, the fanspeeds are pretty typical. If fan speeds are elevated, there may be a thermal issue. In a dx340 system, if near 10,000 RPM, there is probably either a defective sensor or misprogrammed power supply. 
 
   
-To find the warmest detected temperatures in a configuration: 
 
 ~~~~    
     # rvitals bottom temp|grep Domain|sort -t: -k 3|tail -n 3
@@ -784,7 +748,6 @@ To find the warmest detected temperatures in a configuration:
     n3: Domain A Therm 1: 49 C (120 F)
 ~~~~    
 
-Change tail to head in the above examples to seek the slowest fans/lowest temperatures. Currently, an iDataplex chassis without a planar tray in the top position will report '0 C' for Domain B temperatures. 
 
 For more options, see rvitals manpage: http://xcat.sourceforge.net/man1/rvitals.1.html 
 

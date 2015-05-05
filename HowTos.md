@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Quick Starts](#quick-starts)
 - [OS/Image Deployment](#osimage-deployment)
@@ -54,7 +54,6 @@ Here are notes for deploying specific operating systems. Most of them (Like RH5)
 
 ## Subsystem Deployment Notes
 
-This page is to place documentation on installing common cluster deployment software, like Moab, Torque, Maui, GPFS, or other infrastructure software necessary for the admin get users running on the cluster. 
 
   * [How to Install Stateless GPFS](Stateless_GPFS) 
   * [Moab Adaptive Computing Installation](Moab_Adaptive_Computing) 

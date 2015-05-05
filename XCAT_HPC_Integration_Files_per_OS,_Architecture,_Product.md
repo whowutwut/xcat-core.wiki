@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT 2.7.2](#xcat-272)
 
@@ -77,7 +77,6 @@ compute
     compute.rhels6.ppc64.pkglist 
     compute.rhels6.ppc64.otherpkgs.pkglist 
 
-Copy the following files to /install/postscripts: 
 
     IBMhpc.postscript 
     IBMhpc.postbootscript 
@@ -136,7 +135,6 @@ compute
   
 
 
-Compilers: 
 
   * XL C/C++ V11.1 
   * XL Fortran V13.1 

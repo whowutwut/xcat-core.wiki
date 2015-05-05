@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Set up LoadLeveler Central Manager](#set-up-loadleveler-central-manager)
   - [Install LoadLeveler on xCAT management node (optional)](#install-loadleveler-on-xcat-management-node-optional)
@@ -22,11 +22,9 @@
 
 ## Set up LoadLeveler Central Manager
 
-The role of the central manager is to examine the job.s requirements and find one or more machines in the LoadLeveler cluster that will run the job. Once it finds the machine(s), it notifies the scheduling machine. To Set up LoadLeveler Central Manager, install LoadLeveler on the node to act as LoadLeveler Central Manager. When setting up LoadLeveler in an xCAT non-hierarchical cluster, it is recommended to set up xCAT management node as the LoadLeveler Central Manager. When setting up LoadLeveler in an xCAT hierarchical cluster, it is recommended to set up one of your xCAT service nodes as the LoadLeveler Central Manager. If you have a different LoadLeveler Central Manager configuration, please see LoadLeveler documentation for more information.
 
 ### Install LoadLeveler on xCAT management node (optional)
 
-To use the LoadLeveler database configuration option with the xCAT database, you will need to install LoadLeveler on your xCAT management node. You may also choose to configure your management node or service nodes as your LL central manager and resource manager. Following the LoadLeveler Installation Guide for details, install LoadLeveler on your xCAT management node. These are the high-level steps:
 
   * On Linux:
 
@@ -140,7 +138,6 @@ For example:
             loadl/LoadL-resmgr-full*
 
 ~~~~
-To:
 
 ~~~~
             #ENV:IBM_LOADL_LICENSE_ACCEPT=yes#
@@ -174,28 +171,24 @@ After your xCAT management node and service nodes are installed with the LoadLev
 
 Generally, any LoadLeveler node can be specified as the LoadLeveler Central Manager and Resource Manager given that it has the LoadLeveler resmgr and scheduler packages installed, has remote access to the database when using the database configuration option, and has network connectivity to all of the nodes that will be part of your LoadLeveler cluster. For an xCAT HPC cluster without hierarchy, it is recommended that you set up your xCAT management node as the LoadLeveler Central Manager. For an xCAT HPC hierarchical cluster, it is recommended that you set up one of your xCAT service nodes as the LoadLeveler Central Manager. If you are setting up a service node as your central manager in an xCAT hierarchical cluster, you may need to also set up network routing so that the xCAT management node can communicate to the service node using the interface defined as the central manager. This may not be the same interface that the xCAT management node uses to communicate to the service node if they are on different networks. Follow the instructions in [Setup_IP_routes_between_the_MN_and_the_CNs].
 
-To specify LoadLeveler Central Manager, you can either use llinit command if you are using file-based configuration:
 
 ~~~~
     llinit -cm <central manager host>
 ~~~~
 
 
-OR edit LoadL_config configuration file:
 
 ~~~~
     CENTRAL_MANAGER_LIST = <list of central manager and alt central managers>
 ~~~~
 
 
-OR if planning to use database configuration edit the ll-config stanza in the cluster configuration file:
 
 ~~~~
     CENTRAL_MANAGER_LIST = <list of central manager and alt central managers>
 ~~~~
 
 
-OR if you have already set up and are running the LoadLeveler database configuration option (see instructions below), change the attribute directly in the database:
 
 ~~~~
      llconfig -c CENTRAL_MANAGER_LIST=<central manager host>
@@ -241,7 +234,6 @@ With xCAT 2.6 and newer, run the command
 ~~~~
 
 
-This will set up /etc/odbcinst.ini, /etc/odbc.ini, and .odbc.ini in the root home directory and set the MySQL log-bin-trust-function-creators variable to on.
 
 With xCAT 2.5 and older, run the command
 
@@ -292,9 +284,7 @@ After your xCAT cluster is running with MySQL, to configure LoadLeveler DB acces
 
 Note: As of Oct 2010, the AIX deps package will automatically install the perl-DBD-MySQL , and unixODBC-* when installed on the Management or Service Nodes. On Redhat/Fedora and on SLES, MySQL comes as part of the OS. With xCAT 2.6, the sample service package lists shipped with xCAT contain the ODBC rpms. You may find these already installed.
 
-To include the rpms and ODBC files in the service node image, first add the rpms to the service node package list:
 
-On Linux, add the rpms to the otherpkgs.pkglist file:
 
 ~~~~
      vi /install/custom/install/<ostype>/<service-profile>.otherpkgs.pkglist
@@ -306,7 +296,6 @@ On Linux, add the rpms to the otherpkgs.pkglist file:
 
 
 
-On AIX, add the rpms to the bundle file (assuming this bundle file is already defined to NIM and included in your xCAT osimage definition):
 
 ~~~~
      vi /install/nim/installp_bundle/xCATaixSN<version>.bnd
@@ -401,7 +390,6 @@ Modify /etc/LoadL.cfg master configuration file on the xCAT management node or x
 Follow the LoadLeveler instructions to perform the necessary steps to initialize and configure your cluster using the database configuration option. This includes things like properly editting your /etc/LoadL.cfg master configuration file, and determining your LoadLeveler configuration information, and running the llconfig -i command to initialize the database.
 
 Note: By default, the xCAT HPC Integration support will only install the LoadLeveler resmgr rpm on the compute nodes in your cluster. Both the LoadLeveler resmgr and scheduler rpms are installed on your xCAT management node or your xCAT service nodes, so when you run llinit on your xCAT management node or your xCAT service nodes, it will configure the default LoadL_admin and LoadL_config files to reference these. You will need to modify the BIN and NEGOTIATOR values in the LoadL_config file to correctly work for all the compute nodes in your cluster. If you are running with the LoadLeveler database configuration option,use the llconfig -c command to change these values:
-On Linux:
 
 ~~~~
       BIN    = /opt/ibmll/LoadL/resmgr/full/bin/
@@ -409,7 +397,6 @@ On Linux:
 ~~~~
 
 
-On AIX:
 
 ~~~~
       BIN    = /usr/lpp/LoadL/resmgr/full/bin/
@@ -426,32 +413,26 @@ After you have made any needed updates, initialize the LoadLeveler database conf
 
 Note: After llconfig -i is executed on the xCAT management node to initialize the LL database, it creates /install/postscripts/llserver.sh and /install/postscripts/llcompute.sh postscripts and the /install/postscripts/LoadL directory with files used by these scripts. You can use these postscripts via the xCAT postscript process to configure the selected nodes as the LoadLeveler database server nodes or compute nodes when running LoadLeveler with the database option. Please see the descriptions in llserver.sh and llcompute.sh for details.
 
-To configure the LoadLeveler database server nodes, specify the llserver.sh as xCAT postbootscripts. For example:
 
 
-To run during service node installs:
 
 ~~~~
      chdef <loadl db servers> -p postbootscripts=llserver.sh
 ~~~~
 
-To run immediately on a service node that is already installed:
 
 ~~~~
      updatenode <loadl db servers> -P llserver.sh
 ~~~~
 
 
-To configure the LoadLeveler compute nodes, specify the llcompute.sh as xCAT postbootscripts. For example:
 
-To run during compute node installs or diskless boot:
 
 ~~~~
      chdef <loadl compute nodes> -p postbootscripts=llcompute.sh
 
 ~~~~
 
-To run immediately on a compute node that is already installed:
 
 ~~~~
      updatenode <loadl compute nodes> -P llcompute.sh

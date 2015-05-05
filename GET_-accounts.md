@@ -4,7 +4,6 @@ Passwd Parameters:
 key - the account name. If this is set, at least one field must be as well. If not set, all of the accounts in the passwd table will be listed.  
 field - a field to display in the output. Any number of these can be used.  
   
-Cluster User Flags:  
 clusterUser - indicates that the accounts in the cluster user list should be listed.  
   
 Examples:  

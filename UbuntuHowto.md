@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [List of OSs that work as MN](#list-of-oss-that-work-as-mn)
@@ -33,13 +33,10 @@ Ubuntu support has been enhanced.
 
 ## Overview
 
-The Ubuntu support has been enhanced over that described in the [Ubuntu/Debian Notes](DebianHowto). Debian support may have been enhanced as a side effect, but such was not the goal, nor was it tested. 
 
-The enhancements encompass being able to provision KVM client and typical clients stateful and stateless compute nodes with Ubuntu 10.10, RHEL 6.0, and SLES 11 from a KVM client Ubuntu 10.10 xCAT management node. 
 
 ### List of OSs that work as MN
 
-The following OSs have been tested to work as MN, At this moment of time debian 7 (wheezy) and ubuntu 12.04 (precise) are unsupported, due to the incompatibility of some of the perl libraries such as Digest::SHA1 
 
   * rhel5 
   * ubuntu 9.10 
@@ -47,7 +44,6 @@ The following OSs have been tested to work as MN, At this moment of time debian 
 
 ### List of OSs that work as clients
 
-The following OSs have been tested. Anything that is not listed may still work, but is untested at the moment. 
 
   * statefull installs of 
     * ubuntu 9.10 
@@ -143,7 +139,6 @@ See the usage of the script:
     &gt; ./build-ubunturepo -c /root/devel/xcat-core/trunk -d /root/devel/xcat-dep/trunk -l /root/repo/ubuntu
     
 
-This script will run "build-debs-all", which will build each individual deb packages for all xcat source tools. 
 
 When the script is done, Run the following commands to add the repository to the apt sources 
     
@@ -377,7 +372,6 @@ NOTE: a reprepro man page (not necessarily definitive): http://mirrorer.alioth.d
 
 ### Stateless provisioning
 
-The stateless provisioning has changed significantly to when first started. The initial genimage that was posted was a copy of the genimaged from the redhat folders, and not much was added. The current release as of Apr 30 in trunk, we have a new genimage that will work which requires busybox-static in ubuntu 10.10 
 
   * Run copycds &lt;iso image&gt;
   * genimage -o ubuntu10.10 -p compute -i eth0 -n e1000,pcnet32 
@@ -398,7 +392,6 @@ Both "nodeset" and "rinstall" result in a PXE boot configuration file (per node)
 
 (exit the console via Ctrl-]) 
 
-The VNC graphics console can be used as usual after provisioning is complete. 
 
 HOWEVER, an xcat bug sets an encrypted, unknown password on the VNC session. In order to view the VNC graphics console, perform just ONE of the following: 
 
@@ -413,4 +406,3 @@ HOWEVER, an xcat bug sets an encrypted, unknown password on the VNC session. In 
     * ignore the popup about the value possibly not taking effect unto reboot 
     * View-&gt;Console 
 
-THEN enter the password you've supplied, and click the "Login" button 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Prepare the installation source](#prepare-the-installation-source)
@@ -68,7 +68,6 @@
 
 ## Introduction
 
-The document focuses on the step by step installation introduction for AIX on JS blade center specific scenario. If you have any concern about the operation detail in this document, there are several documents you can also reference for more information: 
 
 [XCAT_BladeCenter_Linux_Cluster] 
 
@@ -118,14 +117,12 @@ Since AIX does not support mount an iso file to a directory, you need to copy th
 
 Note: recent levels of AIX 6.1 and later ship openssh and openssl as installp in the base OS and you do not have to download and install them. 
 
-OpenSSH: 
 
 &lt;http://sourceforge.net/projects/openssh-aix&gt;
 
 For example: you download the openssl package: openssl.9.8.801.tar.Z 
 
   
-OpenSSL: 
 
 &lt;https://www14.software.ibm.com/webapp/iwm/web/preLogin.do?source=aixbp&gt;
 
@@ -144,7 +141,6 @@ Get the latest version of xCAT core packages and xCAT dependency packages:
 
 ### **Install the dependency packages**
 
-Change into the directory that stores the openssh and openssl you just downloaded. 
 
 #### Install the openssl
 
@@ -192,7 +188,6 @@ _Note: If you want that the file path of xCAT are added into $PATH immediately, 
 
 Run the "`lsdef -h`" to check if the xCAT daemon is working. 
 
-Check to see if the initial xCAT definitions have been created. 
     
     lsdef -t site -l
     
@@ -267,7 +262,6 @@ _Note: There three compute nodes can be managed by different management module, 
 
 ## Create the NIM image
 
-The xCAT _osimage _definition contains information that can be used to install an AIX operating system. You can create different osimages for different requirements. 
 
 ### **Create default image for NIM**
 
@@ -309,9 +303,7 @@ _Note: you can refer to the part '**Create an operating system image'** of [XCAT
 
 You will have to install _openssl _and _openssh _along with several additional requisite software packages. 
 
-To help facilitate this task xCAT ships two AIX installp_bundle files. They are called xCATaixSSL.bnd and xCATaixSSH.bnd, and they are included in the xCAT tar file. 
 
-The basic process is: 
 
   * Copy the required software to the lpp_source resource that you used to create your SPOT. 
   * Define the bundle NIM resource 
@@ -327,7 +319,6 @@ lpp_source resource name. (ie. "61cosi_lpp_source").
 
 For example, update the software into the 610image lpp source: 
 
-Copy all the packages which list in the xCATaixSSL.bnd and xCATaixSSH.bnd to directory /tmp/myimages, then run following command: 
     
     nim -o update -a packages=all -a source=/tmp/myimages 610image_lpp_source
     
@@ -335,9 +326,7 @@ Copy all the packages which list in the xCATaixSSL.bnd and xCATaixSSH.bnd to dir
   
 **Define the bundle resource**
 
-Copy the bundle files ( xCATaixSN.bnd and xCATaixSSH.bnd) to a location where they can be defined as a NIM resource, for example "/install/nim/installp_bundle". 
 
-To define the NIM resources you can run the following commands. 
     
     nim -o define -t installp_bundle -a server=master -a location=/install/nim/installp_bundle/xCATaixSSL.bnd xCATaixSSL
     nim -o define -t installp_bundle -a server=master -a location=/install/nim/installp_bundle/xCATaixSSH.bnd xCATaixSSH
@@ -351,9 +340,7 @@ _**Note**: You cannot update a SPOT that is currently allocated. To check to see
   
 **Install the software into the SPOT. (For diskless)**
 
-To install additional software in the SPOT you can use the "mknimimage -u" command. 
 
-To Install the softwares into the SPOT. 
     
     mknimimage -u 61cosi installp_bundle="xCATaixSSL,xCATaixSSH" installp_flags=agcQX
     
@@ -363,9 +350,7 @@ Refer to the NIM documentation for more information on how to use the NIM comman
   
 **Add the bundle resources into the xCAT osimage definition**
 
-This step is necessary for diskfull osimage, so that NIM can know which bundles should be installed on the node. For diskless osimage, although it is not required it would be good to add the xCATaixSSL and xCATaixSSH bundle names to the xCAT osimage definition. This is a way to have a record of what additional software has been installed in the SPOT. 
 
-To add the nim bundles into the xCAT osimage: 
     
     chdef -t osimage -o 610image installp_bundle="xCATaixSSL,xCATaixSSH"
     
@@ -451,7 +436,6 @@ Note: If your cluster has multiple subnets for compute nodes, then corresponding
 
 Add the needed passwords to the passwd table for installation. 
 
-The "system" password will be the password assigned to the root account of new installed node. The "blade" password will be used for communicating with the management module. 
     
     chtab key=system passwd.username=root passwd.password=cluster
     chtab key=blade passwd.username=USERID passwd.password=PASSW0RD
@@ -521,7 +505,6 @@ Substitute the group named: **grp_blade** for **aixnodes** below.
 
 ### **For a diskfull installation**
 
-Create the NIM client definition: 
     
     xcat2nim -t node grp_rte
     
@@ -534,7 +517,6 @@ Initialize the AIX/NIM nodes:
 
 ### For a mksysb installation
 
-The mksysb method described here relys on the node blade_rte which was installed diskfull. 
 
 _Note:Please make sure the node **blade_rte** has been installed successfully by the diskfull method before starting this step._
 
@@ -575,7 +557,6 @@ After this step, you can use the 'lsnim -l' to display the NIM machines which ha
 
 ### **Setup the conserver**
 
-Configure the conserver and start it, if it was not already done when you ran getmacs. 
     
     makeconservercf
     
@@ -614,7 +595,6 @@ Use the rpower command to restart the nodes in the grp_blade group, and then all
 
 ## Advanced management
 
-To get following advanced management functions, please refer to the following documentation: 
 
 [XCAT_BladeCenter_Linux_Cluster] 
 

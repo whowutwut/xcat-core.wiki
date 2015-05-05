@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
   - [xCAT High Availability Service Nodes](#xcat-high-availability-service-nodes)
@@ -47,9 +47,7 @@ In a hierarchical cluster the service node is the NIM master. If the NFS service
 
 _This document illustrates how to use an external highly available NFS server together with a backup service node to provide enhanced availability for cluster compute nodes._
 
-The external NFS server must be set up with HA capability, for example, SONAS or GPFS CNFS. 
 
-The core idea of this external NFS server support is to redirect all the NFS mounts on the stateless/statelite nodes to an external NFS server, the external NFS server can be any configuration as long as it could provide HA NFS capability and sufficient performance to handle thousands of NFS mounts. 
 
 If a service node fails, the compute nodes served by it will not be affected immediately. Applications can continue run on the compute nodes. However, to complete the transfer to the backup service node you must run the xCAT "snmove" command as soon as the service node failure is detected. 
 
@@ -58,7 +56,6 @@ If a service node fails, the compute nodes served by it will not be affected imm
 
 ## Process Example
 
-This is an example of the basic steps you could perform to setup a HASN. These steps should be integrated into the process described in the hierarchical document. ([Setting_Up_an_AIX_Hierarchical_Cluster]) 
 
 Details for the example: 
 
@@ -94,7 +91,6 @@ Add the service node values to the "servicenode" and "xcatmaster" attributes of 
 **xcatmaster:**&nbsp;: The hostname of the xCAT service node _as known by the node_. 
 **servicenode:**&nbsp;: The hostname of the xCAT service node _as known by the management node_. 
 
-To specify a backup service node you must specify a comma-separated list of two service nodes for the "servicenode" value. The first one will be the primary and the second will be the backup for that node. 
 
 For the "_xcatmaster_" value you should only include the primary name of the service node _as known by the node_. 
 
@@ -112,9 +108,7 @@ See [Setting_Up_an_AIX_Hierarchical_Cluster#Using_a_backup_service_node] for mor
 
 ### Define xCAT Groups (optional)
 
-Create an xCAT group for the nodes that are assigned to each SN. This will be useful when setting node attributes as well as providing an easy way to switch a set of nodes back to their original server. 
 
-To create an xCAT node group (SN1nodes) containing all the nodes that have the service node "xcatsn1" you could run a command similar to the following. 
     
             mkdef -t group -o SN1nodes -w  servicenode=xcatsn1
     
@@ -130,7 +124,6 @@ AIX statelite is actually the shared_root stateless plus “overlay” for speci
 
 Put the statelite persistent directory in a /install subdirectory. 
 
-The statelite persistent files may be written to frequently by the AIX diskless clients, so it is important to keep the statelite directories syncronized between the service nodes. 
 
 Statelite files/dirs have to be sync'd with backup SNs (?? cron job??) example? 
 
@@ -159,7 +152,6 @@ See statelite doc for details.
 
 #### Handling paging resource
 
-The paging space is mounted from the service nodes and it is possible that the AIX diskless clients will write to the paging space, if the paging space goes down while the AIX diskless clients are using the paging space, the operating system may crash immediately. So the directory for the paging spaces have to be syncronized between the service nodes. 
 
 #### Dump resource (optional)
 
@@ -231,7 +223,6 @@ Run rnetboot or rbootseq/rpower to start the diskless boot
 
 After the service node is down, hardware control through the service node will not work any more, the user needs to change the hcp's servicenode attribute and rerun the mkhwconn command. 
 
-The NFSv4 mounts on the compute nodes will fail over to the standby service node transparently and automatically 
 
 As soon as the fail over is detected you must run the xCAT snmove command 
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Exporting an image](#exporting-an-image)
@@ -68,7 +68,6 @@ example:
 A bundle file called myimage.tgz will be created under the current directory. The bundle file contains the ramdisk, boot kernel, the root image and all the configuration files for generating the image for a stateless and statelite cluster. For statelite, it also contains the contents of the litefile table for the image. For statefull, it contains the kickstart/autoyast configuration file. (see appendix). The -p flag puts the names of the postscripts for node1 into the image bundle. The -e flags put additional files into the bundle. In this case two postscripts myscript1 and myscript2 are included.
 
 
-This image can now be used on other systems.
 
 ## Importing an image
 
@@ -85,7 +84,6 @@ example:
 ~~~~
 
 
-This command fills out the osimage and linuximage tables, and populates file directories with appropriate files from the image bundle file such as ramdisk, boot kernel, root image, configuration files for stateless and statelite. Any additional files that come with the bundle file will also be put into the appropriate directories. For statelite, the litefile table will be populated with the settings for the image. However, litetree and the statelite tables are not changed. If -p flag is specified, the postscript names that come with the image will be put the into the postscripts table for the given node or group.
 
 ### Copy an image to a new image name on the MN
 
@@ -170,7 +168,6 @@ You can only export/import one image at a time. Each tarball will have the follo
 
 ### **manifest.xml**
 
-The manifest.xml will be analogous to an autoyast or windows unattend.xml file where it tells xCAT how to store the items. The following is an example for a stateless cluster.
 
 
 
@@ -223,14 +220,12 @@ For statelite, the following items are added:
 
 Where &lt;litefile&gt; contains the contents of the litefile table for the image. The contents will be populated on the _litefile_ table on the new xCAT mn when the image is imported. Please note that the two other important tables for statelite, which are litetree and statelite, are not exported because they contain the server info which may not be appropriate for the new xCAT mn. The user need to fill out these two tables by hand after the image is imported.
 
-The &lt;rootimgtree&gt; contains all the files (compressed) from the rootimg directory. This file will be decompressed into /install/netboot/&lt;os&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg directory when the image is imported.
 
 
 Note that even though source destination information is included, all files that are standard will be copied to the appropriate place that xCAT thinks they should go.
 
 ### **Exported files**
 
-The following files will be exported, assuming x is the profile name:
 
 For statefull:
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Back up the NIM and xCAT databases](#back-up-the-nim-and-xcat-databases)
@@ -47,7 +47,6 @@
 
 ## Overview
 
-This document describes a recommended process to follow when you wish to upgrade the versions of AIX and xCAT that you are using in your xCAT cluster.
 
 
 **Note:** The AIX OS level is indicated by a "Version.Release.Modification.Fix" number. (ex. VRMF). For example, an AIX operating system version upgrade would be moving from AIX 5.3.0.0 to AIX 6.1.0.0.
@@ -56,10 +55,8 @@ This document describes a recommended process to follow when you wish to upgrade
 If you only want to update your OS release, modification, or fix level you can simple apply the software updates to the management node using the standard AIX tools. (Ex. AIX 6.1.0.0 to 6.1.5.0 etc.) A re-install or a migration install would not be needed.
 
 
-To upgrade the management node you have the option of doing a complete new overwrite install or doing a migration installation.
 
 
-The advantage of an operating system migration installation compared to a new and complete overwrite is that most filesets are preserved. This includes almost all directories, such as /home, /var, /usr, the root volume group, logical volumes, system configurations and previously installed software. The only file system that will be new after the migration is /tmp. You can easily avoid loosing information you
 have stored in this directory by copying the important information to another
 directory before the migration and move it back afterwards. Additionally, after the
 migration, you can import your user volume groups. It is probably the easiest way
@@ -72,7 +69,6 @@ During a migration, the installation process determines which optional software 
 Before you perform a migration installation, ensure you have reliable backups of your data and any customized applications or volume groups. In particular, on an xCAT management node you should back up your xCAT and NIM databases.
 
 
-The process described below assumes you are familiar with AIX systems administration and NIM.
 
 ## Back up the NIM and xCAT databases
 
@@ -105,7 +101,6 @@ Using the command line interface:
 
 
 
-The files that are backed up include:
 
 ~~~~
     ./etc/objrepos/nim_attr
@@ -118,7 +113,6 @@ The files that are backed up include:
 
 
 
-To restore the database you can use:
 
 
 
@@ -141,7 +135,6 @@ or
 
 ### **XCAT**
 
-The **dumpxCATdb** command creates .csv (comma separated value) files for all xCAT database tables and puts them in the directory given by the -p flag. These files can be used by the **restorexCATdb** command to restore the database.
 
 
 
@@ -177,7 +170,6 @@ Any standalone nodes that are clients of the management node can be left running
 You may or may not need to upgrade xCAT as part of an OS migration.
 
 
-The one requirement is that the version of xCAT you use must support BOTH the current OS version and the version you wish to migrate to.
 
 
 In some cases you may need to upgrade xCAT in two phases. The first upgrade may be needed to migrate to a newer OS version using an xCAT version that supports both. The second phase would be to upgrade xCAT to the latest version.
@@ -186,7 +178,6 @@ In some cases you may need to upgrade xCAT in two phases. The first upgrade may 
 Whether you need to upgrade xCAT or not, you must upgrade the versions of the xCAT dependency and database rpms to the versions that were built for the new AIX level.
 
 
-The xCAT dependency and database tarballs contain versions of the rpm packages built for the different levels of AIX. So, for example, if you migrate your OS to AIX 7.1 then you must also update your dependency rpms to the versions built for AIX 7.1. The xCAT dependency and database packages contain subdirectories corresponding to the different AIX versions.
 
 
 **Note: **If you upgrade the xCAT version on the xCAT management node you must also upgrade the xCAT version on any service nodes that are being used!
@@ -247,7 +238,6 @@ See the following xCAT documents for instructions on how to upgrade these databa
 [Setting_Up_DB2_as_the_xCAT_DB]
 
 
-The database tar files that are available on the xCAT web site may contain multiple versions of RPMs - one for each AIX operating system level. You must install the versions of the rpms that correspond to your OS version.
 
 
 
@@ -275,7 +265,6 @@ subdirectory.) The instxcat script should only be used on the Management Server,
 
 #### **Restart and verify xCAT**
 
-To restart xCAT run the following command.
 
 ~~~~
     restartxcatd
@@ -283,7 +272,6 @@ To restart xCAT run the following command.
 
 
 
-To verify xCAT function try running some basic xCAT commands.
 
 
 
@@ -298,13 +286,11 @@ To verify xCAT function try running some basic xCAT commands.
 
 #### **Copy the new rpms to the NIM lpp_source directories**
 
-To update the versions of xCAT and the dependency packages on the service nodes you must first copy all the new rpms to the lpp__source resource that is being used for the service nodes. This includes the new xCAT, dependency, and database rpms. These are all available in the xCAT tarballs that you download from the xCAT web site.
 
 A simple way to copy software to the lpp_source locations is to use the "nim -o update" command. With this NIM command you simply need to provide the name of the NIM lpp_source resource and it will automatically copy your files to the correct locations.
 
 For example, assume all your dependency software has been downloaded and unwrapped in the temporary location /tmp/images. (The rpms you need are in subdirectories corresponding to the OS version you are running.)
 
-To add all the deps packages to the lpp_source resource named "61image_lpp_source" you could run the following command:
 
 ~~~~
      nim -o update -a packages=all -a source=/tmp/images/xcat-dep/6.1
@@ -312,7 +298,6 @@ To add all the deps packages to the lpp_source resource named "61image_lpp_sourc
 ~~~~
 
 
-The NIM command will find the correct directories and update the lpp_source resource.
 
 #### **Update the NIM installp_bundle resources**
 
@@ -322,37 +307,31 @@ Make sure that any NIM _installp_bundle resources you are using are updated to c
 If you have an xCAT osimage defined for the service nodes it will include an installp_bundle file that contains a list of all the additional software that is needed on the service nodes. You must check this file to make sure it includes the new rpms that you just copied to your lpp_source.
 
 
-The new sample xCAT bundle files are located either in the new tarball or installed in /opt/xcat/share/xcat/installp_bundles.
 
 
 
 
 #### **Check the osimage (optional)**
 
-To avoid potential problems when installing additional software it is adviseable to verify that all the software that you wish to install has been copied to the appropriate NIM lpp_source directory and that there are no duplicate packages.
 
 Any software that is specified in the "otherpkgs" or the "installp_bundle" attributes of the osimage definition must be available in the corresponding lpp_source directories.
 
 Also, since the sample bundle files now include wildcards (*) instead of specific versions you must make sure there are not multiple version of the same rpm in the lpp_source directories. If there are mutliple version of the same rpm in the lpp_source directory then NIM will produce an error when trying to install them.
 
 
-The older versions of the rpms must be removed from the lpp_source directory.
 
 
-This can be done manually by going to the lpp_source location and then to the "RPMS/ppc" subdirectory and then removing the rpms.
 
 
 However, starting in xCAT 2.4.3 you can use the **chkosimage** command to check the lpp_source directories and remove the older versions.
 
 
-To check an osimage called 610image:
 
 ~~~~
     chkosimage -V 610image
 ~~~~
 
 
-To check an osimage and remove duplicate rpms:
 
 
 
@@ -398,7 +377,6 @@ In the following example assume that all the service nodes have been added to th
 
 ## Migrate the management node to a new version of AIX
 
-There are several techniques provided by AIX that can be used to migrate a standalone system. They are described in the AIX documentation listsed below and will not be repeated here.
 
 
 Listing of AIX documents.
@@ -419,7 +397,6 @@ AIX "Installation and Migration Guide":
 
 ### **Verify xCAT and NIM on the management node**
 
-Check that xCAT is still functioning properly on the management node. (ex. run some xCAT commands, check the database etc.)
 
 
 If xCAT isn't running or some dependency packages may not be functioning.
@@ -515,7 +492,6 @@ For example, assuming all the AIX software has been copied to **/**aix61source y
 
 
 
-This will create the required NIM resources as well as the new xCAT osimage definition.
 
 
 Make sure you update your osimage definition with any other resources or attributes you wish to include. (Such as the service node installp_bundle resource etc.) Refer to the "xCAT2onAIXServiceNodes" document mentioned above for further details.
@@ -531,29 +507,23 @@ A default NIM bosinst_data resource was created automatically when you created t
 A **bosinst_data** resource represents a file that contains information for the BOS installation program. The resource is typically created by starting with the template that is shipped with AIX. See the /usr/lpp/bosinst/bosinst.template.README file for more information on bosinst_data file contents.
 
 
-To perform a migration install you must make one change to the file.
 
 
 You must change the "INSTALL_METHOD" value to "migrate".
 
 
-This can be changed in the file either before or after you define the resource but it must be done before initiating a network boot of the system.
 
 ### **Copy new rpms to the NIM lpp_source**
 
-There are new versions of the xCAT, dependency , and database rpms that must be copied to the new lpp_source resource created in the previous step.
 
 
-These rpms were all contained in the xCAT tarballs you downloaded when you upgraded the management node.
 
 
 A simple way to copy software to the lpp_source locations is to use the "nim -o update" command. With this NIM command you simply need to provide the name of the NIM lpp_source resource and it will automatically copy your files to the correct locations.
 
 For example, assume all your dependency software has been downloaded and unwrapped in the temporary location /tmp/images. (The rpms you need are in subdirectories corresponding to the OS version you are running.)
 
-To add all the deps packages to the lpp_source resource named "610new_lpp_source" you could run the following command:
 
-To copy the rpms to the correct location in the lpp_source you can use the " **nim -o update .." **command.
 
 
 For example:
@@ -567,7 +537,6 @@ For example:
 
 
 
-The NIM command will find the correct directories and update the lpp_source resource.
 
 ### **Update the service node bundles**
 
@@ -577,10 +546,8 @@ XCAT ships sample NIM installp_bundle files. (See /opt/xcat/share/xcat/installp_
 For example, if you are now using AIX 6.1 then you need to use the xCATaixSN61.bnd file when installing the service node.
 
 
-Copy the bundle file to an exportable location (ex. /install/nim/installp_bundle) and define the NIM installp_bundle resource using SMIT or the "nim -o define ..." command.
 
 
-Once the resource is defined you must add it to the osimage definition.
 
 
 
@@ -591,7 +558,6 @@ Once the resource is defined you must add it to the osimage definition.
 
 
 
-Check the contents of the bundle file to make sure it includes all the software you will need. There are some commented-out entries that are optional that you may need. For example, the additional rpms needed for the different databases that you may be using.
 
 ### **Verify the osimage**
 
@@ -645,7 +611,6 @@ rnetboot service
 
 **Result:**
 
-The service node will be installed with the new OS and new rpms specified in the bundle files. The xCAT posts scripts will do the xCAT setup and configure the system as a service node.
 
 
 
@@ -666,7 +631,6 @@ Use the same proceedure mentioned in the "Update xCAT" section above.
 
 ## Upgrade the xCAT compute nodes
 
-The details for upgrading compute nodes is covered in several other xCAT documents.
 
 
 If you have a large number of compute node to upgrade you may wish to use the xCAT rolling update support. See the **rollupdate** man page for usage details. Also available is the rollupdate doc: [Rolling_Update_Support].

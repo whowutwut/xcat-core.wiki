@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT Users](#xcat-users)
 
@@ -34,7 +34,6 @@ University of British Columbia - Institute of Computing and Cognitive Studies, C
 University of British Columbia - Atmospheric Studies, CA |36 Nodes x 2 dual core CPU each |IBM e326m, CentOS4, xcat, Voltaire Infiniband |Duncan 
 http://www.erc.msstate.edu/computing/maverick/ |384 nodes |
 http://www.erc.msstate.edu/computing/empire/ |1024 nodes |
-CalTech TeraGrid http://www.cacr.caltech.edu/resources/teragrid/guide.html |72 node IA64 |
 Alliance Grid Testbed: http://www.cs.wisc.edu/condor/AGT/ |40 nodes |
 BioWulf http://biowulf.bu.edu/ |128 nodes |
 AVIDD Cluster http://kb.indiana.edu/data/almb.html?cust=635619.79198.30 |208+18-IA32, 1xIA64 |

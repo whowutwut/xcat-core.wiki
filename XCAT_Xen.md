@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [xCAT &amp; Xen](#xcat-&amp-xen)
   - [Requirements](#requirements)
@@ -26,11 +26,8 @@ xCAT can be configured to work with the Xen hypervisor to install and manage vir
 
 ## Requirements
 
-OS for Headnode/Compute nodes: Verified to work with: Centos 5.2 64-bit  
-OS for Xen guests: Verified to work with Centos 5.2 32/64-bit, Windows server 2008 32/64-bit  
 xCAT: Version 2.1 - Snapshot from Sept. 4th 2008 or later  
 Headnode: CPU Virtualization technology is not required  
-Compute nodes: CPU Virtualization technology is required  
 Guest storage: This can be a file on the hypervisor, an nfs mounted file, iSCSI drive or similar. 
 
 ## Terms used
@@ -90,7 +87,6 @@ Each compute node can be used as a hypervisor node, and may be individually inst
 
 ## Create Xen Guests
 
-On the Headnode: 
 
   * Add a Xen guest to the xCAT tables by running a command similar to the following: 
     * _NOTE: The serialport and serialspeed options will redirect console output to the Xen serial terminal. To use vnc to view the console, leave these options out._
@@ -135,7 +131,6 @@ ssh to the Headnode with X forwarding, and run vncviewer on the ID listed for th
 
 # Advanced options
 
-These sections give instructions for settting up the more advanced options of Xen + xCAT such as live migration, and creating a hypervisor image. 
 
 ## Create a Hypervisor Image
 
@@ -206,7 +201,6 @@ These sections give instructions for settting up the more advanced options of Xe
 
 ## Setup Live migration
 
-To use migration for Xen guests, the virtual hard drives must be available on a network share (i.e. nfs or iSCSI). All of these steps can be done manually, or put into the postscripts for the hypervisor image.  
 **To setup NFS:**
 
   * On the Headnode, edit /etc/exports, and add the following line: 
@@ -241,14 +235,12 @@ Set the vms to use the iSCSI storage devices
   * Setup the iSCSI targets on each node that a vm could be migrated to. 
 
 Setup the hypervisor nodes:  
-These steps must be run on each compute node, or be installed to the hypervisor image. 
 
   * Create the /vms folder, and configure fstab to automount it: 
     
     mkdir /vms
     echo "headnode:/vms  /vms    nfs   defaults 0 0" &gt;&gt;/etc/fstab
 
-Configure xen to support migration. On all compute nodes, make the following edits to /etc/xen/xend-config.sxp: 
 
   * uncomment '#(xend-relocation-server no)' and change no to yes 
   * uncomment the line: #(xend-relocation-port 8002) 
@@ -257,7 +249,6 @@ Configure xen to support migration. On all compute nodes, make the following edi
   * It may also be helpful to change the vnc-listen parameter to '0.0.0.0'. This options tells vnc to listen on all interfaces, instead of just localhost. It also allows for the same config file to be copied to all nodes. 
   * save changes, and restart the xend service 
 
-Once the compute(guest) nodes are created, you can migrate a node from one hypervisor to another with the rmigrate command: rmigrate (guest) (destination) 
     
     rmigrate xen1 node02
 

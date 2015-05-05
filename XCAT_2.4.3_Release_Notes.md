@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [New Function in 2.4.3 since 2.4.2](#new-function-in-243-since-242)
 - [Bugs Fixed in 2.4.3](#bugs-fixed-in-243)
@@ -8,7 +8,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-These are changes since the 2.4.2 release. Also see the [XCAT_2.4.2_Release_Notes]. 
 
 ## New Function in 2.4.3 since 2.4.2
 

@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
 - [Terminology](#terminology)
@@ -22,7 +22,6 @@
 
 ## Introduction
 
-This mini-design discusses that using chef databag to support for deploying OpenStack in xCAT. In xCAT 2.8.3, xCAT used OpenStack-Chef-Cookbooks to deploy clouds in xCAT clusters. And the password of each account for different components is default. This is develop mode. If "develop_mode=false", the OpenStack chef cookbooks need chef databag. 
 
 For the general chef databag knowledge, we can get more information from 
     
@@ -30,7 +29,6 @@ For the general chef databag knowledge, we can get more information from
       http://docs.opscode.com/knife_data_bag.html
     
 
-This doc discusses how to make the chef databag work in OpenStack-Chef-cookbook. 
 
 ## Terminology
 
@@ -54,7 +52,6 @@ It will update the cookbooks, roles, environment files, chef-client nodes, and d
 
 ### Databags in OpenStack-Chef-Cookbooks
 
-The OpenStack-Chef-Cookbooks are in /install/chef-cookbooks/grizzly-xCAT/ of xCAT management node. And the community version for grizzly is in https://github.com/stackforge . Currently, there isn't any document to introduce how to use databag in OpenStack-Chef-Cookbook. I made an investigation, and I made a summary. There are 4 different databags: 
     
        db_passwords, service_passwords, user_passwords, and secrets
     
@@ -69,7 +66,6 @@ The OpenStack-Chef-Cookbooks are in /install/chef-cookbooks/grizzly-xCAT/ of xCA
 
 We need to prepare the databag directories and databag items. 
 
-Take db_passwords for example, the directory structure is as follows 
     
      [root@oscn12 databags]# tree db_passwords
      db_passwords
@@ -84,7 +80,6 @@ Take db_passwords for example, the directory structure is as follows
      0 directories, 7 files
     
 
-There are 7 databag items in the databag db_passowords. The content of the databag item is very simple, take keystone_password.json as an exmaple: 
     
      [root@oscn12 db_passwords]# cat keystone_password.json
      {
@@ -100,7 +95,6 @@ Note: The OpenStack-Chef-Cookbooks are being updated, the databag names or datab
 
 ### loadclouddata enhancement
 
-The postscript "loadclouddata --nodevmode" will update the databags into the chef-server nodes. The basic workflow is as follows: 
 
   1. generate the secret key 
   2. check if the key path in the /root/.chef/knife.rb , if not, add it 
@@ -110,7 +104,6 @@ The postscript "loadclouddata --nodevmode" will update the databags into the che
 
 ### Templates improvement for Databag
 
-Currently, the cloud_environment template files grizzly_allinone.rb.tmpl and grizzly_per-tenant_routers_with_private_networks.rb.tmpl are not support for databag. To support databag, we should add the following into the template files: 
     
      ...
      "developer_mode" =&gt; false,

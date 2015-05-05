@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Introduction](#introduction)
   - [Overview of Cluster Setup Process](#overview-of-cluster-setup-process)
@@ -51,12 +51,10 @@
 
 ## Introduction
 
-This cookbook provides instructions on how to use xCAT to create and deploy a Linux cluster on IBM power system machines.
 **Note: if you are using P775 hardware, do not use this document.**  Use: [XCAT_pLinux_Clusters_775].
 
 
 
-The power system machines have the following characteristics:
 
   * May have multiple LPARs (an LPAR will be the target machine to install an operating system image on, i.e. the LPAR will be the compute node).
   * The Ethernet card and SCSI disk can be virtual devices.
@@ -64,7 +62,6 @@ The power system machines have the following characteristics:
 
 xCAT supports three types of installations for compute nodes: Diskfull installation (Statefull), Diskless Stateless, and [Diskless Statelite](XCAT_Linux_Statelite). xCAT also supports hierarchical clusters where one or more service nodes are used to handle the installation and management of compute nodes. (Instructions and references will be given later in this document for setting up a hierarchical cluster.)
 
-This document will guide you through installing xCAT on your management node, configuring your cluster, deploying a Linux operating system to your compute nodes, and optionally upgrading firmware on your power system hardware.
 
 
 
@@ -105,7 +102,6 @@ Here is a summary of the steps required to set up the cluster and what this docu
 
 #### **(Optional)Setup the DHCP interfaces in site table**
 
-To set up the site table dhcp interfaces for your system p cluster, identify the correct interfaces that xCAT should listen to on your management node and service nodes:
 
 ~~~~
      chdef -t site dhcpinterfaces='pmanagenode|eth1;service|eth0'
@@ -117,7 +113,6 @@ To set up the site table dhcp interfaces for your system p cluster, identify the
 
 ## Discover and Define Your System p Hardware
 
-The next steps are to discover your hardware on the nextwork, defined it in the xCAT database, configure xCAT's hardware control, and do the initial definition of the LPARs as the compute nodes. These steps are explained in the following 2 documents. Use the one that applies to your environment:
 
   * For DFM managed system p cluster, use [XCAT System p Hardware Management for HMC Managed Systems](XCAT_System_p_Hardware_Management_for_HMC_Managed_Systems)
   * For HMC managed system p cluster, use [xCAT System p Hardware Management for DFM Managed Systems](xCAT_System_p_Hardware_Management_for_DFM_Managed_Systems)
@@ -136,7 +131,6 @@ Setting up a hierarchical cluster assumes more advanced knowledge of xCAT node d
 
 ## Complete the Definition of the Compute Nodes
 
-The hardware management documents explained how to get the LPARs of the CECs defined as nodes in the xCAT database. Before deploying an OS on the nodes, you must set some additional attributes of the nodes.
 
 ### Define xCAT groups
 
@@ -188,7 +182,6 @@ See the following [Node Group Support](Node_Group_Support),for more details on h
 
 ### Configure conserver
 
-The xCAT rcons command uses the conserver package to provide support for multiple read-only consoles on a single node and the console logging. For example, if a user has a read-write console session open on node node1, other users could also log in to that console session on node1 as read-only users. This allows sharing a console server session between multiple users for diagnostic or other collaborative purposes. The console logging function will log the console output and activities for any node with remote console attributes set to the following file which an be replayed for debugging or any other purposes:
 
 ~~~~
     /var/log/consoles/<node_name>
@@ -201,7 +194,6 @@ Note: /var/log/consoles/<node_name> is the default console logging file, could b
 
 Each xCAT node with remote console attributes set should be added into the conserver configuration file to make the rcons work. The xCAT command **makeconservercf** will put all the nodes into conserver configuration file /etc/conserver.cf. The makeconservercf command must be run when there is any node definition changes that will affect the conserver, such as adding new nodes, removing nodes or changing the nodes' remote console settings.
 
-To add or remove new nodes for conserver support:
 
 ~~~~
     makeconservercf
@@ -212,7 +204,6 @@ To add or remove new nodes for conserver support:
 
 #### **Check rcons** #####
 
-The functions rnetboot and getmacs depend on conserver functions, check it is available.
 
 ~~~~
     rcons pnode1
@@ -247,14 +238,12 @@ Run the getmacs command with -D flag to get the mac address of the system p node
     getmacs -D pnode1 
 ~~~~
 
-The getmacs -D command will reboot the nodes to openfirmware console and input openfirmware commands to list the network adapters, and then use the ping test to try which network adapter is connected to the management node. This is a time consuming process and does not handle the scalability configuration well, if the system p nodes are managed through DFM and the nodes only have virtual network adapters(LHEA and SEA), use getmacs command without -D will make the process be much quicker, but the only problem is that getmacs will not be able to know which network adapter could be used to connect to the management node.
 
 ~~~~
     getmacs pnode1
 ~~~~
 
 
-The output looks like following:
 
 ~~~~
     pnode1:
@@ -290,7 +279,6 @@ Restart the dhcp service:
 
 xCAT supports the running of customization scripts on the nodes when they are installed. You can see what scripts xCAT will run by default by looking at the xcatdefaults entry in the xCAT postscripts table. The postscripts attribute of the node definition can be used to specify the comma separated list of the scripts that you want to be executed on the nodes. The order of the scripts in the list determines the order in which they will be run.
 
-To check current postscript and postbootscripts setting:
 
 ~~~~
     tabdump postscripts
@@ -323,7 +311,6 @@ Now boot your nodes...
     rnetboot compute
 ~~~~
 
-The rnetboot is a time consuming process and does not handle the scalability configuration well, if the system p nodes are managed through DFM, the commands rbootseq and rpower will make the process be much more effective:
 
 ~~~~
     rbootseq compute net 
@@ -340,7 +327,6 @@ The rnetboot is a time consuming process and does not handle the scalability con
 
 ## Stateless Node Deployment
 
-The following section (and its subsections) is the standard xCAT procedure for building and deploying a linux stateless image. Some of the example commands refer to the x86_64 architecture, but the procedure is the same on ppc64. Just replace x86_64 with ppc64. Also, when it comes time to boot the nodes, use rnetboot instead of rpower.
 
 
 [Using_Provmethod=osimagename](Using_Provmethod=osimagename)
@@ -356,7 +342,6 @@ The following section (and its subsections) is the standard xCAT procedure for b
 
 When the statelss node is and up and running, the xCAT postscripts will set the node to boot from network, so you could use **rpower compute reset** for the subsequent stateless bootups.
 
-The rnetboot is a time consuming process and does not handle the scalability configuration well, if the system p nodes are managed through DFM, the commands rbootseq and rpower will make the process be much more effective:
 
 ~~~~
     rbootseq compute net 
@@ -407,7 +392,6 @@ You can specify the &lt;os&gt;, &lt;arch&gt; and &lt;profile&gt; value to the rm
 ~~~~
 
 
-Or, you can specify one imagename to the command:
 
 ~~~~
     rmimage <imagename>
@@ -476,7 +460,6 @@ If you have any Service Nodes:
   * service xcatd start
 
 
-The document:
 
 [Setting_Up_a_Linux_xCAT_Mgmt_Node#Appendix_D:_Upgrade_your_Management_Node_to_a_new_Service_Pack_of_Linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
 gives a sample procedure on how to update the management node or service nodes to a new service pack of Linux.

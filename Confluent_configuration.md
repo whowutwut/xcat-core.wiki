@@ -1,18 +1,17 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
-- [Organization](#organization)
+- [](#)
 - [Inheritance](#inheritance)
 - [Expressions](#expressions)
-- [On Disk](#on-disk)
+- [](#-1)
 - [Backup format](#backup-format)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 [Design_Warning](Design_Warning)
 
-Organization
 ============
 In xCAT 2, there are two configuration schemes, 'table' and 'objdef'.  For confluent, converge the two models.  The result is something that resembles objdef, but with dot-delimited names to help organize data and provide a way to map 'tabedit' behavior as desired.  Also, rename and consolidate concepts for more understandable use. For example:
 
@@ -37,7 +36,6 @@ Expressions are dramatically changed.  In xCAT 2, regular expressions were used 
 <tr><td>/(\D+)\d+\D+(\d+)/test$1$2/</td><td>N/A (TODO if requested)</td></tr>
 </table>
 
-On Disk
 ============================
 Data is committed to disk in a DBM style backing store.
 

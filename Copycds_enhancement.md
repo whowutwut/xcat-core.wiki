@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [NAME](#name)
 - [SYNOPSIS](#synopsis)
@@ -34,7 +34,6 @@ copycds [-h|--help]
 
 ## DESCRIPTION
 
-The copycds command copies all contents of Distribution CDs/DVDs or Service Pack CDs/DVDs to a destination directory. The destination directory is specified by -p option. The destination directory should only be a path under /install directory. If no path is specified, the default destination directory will be formed from the installdir site attribute and the distro name and architecture, for example: /install/sles11.2/ppc64. The copycds command can copy from one or more ISO files, or CD/DVD device path. You can specify -i or --inspection option to check whether the CDs/DVDs can be recognized by xCAT. If recognized, the distribution name, architecture and the disc no (the disc sequence number of CDs/DVDs in multi-disk distribution) of the CD/DVD is displayed. If xCAT doesn't recognize the CD/DVD, you must specify the -n and -a options. This is sometimes the case for distros that have very recently been released, and the xCAT code hasn't been updated for it yet. 
 
   
 
@@ -43,19 +42,15 @@ The copycds command copies all contents of Distribution CDs/DVDs or Service Pack
 
 {-n|--name|--osver}=distroname 
 
-The linux distro name and version that the ISO/DVD contains. Examples: rhels5.3, centos5.1, fedora9. 
 
 {-a|--arch}=architecture 
 
-The architecture of the linux distro on the ISO/DVD. Examples: x86, x86_64, ppc64. 
 
 {-p|--path}=ospkgpath 
 
-The destination directory to which the contents of ISO/DVD will be copied. The destination directory should be a path under /install directory. When this option is not specified, the default destination directory will be formed from the installdir site attribute and the distro name and architecture, for example: /install/sles11.2/ppc64. This option only supports distributions of sles and redhat. 
 
 {-i|--inspection} 
 
-Check whether xCAT can recognize the CD/DVDs in the argument list without any disc copy, display the os distribution name, architecture and disc no of each recognized CD/DVD. This option only supports distributions of sles and redhat. 
 
 ## RETURN VALUE
 

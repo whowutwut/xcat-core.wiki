@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Select the correct sample scripts](#select-the-correct-sample-scripts)
 - [Modify the sample postscript](#modify-the-sample-postscript)
@@ -18,24 +18,20 @@
 
 XCAT provides two sample postscripts - **configiba.1port** and **configiba.2ports** to configure the IB secondary adapter. These two scripts can run on either AIX and Linux nodes. 
 
-There are two ways to configure IB interfaces, either during node installation or using the updatenode command to update the node after the node is installed. Most of the configuration steps for the two ways are the same. 
 
 [TOC]
 
 ### Select the correct sample scripts
 
-The two scripts are stored in /opt/xcat/share/xcat/ib/scripts. Each IB adapter has two ports. If there is only one port available per adapter, you should use **configiba.1port**. If two ports are available per adapter, use the script **configiba.2ports**. 
 
 For example: 
 
-One port available: 
 
 ~~~~
     
     cp /opt/xcat/share/xcat/ib/scripts/configiba.1port /install/postscripts/configiba
 ~~~~    
 
-Two ports available: 
  
 ~~~~   
     cp /opt/xcat/share/xcat/ib/scripts/configiba.2ports /install/postscripts/configiba
@@ -53,7 +49,6 @@ If the IB interface name is not a simple combination of short hostname and ibX o
 
   * Modify the hostname and IP address scheme: 
 
-The default scheme used by the postscript to determine the hostname and IP address for each IB interfaces is: 
 
   1. form the hostname of the IB interface by concatenating the node name with the interface name 
   2. resolve this hostname to get the IP address associated with it 
@@ -112,7 +107,6 @@ From
     port=1
 ~~~~    
 
-To 
 
 ~~~~    
     #Configure the IB interfaces.  Customize the port num.
@@ -124,7 +118,6 @@ To
 
 #### (AIX Only) Temporary Fix for Adapter Node Name
 
-To aid in monitoring and debugging the IB fabric, it is very useful for each endpoint to have the proper node name associated with it. In linux clusters this happens automatically as it should. In AIX clusters, the AIX device driver doesn't yet put the node name correctly into the IB NIC definition. The AIX developement team is working on a fix for this, but in the mean time, the xCAT configiba postscript can be modified as shown below to accomplish it. Note that this will work well for AIX diskless nodes, since the postscript will run every time the node boots. For AIX diskful nodes, the postscript will only be run during initial install of the node. You will also need to add a similar script to an rc file for subsequent boots. 
 
 Replace this section in the configiba script: 
     
@@ -186,9 +179,7 @@ with this:
 
 ### Modify the /etc/hosts file
 
-The IP address entries for IB interfaces in /etc/hosts on the xCAT management node should use a hostname that is a combination of the node name (usually the short hostname) and the unique IB interface name. 
 
-The format should be as follows: 
   
 ~~~~  
     <ip_address_for_this_ib_interface>   <node_short_hostname-ib_interfacename>
@@ -231,7 +222,6 @@ Run
      makehosts
 ~~~~    
 
-The regular expressions above have the format: |pattern-match-on-the-nodename|value-to-put-in-this-col| . In this example, there is a regular expression for the ip column and a regular expression for the otherinterfaces column: 
 
   * ip column: match node names that have the format xxx-## . Extract the number part of the name and add it to 192.168.0.9 to form the ip address. 
   * otherinterfaces column: match node names that have the format xxx-## . Extract the number part of the name and create an entry like xcat01-ib0:192.168.1.10 . 
@@ -285,7 +275,6 @@ For AIX Management Nodes:
 
 ### Check the IB network
 
-Check if DNS resolution of the IB network has been setup successfully on management node . If not, check the steps the previous setup steps. 
 
 ~~~~    
     nslookup xcat01-ib0

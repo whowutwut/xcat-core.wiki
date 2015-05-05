@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Technical Details](#technical-details)
@@ -51,7 +51,6 @@ For WinPE to enable the network device and hard driver on a specific node, the d
 
 ## Technical Details
 
-To support multiple WinPEs, a method is needed for compute node to get the location of WinPE during boot. proxydhcp is the method to achieve that. proxydhcp is an additional protocol of dhcp. If no 'next file' is specified in dhcp reply, firmware of compute node will send proxydhcp request to proxydhcp server which running on port 4011 to get the next boot server and boot configuration files. xCAT uses this mechanism to specify the location of WinPE for node. 
 
 Not all the compute node support proxydhcp protocol, even for the compute node which supports proxydhcp the booting procedures are different between legacy mode and uefi mode. 
 
@@ -91,18 +90,15 @@ BCD - Boot Configuration Data. Which is used to specify the location of WinPE fi
 
 ### Create WinPE
 
-Choose ADK or AIK base on the target deployment Windows version. Copy the specify drivers for the WinPE to c:\drivers and run genimage.cmd or genimage.bat base on the selected ADK or AIK to generate WinPE. 
 
 A WinPE name needs be specified to identify the WinPE when running genimage.x 
     
     e.g. genimage.cmd amd64 &lt;winpe name&gt;
     
 
-The winpe will be created in winboot/&lt;winpe name&gt;, customer just needs to copy all files in whole directory **winboot** to /tftpboot/ on xCAT MN. 
 
 ### Specify WinPE for osimage
 
-The WinPE is bound to osimage. Set the path of WinPE to the target osimage. 
     
     chdef -t osimage win2k8r2-x86_64-install-enterprise winpepath=/tftpboot/winboot/&lt;winpe name&gt;
     
@@ -137,7 +133,6 @@ In current code of genimage.bat and genimage.cmd, the target WinPE path is hard 
     e.g. genimage.cmd amd64 &lt;winpe name&gt;
     
 
-The winpe will be created in winboot/&lt;winpe name&gt;
 
 I was considering to use hivex to generate the BCD for each winpe, but looks like it needs some efforts to compile hivex and need to consider the shipping of hivex. So in this design I planed to use genimage.cmd/genimage.bat to generate BCD for the specific WinPE. 
 
@@ -154,7 +149,6 @@ Note: the tftp root directory **/tftpboot/** should be removed from the winpe pa
 
 Make a configuration file /var/lib/xcat/proxydhcp.cfg to pass data to proxydhcp-xcat daemon. When running nodeset against a node for Windows deployment, the path of BCD will be written to /var/lib/xcat/proxydhcp.cfg and send a signal to proxydhcp-xcat daemon for it to reload configuration file. 
 
-The format of configuration file will looks like following: (each node has a fixed size block to specify the path) 
     
     node1{pad to 50}winboot/newwinpe{pad to 150}
     
@@ -178,11 +172,9 @@ proxydhcp-xcat loads winpe path from configuration file /var/lib/xcat/proxydhcp.
 
 ### How to start proxydhcp daemon
 
-The proxydhcp-xcat is started or stopped when starting xcatd base on the setting in mn/sn.setupproxydhcp. 
 
 ### How to ship proxydhcp binary
 
-The proxydhcp-xcat is shipped with GPL lisence in xcat-service rpm. 
 
 ## Other Design Considerations
 

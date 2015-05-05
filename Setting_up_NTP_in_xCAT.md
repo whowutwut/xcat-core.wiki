@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Using NTP](#using-ntp)
@@ -16,7 +16,6 @@
 
 ## Overview
 
-The Network Time Protocol (**NTP**) is widely used to synchronize a computer to Internet time servers or other sources, it's very useful in the cluster environment to keep all the cluster nodes with time synchronization. This documentation addresses how to set up NTP in xCAT cluster, for more information about NTP visit [Home of the Network Time protocol](http://www.ntp.org/). 
 
 **Note** the setupntp attribute in the servicenode table is not used. You must use the setupntp postscripts to set up NTP on the service nodes and cluster nodes. 
 
@@ -24,7 +23,6 @@ The Network Time Protocol (**NTP**) is widely used to synchronize a computer to 
 
 Here is the simple samples for /etc/ntp.conf, you may adjust the options based on your specific requirement. 
 
-On AIX: 
 
     /etc/ntp.conf: 
 
@@ -44,7 +42,6 @@ On AIX:
     startsrc -s xntpd
 ~~~~    
 
-On Linux: 
 
     /etc/ntp.conf 
 
@@ -65,15 +62,12 @@ On Linux:
 
 ## Using NTP
 
-There are many different ways to configure NTP in your cluster. Two of the common choices are: 
 
 ### Using xCAT management node as the NTP server
 
-This is the xCAT default support, site.ntpservers/networks.ntpservers is blank by default, this means pointing the node's NTP server to the node's xcatmaster. For the service nodes it would be the management node, for the compute nodes it would be the service node who is managing it. 
 
 **Note** normally networks.ntpservers only used when you want to use the different NTP servers for a certain network than the site.ntpservers. If you are using the same NTP servers for the whole cluster, just use site.ntpservers. 
 
-To configure it: 
 
     
 
@@ -109,7 +103,6 @@ If you already have a NTP server up and running on your site network and you wan
  cluster, you can point all of the nodes to it. Note you must ensure that your nodes have IP connectivity to
  this outside NTP server. 
 
-To configure it: 
 
     
 

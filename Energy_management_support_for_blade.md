@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [1\. Overview](#1%5C-overview)
 - [2\. The attributes that the renergy command will support](#2%5C-the-attributes-that-the-renergy-command-will-support)
@@ -14,7 +14,6 @@
 
 Blade Center has the architecture that all the blade servers are put in one chassis, and all the power of blade servers is supplied by the power modules which installed in the chassis. In the blade center architecture, the blade servers are managed by the Management Module which also is a module installed in the chassis. The Management Module supplies the SNMP interface to manage other modules that installed in the chassis. (includes the blade server modules) 
 
-The Management Module supplies the energy management information of all the modules which installed in the chassis, and supplies the information for each blade server. The renergy command can use the Management module as the target node to get the power information for the whole chassis and use the blade as the node to get the information for the specific blade server. 
 
 ## 2\. The attributes that the renergy command will support
 
@@ -72,7 +71,6 @@ For this domain, the following information will be displayed:
 
 2.1.2 Get the energy information for power domain 2: 
 
-The attributes are same with ones in the domain 1. 
 
 2.1.3 Get the total available DC 
 

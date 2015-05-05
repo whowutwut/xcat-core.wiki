@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Background](#background)
 - [Overview](#overview)
@@ -13,9 +13,6 @@
 
 ##Background
 
-The command 'makedhcp -a' or 'makedhcp node' can be used to define nodes into DHCP server. It will be run when installing xCAT, or manually by system admin. 
-There are 4 modules that will call "makedhcp -s <statement>" within "nodeset" to write <statement> into dhcp lease file. 
-The issue is, if run "makedhcp -a" or "makedhcp node" after "nodeset" , the useful <statement> info will be deleted. Pls reference https://sourceforge.net/p/xcat/bugs/4622/ for more information. 
 
 ##Overview
 
@@ -23,7 +20,6 @@ In order to resolve the issue mentioned above, the idea is to write <statement> 
 
 ##Design details
 
-The modules and the <statement> that they write into dhcp lease file are as belows:
 
 * petitboot.pm
     The statement: option conf-file "http://$mn_ip/tftpboot/petitboot/$node";

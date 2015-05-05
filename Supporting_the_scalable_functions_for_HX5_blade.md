@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [The functions will be supported for HX5](#the-functions-will-be-supported-for-hx5)
@@ -18,7 +18,6 @@
 
 HX5 is a new scalable blade server which is developed base on the eX5 technology. It can be expanded by MD - Memory Drawer (Which also occupy a blade slot) to support more memory, and two of the HX5 also can be connected together to supply high performance. 
 
-There are several new concepts for this new blade: 
     
      Complex: It contains all the HX5 blades and Memory Drawers that connected together by card. That means it represents all the connected devices.
      Partition: A logic concept which containing part of the devices in a complex. Each partition can map to a system to install Operating System. Each partition could have 1HX5, 1HX5+1MD or 2HX5+2MD. (MD is the Memory Drawer)
@@ -79,7 +78,6 @@ Displaying the attributes of a node which belong to a complex.
 
 ### mkflexnode
 
-Creating a flexible node is to create a partition which including all the slots defined in the xCAT blade node. 
 
 We do NOT need to define the complex and partition nodes in the xCAT. Just use the mp.id in the blade definition to express combination information of this node. Before defining it, user can uses the 'lsfexnode' command to display all the complex, partition and nodes for a chassis, so that they can know which nodes can be combined together. 
 
@@ -96,7 +94,6 @@ Define a blade node with slot range in the mp.id attribute
        
     
 
-Create a partition 
     
     $ mkflexnode b13
     

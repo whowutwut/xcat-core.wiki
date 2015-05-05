@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Intent](#intent)
 - [Proposed milestones](#proposed-milestones)
@@ -14,7 +14,6 @@
 
 Intent
 =====
-Confluent is a codebase with a few goals in mind, servig to augment xCAT 2.x series and potentially serve in place of xCAT-server in xCAT3
 
 Proposed milestones
 ====================

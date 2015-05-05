@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Table of Contents
 
 - [Overview](#overview)
 - [Configure Host Node](#configure-host-node)
@@ -36,7 +36,6 @@
 
 Xeon Phi is an intel new released coprocessor which based on Intel Many Integrated Core (MIC) Architecture. It has many cores (more than 60) and packaged with PCIe card. Each Xeon server could install one or more (8 or more) Xeon Phi PCIe cards, we call the Xeon server 'host node' and call the Xeon Phi 'mic node' in this design. 'mic node' has firmware and can boot with a Linux Operating System. 
 
-This design will cover the installation of software stack for Xeon Phi running and management on the 'host node', and cover the system management for 'mic node' (Xeon Phi card) like power on/off, rinv, rvitals, rflash, OS booting ... 
 
 Since the management of Xeon Phi coprocessor with xCAT will follow a procedure, I organized this design follows the management flow like 'configure host node', 'scan mic nodes', 'configure mic nodes', 'boot os to mic nodes' ... 
 
@@ -44,13 +43,10 @@ Since the 'mic node' is attached to the 'host node', the similar relationship be
 
 ## Configure Host Node
 
-The first step to support the 'mic node' is to set up the 'host node'. This section will cover how to configure the 'host node' automatically. 
 
 ### Install Software for MIC Support
 
-The Many Integrated Core (MIC) Platform Software Stack (MPSS) is a collection of software that used to support the mic. OFED package is used to support the communication between host and mic. These two software need to be installed on the host node before using the mic. 
 
-The xCAT kit will be used to manage the software install/update of MPSS (http://software.intel.com/en-us/articles/intel-manycore-platform-software-stack-mpss). Since there are binaries and drivers in the mpss, that means the package is different for each OS like rh6.0, rh6.1..., sles11.1, sles11.2 ..., then the partial kit is a good choice for mpss. 
 
 Except the installation of mpss rpm packages, there are pre and post scripts need to be run to set up the mpss env. 
 
@@ -64,7 +60,6 @@ Since the MPSS has to be removed first before the new version update, the follow
 
   * Post Script 
 
-The MPSS need to be configured after the installation. The following commands need to be run to enable the basic configuration for mpss and start the service of mpss. 
     
     run 'micctrl --initdefaults'    # initialize the mpss environment
     run 'service mpss start'   # start the mpss service
@@ -72,17 +67,12 @@ The MPSS need to be configured after the installation. The following commands ne
     check the status of the mpss: the mpss service has been started; the corresponding kernel modules have been loaded.
     
 
-Todo: I'll add more description of how to create partial kit for mpss 
 
-Todo: how to install OFED? with kit too? 
 
 ### Configure Network Bridge
 
-The virtual bridge needs to be created on the 'host node' to enable the communicate between 'host', 'mic' and even beyond the 'host'. xCAT has a postscript 'xHRM' which can be used to create bridge. So if a bridge is needed, we can require customer to add an entry like 'xHRM bridgeprereq br0' in the postscripts attribute for host node to create bridge 'br0' automatically during install or update of 'host node'. 
 
-Todo: configure vlan. 
 
-Todo: Guang Cheng mentioned that we could add this part in the post script of mpss kit. But I think it's better to be separated. 
 
 ## MIC System Management
 
@@ -90,7 +80,6 @@ Since every mic node could be operated individually like 'power on/off', 'rinv, 
 
 ### Discover the 'mic nodes' from the 'host node'
 
-The rscan command can be used to scan the 'mic nodes' from the 'host node'. The rscan command will be implemented in the ipmi.pm that it will be called for the node that 'mgt=ipmi'. 
     
     # rscan ipmi
     type    name         id      host
@@ -120,7 +109,6 @@ A new table named 'mic' will be added, and following attributes will be added to
     
     
 
-The corresponding attribute names for *def command will be created as 'michost', 'micid', 'micbridge' ... 
     
     # lsdef m31-mic1
     Object name: n31-mic1
@@ -180,7 +168,6 @@ Implementation: The command [micinfo -deviceinfo &lt;num&gt; \- group version/Bo
 
 ### Flash the Firmware
 
-The 'mic card' has a 'bootloader' (it used to load uOS.) and an uOS (it used to boot mic to standby stat, then host communicates with uOS to boot real Linux OS on the mic. ) on the flash. rflash command can be used to update the 'bootloader' and 'uOS' in the flash for the 'mic node'. 
     
     rflash &lt;mic&gt; [-b] [-c] 
     -b update bootloader first
@@ -189,17 +176,14 @@ The 'mic card' has a 'bootloader' (it used to load uOS.) and an uOS (it used to 
 
 Implementation: To make the firmware to be common, the firmware will be mounted from the MN/SN. Command [micflash -update -device -noreboot] will be run to flash. 
 
-Todo: It's good to support that flash all mics for a host, the host node must be the target node, so the syntax will be 'rflash &lt;host node&gt; \--mic all'. Maybe someday, the 'all' could be replaced to '1,2...' (the device id). 
 
 ### Network Configuration for MIC
 
-There are three methods to configure the network between mic and host. 
 
   1. Only enable communication channel between one mic and host. multiple mic on same host cannot communicate. 
   2. Enable communication between all mics inside one host. 
   3. Enable communication between all nics on all hosts in the same network. 
 
-Only the scenario 3 will be supported. That means the 'mic node' can be seen in the whole cluster (include host and mic) 
 
 A new command 'rmiccfg' will be added to configure the mic. 'rmiccfg network' is used to add the mic to bridge and configure an IP for mic. 
     
@@ -256,7 +240,6 @@ Implementation: call the 'miccheck &lt;device num&gt;' on the host node.
     rcons &lt;mic&gt;
     
 
-Todo: will add more information. 
 
 ### Enable the Log for MIC
 
@@ -272,26 +255,20 @@ log messages to syslog on the host.
 
 ## Boot the MIC with a Linux OS
 
-The file system of Linux for mic is organized with base dir, common dir, mic dir and overlay dir. The files in base dir is installed by MPSS and should not be changed. The files in the other dirs can be customized. 
 
-The os image for the 'mic node' is created from the 'file system' which layout as 'base dir, common dir, mic dir and overlay dir'. The os image can be ramdisk or nfs-based format. In ramdisk format, the ramdisk file will be download to the ram of mic , then extracted and mounted in the ram. In nfs-based format, an individual osimage directory will be created on the host for each mic and will be mounted from mic when booting a mic. 
 
-The advantage of 'ramdisk' format is that the access of system files will be fast since the files existed in the memory. The advantage of 'nfs-based' format is that it saves memory of mic (only mic only have 8G memory for all the cores). xCAT need support both. 
 
-To make root file system to be common among the whole cluster, the root file system can be located on the management node/service node and is mounted to the hosts. 
 
 ### The steps to manage the osimage
 
   * Copy root file system to /install of MN 
 
-The root file system is included in the mpss_gold_update_3-2.1.6720-13-rhel-6.2.tar (it includes all the mpss rpm packages). This step copies root file system from the mpss tar file (it can be downloaded from intel web site directly) to /install on the xCAT MN. After the running of copycds, the directory /install/mpss3-2.1 will be created and root file systems and Linux kernel for mic will be copied to the /install/mpss3-2.1. An osimage definition also will be created, the name could be 'mpss3-2.1-netboot' 
     
     copycds mpss_gold_update_3-2.1.6720-13-rhel-6.2.tar -n mpss3-2.1
     
 
   * Create the osimage 
 
-This step will update the /etc/passwd, /etc/hosts, /root/.ssh in the root file system. And also install the software like 'PE' to the file system. 
 
 Since package format of software is unknown (mostly I guess it could be a tar file which includes files of software and the configuration file for how to install the files to os image), how to install the software will be discussed later. 
     
@@ -315,7 +292,6 @@ Since the 'individual osimage' for each mic will be created base on the 'root fi
 
 Mic node only has 8G memory (without hard disk), and the 8G memory is shared by 64 cores in the mic node. To reduce the memory usage by the Operating System which running on mic node, Intel supplies a reduced Linux kernel and file system. The files which supplied by Intel are formatted with directory which contains all the selectable files + .filelist configuration which to specify that which files should be installed to which path on the mic. For example, Intel ships all the basic files for Linux file system in a directory named 'base', and a relative configuration file named 'base.filelist' is shipped to specify which files in 'base' directory should be installed to mic node. 
 
-The software for hpc should be installed as an Overlay type, Overlay type is consist of a 'file directory' and .filelist configuration file, and Overlay type can be specified multiple times so that xCAT can add each hpc software as an Overlay type entry in mic configuration file. 
 
 ### Use PE Software as an Example:
 
@@ -343,7 +319,6 @@ With above information, xCAT can create an overlay entry for pe in the configura
 
   * The files should be normal files directly in the rpm, not in a tar file that is within the rpm. 
 
-The files structure should look like following for PE in the pe.rpm: 
     
     /etc/init.d/pe
     /etc/pe.cfg
@@ -395,7 +370,6 @@ Search the file named &lt;software&gt; in /install/&lt;image name&gt;/opt/intel/
 
 In this example, &lt;image name&gt; is 'mpss3-15-rh6.2'. 
 
-To install a rpm software to another root, all the operation of rpm will be run in chroot format. To satisfy the dependencies of target HPC software, an host OS repo will be added, so when install HCP software, the dependency rpm will be searched in 'host OS repo'. It's a little tricky here that install rpm for mic but using dependency from host os. 
 
   * The procedure for Redhat: 
 

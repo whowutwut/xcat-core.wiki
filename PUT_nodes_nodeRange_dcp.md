@@ -1,4 +1,3 @@
-Concurrently copies files to or from remote target nodes.  
   
 Parameters:  
 

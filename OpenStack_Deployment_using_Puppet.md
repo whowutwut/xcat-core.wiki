@@ -18,7 +18,9 @@ Table of Contents
 
 ## Introduction
 
+This mini-design discusses how to use Puppet to deploy OpenStack software. Puppet is an automation software that helps system administrators manage software throughout its life cycle, from provisioning and configuration to patch management and compliance. Puppet is available as both open source and commercial software. We only support the open source Puppet in xCAT. Puppet lab (https://puppetlabs.com/) provides many modules that automates the deployment of some critical applications such as OpenStack. OpenStack (http://www.openstack.org/) is an open source software that provides infrastructure for cloud computing. 
 
+This doc discusses how to setup puppet server and client within xCAT cluster and then kick off the OpenStack deployment using puppet. We'll have the following assumption: 
 
   * All the nodes have an external network that has internet connection and a internal network. 
   * The OpenStack controller will not be the same as the xCAT management node. This is due to the conflict of OpenStack DHCP and xCAT DHCP server. 
@@ -36,12 +38,14 @@ Puppet server and client can be installed on many operating systems. Due to time
 
 ### On Ubuntu
 
+The following 4 postscripts will be created, they will be installed under /install/postscripts directory. 
 
   1. install_puppet_server It can be run on the mn as a script or on a node as a postscript to install and configure the puppet server. It first installs the puppet-server rpm and its dependencies and then calls the config_puppet_server script to modify the puppet server configuration files. And then it restarts the puppet server so that the new configuration can take effect. 
   2. install_puppet_client It is run as a postscript on a node. It first download and installs the puppet client rpm and its dependencies and then calls config_puppet_client script to modify the puppet client configuration files. It does NOT start the puppet agent because it may kick off the application deployment prematurely. 
   3. config_puppet_server It is called by install_puppet_server on Ubuntu and the puppet kit on RH (discussed later). It sets the **certname** in /etc/puppet/puppet.conf file. This name will be referenced as the puppet server name by the client in order to certify with the server. A **site.puppetserver** value will be used as the **certname** if it is defined, otherwise **site.master** will be used. It also sets up the /etc/puppet/autosign.conf file so that the client certification can be done automatically. 
   4. config_puppet_client It is called by install_puppet_client on Ubuntu and the puppet kit on RH (discussed later). It sets the **server** name and its own node name in /etc/puppet/puppet.conf file. 
 
+This is what the user will do when installing puppet: 
 
 First assign a node as a puppet server, the node can be mn or any node. 
     
@@ -58,6 +62,7 @@ If puppet server is not mn, first add install_puppet_server to the postscripts t
        chdef -t node -o &lt;nodename&gt; -p postbootscripts=install_puppet_server
     
 
+Then run updatnode or redeploy the node: 
     
        updatenode &lt;nodename&gt; -P install_puppet_server
      or
@@ -66,10 +71,12 @@ If puppet server is not mn, first add install_puppet_server to the postscripts t
        rpower &lt;nodename&gt; reset
     
 
+To install puppet client on nodes, first add install_puppet_client to the postscripts table for the nodes, 
     
        chdef -t node -o &lt;noderange&gt; -p postbootscripts=install_puppet_client
     
 
+Then run updatenode or redeploy the node: 
     
        updatenode &lt;noderange&gt; -P install_puppet_client
      or
@@ -85,10 +92,12 @@ If puppet server is not mn, first add install_puppet_server to the postscripts t
 
 A kit will be used to install the puppet server and client on RedHat and other platform. In this release we'll create a kit just for rhels6 with x86_64 architecture. The puppet rpms and the dependency packages will be downloaded from https://yum.puppetlabs.com/el/6/dependencies/x86_64/ and https://yum.puppetlabs.com/el/6/products/x86_64/ 
 
+The name of the kit is called **puppet**. There will be 2 kit components in the kit: 
 
   * puppet_server_kit 
   * puppet_client_kit 
 
+The buildkit.conf file looks like this: 
     
      kit:
        basename=puppet
@@ -150,7 +159,9 @@ A kit will be used to install the puppet server and client on RedHat and other p
        rpm_prebuiltdir=rhels6/x86_64
     
 
+The server.rpm_post and client.rpm_post are used as the %post script for the **puppet_server_kit.rpm** and **puppet_client_kit.rpm** meta packages respectively. They are used to configure the puppet after it is installed. server.rpm_post calls config_puppet_server and client.rpm_post calls config_puppet_client. However, this will not work for stateless/statelite when the puppet rpms are installed into images by genimage command. This is because both config* scripts need the environmental variables such as $NODE, $PUPPETSERVER and $SITEMASTER etc. in order to do the configuration for puppet. When genimage is called, these environmental variables are not set and the $NODE cannot be the same for every node. In order to solve this problem, two other scripts server.post and client.post will be used as the postbootscripts in the **postscripts** table for the nodes. 
 
+The client.rpm_post looks like this: 
     
        if [ -f "/proc/cmdline" ]; then   # prevent running it during install into chroot image
            #configure the puppet agent configuration files
@@ -159,6 +170,7 @@ A kit will be used to install the puppet server and client on RedHat and other p
        exit 0
     
 
+The client.post looks like this: 
     
        if [ "$NODESETSTATE" = "install" ]; then
            #prevent getting called during full install bootup
@@ -172,6 +184,7 @@ A kit will be used to install the puppet server and client on RedHat and other p
     
 
   
+The following is the user instruction on how to install puppet server and client on RH, assuming mn is the puppet server. 
 
 Add mn on the xCAT DB 
     
@@ -200,10 +213,12 @@ Add the kit in xCAT
        addkitcomp -i &lt;node_image_name&gt; puppet_client_kit
     
 
+To install the puppet server on the mn, run 
     
        updatenode &lt;mnname&gt;  -P otherpkgs
     
 
+To install the puppet client on the node, run updatenode or redeploy the node. Please make sure yum is installed on all the nodes. 
     
        updatenode &lt;noderange&gt; -P otherpkgs
      or

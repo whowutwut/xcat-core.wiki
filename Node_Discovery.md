@@ -12,6 +12,7 @@ Table of Contents
 
 **Note: Refer to [XCAT_iDataPlex_Cluster_Quick_Start] for a more up to date quick start guide.**
 
+One of the significant features of xCAT 2 is the node discovery approach. It ultimately performs the role of associating node MAC addresses with IP based on some physical cue (ethernet port or Bladecenter slot). It has the same goal as getmacs fulfilled historically, except it is node initiated, has more context to enable accomodation of more complex configurations, and automated. 
 
 ### Summary of Usage
 
@@ -30,6 +31,38 @@ Table of Contents
 -make nodes boot up, hit power buttons  
 -Nodes get discovered, example: 
 
+Oct 9 13:22:07 mgt dhcpd: DHCPDISCOVER from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:08 mgt dhcpd: DHCPOFFER on 172.31.0.68 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:12 mgt dhcpd: DHCPREQUEST for 172.31.0.68 (172.16.0.1) from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:12 mgt dhcpd: DHCPACK on 172.31.0.68 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.0 to 172.31.0.68:2070  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.0 to 172.31.0.68:2071  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/01-00-1a-64-20-04-cf to 172.31.0.68:57089  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1F0044 to 172.31.0.68:57090  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1F004 to 172.31.0.68:57091  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1F00 to 172.31.0.68:57092  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1F0 to 172.31.0.68:57093  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1F to 172.31.0.68:57094  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving pxelinux.cfg/AC1 to 172.31.0.68:57095  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving xcat/nbk.x86 to 172.31.0.68:57096  
+Oct 9 13:22:12 mgt atftpd[20065]: Serving xcat/nbfs.x86.gz to 172.31.0.68:57097  
+Oct 9 13:22:29 mgt dhcpd: DHCPDISCOVER from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:30 mgt dhcpd: DHCPOFFER on 172.31.0.90 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:30 mgt dhcpd: DHCPREQUEST for 172.31.0.90 (172.16.0.1) from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:30 mgt dhcpd: DHCPACK on 172.31.0.90 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:46 mgt xCAT: xCAT: Allowing getdestiny  
+Oct 9 13:22:55 mgt xCAT node discovery: n46 has been discovered  
+Oct 9 13:22:55 mgt dhcpd: DHCPRELEASE from 00:1a:64:20:04:cf specified requested-address.  
+Oct 9 13:22:55 mgt dhcpd: DHCPRELEASE of 172.31.0.90 from 00:1a:64:20:04:cf via eth1 (found)  
+Oct 9 13:22:55 mgt dhcpd: DHCPDISCOVER from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:55 mgt dhcpd: DHCPOFFER on 172.20.102.6 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:55 mgt dhcpd: uid lease 172.31.0.90 for client 00:1a:64:20:04:cf is duplicate on eth1  
+Oct 9 13:22:55 mgt dhcpd: DHCPREQUEST for 172.20.102.6 (172.16.0.1) from 00:1a:64:20:04:cf via eth1  
+Oct 9 13:22:55 mgt dhcpd: DHCPACK on 172.20.102.6 to 00:1a:64:20:04:cf via eth1  
+Oct 9 13:23:07 mgt xCAT: xCAT: Allowing getdestiny from n46  
+Oct 9 13:23:08 mgt xCAT: xCAT: Allowing nextdestiny from n46  
+Oct 9 13:23:09 mgt xCAT: xCAT: Allowing getbmcconfig from n46  
+Oct 9 13:23:15 mgt xCAT: xCAT: Allowing getdestiny from n46 
 
 We see  
 a) PXE DHCP request and subsequent tftp transfer, notice it failing over to generic configuration  

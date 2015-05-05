@@ -23,6 +23,7 @@ getmacs noderange [-F filter]
 getmacs [-V| --verbose] noderange [-f][-d][-D [-S server] [-G gateway] [-C client]] 
 
 **Description:**  
+The output of getmacs has been changed in xCAT 2.3. Following is an example: 
 
 _bash-3.2# getmacs xcat04,xcat05_  
 _xcat04:_  
@@ -38,7 +39,9 @@ _virtualio 7607DFB07F04 N/A N/A N/A N/A N/A 1 ETHERNET0 N/A_
 _hea 00145EB55788 T6 23000014 1 N/A 6 N/A N/A 1000_  
 _hea 00145EB55790 T7 23000014 1 1 14 N/A N/A auto_
 
+The background for this output change is that before the change, getmacs will open a console for  
 each node and connect to open firmware of that node, dump all the adapters, read the mac address.  
+This way takes long time and introduce the performance issues especially in scaling cluster.  
 Now the way to get the mac address is that getmacs will connect to hmc and call lshwres on hmc  
 to read the mac addresses of the nodes that managed by this hmc. This way reduce lots of efforts  
 and time than before. The above output of getmacs is got from output of lshwres on hmc.  
@@ -82,6 +85,7 @@ rnetboot [-h|--help|-v|--version]
 
 **Description:**
 
+The same as before, -f is to still to force lpar immediately shutdown(Specify –i option in  
 chsysstate command on hmc to that lpar).  
 -s net|hd is newly added. Before we added it, the work flow of rnetboot is that: 1. shutdown the  
 lpar, 2. boot the lpar to open firmware, 3. dump all the adapters, 4. do ping test to find the pingable  
@@ -121,6 +125,7 @@ Interface change and UX impact:
 a. for getmacs command, add --arp option to indicate user wants to use apr protocal to get the mac address.  
 \--arp cannot exist with -D option since -D is used to do ping test. 
 
+Code change:  
 a. check if the options are valid or not. --arp cannot exit with -D  
 b. if arp specified, in PPC.pm, do:  
 ping all the nodes, and use apr command to read the mac address. 
@@ -133,6 +138,7 @@ ping all the nodes, and use apr command to read the mac address.
 Interface change and UX impact:  
 None 
 
+Code change:  
 a. in PPC.pm, add signal handler.  
 b. in PPCmac.pm and PPCboot.pm, add signal handler (lpar_netboot).  
 c. in lpar_netboot.expect, add signal handler to kill the spawned processes(hmc).  

@@ -37,6 +37,7 @@ Table of Contents
     tabch switch=mswitch switches.sshusername=admin switches.sshpassword=admin switches.switchtype=MellanoxIB
 
 
+The switches table will look like this:
 
 ~~~~
     #switch,snmpversion,username,password,privacy,auth,linkports,sshusername,sshpassword,switchtype,....  
@@ -51,6 +52,7 @@ If there is only one admin and one password for all the switches then put the en
 ~~~~
 
 
+The passwd table will look like this:
 
 ~~~~
     #key,username,password,cryptmethod,comments,disable
@@ -58,9 +60,11 @@ If there is only one admin and one password for all the switches then put the en
 ~~~~
 
 
+Consolidate syslog to MN/SN
 
 ### Setup ssh connection to the Mellanox Switch
 
+To run commands like xdsh and script to the Mellanox Switch, we need to setup ssh to run without prompting for a password to the Mellanox Switch. To do this run the following:
 
 ~~~~
     rspconfig mswitch sshcfg=enable
@@ -83,6 +87,7 @@ Use the following command to consolidate the syslog to the Management Node or Se
 
 #### Create IB switch configuration file
 
+To run xdsh commands to the Mellanox Switch, you must use the --devicetype input flag to xdsh. In addition you must add a configuration file for xdsh. See xdsh man page: http://xcat.sourceforge.net/man1/xdsh.1.html
 
 
 
@@ -100,6 +105,7 @@ For the Mellanox Switch the --devicetype is "IBSwitch::Mellanox"
 
 
 
+The file contains the following:
 
 ~~~~
     [main]
@@ -175,7 +181,9 @@ Interactive commands are not supported by xdsh. For interactive commands, use ss
 
 First, get http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-MIB.zip, unzip it. Copy the mib file MELLANOX-MIB.txt to /usr/share/snmp/mibs directory on the mn and sn (if the sn is the snmp trap destination.)
 
+Then,
 
+To configure, run:
 
 ~~~~
      monadd snmpmon <mswitch>
@@ -183,18 +191,21 @@ First, get http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-
 
 ~~~~
 
+To start monitoring, run:
 
 ~~~~
      monstart snmpmon <mswitch>
 ~~~~
 
 
+To stop monitoring, run:
 
 ~~~~
      monstop snmpmon <mswitch>
 ~~~~
 
 
+To deconfigure, run:
 
 ~~~~
      mondecfg snmpmon <mswitch>
@@ -216,6 +227,7 @@ Assume we have two hosts with UFM installed, called host1 and host2. First defin
 ~~~~
 
 
+Then exchange the SSH key so that it can run xdsh.
 
 ~~~~
      xdsh host1,host2 -K
@@ -241,6 +253,7 @@ Run the following command to make the UFM hosts to send the syslogs to the xCAT 
 ~~~~
 
 
+To test, run the following commands on the UFM hosts and see if the xCAT MN receives the new messages in /var/log/messages
 
 ~~~~
      logger xCAT "This is a test"

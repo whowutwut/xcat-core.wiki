@@ -107,7 +107,9 @@ A service node may also be used to run user applications in most cases.
 
 For reliability, availability, and serviceability purposes users may wish to configure backup service nodes in hierarchical cluster environments.
 
+The backup service node will be configured to be able to quickly take over from the original service node if a problem occurs.
 
+This is not an automatic failover feature. You will have to initiate the switch from the primary service node to the backup manually. The xCAT support will handle most of the setup and transfer of the nodes to the new service node.
 
 See Section 5, "Using a backup service node", later in this document for details on how to set this up.
 
@@ -121,6 +123,7 @@ In this document it is assumed that the cluster nodes will be diskless. The clus
 
 By default NIM uses bootp to install remote systems. However, you can switch to using dhcp if needed. See the description of how to do this in [XCAT_AIX_Cluster_Overview_and_Mgmt_Node]. If you are managing a Power 775 cluster you will have to set up dhcp on your management node to do hardware discovery. The current recommendation is to also use dhcp to install the service nodes. The service nodes can be left to use th default bootp when installing the compute nodes over HFI.
 
+The hardware management steps included in this document all refer to the Power 775 hardware. I you are using another hardware platform refer to [XCAT_System_p_Hardware_Management_for_HMC_Managed_Systems] for hardware management details.
 
 Before starting this process it is assumed you have configured an xCAT management node by following the process described in the AIX overview document. [XCAT_AIX_Cluster_Overview_and_Mgmt_Node]
 
@@ -142,7 +145,9 @@ See the following xCAT documents for instructions on how to configure these data
 
 When configuring the database you will need to add access for each of your service nodes. The process for this is described in the documentation mentioned above.
 
+The sample xCAT installp_bundle files mentioned below contain commented-out entries for each of the supported databases. You must edit the bundle file you use to un-comment the appropriate database rpms. If the required database packages are not installed on the service node then the xCAT configuration will fail.
 
+The database tar files that are available on the xCAT web site may contain multiple versions of RPMs - one for each AIX operating system level. When you are copying required software to your lpp_source resource make sure you copy the rpm that coincides with your OS level. Do not copy multiple versions of the same rpm to the NIM lpp_source directory.
 
 ## Setup for Power 775 Cluster
 
@@ -155,6 +160,7 @@ When configuring the database you will need to add access for each of your servi
 
 Note: At this point your hardware components should be defined in the xCAT database.
 
+The steps for defining nodes in a Power 775 cluster are discussed in [XCAT_Power_775_Hardware_Management]. See the section named "Define the LPAR Nodes and Create the Service/Utility LPARS".
 
 For more information on methods you can use to define xCAT nodes refer to the following document. ([Defining_cluster_nodes_on_System_P] )
 
@@ -186,6 +192,7 @@ For non-service nodes:
 
 Note: if the "servicenode" and "xcatmaster" values are not set then xCAT will default to use the value of the "master" attribute in the xCAT "site" definition.
 
+Other part of the service node definition and configuration , refer to the following documentation. It is the
 same for Linux or AIX.
 
 [Setting_Up_a_Linux_Hierarchical_Cluster/#define-the-service-nodes-in-the-database](Setting_Up_a_Linux_Hierarchical_Cluster/#define-the-service-nodes-in-the-database)
@@ -196,6 +203,7 @@ same for Linux or AIX.
 
 Distributing services to your service nodes will help alleviate the load on your management node and prevent potential bottlenecks from occurring in your cluster. You choose the services that you would like started on your service node by setting the attributes in the servicenode table. When the xcatd daemon is started or restarted on the service node, a check will be made by the xCAT code that the services from this table are configured on the service node and running, and will stop and start the service as appropriate.
 
+This check will be done each time the xcatd is restarted on the service node. If you do not wish this check to be done, and the service not to be restarted, use the reload option when starting the daemon on the service node:
 
 ~~~~
      xcatd -r
@@ -245,7 +253,9 @@ If you do not want any service started on the service nodes, then run the follow
 
 Note the setupntp attribute in the servicenode table is not use. You must use the setupntp postscripts and add it to the postscripts to be run on the service nodes and cluster nodes. For example:
 
+To have xCAT automatically set up ntp on the cluster nodes or servicenodes you must add the setupntp script to the list of postscripts that are run on the nodes. What this does is points to the nodes master as it's ntp server. For the service nodes it would be the Management Node, for the compute node it would be it's service node.
 
+To do this you can either modify the "postscripts" attribute for each node individually or you can just modify the definition of a group that all the nodes belong to.
 
 For example, if all your nodes belong to the group "compute" then you could add setupntp to the group definition by running the following command.
 
@@ -284,6 +294,7 @@ An xCAT osimage definition is used to keep track of a unique operating system im
 
 In order to use NIM to perform a remote network boot of a cluster node the NIM software must be installed, NIM must be configured, and some basic NIM resources must be created.
 
+The mknimimage will handle all the NIM setup as well as the creation of the xCAT osimage definition. It will not attempt to reinstall or reconfigure NIM if that process has already been completed. See the mknimimage man page for additional details.
 
 Note: If you wish to install and configure NIM manually you can run the AIX nim_master_setup command (Ex. "nim_master_setup -a mk_resource=no -a device=&lt;source directory&gt;") or use other NIM commands such as nimconfig.
 
@@ -326,6 +337,7 @@ Note: Another alternative is to run mknimimage without the additional resources 
 
 When the command completes it will display the osimage definition which will contain the names of all the NIM resources that were created. The naming convention for the NIM resources that are created is the osimage name followed by the NIM resource type, (ex. " 610SNimage_lpp_source"), except for the SPOT name. The default name for the SPOT resource will be the same as the osimage name.
 
+The xCAT osimage definition can be listed using the lsdef command, modified using the chdef command and removed using the rmnimimage command. See the man pages for details.
 
 In some cases you may also want to modify the contents of the NIM resources. For example, you may want to change the bosinst_data file or add to the resolv_conf file etc. For details concerning the NIM resources refer to the NIM documentation.
 
@@ -336,6 +348,7 @@ You can list NIM resource definitions using the AIX lsnim command. For example, 
 ~~~~
 
 
+To see the actual contents of a NIM resource use
 
 ~~~~
     nim -o showres <resource name>
@@ -357,12 +370,14 @@ If you are using PostgreSQL or DB2 you must make sure the node starts out with e
 A NIM image_data resource is a file that contains stanzas of information that is used when creating file systems on the node. To use this support you must create the file , define it as a NIM resource, and add it to the xCAT osimage definition.
 
 
+To help simplify this process xCAT ships a sample image_data file called
 
 ~~~~
     /opt/xcat/share/xcat/image_data/xCATsnData
 ~~~~
 
 
+This file assumes you will have at least 70G of disk space available. It also sets the physical partition size to 128M.
 
 
 It sets the following default file system sizes.
@@ -383,11 +398,13 @@ It sets the following default file system sizes.
 If you need to change any of these be aware that you must change two stanzas for each file system. One is the fs_data and the other is the corresponding lv_data.
 
 
+Once you have settled on a final version of the image_data file you can copy it to the location that will be used when defining NIM resources.
 
     (ex. /install/nim/image_data/myimage_data)
 
 
 
+To define the NIM resource you could use the SMIT interfaces or run a command similer to the following.
 
 
 
@@ -398,6 +415,7 @@ If you need to change any of these be aware that you must change two stanzas for
 ~~~~
 
 
+To add these bundle resources to your xCAT osimage definition run:
 
 ~~~~
     chdef -t osimage -o 610SNimage image_data=myimage_data
@@ -410,7 +428,9 @@ If you need to change any of these be aware that you must change two stanzas for
 
 An xCAT AIX service node must also be installed with additional xCAT and prerequisite software.
 
+The required software is specified in the sample bundle files discussed below.
 
+To simplify this process xCAT includes all required xCAT and open source dependent software in the following files:
 
 ~~~~
     core-aix-<version>.tar.gz
@@ -418,6 +438,7 @@ An xCAT AIX service node must also be installed with additional xCAT and prerequ
 ~~~~
 
 
+The required software must be copied to the NIM lpp_source that is being used for the service node image. The easiest way to do this is to use the following command:
 
 ~~~~
     nim -o update
@@ -441,6 +462,7 @@ For Power 775 Clusters, you should add the DFM and hdwr_svr into the list of pac
 ~~~~
   mkdir -p /install/post/otherpkgs/aix/ppc64/dfm
 ~~~~
+Copy the DFM and hdwr_svr the packages to the suggested target location on the xCAT MN:
 
 ~~~~
 
@@ -463,11 +485,13 @@ And add the following into the bundle file:
  R:xCAT-dfm*
 ~~~~
 
+The required software must be copied to the NIM lpp_source that is being used for the service node image. Assuming you are using AIX 7.1 you could copy all the appropriate rpms to your lpp_source resource (ex. 710SNimage_lpp_source) using the following commands:
 
 ~~~~
  nim -o update packages=all -a source=/install/post/otherpkgs/aix/ppc64/dfm 710SNimage_lpp_source
 ~~~~
 
+The NIM command will find the correct directories and update the appropriate lpp_source resource directories.
 
 After Initiate a network boot in [Setting_Up_an_AIX_Hierarchical_Cluster] or Initiate a network boot for Power 775 support in [Setting_Up_an_AIX_Hierarchical_Cluster], the DFM and hdwr_svr will be installed on the AIX SN automatically. 
 
@@ -475,9 +499,11 @@ After Initiate a network boot in [Setting_Up_an_AIX_Hierarchical_Cluster] or Ini
  
 
 
+The NIM command will find the correct directories and update the appropriate lpp_source resource directories.
 
 #### Additional diskless dump software (optional)
 
+The AIX ISCSI dump support requires the devices.tmiscw fileset. This is currently available from the AIX Expansion Pack.
 
 If you plan to create dump resources for your diskless nodes you must have this software installed on you management node and service nodes.
 
@@ -487,7 +513,9 @@ For the service nodes you should copy this fileset to your lpp_source resources 
 
 #### Additional Power 775 software (optional)
 
+The Power 775 cluster requires additional software to support HFI. These additional installp file sets must also be copied to the NIM lpp_source resource you are using. This includes HFI and related ML0 device drivers.
 
+The following is a list of the required software.
 
 
 ~~~~
@@ -503,6 +531,7 @@ For the service nodes you should copy this fileset to your lpp_source resources 
 
 Note: This software is not yet generally available. It can be provided on request.
 
+Copy the filesets to your lpp_source resource directory.
 
 You could do this by placing the required packages into a directory (ex. /hfi) and then execute the "nim -o update" command to copy images to lpp_source directory.
 
@@ -515,6 +544,7 @@ For example:
 
 ~~~~
 
+Create an installp_bundle containing the require HFI filesets.
 
 For example you could create the bundle file xCATaixHFIdd.bnd in the /install/nim/installp_bundle directory. The contents would be something like the following:
 
@@ -544,7 +574,9 @@ Add the name of the HFI installp_bundle resource to the osimage definition that 
 
 #### Include additional files for Power 775 support
 
+The xCAT administrator may want to include additional files that they want to be synchronized on the Power 775 service nodes. These additional files and postscripts can be included in the /install/postscripts/synclist file.
 
+To include the synclist file to the xCAT osimage used for the service nodes, you can run a command similar to the following.
 
 ~~~~
     chdef -t osimage -o 610SNimage synclists=/install/postscripts/synclist
@@ -553,6 +585,7 @@ Add the name of the HFI installp_bundle resource to the osimage definition that 
 
 #### Using NIM installp_bundle resources
 
+To get all this additional software installed we need a way to tell NIM to include it in the installation. To facilitate this, xCAT provides sample NIM installp bundle files. (Always make sure that the contents of the bundle files you use are the packages you want to install and that they are all in the appropriate lpp_source directory.)
 
 Starting with xCAT version 2.4.3 there will be a set of bundle files to use for installing a service node. They will be in:
 
@@ -561,15 +594,20 @@ Starting with xCAT version 2.4.3 there will be a set of bundle files to use for 
 ~~~~
 
 
+There is a version corresponding to the different AIX OS levels. (xCATaixSN71.bnd, xCATaixSN61.bnd etc.) Just use the one that corresponds to the version of AIX you are running.
 
 Note: For earlier version of xCAT the sample bundle files are shipped as part of the xCAT tarball file.
 
+To use the bundle file you need to define it as a NIM resource and add it to the xCAT osimage definition.
 
+Copy the bundle file ( say xCATaixSN61.bnd ) to a location where it can be defined as a NIM resource, for example "/install/nim/installp_bundle".
 
+To define the NIM resource you can run the following command.
 
     nim -o define -t installp_bundle -a server=master -a location=/install/nim/installp_bundle/xCATaixSN61.bnd xCATaixSN61
 
 
+To add this bundle resources to your xCAT osimage definition run:
 
 ~~~~
     chdef -t osimage -o 610SNimage installp_bundle="xCATaixSN61"
@@ -580,9 +618,11 @@ Important Note: The sample xCAT bundle files mentioned above contain commented-o
 
 #### Check the osimage (optional)
 
+To avoid potential problems when installing a node it is adviseable to verify that all the additional software that you wish to install has been copied to the appropriate NIM lpp_source directory.
 
 Any software that is specified in the "otherpkgs" or the "installp_bundle" attributes of the xCAT osimage definition must be available in the lpp_source directories.
 
+To find the location of the lpp_source directories run the "lsnim -l &lt;lpp_source_name&gt;" command:
 
 ~~~~
     lsnim -l 610SNimage_lpp_source
@@ -591,6 +631,7 @@ Any software that is specified in the "otherpkgs" or the "installp_bundle" attri
 
 If the location of your lpp_source resource is "/install/nim/lpp_source/610SNimage_lpp_source/" then you would find rpm packages in "/install/nim/lpp_source/610SNimage_lpp_source/RPMS/ppc" and you would find your installp and emgr packages in "/install/nim/lpp_source/610SNimage_lpp_source/installp/ppc".
 
+To find the location of the installp_bundle resource files you can use the NIM "lsnim -l" command. For example,
 
 ~~~~
     lsnim -l xCATaixSN61
@@ -606,6 +647,7 @@ Starting with xCAT version 2.4.3 you can use the xCAT chkosimage command to do t
 
 In addition to letting you know what software is missing from your lpp_source the chkosimage command will also indicate if there are multiple files that match the entries in your bundle file. This can happen when you use wild cards in the packages names added to the bundle file. In this case you must remove any old packages so that there is only one rpm selected for each entry in the bundle file.
 
+To automate this process you may be able to use the "-c" (clean) option of the chkosimage command. This option will keep the rpm that was most recently written to the directory and remove the others. (Be careful when using this option!)
 
 For example,
 
@@ -616,6 +658,7 @@ For example,
 
 ### Define xCAT networks
 
+Create an xCAT network definition for each Ethernet or HFI network that contains cluster nodes. You will need a name for the network and values for the following attributes.
 
 net The network address.
 
@@ -632,6 +675,7 @@ For example, to define an ethernet network called net1:
 ~~~~
 
 
+To create an HFI network definition called "hfinet" you could run a command similar to the following.
 
 ~~~~
     mkdef -t network -o hfinet net=20.0.0.0  mask=255.0.0.0 gateway=20.7.4.5
@@ -644,6 +688,7 @@ Depending on your specific cluster setup, you may need to create additional NIM 
 
 NIM network definitions represent the networks used in the NIM environment. When you configure NIM, the primary network associated with the NIM master is automatically defined. You need to define additional networks only if there are nodes that reside on other local area networks or subnets. If the physical network is changed in any way, the NIM network definitions need to be modified.
 
+To create the NIM network definitions corresponding to the xCAT network definitions you can use the xCAT xcat2nim command.
 
 For example, to create the NIM definitions corresponding to the xCAT "clstr_net" network you could run the following command.
 
@@ -655,9 +700,11 @@ For example, to create the NIM definitions corresponding to the xCAT "clstr_net"
 
 Manual method
 
+The following is an example of how to define a new NIM network using the NIM command line interface.
 
 Step 1
 
+Create a NIM network definition. Assume the NIM name for the new network is "clstr_net", the network address is "10.0.0.0", the network mask is "255.0.0.0", and the default gateway is "10.0.0.247".
 
 ~~~~
     nim -o define -t ent -a net_addr=10.0.0.0 -a snm=255.0.0.0 -a routing1='default 10.0.0.247' clstr_net
@@ -666,6 +713,7 @@ Step 1
 
 Step 2
 
+Create a new interface entry for the NIM "master" definition. Assume that the next available interface index is "2" and the hostname of the NIM master is "xcataixmn". This must be the hostname of the management node interface that is connected to the "clstr_net" network.
 
 ~~~~
     nim -o change -a if2='clstr_net xcataixmn 0' -a cable_type2=N/A master
@@ -676,6 +724,7 @@ Step 3 - (optional)
 
 If the new subnet is not directly connected to a NIM master network interface then you should create NIM routing information
 
+The routing information is needed so that NIM knows how to get to the new subnet. Assume the next available routing index is "2", and the IP address of the NIM master on the "master_net" network is "8.124.37.24". Assume the IP address on the NIM master on the "clstr_net" network is " 10.0.0.241". This command will set the route from "master_net" to "clstr_net" to be " 10.0.0.241" and it will set the route from "clstr_net" to "master_net" to be "8.124.37.24".
 
 ~~~~
     nim -o change -a routing2='masternet 10.0.0.241 8.124.37.24' clstrnet_
@@ -700,25 +749,31 @@ See the NIM documentation for details on creating additional network and route d
 
 If you did not already create the xCAT "service" group when you defined your nodes then you can do it now using the mkdef or chdef command.
 
+There are two basic ways to create xCAT node groups. You can either set the "groups" attribute of the node definition or you can create a group directly. You can set the "groups" attribute of the node definition when you are defining the node with the mkdef command or you can modify the attribute later using the chdef command. For example, if you want to create the group called "service" with the members sn01 and sn02 you could run chdef as follows.
 
 ~~~~
     chdef -t node -p -o sn01,sn02 groups=service
 ~~~~
 
 
+The "-p" option specifies that "service" be added to any existing value for the "groups" attribute.
 
+The second option would be to create a new group definition directly using the mkdef command as follows.
 
 ~~~~
     mkdef -t group -o service members="sn01,sn02"
 ~~~~
 
 
+These two options will result in exactly the same definitions and attribute values being created.
 
 ### Set Service Node Attributes (optional)
 
 In some cases it may be necessary to set server-related attributes for the service nodes.
 
+This includes the nfserver, tftpserver, monserver, xcatmaster, and servicenode attributes.
 
+The default values for these attributes is the IP address of the management node.
 
 For example, you might want to boot the service node from some other service node rather than the management. Or you might want your nfs server to be something other than the management node. Etc.
 
@@ -731,6 +786,7 @@ For example, to set the xcatmaster and servicenode attributes of the service nod
 ~~~~
 
 
+There are additional service node attributes that can be set to automatically start and setup services on the service nodes.
 
 ~~~~
     tabdump -d servicenode
@@ -743,12 +799,15 @@ to see AIX supported attributes.
 
 xCAT supports the running of customization scripts on the nodes when they are installed.
 
+This support includes:
 
   * The running of a set of default customization scripts that are required by xCAT.
 You can see what scripts xCAT will run by default by looking at the "xcatdefaults" entry in the xCAT "postscripts" database table. ( I.e. Run "tabdump postscripts".). You can change the default setting by using the xCAT chtab or tabedit command. The scripts are contained in the /install/postscripts directory on the xCAT management node.
   * The optional running of customization scripts provided by xCAT.
+There is a set of xCAT customization scripts provided in the /install/postscripts directory that can be used to perform optional tasks such as additional adapter configuration.
   * The optional running of user-provided customization scripts.
 
+To have your script run on the nodes:
 
   1. Put a copy of your script in /install/postscripts on the xCAT management node. (Make sure it is executable.)
   2. When using service nodes make sure the postscripts are copied to the /install/postscripts directories on each service node.
@@ -761,6 +820,7 @@ You can see what scripts xCAT will run by default by looking at the "xcatdefault
 
 (The "-p" means to add these to whatever is already set.)
 
+The customization scripts are run during the post boot process ( during the processing of /etc/inittab).
 
 Note: For diskfull installs if you wish to have a script run after the install but before the first reboot of the node you can create a NIM script resource and add it to your osimage definition.
 
@@ -782,7 +842,9 @@ Note: There is a sample postscript called "make_sn_fs" in /install/postscripts t
 
 #### Add NTP setup script (optional)
 
+To have xCAT automatically set up ntp on the cluster nodes you must add the setupntp script to the list of postscripts that are run on the nodes.
 
+To do this you can either modify the "postscripts" attribute for each node individually or you can just modify the definition of a group that all the nodes belong to.
 
 For example, if all your nodes belong to the group "compute" then you could add setupntp to the group definition by running the following command.
 
@@ -806,6 +868,7 @@ Note: AIX user in xCAT 2.8.3 or later should use postscript configeth_aix instea
 
 ###### Configuring Secondary Adapter
 
+To configure secondary adapters, see [Configuring_Secondary_Adapters](Configuring_Secondary_Adapters).
 
 ###### Configuring xCAT SN Hierarchy Ethernet Adapters(Power 775 DFM Only)
 
@@ -813,7 +876,9 @@ See the following documentation [Configuring_xCAT_SN_Hierarchy_Ethernet_Adapter_
 
 ####  Power 775 configuration scripts
 
+There are several post scripts required for the Power 775 cluster that are used to update the xCAT service nodes. They are used to configure NIM, HFI interfaces, and setup the xCAT DB2 client environment.
 
+The following postscripts should be available in the /install/postscripts/ directory on the management node.
 
 ~~~~
     confighfi
@@ -823,9 +888,13 @@ See the following documentation [Configuring_xCAT_SN_Hierarchy_Ethernet_Adapter_
 
 
 
+The names of the scripts listed above must be added to the "postbootscripts" attribute of the the service node (or service group) definitions.
 
+The order of the scripts is important.
 
+The "db2install" script must come before the "servicenode" script and the "odbcsetup" script must come after.
 
+To set the postscripts attribute you can run a command similar to the following.
 
 ~~~~
     chdef -t group service postbootscripts=confighfi,db2install,servicenode,odbcsetup
@@ -848,7 +917,9 @@ Some scripts are included by default or by setting other attributes. It may be u
 ~~~~
 
 
+The Power 775 service node requires additional files. These are all specified in the /install/postscripts/synclist file.
 
+To include them in the xCAT osimage used for the xCAT service nodes you can run a command similar to the following.
 
 ~~~~
     chdef -t osimage -o 71BSNimage synclists=/install/postscripts/synclist
@@ -863,10 +934,13 @@ Some scripts are included by default or by setting other attributes. It may be u
 
 #### Add disk mirroring script (optional)
 
+To automatically set up disk mirroring on the service nodes when they are installed you can use the "aixvgsetup" sample script provided by xCAT.
 
+This script is available in the /install/postscripts directory on the management node. It can be copied and modified to include the the disks you wish to include in the rootvg volume group.
 
 You must add the aixvgsetup script to the list of postscripts that are run on the nodes.
 
+To do this you can either modify the "postscripts" attribute for each service node individually or you can just modify the definition of a group that all the service nodes belong to.
 
 For example, if all your service nodes belong to the group "service" then you could add aixvgsetup to the group definition by running the following command.
 
@@ -875,6 +949,7 @@ For example, if all your service nodes belong to the group "service" then you co
 ~~~~
 
 
+This script assumes that the disk(s) is available and usable as a boot disk.
 
 It will run the AIX extendvg, mirrorvg, bosboot, and bootlist commands.
 
@@ -894,6 +969,7 @@ It will run the AIX extendvg, mirrorvg, bosboot, and bootlist commands.
 You can use the xCAT xcat2nim command to automatically create NIM machine and group definitions based on the information contained in the xCAT database. By doing this you synchronize the NIM and xCAT names so that you can use the same target names when running either an xCAT or NIM command.
 
 
+To create NIM machine definitions for your service nodes you could run the following command.
 
 
 
@@ -904,6 +980,7 @@ You can use the xCAT xcat2nim command to automatically create NIM machine and gr
 
 
 
+To create NIM group definition for the group "service" you could run the following command.
 
 ~~~~
     xcat2nim -t group -o service
@@ -911,6 +988,7 @@ You can use the xCAT xcat2nim command to automatically create NIM machine and gr
 
 
 
+To check the NIM definitions you could use the NIM lsnim command or the xCAT xcat2nim command. For example, the following command will display the NIM definitions of the nodes contained in the xCAT group called "service", (from data stored in the NIM database).
 
 
 
@@ -926,12 +1004,15 @@ If you are working with High Performance Computing (HPC) or with the P775 cluste
 
   * [Setting_up_all_IBM_HPC_products_in_a_Stateful_Cluster]
 
+The expectation is that xCAT software will automatically setup the xCAT DB2 client environment on the P775 xCAT SN. It is important that you setup the proper DB2 environment to be exported from the xCAT EMS. Please reference the xCAT DB2 documentation where you should focus on the requirements needed for the xCAT SN.
 
   * [Setting_Up_DB2_as_the_xCAT_DB]
 
 ### Create prescripts (optional)
 
+The xCAT prescript support is provided to to run user-provided scripts during the node initialization process. These scripts can be used to help set up specific environments on the servers that handle the cluster node deployment. The scripts will run on the install server for the nodes. (Either the management node or a service node.) A different set of scripts may be specified for each node if desired.
 
+One or more user-provided prescripts may be specified to be run either at the beginning or the end of node initialization. The node initialization on AIX is done either by the nimnodeset command (for diskfull nodes) or the mkdsklsnode command (for diskless nodes.)
 
 
 You can specify a script to be run at the beginning of the nimnodeset or mkdsklsnode command by setting the prescripts-begin node attribute.
@@ -947,6 +1028,7 @@ See the following for the format of the prescript table: [Postscripts_and_Prescr
 
 
 
+The attributes may be set using the chdef command.
 
 
 For example, if you wish to run the foo and bar prescripts at the beginning of the nimnodeset command you would run a command similar to the following.
@@ -979,6 +1061,7 @@ For example, to set up all the nodes in the group "service" to install using the
 ~~~~
 
 
+To verify that you have allocated all the NIM resources that you need you can run the "lsnim -l" command. For example, to check the node "clstrn01" you could run the following command.
 
 
 
@@ -988,6 +1071,7 @@ For example, to set up all the nodes in the group "service" to install using the
 
 ~~~~
 
+The command will also set the "profile" attribute in the xCAT node definitions to "610SNimage ". Once this attribute is set you can run the nimnodeset command without the "-i" option.
 
 ### Open a remote console (optional)
 
@@ -995,12 +1079,14 @@ You can open a remote console to monitor the boot progress using the xCAT rcons 
 
 If you wish to monitor a network installation you must run rcons before initiating a network boot.
 
+To configure conserver run:
 
 ~~~~
     makeconservercf
 ~~~~
 
 
+To start a console:
 
 ~~~~
     rcons node01
@@ -1027,12 +1113,15 @@ Note: If you receive timeout errors from the rnetboot command, you may need to i
 
 #### Network boot for Power 775
 
+This xCAT support is available starting with xCAT 2.6.
 
 With the Power 775 support xCAT includes an additional method for performing a network boot of the nodes.
 
 For p775 systems you can run the xCAT rbootseq command to set the boot device, and then run xCAT rpower command to power on or reset the nodes to boot from the HFI network.
 
+The rbootseq/rpower command sequence actually provides better performance and is recommended for p775 systems booting of nodes over the HFI network.
 
+To initiate a network boot of the service nodes you could run the following commands.
 
 ~~~~
     rbootseq aixnodes net
@@ -1118,6 +1207,7 @@ Note: AIX user in xCAT 2.8.3 or later should use postscript configeth_aix instea
 During the node boot up there are several xCAT post scripts that are run that will configure the node as an xCAT service node. It is advisable to check the service nodes to make sure they are configured correctly before proceeding.
 
 
+There are several things that can be done to verify that the service nodes have been configured correctly.
 
 
 
@@ -1152,9 +1242,13 @@ xCAT AIX stateless/statelite compute nodes need to mount NFS directories from th
 
 ### Set up statelite support (for diskless-stateless nodes only)
 
+This support is available in xCAT version 2.5 and beyond.
 
+The xCAT statelite support for AIX provides the ability to "overlay" specific files or directories over the standard diskless-stateless support.
 
+There is a complete description of the statelite support in&nbsp;: [XCAT_AIX_Diskless_Nodes#AIX_statelite_support](XCAT_AIX_Diskless_Nodes/#aix_statelite_support).
 
+To set up the statelite support you must:
 
   1. fill in one or more to the statelite tables in the xCAT database.
   2. Run the "mknimimage -u" command which will use that information to modify the SPOT resource.
@@ -1163,6 +1257,7 @@ Note: You could also fill in the statelite tables before initially running the m
 
 ### Define xCAT networks
 
+Create a network definition for each network that contains cluster nodes. You will need a name for the network and values for the following attributes.
 
 net The network address.
 
@@ -1171,6 +1266,7 @@ mask The network mask.
 gateway The network gateway.
 
 
+This "How-To" assumes that all the cluster node management interfaces and the xCAT management node interface are on the same network. You can use the xCAT mkdef command to define the network.
 
 For example:
 
@@ -1234,12 +1330,14 @@ If you are working on a Power 775 cluster, to bring up all the HFI interfaces on
 
 Verify that the node definitions include the required information.
 
+To get a listing of the node definition you can use the lsdef command. For example to display the definitions of all nodes in the group "aixnodes" you could run the following command.
 
 ~~~~
     lsdef -t node -l -o aixnodes
 ~~~~
 
 
+The output for one diskless node might look something like the following:
 
 ~~~~
     Object name: clstrn02
@@ -1270,6 +1368,7 @@ Note: xCAT supports many different cluster environments and the attributes that 
 
 Make sure "servicenode" is set to the name of the service node as known by the management node and "xcatmaster" is set to the name of the service node as known by the node.
 
+To modify the node definitions you can use the chdef command.
 
 For example to set the xcatmaster attribute for node "clstrn01" you could run the following.
 
@@ -1315,12 +1414,15 @@ Note: ip attribute is setting to the HFI IP address that works on compute node.
 
 xCAT supports the running of customization scripts on the nodes when they are installed. For diskless nodes these scripts are run when the /etc/inittab file is processed during the node boot up.
 
+This support includes:
 
   * The running of a set of default customization scripts that are required by xCAT.
 You can see what scripts xCAT will run by default by looking at the "xcatdefaults" entry in the xCAT "postscripts" database table. ( I.e. Run "tabdump postscripts".). You can change the default setting by using the xCAT chtab or tabedit command. The scripts are contained in the /install/postscripts directory on the xCAT management node.
   * The optional running of customization scripts provided by xCAT.
+There is a set of xCAT customization scripts provided in the /install/postscripts directory that can be used to perform optional tasks such as additional adapter configuration. (See the "configiba" script for example.)
   * The optional running of user-provided customization scripts.
 
+To have your script run on the nodes:
 
   1. Put a copy of your script in /install/postscripts on the xCAT management node. (Make sure it is executable.)
   2. When using service nodes make sure the postscripts are copied to the /install/postscripts directories on each service node.
@@ -1337,6 +1439,7 @@ Note: The customization scripts are run during the boot process (out of /etc/ini
 
 ### Power 775 configuration scripts (optional)
 
+Thee are additional post scripts required to configure HFI interfaces when working with Power 775 configuration. You will need to make sure that the xCAT HFI scripts confighfi is properly copied into the /install/postscript/ directory. You will then need to allocate the postscripts to the proper xCAT OS images being used with installation for xCAT SN and xCAT CN.
 
 ~~~~
     chdef clstrn02 postscripts=confighfi
@@ -1345,12 +1448,14 @@ Note: The customization scripts are run during the boot process (out of /etc/ini
 
 Note: There is a design limitation in AIX HFI driver implementation that hf0 is always left in "Defined" state on diskless compute nodes. xCAT provides a workaround as following in confighfi postscript to configure interface hf0 to be "Available" state:
 
+Change line 126 in confighfi from:
 
 ~~~~
      for i in 1 2 3
 ~~~~
 
 
+To:
 
 ~~~~
      for i in 0 1 2 3
@@ -1359,8 +1464,10 @@ Note: There is a design limitation in AIX HFI driver implementation that hf0 is 
 
 ### Set up prescripts (optional)
 
+The xCAT prescript support is provided to to run user-provided scripts during the node initialization process. These scripts can be used to help set up specific environments on the servers that handle the cluster node deployment. The scripts will run on the install server for the nodes. (Either the management node or a service node.) A different set of scripts may be specified for each node if desired.
 
 
+One or more user-provided prescripts may be specified to be run either at the beginning or the end of node initialization. The node initialization on AIX is done either by the nimnodeset command (for diskfull nodes) or the mkdsklsnode command (for diskless nodes.)
 
 
 For more information about using the xCAT prescript support refer: [Postscripts_and_Prescripts](Postscripts_and_Prescripts).
@@ -1380,7 +1487,9 @@ For example, to set up all the nodes in the group "aixnodes" to boot using the S
 ~~~~
 
 
+The command will define and initialize the NIM machines. It will also set the "provmethod" attribute in the xCAT node definitions to "61cosi ".
 
+To verify that NIM has allocated the required resources for a node and that the node is ready for a network boot you can run the "lsnim -l" command. For example, to check node "node01" you could run the following command.
 
 ~~~~
     lsnim -l node01
@@ -1389,10 +1498,13 @@ For example, to set up all the nodes in the group "aixnodes" to boot using the S
 
 Note:
 
+The NIM initialization of multiple nodes is done sequentially and takes approximately three minutes per node to complete. If you are planning to initialize multiple nodes you should plan accordingly.
 
 #### Verifying the node initialization before booting (optional)
 
+Once the mkdsklsnode command completes you can log on to the service node and verify that it has been configured correctly.
 
+The things to check include the following:
 
   * See if the NIM resources and client definitions have been created. ("lsnim -l")
   * If using dhcp check /etc/dhcpsd.cnf for the correct node entries.
@@ -1407,12 +1519,14 @@ You can open a remote console to monitor the boot progress using the xCAT rcons 
 
 If you wish to monitor a network installation you must run rcons before initiating a network boot.
 
+To configure conserver run:
 
 ~~~~
     makeconservercf
 ~~~~
 
 
+To start a console:
 
 ~~~~
     rcons node01
@@ -1481,7 +1595,9 @@ Starting from xCAT 2.6 and working in Power 775 cluster, there are two ways to i
 
 For reliability, availability, and serviceability purposes you may wish to use backup service nodes in your hierarchical cluster.
 
+The backup service node will be set up to quickly take over from the original service node if a problem occurs.
 
+This is not an automatic fail over feature. You will have to initiate the switch from the primary service node to the backup manually. The xCAT support will handle most of the setup and transfer of the nodes to the new service node.
 
 Note: This procedure could also be used to simply switch the cluster diskless compute nodes to a new service node.
 
@@ -1491,6 +1607,7 @@ Abbreviations used below:
 
 MN&nbsp;: - management node.
 SN&nbsp;: - service node.
+CN&nbsp;: - compute node.
 
 ### Initial deployment
 
@@ -1507,6 +1624,7 @@ Note-
 xcatmaster:&nbsp;: The hostname of the xCAT service node as known by the node.
 servicenode:&nbsp;: The hostname of the xCAT service node as known by the management node.
 
+To specify a backup service node you must specify a comma-separated list of two service nodes for the "servicenode" value. The first one will be the primary and the second will be the backup (or new SN) for that node.
 
 For the "xcatmaster" value you should only include the primary name of the service node as known by the node.
 
@@ -1528,7 +1646,9 @@ In the following example assume the SN interface to the MN is on the "a" network
 
 ~~~~
 
+The process can be simplified by creating xCAT node groups to use as the <noderange&gt; in the chdef command.
 
+To create an xCAT node group containing all the nodes that have the service node "SN27" you could run a command similar to the following.
 
 ~~~~
     mkdef -t group -o SN27group -w  servicenode=SN27
@@ -1541,11 +1661,13 @@ When you run themkdsklsnode command to define and initialize the CNs, it will au
 
 In some cases the commands will also create unique NIM resolv_conf resources on the primary and backup service nodes. For more information on setting up cluster name resolution see: [Cluster_Name_Resolution]
 
+The [mkdsklsnode](http://xcat.sourceforge.net/man1/mkdsklsnode.1.html), and [rmdsklsnode](http://xcat.sourceforge.net/man1/rmdsklsnode.1.html) commands also support the "-p|--primarySN" and "- b|--backupSN" options. You can use these options to target either the primary or backup service nodes in case you do not wish to update both. These option could be used to initialize the primary service node first, to get the nodes booted and running, and then initialized the backup SN later while the nodes are running.
 
 ### Synchronizing statelite persistent files
 
 If you are using the xCAT AIX "statelite" support you may need to replicate your statelite files to the backup (or new) service node.
 
+This would be the case if you are using the service node as the server for the statelite persistent directory.
 
 In this case you need to copy your statelite files and directories to the backup service node and keep them synchronized over time.
 
@@ -1558,7 +1680,9 @@ For example, to copy and/or update the /nodedata directory on the backup service
 ~~~~
 
 
+The xCAT [snmove](http://xcat.sourceforge.net/man1/snmove.1.html) command may also be used to synchronize files from the primary service node to the backup service node.
 
+This option for the snmove command is available in xCAT 2.6.10 and beyond.
 
 If you run this command with the "-l" option it will attempt to use prsync to update the statelite persistent directory on the backup service node. This will only be done if the server specified in the "statelite" table is the primary service node.
 
@@ -1594,6 +1718,7 @@ For example, if you want to switch all the compute nodes that use service node "
 
 Modified database attributes
 
+The snmove command will check and set several node attribute values.
 
 
 
@@ -1608,6 +1733,7 @@ Synchronize statelite persistent directories
 
 In some cases, if you are using the xCAT AIX statelite support, the snmove command will synchronize the persistent statelite directories from the nodes primary service node to it's backup service node. This will only be done if the server specified in the "statelite" table is the primary service node.
 
+This feature for the snmove command is available in xCAT 2.6.10 and beyond.
 
 Run postscripts on the nodes
 
@@ -1623,8 +1749,11 @@ If the node is up the snmove command will also perform some configuration on the
 
 If you are using the xCAT statelite support you may need to modify the statelite and litetree tables.
 
+This would be necessary if any of the entries in the tables include the name of the primary service node as the server for the file or directory. In this case you would have to change those entries to the name of the backup service node.
 
+The snmove command mentioned above will check the "statelite" table and make any necessary changes.
 
+This option for the snmove command is available in xCAT 2.6.10 and beyond. If you are using an earlier version of xCAT you will have to make these changes manually.
 
 If you are using the "litetree" table you will have to make any required changes manually and also make sure any files that are available on the primary service node are also available on the backup service node.
 
@@ -1659,9 +1788,11 @@ For example, if you wish to initialize the diskless compute node named "compute0
 ~~~~
 
 
+The mkdsklsnode may be run while the node is currently running to reduce node downtime.
 
 #### Shut down the node
 
+To shut down the nodes you can use xdsh to run the shutdown command on the nodes.
 
 ~~~~
     xdsh SN27group "shutdown -F &"
@@ -1677,6 +1808,7 @@ If the node is down or not responding you can use the rpower  command to shut th
 
 Diskless CNs will have to be re-booted to have them switch to the new SN. You can use the xCAT rnetboot command to boot the nodes from the backup SN.
 
+The rnetboot command will get the new SN information from the xCAT database and perform a directed boot request from the node to the new SN. When the node boots up it will be configured as a client of the NIM master on the new SN. For example, to reboot all the nodes that are in the xCAT group "SN27group" you could run the following command.
 
 ~~~~
     rnetboot SN27group
@@ -1689,6 +1821,7 @@ However, DO NOT try to use the rpower command alone to reboot the nodes. This wo
 
 ### Switching back
 
+The process for switching nodes back will depend on what must be done to recover the original service node. Essentially the SN must have all the NIM resources and definitions restored and operations completed before you can use it.
 
 If you are using the xCAT statelite support then you must make sure you have the latest files and directories copied over and that you make any necessary changes to the statelite and/or litetree tables.
 
@@ -1703,7 +1836,9 @@ For example:
 ~~~~
 
 
+This command will check each node definition to get the osimage it is using. It will then check for the primary and backup service nodes and do the required configuration for the one that needs to be configured.
 
+Once the SN is ready you can run the snmove command to switch the node definitions to point to it. For example, if you assume the nodes are currently managed by the "SN28" service node then could could switch them back to the "SN27" SN with the following command.
 
 ~~~~
     svmove SN27group -d SN27
@@ -1714,6 +1849,7 @@ If your compute nodes are diskless and you are NOT using an external NFS server 
 
 ## Cleanup
 
+The NIM definitions and resources that are created by xCAT commands are not automatically removed. It is therefore up to the system administrator to do some clean up of unused NIM definitions and resources from time to time. (The NIM lpp_source and SPOT resources are quite large.) There are xCAT commands that can be used to assist in this process.
 
 ### Removing NIM machine definitions
 
@@ -1735,6 +1871,7 @@ For example, to remove the NIM machine definition corresponding to the xCAT node
 ~~~~
 
 
+The xcat2nim and rmdsklsnode command are intended to make it easier to clean up NIM machine definitions that were created by xCAT. You can also use the AIX nim command directly. See the AIX/NIM documentation for details.
 
 ### Removing NIM resources
 

@@ -12,6 +12,7 @@ Table of Contents
 
 ## Problems
 
+The current xcat rest api has several deficiencies that need correcting: 
 
   * not all xcat functionality is covered, or even the most commonly used function 
   * the documentation was poor and incomplete 
@@ -21,6 +22,7 @@ Table of Contents
 
 ## Enhancements
 
+This is the list of what should be done to correct these problems (in approximate priority order): 
 
   * **test, fix, &amp; document the api calls for the resources that are currently in the document: images, networks, site, table, vms.**
     * i've completed most of the node api calls as a model for how the code should be structured, for how the json input and output should be structured, and what the documentation should be like. The rest of the resources should follow this example. 

@@ -23,6 +23,7 @@ Table of Contents
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## THE xCAT ROLLING UPDATE SUPPORT IS OBSOLETE ##
+The xCAT Rolling Update support requires the Tivoli Workload Scheduler LoadLeveler to schedule the nodes for update.  LoadLeveler has been superseded by LSF in the IBM HPC Software stack, so this xCAT function is no longer supported.  
 
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
@@ -30,8 +31,10 @@ Table of Contents
 
 ## Overview
 
+This document provides an overview of the xCAT Rolling Update support available in xCAT 2.6.6 and later releases for AIX and pLinux clusters. This support is available in xCAT 2.5 as beta for AIX Clusters. 
 
   
+The xCAT rolling update support allows you to update the OS image on a subset of cluster nodes at a time, such that the remaining nodes in the cluster can still be running jobs. This process uses the Tivoli Workload Scheduler LoadLeveler to determine node availability and control the update process. 
 
 Based on input from the xCAT administrator, LoadLeveler flexible reservations are created for specific sets of nodes, and xCAT will update a set of nodes when its reservation becomes active. 
 
@@ -47,6 +50,7 @@ Both approaches allow you to limit the number of nodes to be updated at any one 
 Prescripts can be useful to notify applications that nodes will be going down, and to move critical services to backup nodes before they are shut down. 
 
   
+Out-of-band commands can be used to perform operations that require the nodes to be powered down, such as firmware updates. 
 
   
 Restrictions:
@@ -57,6 +61,7 @@ Restrictions:
 
 ## Prerequisites for Rolling Update Support
 
+The following prerequisites must be set up before running the xCAT rolling update support: 
 
   * LoadLeveler must be installed and running on all of the cluster nodes that will be updated. See [Setting_up_the_IBM_HPC_Stack_in_an_xCAT_Cluster](Setting_up_the_IBM_HPC_Stack_in_an_xCAT_Cluster) for information on installing and configuring LoadLeveler in an xCAT cluster. It is possible to run updates for some nodes that are not active in LoadLeveler; however to use the full rolling update support, LL should be active. See the stanza input entries for the standard update method with **update_if_down=yes**. 
   * LoadLeveler must be running with the database configuration option, using xCAT's database. 
@@ -108,11 +113,13 @@ Restrictions:
 
 ## rollupdate Input Stanza File
 
+The input to the xCAT rollupdate command is a stanza file piped through STDIN. xCAT provides sample stanza files in: 
     
     /opt/xcat/share/xcat/rollupdate
     
 
   
+The rolling update support provides two different methods of specifying nodes to be update: The **updateall** method to update all specified nodes in any order as they become available, and the **standard** method requiring explicit update groups identifying nodes to be updated together. Different stanza keywords apply to these different methods and are noted below. 
 
   
 Stanza input is specified as: 
@@ -148,6 +155,7 @@ where scheduser is the userid with authority to submit scheduler jobs. Note that
 
 Specifies whether this rolling update request is for the updateall method of specifying nodes. Default is **no**. 
 
+This method should be used for simple compute node updates that have no special dependencies on other nodes and the update order is not important. Only those nodes that are currently active in the scheduler will be updated. 
 
 If **updateall=yes**, the following stanza entries MUST also be specified: 
 
@@ -240,6 +248,7 @@ updategroup=CEC3(n9-n12)
 
 updategroup=CEC4(n13-n16) 
 
+The following mutex will be created: 
 
 mutex=CEC1,CEC2,CEC3 
 
@@ -275,7 +284,9 @@ mutex_count=3
 
 No more than 3 of the listed update groups may be processed at the same time, leaving at least one group of nodes active at all times. 
 
+The mutex_count stanza ONLY applies to the previous mutex or nodegroup_mutex stanza. 
 
+The default is 1. 
 
   
 **translatenames = **noderange:|pattern|replacement| 
@@ -288,6 +299,7 @@ pattern and replacement are perl regular expressions to be performed on the node
 
 For example, to translate names of the form "bb1s1" to "bb1sn1": translatenames=service:|bb(\d+)s(\d+)|bb($1)sn($2)| 
 
+To translate names of the form "node20" to "node20-hf2" translatenames=compute:/&#92;z/-hf2/ 
 
   
 **maxupdates = **_numeric value _| **all**
@@ -310,6 +322,7 @@ where _filename _is a filename with full directory path that identifies the sche
 
 It is recommended that you take a copy of one of these sample files and edit it for your cluster. You may need to add a "# @ CLASS" entry or other stanzas in order to properly run the reservation in your cluster. 
 
+The following substitution values will be replaced by the xCAT rollupdate command to generate a unique job command file for each update group: 
 
   
 
@@ -401,6 +414,7 @@ Default: **shutdowntimeout=5**
 
 For **outofbandcmd**, you may specify the string $NODELIST in the _command string_ if you would like the comma-delimited list of xCAT nodenames passed into your command. 
 
+Out-of-band commands can be used to run operations when nodes must be powered down such as firmware updates. 
 
 All out-of-band commands must be executable by root. 
 
@@ -420,6 +434,7 @@ Any nodes in the update group that are not listed in a **bringuporder** entry wi
   
 **bringupstatus = **_status value_
 
+OR 
 
 **bringupappstatus**_ = appstatus value_
 
@@ -439,6 +454,7 @@ Default: **bringuptimeout=10**
 LoadLeveler must be running with the database configuration option in order to use the xCAT rolling update support. 
 
   
+The root userid on the xCAT management node must have LOADL_ADMIN privileges. 
 
   
 LoadLeveler provides many settings to support and control reservations in your job scheduler. Review the LoadLeveler documentation for a full list of these controls to ensure they are set correctly to support the flexible reservation jobs that will be submitted for xCAT rolling updates. 
@@ -480,6 +496,7 @@ Every node that is to be scheduled by LoadLeveler for updating must have a start
 
 During the rolling update process, even though a node may be rebooted, the machine status will still appear to be running when queried with LL status commands. You should have your node configured to automatically start the LL daemons again after it reboots, either through an operating system mechanism such as /etc/inittab or chkconfig, or through an xCAT postscript for diskless nodes. Then when xCAT removes the node from the flexible reservation used to update the node, LL can start running jobs again on the updated node. 
 
+The following LL setting is not unique to xCAT Rolling Updates, but required for any LL cluster that has nodes defined with no swap space, which is the case for xCAT diskless or statelite nodes: 
     
      VM_IMAGE_ALGORITHM=FREE_PAGING_SPACE_PLUS_FREE_REAL_MEMORY
     
@@ -496,6 +513,7 @@ LL settings that may be used or changed by xCAT Rolling Updates:
 
 ## **Rolling Update Process Flow**
 
+The general process flow for the xCAT Rolling Update support is: 
 
   
 
@@ -509,6 +527,7 @@ LL settings that may be used or changed by xCAT Rolling Updates:
   7. Initiate the rollupdate process: `cat &lt;your stanza file&gt; | rollupdate --verbose`If you want to test your input first to make sure it is what you want, and to view the LL reservation job command files and other data files generated by xCAT, run the command with the test option: `cat &lt;your stanza file&gt; | rollupdate -test --verbose`The output files will be placed in the directory you specified in the **jobdir** stanza. The verbose keyword is optional, but allows you to view detailed progress. 
 
   
+The rollupdate command will do the following: 
 
   * Process the stanza file and create update groups based on the input provided. 
   * Create LoadLeveler FLOATING_RESOURCES and set SCHEDULE_BY_RESOURCES for all mutual exclusion sets and for controlling the maximum number of updates allowed. 
@@ -595,6 +614,7 @@ If it is not possible to update an entire block of service node with compute nod
 If your cluster is running IBM HPC software such as GPFS or LoadLeveler, you have additional cluster services that you will need determine how to update and how to keep active during an xCAT rolling update process. Whenever possible, all cluster infrastructure nodes should be manually updated before running the xCAT rolling update process for compute nodes. 
 
   
+The term "infrastructure nodes" will be used to refer to any nodes that are not compute nodes. These include: 
 
   * xCAT management node and backup management node, and xCAT service nodes 
   * GPFS configuration server and backup configuration server, IO servers. monitoring collector node, session node (e.g. for HPSS) 
@@ -653,6 +673,7 @@ Update groups must be defined to encompass a complete CEC. When an update group 
   * GPFS filesystem access 
   * LoadLeveler services 
 
+Therefore, you should use separate **mutex** stanzas in your xCAT rollupdate command input to define the following mutual exclusion sets: 
 
   * service nodes in a building block: Only one service node CEC may be updated at a time. 
   * GPFS I/O servers: If you have defined multiple GPFS I/O servers for each filesystem to provide continuous availability, only one GPFS I/O server CEC for each filesystem may be updated at a time 
@@ -668,6 +689,7 @@ Use the **prescript** and **prescriptnodes** stanzas to define tasks that should
 
 ## Hints &amp; Tips
 
+This section contains random hints and tips for working with the xCAT Rolling Update support. 
 
     NOTE: This section is a on-going "work in progress". As you gain experience with the xCAT Rolling Update support, feel free to update this section with your favorite tidbits of information that may help others. 
 
@@ -717,9 +739,11 @@ You have run your rollupdate command and submitted the reservations to LoadLevel
 
 ### LoadLeveler Flexible Reservations
 
+The xCAT rolling update process is tightly integrated with the LoadLeveler Flexible Reservation support. Based on your input to the rollupdate command, xCAT generates and submits LL flexible reservations, and then relies on LL to notify xcatd when the reservation becomes active so that the nodes can be updated. 
 
 As input, the rollupdate command uses the LL job command template file you specify in the _jobtemplate_ input stanza. xCAT provides sample template files in /opt/xcat/share/xcat/rollupdate. When customizing this template, be sure to keep the substitution strings created by xCAT, especially those for node counts, Feature requirements, and step_resources. xCAT relies on these to control the proper activation of reservations based on your input specifications. 
 
+The rollupdate command will use the input stanzas and this template to generate multiple files. They will be placed in the directory you specified with the _jobdir_ stanza. Files that are generated include (&lt;my_rollupdate_input&gt; | rollupdate --verbose --test 
 
   
 

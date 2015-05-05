@@ -15,6 +15,7 @@ Table of Contents
 
 ## **Managing Large Tables**
 
+Tables in xCAT can become quite large. You should have in place a process for pruning tables such as the auditlog, eventlog. New entries are generated automatically for these tables based on your setup. Before backing up the xCAT tables, you may want to limit the amount of data in these tables. See tabprune below. As of xCAT 2.6 and later releases dumpxCATdb will not dump and restorexCATdb will not restore the auditlog or eventlog table without the -a option. 
 
   
 

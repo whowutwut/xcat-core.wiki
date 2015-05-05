@@ -20,6 +20,7 @@ A man page must be created for every new xCAT command that is written. xCAT auto
 
 BTW, man pages for the xCAT database tables and objects are automatically created during the build process from the description information in perl-xCAT/xCAT/Schema.pm . 
 
+There is quite a bit of inconsistency in the formatting of our man pages. See the [official pod documentation](http://perldoc.perl.org/perlpod.html), here are also a few recommendations: 
 
   * **You need to have a blank line between each element (paragraph, keyword, etc.) in your file. And the blank line can't have any spaces or tabs in it.**
   * Use nodels.1.pod as an example, if creating a new man page. I tried to make this one completely right. 
@@ -87,6 +88,7 @@ You should test the formatting of your pod file before checking it in. Verify no
 
 ### Debugging pod Errors
 
+There is a tool podchecker, in /git/xcat-core/xCAT-client directory. It will help you debug errors that you get when you run podit or htmlit. 
     
     /git/xcat-core/xCAT-client/podchecker /git/xcat-core/xCAT-client/pods/man8/tabprune.8.pod
     /git/xcat-core/xCAT-client/pods/man8/tabprune.8.pod pod syntax OK.

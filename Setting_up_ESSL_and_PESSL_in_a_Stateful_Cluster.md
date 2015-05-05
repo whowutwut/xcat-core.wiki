@@ -19,7 +19,9 @@ Table of Contents
 
 ## Overview
 
+This document assumes that you have already purchased your ESSL and PESSL products, have the Linux rpms available, and are familiar with the ESSL and PESSL documentation: [http://publib.boulder.ibm.com/infocen.../esslbooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.essl.doc/esslbooks.html)
 
+These instructions are based on ESSL 5.1, PESSL 3.3.3 and PESSL 4.1.0. If you are using a different version of of these products, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 
@@ -228,6 +230,7 @@ When the node is installed or 'updatenode &lt;noderange&gt; -F' is run, these fi
 
 If your nodes are already installed with the correct OS, and you are adding Compilers, PE, and ESSL/PESSL software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
+The updatenode command will be used to synchronize configuration files, add the Compilers, PE, and ESSL/PESSL software and run the postscripts using the pkglist and otherpkgs.pkglist files created above. Note that support was added to updatenode in xCAT 2.5 to install packages listed in pkglist files (previously, only otherpkgs.pkglist entries were installed). If you are running an older version of xCAT, you may need to add the pkglist entries to your otherpkgs.pkglist file or install those packages in some other way on your existing nodes.
 
 You will want updatenode to run zypper or yum to install all of the packages. Make sure their repositories have access to the base OS rpms:
 
@@ -400,6 +403,7 @@ When the node is installed or 'updatenode &lt;noderange&gt; -F' is run, these fi
 
 If your nodes are already installed with the correct OS, and you are adding Compilers, ESSL, and PESSL software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
+The updatenode command will be used to synchronize configuration files, add the Compilers, PE, ESSL, and PESSL software and run the postscripts. To have updatenode install both the OS prereqs and the base Compilers, PE, ESSL, and PESSL packages, complete the previous instructions to add Compilers, PE, ESSL, and PESSL software to your image.
 
 Synchronize configuration files to your nodes (optional):
 
@@ -443,4 +447,5 @@ As a workaround, after your nodes have been installed and rebooted, use xCAT to 
 ~~~~
 
 
+This will correctly install the failed packages since SRC should now be active on your nodes.
 

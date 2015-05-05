@@ -78,6 +78,7 @@ With xCAT, you have the choice of either having each service node install/manage
 
 ### Where Did I Come From and Where Am I Going?
 
+This document explains the basics for setting up a hierarchical Linux cluster using service nodes. The user of this document should be very familiar with setting up an xCAT non-hierarchical cluster. The document will cover only the additional steps needed to make the cluster hierarchical by setting up the SNs. It is assumed that you have already set up your management node according to the instructions in the relevant xCAT "cookbook" on the [XCAT_Documentation] page. For example:
 
   * [XCAT_iDataPlex_Cluster_Quick_Start](XCAT_iDataPlex_Cluster_Quick_Start)
   * [XCAT_system_x_support_for_IBM_Flex](XCAT_system_x_support_for_IBM_Flex)
@@ -87,10 +88,13 @@ With xCAT, you have the choice of either having each service node install/manage
 
 Note: If using P775 hardware, reference the [XCAT_pLinux_Clusters_775] link above.
 
+Once you have used **this** document to define your service nodes, you should return to the xCAT cookbook you are using to deploy the service nodes and then the compute nodes.
 
 ### Service Node 101
 
+The SNs each run an instance of xcatd, just like the MN does. The xcatd's communicate with each other using the same XML/SSL protocol that the xCAT client uses to communicate with xcatd on the MN.
 
+The service nodes need to communicate with the xCAT database on the Management Node. They do this by using the remote client capability of the database (i.e. they don't go through xcatd for that). Therefore the Management Node must be running one of the daemon-based databases supported by xCAT (PostgreSQL, MySQL, or DB2). (Currently DB2 is only supported in xCAT clusters of Power 775 nodes.) The default SQLite database does not support remote clients and cannot be used in hierarchical clusters. This document includes instructions for migrating your cluster from SQLite to one of the other databases. Since the initial install of xCAT will always set up SQLite, you must migrate to a database that supports remote clients before installing your service nodes.
 
 xCAT will help you install your service nodes will install on the SNs xCAT software and other required rpms such as perl, the database client, and other pre-reqs. Service nodes require all the same software as the MN (because it can do all of the same functions), except that there is a special top level xCAT rpm for SNs called **xCATsn** vs. the **xCAT** rpm that is on the Management Node. The xCATsn rpm tells the SN that the xcatd on it should behave as an SN, not the MN.
 
@@ -109,6 +113,7 @@ Follow the instructions in one of these documents for setting up the Management 
 
 ## **Define the service nodes in the database**
 
+This document assumes that you have previously **defined** your compute nodes in the database. It is also possible at this point that you have generic entries in your db for the nodes you will use as service nodes as a result of the node discovery process. We are now going to show you how to add all the relevant database data for the service nodes (SN) such that the SN can be installed and managed from the Management Node (MN). In addition, you will be adding the information to the database that will tell xCAT which service nodes (SN) will service which compute nodes (CN).
 
 For this example, we have two service nodes: **sn1** and **sn2**. We will call our Management Node: **mn1**. Note: service nodes are, by convention, in a group called **service**. Some of the commands in this document will use the group **service** to update all service nodes.
 
@@ -146,6 +151,7 @@ An entry must be created in the servicenode table for each service node or the s
 
 When the xcatd daemon is started or restarted on the service node, it will make sure all of the requested services are configured and started. (To temporarily avoid this when restarting xcatd, use "service xcatd **reload**" instead.)
 
+To set up the minimum recommended services on the service nodes:
 
 ~~~~
     chdef -t group -o service setupnfs=1 setupdhcp=1 setuptftp=1 setupnameserver=1 setupconserver=1
@@ -179,6 +185,7 @@ If using DB2 follow the instructions in this document for setting up the postscr
 
 ### **Assigning Nodes to their Service Nodes**
 
+The node attributes **servicenode** and **xcatmaster** define which SN services this particular node. The servicenode attribute for a compute node defines which SN the MN should send a command to (e.g. xdsh), and should be set to the hostname or IP address of the service node that the management node contacts it by. The xcatmaster attribute of the compute node defines which SN the compute node should boot from, and should be set to the hostname or IP address of the service node that the compute node contacts it by. Unless you are using service node pools, you must set the xcatmaster attribute for a node when using service nodes, even if it contains the same value as the node's servicenode attribute.
 
 Host name resolution must have been setup in advance, with /etc/hosts, DNS or dhcp to ensure that the names put in this table can be resolved on the Management Node, Service nodes, and the compute nodes. It is easiest to have a node group of the compute nodes for each service node. For example, if all the nodes in node group compute1 are serviced by sn1 and all the nodes in node group compute2 are serviced by sn2:
 
@@ -192,6 +199,7 @@ Note: in this example, sn1 and sn2 are the node names of the service nodes (and 
 
 Note: the attribute tftpserver defaults to the value of xcatmaster if not set, but in some releases of xCAT it has not defaulted correctly, so it is safer just to set it to the same value as xcatmaster.
 
+These attributes will allow you to specify which service node should run the conserver (console) and monserver (monitoring) daemon for the nodes in the group specified in the command. In this example, we are having each node's primary SN also act as its conserver and monserver (the most typical setup).
 
 ~~~~
     chdef -t group compute1 conserver=sn1 monserver=sn1,sn1-c
@@ -204,7 +212,9 @@ Note: the attribute tftpserver defaults to the value of xcatmaster if not set, b
 
 Service Node Pools are multiple service nodes that service the same set of compute nodes. Having multiple service nodes allows backup service node(s) for a compute node when the primary service node is unavailable, or can be used for work-load balancing on the service nodes. But note that the selection of which SN will service which compute node is made at compute node boot time. After that, the selection of the SN for this compute node is fixed until the compute node is rebooted or the compute node is explicitly moved to another SN using the [snmove](http://xcat.sourceforge.net/man1/snmove.1.html) command.
 
+To use Service Node pools, you need to architect your network such that all of the compute nodes and service nodes in a partcular pool are on the same flat network. If you don't want the management node to respond to/manage some of the compute nodes, it shouldn't be on that same flat network. The site.dhcpinterfaces attribute should be set such that the SNs' DHCP daemon only listens on the NIC that faces the compute nodes, not the NIC that faces the MN. This avoids some timing issues when the SNs are being deployed (so that they don't respond to each other before they are completely ready). You also need to make sure the [networks](http://xcat.sourceforge.net/man5/networks.5.html) table accurately reflects the physical network structure.
 
+To define a list of service nodes that support a set of compute nodes, set the servicenode attribute to a comma-delimited list of the service nodes. When running an xCAT command like xdsh or updatenode for compute nodes, the list will be processed left to right, picking the first service node on the list to run the command. If that service node is not available, then the next service node on the list will be chosen until the command is successful. Errors will be logged. If no service node on the list can process the command, then the error will be returned. You can provide some load-balancing by assigning your service nodes as we do below.
 
 When using service node pools, the intent is to have the service node that responds first to the compute node's DHCP request during boot also be the xcatmaster, the tftpserver, and the NFS/http server for that node. Therefore, the xcatmaster and nfsserver attributes for nodes should not be set. When nodeset is run for the compute nodes, the service node interface on the network to the compute nodes should be defined and active, so that nodeset will default those attribute values to the "node ip facing" interface on that service node.
 
@@ -239,6 +249,7 @@ For additional information about service node pool related settings in the netwo
 
 ##### **Conserver and Monserver and Pools**
 
+The support of conserver and monserver with Service Node Pools is still not supported. You must explicitly assign these functions to a service node using the nodehm.conserver and noderes.monserver attribute as above.
 
 ### **Setup Site Table**
 
@@ -277,11 +288,13 @@ If you want to set the nodes' xcatmaster as the default gateway for the nodes, t
 ~~~~
 
 
+The ipforward attribute should be enabled on all the xcatmaster nodes that will be acting as default gateways. You can set ipforward to 1 in the servicenode table or add the line "net.ipv4.ip_forward = 1" in file /etc/sysctl.conf and then run "sysctl -p /etc/sysctl.conf" manually to enable the ipforwarding.
 
 **Note:**If using service node pools, the networks table dhcpserver attribute can be set to any single service node in your pool. The networks tftpserver, and nameserver attributes should be left blank. 
 
 ### **Verify the Tables**
 
+To verify that the tables are set correctly, run lsdef on the service nodes, compute1, compute2:
 
 ~~~~
     lsdef service,compute1,compute2
@@ -296,6 +309,7 @@ Note: For system p servers, if you plan to have your service node perform the ha
 
 #### **Configuring Secondary Adapters**
 
+To configure secondary adapters, see [Configuring_Secondary_Adapters].
 
 ## **Gather MAC information for the install adapters**
 
@@ -476,6 +490,7 @@ Note: you should use comps-rhel6-Server.xml with its key as the group file.
 
 ### Additional Configuration when using DB2
 
+To have DB2 installed and configured during the install of the Service Node, you need to do the additional setup as documented in [https://sourceforge.net/p/xcat/wiki/Setting_Up_DB2_as_the_xCAT_DB/#automatic-install-of-db2-and-client-setup-on-sn](https://sourceforge.net/p/xcat/wiki/Setting_Up_DB2_as_the_xCAT_DB/#automatic-install-of-db2-and-client-setup-on-sn).
 
 ### Set the node status to ready for installation
 
@@ -577,6 +592,7 @@ If you want, your service nodes can be stateless (diskless). The service node mu
 
 ### Build the Service Node Stateless Image
 
+This section assumes you can build the stateless image on the management node because the service nodes are the same OS and architecture as the management node. If this is not the case, you need to build the image on a machine that matches the service node's OS/architecture.
 
   * Create an osimage definition. When you run copycds, xCAT will create a service node osimage definitions for that distribution. For a stateless service node, use the *-netboot-service definition.
 
@@ -773,6 +789,7 @@ Starting from xCAT 2.6 and working in Power 775 cluster, there are two ways to i
 
 #### **Update Service Node Stateless Image**
 
+To update the xCAT software in the image at a later time:
 
   * Download the updated xcat-core and xcat-dep tarballs and place them in your osimage's otherpkgdir xcat directory as you did above.
   * Generate and repack the image and reboot your service node:
@@ -787,6 +804,7 @@ Starting from xCAT 2.6 and working in Power 775 cluster, there are two ways to i
 ~~~~
 
 
+To diskless boot the service nodes in Power 775
 
 Starting from xCAT 2.6 and working in Power 775 cluster, there are two ways to initialize a network boot: one way is that using rbootseq command to setup the boot device as network adapter for the compute node, and after that, you can issue rpower command to power on or reset the compute node to boot from network, another way is to use rnetboot to the compute node directly. Comparing between these two ways, rbootseq/rpower command doesn't require the console support and operate in the console, so it has a better performance. It is recommended to use rbootseq/rpower to setup the boot device to network adapter and initialize the network boot in Power 775 cluster.
 
@@ -867,6 +885,7 @@ Note: This is a workaround for the issue that xcat-yaboot is not working properl
 
 ### Change yaboot to boot from customized kernel
 
+Create soft links and change yaboot.conf to boot from the customized kernel with HFI support
 
 ~~~~
     xdsh c250f07c04ap01 ln -sf /boot/vmlinuz-2.6.32-71.el6.20110617.ppc64 /boot/vmlinuz
@@ -904,6 +923,7 @@ Login to the service node and change the "default=" setting in /boot/etc/yaboot.
 
 ~~~~
 
+TO:
 
 ~~~~
     boot=/dev/sda1
@@ -952,6 +972,7 @@ Now the HFI interfaces should be available on the service node. Sync the /etc/ho
 
 ### Create new network definition for HFI network
 
+Create new networks definitions in the xCAT database for the HFI interfaces. Generally there will be four HFI interfaces on the service nodes, so for each network, create an network entry.
 
 ~~~~
 mkdef -t network -o hfinet0 net=20.0.0.0 mask=255.0.0.0 gateway=20.7.4.1 mgtifname=hf0 dhcpserver=20.7.4.1 \ 
@@ -1008,6 +1029,7 @@ Integrate the following steps into the hierarchical deployment process described
   2. When defining the CNs add the necessary service node values to the "_servicenode_" and "_xcatmaster_" attributes of the [node definitions](http://xcat.sourceforge.net/man7/node.7.html).
   3. (Optional) Create an xCAT group for the nodes that are assigned to each SN. This will be useful when setting node attributes as well as providing an easy way to switch a set of nodes back to their original server.
 
+To specify a backup service node you must specify a comma-separated list of two service nodes for the **servicenode** value of the compute node. The first one will be the primary and the second will be the backup (or new SN) for that node. Use the hostnames of the SNs as known by the MN.
 
 For the **xcatmaster** value you should only include the primary SN, as known by the compute node.
 
@@ -1020,6 +1042,7 @@ In the following example assume the SN interface to the MN is on the "a" network
 
 ~~~~
 
+The process can be simplified by creating xCAT node groups to use as the &lt;noderange&gt; in the [chdef](http://xcat.sourceforge.net/man1/chdef.1.html) command. To create an xCAT node group containing all the nodes that have the service node "SN27" you could run a command similar to the following.
 
 ~~~~
     mkdef -t group sn1group members=node[01-20]
@@ -1032,6 +1055,7 @@ When you run [makedhcp](http://xcat.sourceforge.net/man8/makedhcp.8.html), it wi
 
 ### **xdcp Behaviour with backup servicenodes**
 
+The xdcp command in a hierarchical environment must first copy (scp) the files to the service nodes for them to be available to scp to the node from the service node that is it's master. The files are placed in /var/xcat/syncfiles directory by default, or what is set in site table SNsyncfiledir attribute. If the node has multiple service nodes assigned, then xdcp will copy the file to each of the service nodes assigned to the node. For example, here the files will be copied (scp) to both service1 and rhsn. lsdef cn4 | grep servicenode
 
 ~~~~
        servicenode=service1,rhsn
@@ -1093,6 +1117,7 @@ For example, if you want to switch all the compute nodes that use service node "
 
 **Modified database attributes**
 
+The **snmove** command will check and set several node attribute values.
 
 
 
@@ -1125,6 +1150,7 @@ For statelite nodes that do not use an external NFS server, if the original serv
 
 ### **Switching back**
 
+The process for switching nodes back will depend on what must be done to recover the original service node. If the SN needed to be reinstalled, you need to set it up as an SN again and make sure the CN images are replicated to it. Once you've done this, or if the SN's configuration was not lost, then follow these steps to move the CNs back to their original SN:
 
   * Use snmove:
 
@@ -1168,6 +1194,7 @@ If you find you want to convert an existing Management Node to a Service Node, y
 
 ## Appendix D: Set up Hierarchical Conserver
 
+To allow you to open the rcons from the Management Node running the conserver daemon on the Service Nodes, do the following:
 
 
   * Set nodehm.conserver to be the service node (using the ip that faces the management node)

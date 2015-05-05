@@ -77,13 +77,17 @@ Table of Contents
 
 ## Overview
 
+This document details the design and setup for the statelite solution of xCAT. Statelite is an intermediate state between .stateful. and .stateless..
 
 Statelite provides two kinds of efficient and flexible diskless solutions, most of the OS image can be NFS mounted read-only, or the OS image can be in the ramdisk with tmpfs type. Different from the state-less solution, statelite provides a configurable list of directories and files that can be read-write. These read-write directories and files can either be persistent across reboots, or volatile (which means restoring to the original state after reboot).
 
 ### Solutions
 
+Currently, there are two solutions, **NFSROOT-based** and **RAMdisk-based**.
 
+There is an attribute named rootfstype in the osimage xCAT data objects. If it is set to "ramdisk", the RAMdisk-based statelite solution will be enabled. If it is left as blank, or set to "nfs", the NFSROOT-base statelite solution will be enabled.
 
+The default solution is NFSROOT-based. In the NFSROOT-based solution, the ROOTFS is NFS mounted read-only.
 
 In the RAMdisk-based statelite solution, one image file will be downloaded when the node is booting up, and the file will be extracted to the ramdisk, and used as the ROOTFS.
 
@@ -109,18 +113,24 @@ However, there're still several disadvantages, especially for the **NFSROOT**-ba
 
 ### Limitations
 
+Currently, statelite has only been tested on Red Hat and Red Hat Clone environments on x86_64 and ppc64 platforms, and also SLES11 (SuSE Linux Enterprise Server 11) on POWER systems. There is no reason to think SLES11 on x86_64 will not work, and we are in the process of testing that.
 
+Only one statelite image may be defined for a node or noderange.
 
 ## Configuring Statelite
 
 Getting started with Statelite provisioning requires that you have xCAT set up and running. Before continuing with the rest of this document, the xCAT management node must be set up, and the nodes' hardware control, resource, and type attributes must be defined as described here: [Setting_Up_a_Linux_xCAT_Mgmt_Node]
 
 
+The operating system image files and the statelite files can be put on the service nodes or the management node, or any external NFS server. If you want to put all the operating system images and/or statelite files on an external NFS server, refer to the documentation [External_NFS_Server_Support_With_Linux_Statelite] for more details.
 
 ### **litefile table**
 
+The [litefile](http://xcat.sourceforge.net/man5/litefile.5.html) table specifies the directories and files on the statelite nodes that should be read/write, persistent, or read-only overlay. All other files in the statelite nodes come from the read-only statelite image. The first column in the litefile table is the image name this row applies to. It can be an exact [osimage](http://xcat.sourceforge.net/man7/osimage.7.html) definition name, an osimage group (set in the groups attribute of osimages), or the keyword ALL.
 
+The second column in the litefile table is the full path of the directory or file on the node that you are setting options for.
 
+The third column in the litefile table specifies options for the directory or file:
 
   1. **tmpfs **\- It provides a file or directory for the node to use when booting, its permission will be the same as the original version on the server. In most cases, it is read-write; however, on the next statelite boot, the original version of the file or directory on the server will be used, it means it is non-persistent. This option can be performed on files and directories.
   2. **rw **\- Same as Above.Its name "rw" does NOT mean it always be read-write, even in most cases it is read-write. Do not confuse it with the "rw" permission in the file system.
@@ -135,8 +145,10 @@ Getting started with Statelite provisioning requires that you have xCAT set up a
 
   11. **localdisk** \- The file or directory will be stored in the local disk of the statelite node. Refer to the section [To enable the localdisk option](XCAT_Linux_Statelite/#enabling-the-localdisk-option) to enable the 'localdisk' support.
 
+Currently, we don't handle the relative links very well. The relative links are commonly used by the system libraries, for example, under **/lib/** directory, there will be one relative link matching one .so file. So, when you add one relative link to the litefile table (We don't recommend ), make sure the real file also be included, or you can put its directory name into the litefile table. However, most of the users will not put the relative links in the litefile table.
 
 
+The setup for RedHat and SLES are below.
 
 'Note: '**It is recommended that you specify at least the entries listed below in the litefile table, because most of these files need to be writeable for the node to boot up successfully. When any changes are made to their options'**, make sure they '**won't affect the whole system.**
 
@@ -266,6 +278,7 @@ Replace &lt;DOMAIN&gt; with the domain for all the statelite nodes.
 Replace &lt;NAMESERVER&gt; with the nameserver for all the statelite nodes.
 
 
+Or you can:
 
 2) Put one working /etc/resolv.conf file to one NFS directory, then, add the
 NFS directory to the litetree table. For example, create one directory named
@@ -283,6 +296,7 @@ Replace &lt;MNIP&gt; with your MN's IP address.
 
 ### **litetree** table
 
+The litetree table controls where the initial content of the files in the litefile table come from, and the long term content of the "ro" files. When a node boots up in statelite mode, it will by default copy all of its tmpfs files from the /.default directory of the root image, so there is not required to set up a litetree table. If you decide that you want some of the files pulled from different locations that are different per node, you can use this table. See Advanced Statelite features.
 
 
 You can choose to use the defaults and not set up a litetree table.
@@ -364,11 +378,13 @@ You can then add more packages to the compute pkglist by editing compute.pkglist
 
 ### **Generate the statelite image for compute node provmethod=osimage**
 
+There are two ways to setup to generate a statelite image. You can use the node's provisioning method set to statelite. There is a more convenient method, to use the provisioning method set to an osimage name. If you desire to use statelite, go to the section: [XCAT_Linux_Statelite/#generate-the-statelite-image-for-compute-node-provmethodosimage](XCAT_Linux_Statelite/#generate-the-statelite-image-for-compute-node-provmethodosimage).
 
 #### **Using provmethod=osimagename**
 
 **To use an osimage as your provisioning method, you should be running xCAT 2.6.6 or later.** The provisioning method (provmethod) for node deployment determines the path for important files used during the image generation, install and updatenode process. The valid values for provmethod are **install, netboot, statelite** or an **osimage name** from the osimage table.
 
+To determine the current provmethod of your node, run:
 
 ~~~~
     lsdef <noderange>
@@ -400,6 +416,7 @@ or:
 
 
 
+There are advantages to use provmethod=osimagename. You can specify in the *image table any directory that you want to use to hold your template, *pkglists,otherpkgs*, syncfile etc and not be limited to the directory defined in the site table installdir attribute (usually /install) and the search paths structure used by xCAT when the provmethod is install,netboot or statelite.
 
 **For a hierarchical cluster, the files must be placed under the site table installdir attribute path (usually /install ) directory, so they will be available when mounted on the service nodes.** The site table installdir directory, is mounted or copied to the service nodes during the hierarchical install of compute nodes from the service nodes.
 
@@ -417,9 +434,11 @@ Use the copycds command to copy the appropriate iso image into the /install dire
 ~~~~
 
 
+The contents are copied into /install/rhels6/ppc64/
 
 When copycds runs, it will automatically create default osimage names and paths in the osimage table and the linuximage table based on the os and architecture you are using. It will create images for install, netboot and for statelite. You can use these defaults as a starting point to create your own osimage definitions, or you can create your own image definition. We are going to use the statelite generated image for our example.
 
+The configuration files pointed to by the attributes are the defaults shipped with xCAT. We will want to copy them to the /install directory, in our example the /install/test directory and modify them as needed.
 
 ~~~~
      lsdef -t osimage -o rhels6-ppc64-statelite-compute
@@ -449,6 +468,7 @@ Setup your osimage/linuximage tables with new test image name, osvers,osarch, an
       profile=compute imagetype=linux provmethod=statelite osarch=ppc64 osname=linux osvers=rhels6
 
 
+Check your setup:
 
 ~~~~
      lsdef -t osimage redhat6img
@@ -466,6 +486,7 @@ Setup your osimage/linuximage tables with new test image name, osvers,osarch, an
 
 Add the paths to your *pkglist, syncfile, etc to the osimage definition, that you require. Note, if you modify the files on the /opt/xcat/share/... path then copy to the appropriate /install/custom/... path. Remember all files must be under /install if using hierarchy (service nodes).
 
+Copy the sample *list files and modify as needed:
 
 ~~~~
     mkdir -p /install/test/netboot/rh
@@ -488,6 +509,7 @@ Add the paths to your *pkglist, syncfile, etc to the osimage definition, that yo
 
 ~~~~
 
+Check your setup:
 
 ~~~~
     lsdef -t osimage -o redhat6img
@@ -561,12 +583,14 @@ At first you need to create one text file which contains the complete list of fi
 
 
 
+Then, run the following command to create the repodata for the newly-added packages:
 
 ~~~~
     createrepo -i rpms.list /install/test/post/otherpkgs/rh/ppc64
 ~~~~
 
 
+The createrepo command with -i rpms.list option will create the repository for the rpm packages listed in the rpms.list file. It won't destroy or affect the rpm packages that are in the same directory, but have been included into another repository.
 
 **Or**, if you create a **sub-directory** to contain the rpm packages, for example, named **other** in /install/test/post/otherpkgs/rh/ppc64. Run the following command to create repodata for the directory /install/test/post/otherpkgs/rh/ppc64.
 
@@ -651,6 +675,7 @@ If you have a Power 775 cluster, go to the next section on **Generate Pack image
 ~~~~
 
 
+The genimage will create a default /etc/fstab in the image, for example:
 
 ~~~~
     devpts  /dev/pts devpts   gid=5,mode=620 0 0
@@ -673,6 +698,7 @@ If you want to change the defaults, on the management node, edit fstab in the im
 ~~~~
 
 
+Change these settings:
 
 
 ~~~~
@@ -700,12 +726,14 @@ If not using Power 775 hardware, skip this section and go to "**Boot the node**"
 
 Sync /etc/hosts to the diskless image for Power 775
 
+This is used by the postscript hficonfig to configure all the HFI interfaces on the compute nodes. Setup a synclist file containing this line:
 
 ~~~~
     /etc/hosts -> /etc/hosts
 ~~~~
 
 
+The file can be put anywhere, but let's assume you name it /tmp/synchosts.
 
 Make sure you have an OS image object in the xCAT database associated with your nodes and issue command:
 
@@ -722,6 +750,7 @@ Make sure you have an OS image object in the xCAT database associated with your 
 ~~~~
 
 
+Then run the following command:
 
 ~~~~
     xdcp -i /install/netboot/rhels6/ppc64/compute/rootimg -F /tmp/synchosts
@@ -746,6 +775,7 @@ Make sure you have an OS image object in the xCAT database associated with your 
 
 ### Generate the statelite image for compute node provmethod=statelite
 
+Typically, you can build your statelite compute node image on the Management Node, if it has the same OS and architecture as the node.
 
 
 
@@ -763,6 +793,7 @@ If the statelite image you are building doesn't match the OS/architecture of the
 
 #### Make the compute node add/exclude packaging list
 
+The default list of rpms to added or exclude to the statelite images is shipped in the following directory:
 
 ~~~~
     /opt/xcat/share/xcat/netboot/<platform>
@@ -792,6 +823,7 @@ Add more packages names that need to be installed on the statelite node into the
 
 #### Setting up postinstall files
 
+There are rules ( release 2.4 or later) for which * postinstall files will be selected to be used by genimage.
 
 If you are going to make modifications, do the following command:
 
@@ -801,6 +833,7 @@ If you are going to make modifications, do the following command:
 
 
 Use these basic rules to edit the correct file in the /install/custom/netboot/&lt;platform&gt; directory. 
+The rule allows you to customize your image down to the profile, os and architecture level, if needed.
 
 You will find *postinstall files of the following formats and **genimage** will process the files in the order of the below formats:
 
@@ -815,6 +848,7 @@ You will find *postinstall files of the following formats and **genimage** will 
 
 
 
+This means, if "&lt;profile&gt;.&lt;os&gt;.&lt;arch&gt;.postinstall" is there, it will be used first.
 
   * If there is no such a file, then the "&lt;profile&gt;.&lt;arch&gt;.postinstall" file will be used.
   * If there's no such a file , then the "&lt;profile&gt;.&lt;os&gt;.postinstall" file will be used.
@@ -869,6 +903,7 @@ Add following packages name into the &lt;profile&gt;.pkglist
 
 #### **Configure postinstall files for Power 775 (Optional)**
 
+The HFI kernel can be installed by xCAT automatically. Other packages, such as hfi_util and nettools, require the rpm options --nodeps or --force respectively, which xCAT cannot handle automatically. We need to modify the postinstall file to install those packages during the statelite image generation.
 
 Add the following lines to /install/custom/netboot/rh/compute.rhels6.ppc64.postinstall. (rhels6 stands for the OS version - it should be the same as the previous step.)
 
@@ -907,12 +942,14 @@ RH: In Power 775, there is a HFI enabled kernel required in the image. The compu
 
 #### Sync /etc/hosts to the diskless image for Power 775
 
+This is used by the postscript hficonfig to configure all the HFI interfaces on the compute nodes. Setup a synclist file containing this line:
 
 ~~~~
     /etc/hosts -> /etc/hosts
 ~~~~
 
 
+The file can be put anywhere, but let's assume you name it /tmp/synchosts.
 
 Make sure you have an OS image object in the xCAT database associated with your nodes and issue command:
 
@@ -942,6 +979,7 @@ For RH:
 If you have additional software that you want in the image, you can add it to the distro package directory that was created in the previous step and then rerun createrepo. But if you want to keep your distro package directory pristine, with only distro files in it, you can use xCAT's otherpkgs support:
 
 
+Create a directory on your management node named "/install/post/otherpkgs/&lt;OS&gt;/&lt;ARCH&gt;, and put your third party rpm packages into the directory:
 
 
 
@@ -951,6 +989,7 @@ If you have additional software that you want in the image, you can add it to th
 ~~~~
 
 
+Copy the rpms in the directory
 
 
 Go to the directory /install/custom/netboot/&lt;OS&gt; and add the names of the RPM packages you want in the image into the &lt;profile&gt;.otherpkgs.pkglist file.
@@ -968,6 +1007,7 @@ Go to the directory /install/custom/netboot/&lt;OS&gt; and add the names of the 
 Note: if some of these RPMs will need write permissions to files on the node, add those files or directories into the litefile table.
 
 
+Create the repository to contain the rpm packages you just added in. After createrepo is installed, you need to create one text file which contains the complete list of files to include in the repository. For example, the name of the text file is **rpms.list** in /install/post/otherpkgs/&lt;os&gt;/&lt;arch&gt; directory, include the list into rpms.list:
 
 ~~~~
     cd /install/post/otherpkgs/<os>/<arch>
@@ -976,6 +1016,7 @@ Note: if some of these RPMs will need write permissions to files on the node, ad
 
 
 
+Or, if you create a sub-directory to contain the rpm packages, for example named "other" in "/install/post/otherpkgs/&lt;os&gt;/&lt;arch&gt;". Run the following commands to add the rpm packages under the "other directory to this repo:
 
 ~~~~
     cd /install/post/otherpkgs/<os>/<arch>
@@ -992,8 +1033,10 @@ Finally, run the following command to create repodata for the directory:
 
 
 
+The "createrepo" command with "-i rpms.list" option will create the repository for the rpm packages listed in the "rpms.list" file. It won't destroy and affect the rpm packages which is in the same directory but have been included into another repository.
 
 
+Create the .repolist file for your own repository in the same directory as above. The file name is: &lt;PROFILE&gt;.&lt;OS&gt;.&lt;ARCH&gt;.repolist . The file format is:
 
 ~~~~
     Type|URL|name
@@ -1028,8 +1071,11 @@ If there is a remote repository, you can add the repository information as:
 By editing the .postinstall file for your profile, you can automate the customization of the root image when the root image is generated by the "genimage" command. XCAT supplies a basic *postinstall file with some **required **setup already in the script. Make sure there is at least one *postinstall file that will be used when you run genimage. The one shipped will setup fstab and rcons to work properly.
 
 
+The *postinstall files can be found in "/opt/xcat/share/xcat/netboot/&lt;OS&gt;/" directories. If you need to create your own *postinstall file, first you should copy the basic setup supplied in the appropriate *postinstall files. You can add more postinstall process , if you want. If you do modify the script, you should save it in /install/custom/netboot/&lt;os&gt;, so it will not be overlayed with the next install.
 
+The postinstall file is actually a bash script, you can add your own code to the basic function supplied in the file.
 
+To set the postinstall file for you osimage:
 
 ~~~~
      chdef -t osimage rhels6.2-ppc64-install-compute postinstall=/your/post/install/file
@@ -1057,11 +1103,13 @@ After all our tables are set up, it is time to create a base image. In this exam
 
 
 
+The genimage command will do several things:
 
   1. It will create an image in /install/netboot/&lt;os&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg. For example:/install/netboot/rhels5.3/x86_64/compute/rootimg
   2. It will create a ramdisk and kernel that can be used to boot the initial node.
 
 
+One new option to genimage named --permission is added for statelite mode, you can assign user-definable permission for /.statelite directory. The default permission is 755. For example:
 
 ~~~~
     genimage -n mlx4_core,mlx4_en,igb,bnx2 --permission 777 rhels6.2-ppc64-install-compute
@@ -1072,14 +1120,19 @@ would make the permission 777 instead of the 755 default
 
 ### Setting up Post install scripts for statelite
 
+The rules to create post install scripts for statelite image is the same as the rules for stateless/diskless install images.
+
+There're two kinds of postscripts for statelite (also for stateless/diskless).
 
 
+The first kind of postscript is executed at genimage time, it is executed again the image itself on the MN . It was setup in The postinstall file section before the image was generated.
 
 
-
+The second kind of postscript is the script that runs on the node during node deployment time. During init.d timeframe, /etc/init.d/gettyset calls /opt/xcat/xcatdsklspost that is in the image. This script uses wget to get all the postscripts under mn:/install/postscripts and copy them to the /xcatpost directory on the node. It uses openssl or stunnel to connect to the xcatd on the mn to get all the postscript names for the node from the postscripts table. It then runs the postscripts for the node.
 
 For NFS-based statelite on Power 775 server, bond0 is not supported to configure, you will need to update the confighfi postscript to comment out the lines for bond0 configuration. See bug [3939](https://sourceforge.net/p/xcat/bugs/3939/).
 
+Comment out the following lines in confighfi:
 
 From:
 
@@ -1092,6 +1145,7 @@ From:
 ~~~~
 
 
+To:
 
 ~~~~
        ifdown bond0
@@ -1129,6 +1183,7 @@ If you want the node to boot with a RAMdisk-based image instead of the NFS-base 
 
 ### Run liteimg command
 
+The liteimg command will modify your statelite image (the image that genimage just created) by creating a series of links. Once you are satisfied your image contains what you want it to, run liteimg &lt;imagename&gt;, or liteimg -o &lt;os&gt; -a &lt;arch&gt; -p &lt;profile&gt; -t &lt;rootfstype&gt;. "-t &lt;rootfstype&gt;" is optional, there're two options for -t: **ramdisk** and **nfs**. If "-t &lt;rootfstype&gt;" is not specified, it is equivalent to -t nfs. For example:
 
 ~~~~
     liteimg rhels6-ppc64-statelite-compute
@@ -1142,6 +1197,7 @@ For files with link options, the liteimg command creates two levels of indirecti
 In our case $imageroot is /install/netboot/rhels5.3/x86_64/compute/rootimg
 
 
+The liteimg script, for example, does the following to create the two levels of indirection.
 
 
 
@@ -1184,6 +1240,7 @@ You can now deploy the node by running the following commmands:
 ~~~~
 
 
+This will create the necessary files in /tftpboot/etc for the node to boot correctly.
 
 Note: if you want to boot the <noderange> with the **RAMDisk-based** statelite rootimg, the **nodeset <noderange> osimage=<imagename>** command **MUST** be used to create the booting configuration files for the node.
 
@@ -1261,6 +1318,7 @@ You can then use rcons or wcons to watch the node boot up.
 
 ## Commands
 
+The following commands are in /opt/xcat/bin:
 
 
 
@@ -1360,6 +1418,7 @@ Note: Thing should not do:
 Because most of system files for the nodes are NFS mounted on the Management Node with read-only option, installing or updating software and files should be done to the image. The image is located under /install/netboot/&lt;os&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg directory.
 
 
+To install or update an rpm, do the following:
 
   * Install the rpm package into rootimg
 
@@ -1380,6 +1439,7 @@ It is recommended to follow the section(Adding third party softeware) to add the
 Note: The newly added rpms are not shown when running rpm -qa on the nodes although the rpm is installed. It will shown next time the node is rebooted.
 
 
+To create or update a file for the nodes, just modify the file in the image and restart any application that uses the file.
 
 For the ramdisk-based node, you need to reboot the node to take the changes.
 
@@ -1389,6 +1449,7 @@ In the statelite environment, the service node needs to provide NFS service for 
 
 ### Setup the diskfull service node
 
+To setup one diskfull service node, refer to the document:
 
 [Setting_Up_a_Linux_Hierarchical_Cluster]
 
@@ -1399,6 +1460,7 @@ Since statelite is a kind of NFS-hybrid method, you should remove the installloc
 
 ### Generate the statelite image
 
+To generate the statelite image for your own profile follow instructions in [XCAT_Linux_Statelite/#create-your-statelite-osimage](XCAT_Linux_Statelite/#create-your-statelite-osimage).
 
 
 
@@ -1407,6 +1469,7 @@ NOTE: if the NFS directories defined in the litetree table are on the service no
 
 ### Sync the /install directory
 
+The command prsync is used to sync the /install directory to the service nodes.
 
 Run the following:
 
@@ -1436,6 +1499,7 @@ You can now deploy the node:
 
 
 
+This will create the necessary files in /tftpboot for the node to boot correctly.
 
 ### Install the Node
 
@@ -1516,6 +1580,7 @@ end_xcat_table
 
 ### litetree table
 
+The litetree table controls where the initial content of the files in the litefile table come from, and the long term content of the "ro" files. When a node boots up in statelite mode, it will by default copy all of its tmpfs files from the /.default directory of the root image, so there is not requirement to setup a litetree table. If you decide that you want some of the files pulled from different locations that are different per node, you can use this table.
 
 
 See [litetree man page](http://xcat.sourceforge.net/man5/litetree.5.html) for description of attributes.
@@ -1548,8 +1613,10 @@ You may also want to look by default into directories containing the node name f
 $noderes.nfsserver:/syncdirs/$node
 
 
+The litetree prioritizes where node files are found. The first field is the priority. The second field is the image name (ALL for all images) and the final field is the mount point.
 
 
+Our example is as follows:
 
 ~~~~
     1,,$noderes.nfsserver:/statelite/$node
@@ -1558,11 +1625,14 @@ $noderes.nfsserver:/syncdirs/$node
 
 
 
+The two directories /statelite/$node on the node's $noderes.nfsserver and the /gpfs/dallas on the node cnfs contain root tree structures that are sparsely populated with files that we want to place in those nodes. If files are not found in the first directory, it goes to the next directory. If none of the files can be found in the litetree hierarchy, then they are searched for in /.default on the local image.
 
 ### Installing a new Kernel in the statelite image (This is not verified)
 
+Obtain you new kernel and kernel modules on the MN, for example here we have a new SLES kernel.
 
 
+Copy the kernel into /boot&nbsp;:
 
 ~~~~
     cp **vmlinux-2.6.32.10-0.5-ppc64**/boot
@@ -1570,6 +1640,7 @@ $noderes.nfsserver:/syncdirs/$node
 
 
 
+Copy the kernel modules into /lib/modules/&lt;new kernel directory&gt;
 
 ~~~~
     /lib/modules # ls -al
@@ -1607,6 +1678,7 @@ Several things need to be done to enable the 'localdisk' support:
 
 When a node is deployed, the local hard disk needs to be partitioned and formatted before it can be used. This section explains how provide a configuration file that tells xCAT to partition a local disk and make it ready to use for the directories listed in the litefile table with the "localdisk" option.
 
+The configuration file needs to be specified in the 'partitionfile' attribute of the osimage definition. The configuration file includes several parts:
 
   * Global parameters to control enabling or disabling the function
   * [disk] part to control the partitioning of the disk
@@ -1644,16 +1716,19 @@ An example localdisk configuration file:
 ~~~~
 
 
+The two global parameters 'enable' and 'enablepart' can be used to control the enabling/disabling of the functions:
 
   * enable: The localdisk feature only works when 'enable' is set to 'yes'. If it is set to 'no', the localdisk configuration will not be run.
   * enablepart: The partition action (refer to the [disk] section) will be run only when 'enablepart=yes'.
 
+The [disk] section is used to configure how to partition a hard disk:
 
   * dev: The path of the device file.
   * clear: If set to 'yes' it will clear all the existing partitions on this disk.
   * fstype: The file system type for the new created partitions. 'ext3' is the default value if not set.
   * parts: A comma separated list of space ranges, one for each partition that will be created on the device. The valid format for each space range is '&lt;startpoint&gt;-&lt;endpoint&gt;' or '&lt;percentage of the disk&gt;'. For example, you could set it to '100M-10G' or '50'. If you set it to '50', that means 50% of the disk space will be assigned to that partition.
 
+The [localspace] section is used to specify which partition will be used as local storage for the node.
 
   * dev: The path of the partition.
   * fstype: The file system type on the partition.
@@ -1662,6 +1737,7 @@ An example localdisk configuration file:
 
   * dev: The path of the partition file which will be used as the swap space.
 
+To enable the local disk capability, create the configuration file (for example in /install/custom) and set the path in the partitionfile attribute for the osimage:
 
 ~~~~
     chdef -t osimage partitionfile=/install/custom/cfglocaldisk

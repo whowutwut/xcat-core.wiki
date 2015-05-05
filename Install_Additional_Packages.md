@@ -46,6 +46,7 @@ If you have **multiple sets of rpms** that you want to **keep separate** to keep
     xcat/xcat-dep/rh6/x86_64/conserver-xcat
     
 
+There are some examples of otherpkgs.pkglist in /opt/xcat/share/xcat/netboot/&lt;distro&gt;/service.*.otherpkgs.pkglist that show the format. 
 
 Note: the otherpkgs postbootscript should by default be associated with every node. Use lsdef to check: 
     

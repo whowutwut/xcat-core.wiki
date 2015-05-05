@@ -19,12 +19,14 @@ Table of Contents
 # Switch Discovery and Switch Management
 
 ## Overview
+This feature request comes from a custom. The customer requested that xCAT be able to do switch discovery from xCAT mn for a subnet,  get all the switches defined in the xCAT DB with their IP, mac, model and serial number, and configure the switches to enable VLAN, bonding, SNMP and others which needed by solution. So the feature will be divided into following three categories:
 
 * switch discovery
 * switch definition
 * switch management 
  
 ## Switch Discovery
+There are several different tools we can use to discover a switch. 
 1. lldpd http://vincentbernat.github.io/lldpd/index.html.  It supports several discovery protocols:
     * LLDP (For all switches that has LLDP enabled, for example: BNT switches)
     * CDP (For Cisco switches)

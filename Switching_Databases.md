@@ -14,4 +14,6 @@ See the following xCAT documents for instructions on how to configure these data
 
 When configuring the database you will need to add access for each of your service nodes. The process for this is described in the documentation mentioned above. 
 
+The sample xCAT installp_bundle files mentioned below contain commented-out entries for each of the supported databases. You must edit the bundle file you use to un-comment the appropriate database rpms. If the required database packages are not installed on the service node then the xCAT configuration will fail. 
 
+The database tar files that are available on the xCAT web site may contain multiple versions of RPMs - one for each AIX operating system level. When you are copying required software to your lpp_source resource make sure you copy the rpm that coincides with your OS level. Do not copy multiple versions of the same rpm to the NIM lpp_source directory. 

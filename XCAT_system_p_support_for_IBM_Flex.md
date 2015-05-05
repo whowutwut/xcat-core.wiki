@@ -59,10 +59,13 @@ IBM Flex System. p260, p460, and 24L Power 7 servers need to be managed by a xCA
 
 ### Terminology
 
+The following terms will be used in this document:
 
 xCAT DFM: Direct FSP Management is the name that we will use to describe the ability for xCAT software to communicate directly to the IBM FLex Power 7 server's service processor without the use of the HMC for management.
 
+Chassis Management Module(CMM) - this term is used to reflect the pair of management modules installed in the rear of the chassis which have an Ethernet connection. The CMM is used to discover the servers within the chassis and for some data collection regarding the servers and chassis.
 
+Compute node: This term is used to refer to the servers in an IBM Flex system. Compute nodes can be either Power 7 servers or x86 Intel based servers.
 
 blade node: blade node refers to a node with the hwtype set to blade and represents the whole blade server. And the hcp attribute of the blade is set to the FSP's IP.
 
@@ -85,6 +88,7 @@ blade node: blade node refers to a node with the hwtype set to blade and represe
 
 ## Downloading and Installing DFM
 
+This requires the new xCAT Direct FSP Management(dfm) plugin and hardware server(hdwr_svr) plugin, which are not part of the core xCAT open source, but are available as a free download from IBM. You must download this and install them on your xCAT management node (and possibly on your service nodes, depending on your configuration) before proceeding with this document.
 
 Download xCAT-dfm RPM: http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~ClusterSoftware&amp;product=ibm/Other+software/IBM+direct+FSP+management+plug-in+for+xCAT&amp;release=All&amp;platform=All&amp;function=all
 
@@ -114,6 +118,7 @@ Verify the entries have been created in the file /etc/hosts.
 
 ### Setup DNS
 
+To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN:
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers.
@@ -149,12 +154,14 @@ You usually don't want your DHCP server listening on your public (site) network,
 ~~~~
 
 
+Then this will get the network stanza part of the DHCP configuration (including the dynamic range) set:
 
 ~~~~
     makedhcp -n
 ~~~~
 
 
+The IP/MAC mappings for the nodes will be added to DHCP automatically as the nodes are discovered.
 
 ## Define the CMMs and Switches
 
@@ -166,9 +173,11 @@ You usually don't want your DHCP server listening on your public (site) network,
 
 ## Create node object definitions of flex blade servers
 
+There are different methods used to create the flex blade node objects in the xCAT database. One method is to create the predefined node objects, and then update the node objects using ""rscan -u "". The other method is to create ""rscan -z"", and then manually update the flex blade stanza file. The admin can then create the node objects using the stanza file.
 
 ### Create predefined nodes in the Database first and run rscan -u to Discovery
 
+This implementation should only be used when there are uniformed blade configurations working in the chassis. If there are mixtures of single and double wide blades in the chassis, the admin will need to remove unused blade node objects.
 
 First just create the predefined node based on cmm and blade location, add the list of blades and the groups they belong too:
 
@@ -177,12 +186,14 @@ First just create the predefined node based on cmm and blade location, add the l
 ~~~~
 
 
+Change the blade definitions with the common attributes.
 
 ~~~~
     chdef -t  group blade mgt=fsp cons=fsp
 ~~~~
 
 
+The attribute 'mpa' should be set to the node name of cmm. The attribute 'slotid' should be set to the physical slot id of the blade. The attribute 'hcp' should be set to the IP that admin try to assign to the fsp of the blade. Use chdef with patterns that will map to the settings you require.
 
 ~~~~
     chdef -t group blade mpa='|cmm(\d+)node(\d+)|cmm($1)|'slotid='|cmm(\d+)node(\d+)|($2+0)|' hcp='|cmm(\d+)node(\d+)|10.0.($1+0).($2+0)|****'
@@ -227,6 +238,7 @@ Use lsdef to check each entry to validate the hcp, slotid, and hsp attributes:
 
 #### Run rscan -u to discover all the compute node servers.
 
+The **rscan -u** will match the xCAT nodes which have been defined in the xCAT database and update them instead of create a new one. It will also provide an error message that specifies if the blade node object is not found in the xCAT database. This type of error should happen when there is a configuration where the chassis contains both single wide and double wide blade configurations. The admin can execute the **rmdef** command for any unused blade node objects.
 
 ~~~~
     rscan cmm -u
@@ -245,8 +257,11 @@ Use lsdef to check each entry to validate the hcp, slotid, and hsp attributes:
 
 ### Create object definition of flex blades by discovery using stanza files
 
+This method is suggested when there are a different mix of flex blades being used in the flex blade cluster.
 
+The rscan command reads the actual configuration of blade server in the CMM and creates node definitions in the xCAT database to reflect them. This command will create node objects for the target CMM, and the flex blades on the CMM in a stanza file. The admin should manually update the different nodes objects to specify the proper node names they want to use in the xCAT cluster. The admin may also want to change the hcp=&lt;FSP IP&gt; to be a different IP address than what was provided by DHCP server. If the CMM node object is already created, you can remove the CMM entries from the stanza file. You may need to add the "id=0" attribute to cmm objects.
 
+There are unique differences between System P and System X Flex blade node objects working with rscan command. The big differences are the following attributes.
 
 For System P Flex blades
 
@@ -278,6 +293,7 @@ Run the **rscan** command against all of the CMMs to create a stanza file for th
 ~~~~
 
 
+The Power 7 compute node stanza file is like this:
 
 ~~~~
     SN#YL10JH184084:
@@ -334,6 +350,7 @@ For Power 7 compute nodes the administrator will change the object name and hcp 
 ~~~~
 
 
+Then create the definitions in the database:
 
 ~~~~
     cat nodes.stanza | mkdef -z
@@ -349,6 +366,7 @@ If CMM node objects are not updated from the target stanza file, make sure that 
 
 ### Set the network configuration for the fsp
 
+The FSP for the System P flex blade will initially be setup as a dynamic IP address. The admin can choose to use this IP, or has the option to change it to another static IP address in the service VLAN. This FSP IP is controlled by the ""hcp"" attribute for the node. You can use mkdef/chdef or rscan to update the hcp entries to set the proper FSP IP addresses. The rspconfig command with the network=* option will set the FSP IP address to the value you specified in the hcp attribute.
 
 ~~~~
     chdef  cmm01node01 hcp=12.0.0.101
@@ -365,6 +383,7 @@ In order to conveniently manage the blade servers, the customer may want to have
 ~~~~
 
 
+The following command can be used to change a group of blade device name to the node names that are defined in xCAT DB.
 
 ~~~~
     rspconfig blade textid=*
@@ -400,6 +419,7 @@ In order to conveniently manage the blade servers, the customer may want to have
 
 ### Update the FSP firmware (optional)
 
+This is accomplished by using the rflash xCAT command from the xCAT Management node. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT Management node. The default firmware option with rflash is working with "disruptive". Since the Flex blades work with DFM, the admin may use the rflash "deferred" firmware option which is listed in the Appendix.
 
 1\. Use rinv command to get the current firmware levels of the blades' FSPs:
 
@@ -499,6 +519,7 @@ You can display all of the MACs for blades:
 ~~~~
 
 
+To get the **first** MAC for each blade and store it in the database:
 
 ~~~~
     getmacs blade
@@ -512,6 +533,7 @@ If you want to use the MAC for an adapter **other** than the first one, use the 
 ~~~~
 
 
+To display the MACs just collected:
 
 ~~~~
     # lsdef blade -ci mac
@@ -530,6 +552,7 @@ Ensure the blades are powered to onstandby (already done when collecting the MAC
 
 
 
+Then run [rbootseq](http://xcat.sourceforge.net/man1/rbootseq.1.html) to set the blades to boot from the network first:
 
 ~~~~
     rbootseq blade net
@@ -547,6 +570,7 @@ Note: you can leave the blades always booting from the network first. Even for s
 
 ## Update the IBM Flex Power 7 Server firmware
 
+This is accomplished by using the rflash xCAT command from the xCAT Management node. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT Management node.
 
 1\. Use rinv command to get the current firmware levels of the IBM Flex Power 7 Server:
 
@@ -610,11 +634,13 @@ And then use rflash to do the update:
 
 ## Appendix 1: IBM Flex Recovery and CMM Redundancy
 
+The CMM is the gateway for the hardware management and monitoring communication for the Flex chassis and the Flex P7 blades. If you lose the network communication between the xCAT MN and the primary CMM, you can not execute any hardware management commands to the CMM or blades. If the Flex P7 blades and Ethernet SM are running, the blades should be able to keep running for some time.
 
 ### Replacement of CMM
 
 If you only have one CMM configured in your Flex chassis, you will need to work with IBM service to fix this CMM quickly, since you will not be able to properly manage the Flex blades until you have a working CMM. The CMM replacement activity is to execute CMM HW discovery on new CMM, where you locate the new MAC address and current DHCP dynamic IP address for CMM. You then update the CMM node object's "mac" and "otherinterfaces" attributes with data found from hardware discovery. Once the CMM node object has new data, we execute the configuration CMM steps working with rspconfig. Once the CMM is configured using the static IP, the DHCP and mac address is not referenced.
 
+The following scenario is to replace the CMM working with node object "cmm01" with a static IP of 10.1.100.1.
 
 Locate new mac and DHCP IP for replacement CMM
 ~~~~
@@ -648,7 +674,9 @@ Enable ssh and snmp for new cmm01
 
 ### CMM Redundancy
 
+The recommended support strategy with xCAT is to setup each Flex chassis with 2 CMM's where the primary CMM is located in bay 1 and the standby CMM is in bay 2. Each CMM needs to have their own ethernet connection into the xCAT HW VLAN, and the primary CMM must be configured as a static IP that is listed in the xCAT DB. The xCAT MN only can communicate with the primary CMM when executing hardware management commands. The Standby CMM is only there as a backup, and will take ownership as the primary CMM using the same static IP. The xCAT Flex only supports the default CMM redundancy configuration, and does not support the advanced failover settings. The activity for CMM fail over is that the standby CMM takes over the roll of the primary CMM, and that failed CMM is setup as the standby CMM when registered by the Flex chassis. The xCAT MN will lose it's network connection to the primary CMM during the CMM fail over, but will automatically reconnect back to the new primary CMM when it completes the failover in about 3-4 minutes
 
+The fail over from the primary CMM to the standby CMM happens in the following scenarios.
 
      Admin executes software failover from the CMM GUI
      Admin executed software failover using the CMM CLI
@@ -657,9 +685,11 @@ Enable ssh and snmp for new cmm01
 
 #### Fail over software reset from CMM GUI
 
+The admin will have a network connection into the CMM, and has activated the CMM GUI. They will reference the "Mgt Module Management" and select on the "Restart" . The admin selects the "Restart and Switch to Standby Management Module" . This will cause the primary CMM to reset, and will change the setting of primary to the "Standby CMM" which now becomes the new primary CMM when the fail over completes.
 
 #### Fail over software reset from CMM CLI
 
+The admin will have a network connection into the CMM, and has a ssh connection into primary CMM with USERID from xCAT MN. The admin use CMM CLI command "env -T" to get to the primary CMM then executes command "reset -f" for the CMM failover. This will cause the primary CMM to reset, and will change the setting of primary to the "Standby CMM" which now becomes the new primary CMM when the fail over completes.
 
 ~~~~
      # ssh USERID@cmm01
@@ -675,6 +705,7 @@ Enable ssh and snmp for new cmm01
 
 #### Fail over hardware reset of CMM
 
+The scenario is when there is a physical activity where the primary CMM is pulled from the chassis. There are different reasons why the admin may want pull out the CMM. This could be when the CMM is no longer working properly or there is an issue with the ethernet interface of the primary CMM. At this time when the primary CMM is pulled, it will do an automatic failover to the standby CMM, and the standby CMM is now the primary. The admin can work IBM or network support to understand the CMM or network failure. When the failed CMM is ready, the admin can just plug it in the Flex chassis, and it will now become the new Standby CMM. The admin can schedule a CMM software fail over if they want to swap back to the original CMM primary.
 
 ## Appendix 2: CMM and Flexible Service Processor(FSP) password
 
@@ -682,6 +713,7 @@ In the IBM Flex chassis the architecture is designed to simplify some aspects of
 
 ### Errors caused by an FSP authentication problem
 
+The system administrator may first notice a problem with some of the hardware control 
 commands giving an authentication error.
 
 ~~~~
@@ -692,6 +724,7 @@ commands giving an authentication error.
 ~~~~
 
 
+Checking the connection to the FSP shows that the authenication for this FSP is failing:
 
 ~~~~
     lshwconn cmm01node01
@@ -700,6 +733,7 @@ commands giving an authentication error.
 ~~~~
 
 
+This could be caused by the USERID password being expired on the CMM. You can check with the following:
 
 ~~~~
     ssh USERID@cmm01 users -T mm[1]
@@ -727,6 +761,7 @@ In order to correct this problem you need to activate the CMM USERID and then re
 ~~~~
 
 
+Checking the USERID password is active:
 
 ~~~~
      ssh USERID@cmm01 users -T mm[2]
@@ -754,6 +789,7 @@ Second you need to remove and add back each FSP connection for this chassis to c
 ~~~~
 
 
+The last step is to check the connection:
 
 ~~~~
     lshwconn cmm01node01
@@ -763,8 +799,11 @@ Second you need to remove and add back each FSP connection for this chassis to c
 
 ## Appendix 3: Updating Firmware on Flex Ethernet and IB Switch Modules
 
+This section provides manual procedures to help update the firmware for Ethernet and Infiniband (IB) Switch modules. There is more detail information can be referenced in the IBM Flex System documentation under Network switches: http://publib.boulder.ibm.com/infocenter/flexsys/information/
 
+The IB6131 Switch module is a Mellanox IB switch, and you down load firmware (image-PPC_M460EX-SX_3.2.xxx.img) from the Mellanox website into your xCAT Management Node or server that can communicate to Flex IB6131 switch module. We provided the firmware update procedure for the Mellanox IB switches including IB6131 Switch module in our xCAT document Managing the Mellanox Infiniband Network: [Managing_the_Mellanox_Infiniband_Network/#mellanox-switch-and-adapter-firmware-update](Managing_the_Mellanox_Infiniband_Network/#mellanox-switch-and-adapter-firmware-update).
 
+The IBM Flex system supports Ethernet switch modules models (EN2092 (1GB), EN4093 (10GB), and the firmware is available from the IBM Support Portal http://www-947.ibm.com/support/entry/portal/overview?brandind=hardware~puresystems~pureflex_system. The firmware update procedure used with the Flex Ethernet (EN2092) switch module which will reference two firmware images for **OS** (GbScSE-1G-10G-7.5.1.xx_OS.img) and **Boot** (GbScSE-1G-10G-7.5.1.x_Boot.img). These images should be placed on the xCAT MN or FTP server in the **/tftpboot** directory. Make sure that this server has proper ethernet communication to the Ethernet switch module.
 
 #### Firmware Update using CLI
 
@@ -823,7 +862,9 @@ It may take some time to execute a disruptive firmware update in a large cluster
 
 #### **temp/perm side, pending_power_on_side attributes in Deferred firmware update**
 
+The deferred firmware update includes 2 parts: The first part (1) is to apply the firmware to the T (temp) sides of Flex blade FSPs when the cluster is up and running. The second part (2) is to activate the new firmware on the blades at a scheduled time.
 
+The default setting is that the CEC/FSPs are working from the temp side (current_power_on_side). During part(1) of the deferred firmware update implementation, the CEC will continue to run on the perm side while the rflash of the new firmware levels will installed to the temp side. It is very important that the perm side contains the current stable version of firmware. The perm side is usually only used as a recovery environment when working with firmware updates.
 
 When executing a reboot to the blade (FSPs), it will run on the side which the pending_power_on_side attribute is set. After we finish the part (1), the admin will want to make sure the pending_power_on_side attribute is set to "perm" if the blades want to be rebooted working with the older stable firmware. When you are ready to activate the new firmware and reboot the blades, you will want to make sure the pending_power_on_side attribute is set to "temp".
 
@@ -867,6 +908,7 @@ In part 1, the new firmware is now loaded on the temp side. If you need to keep 
 
 3.Activate the new firmware at schedule time
 
+The new firmware level has been loaded on the temp side, and it is time to activate the blade/CECs with new firmware level. The admin should make sure the pending_power_on_side is now set back from perm to temp.
 
 3.1 Check if the pending power on side for CEC are on T-side
 
@@ -928,6 +970,7 @@ If this is a diskless environment, the admin should power up the blade to onstan
 
 ## Appendix 5 lshwconn LINE DOWN after power outage
 
+Testing has shown that when a chassis looses power and is started back up it is possible that the connections to the blade FSPs will be LINE DOWN. If this occurs you should reset the CMM for the chassis with this problem.
 
 ~~~~
      ssh USERID@cmm01 service -T mm[1] -vr
@@ -951,6 +994,7 @@ If you have any Service Nodes:
   * service xcatd start
 
 
+The documentation [Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)  gives a sample procedure on how to update the management node or service nodes to a new service pack of Linux.
 
 ## **Appendix 7: Install your Management Node to a new Release of Linux**
 

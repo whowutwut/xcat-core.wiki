@@ -8,6 +8,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+This is the summary of what's new in this release. Or you can go straight to [Download_xCAT]. 
 
 ## New Function and Changes in Behavior
 

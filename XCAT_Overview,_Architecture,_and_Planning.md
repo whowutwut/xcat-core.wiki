@@ -63,6 +63,7 @@ All of these documents (and much more) are available on the [XCAT_Documentation]
 
 ## xCAT Architecture
 
+The following diagram shows the basic structure of the management software in an xCAT-managed cluster: 
 
 [[img src=Xcat-arch.png]] 
 
@@ -77,6 +78,7 @@ All of these documents (and much more) are available on the [XCAT_Documentation]
 
 ## Networks in an xCAT Cluster
 
+The networks that are typically used in a cluster are: 
 
   * Management network - used by the management node to install and manage the OS of the nodes. The MN and in-band NIC of the nodes are connected to this network. If you have a large cluster with service nodes, sometimes this network is segregated into separate VLANs for each service node. See [Setting_Up_a_Linux_Hierarchical_Cluster] for details. 
   * Service network - used by the management node to control the nodes out of band via the BMC. If the BMCs are configured in shared mode, then this network can be combined with the management network. 
@@ -98,7 +100,9 @@ For very large clusters, xCAT has the ability to distribute the management opera
     * Statelite: 250 nodes 
   * AIX: 150 nodes 
 
+These numbers can be higher (approximately double) if you are willing to "stage" the more intensive operations, like node deployment. 
 
+Of course, there are some reasons to use service nodes that are not related to scale, for example, if some of your nodes are far away (network-wise) from the mgmt node. 
 
 #### Network Hierarchy
 
@@ -134,6 +138,7 @@ Everyone wants their cluster to be as reliable and available as possible, but th
 
 [Service node pools](Setting_Up_a_Linux_Hierarchical_Cluster/#service-node-pools) is an xCAT approach in which more than one service node (SN) is in the broadcast domain for a set of nodes. When each node netboots, it chooses an available SN by which one responds to its DHCP request 1st. When services are set up on the node (e.g. DNS), xCAT configures the services to use at that SN and one other SN in the pool. That way, if one SN goes down, the node can keep running, and the next time it netboots it will automatically choose another SN. 
 
+This approach is most often used with stateless nodes because that environment is more dynamic. It can possibly be used with stateful nodes (with a little more effort), but that type of node doesn't netboot nearly as often so a more manual operation (snmove) is needed in that case move a node to different SNs. 
 
 It is best to have the SNs be as robust as possible, for example, if they are diskfull, configure them with at least 2 disks that are RAID'ed together. 
 

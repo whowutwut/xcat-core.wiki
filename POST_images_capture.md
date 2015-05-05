@@ -1,3 +1,4 @@
+Capture an image from one running diskful Linux node, prepares the rootimg directory, kernel and initial rmadisks for the liteimg/packimage command to generate the statelite/stateless rootimg.  
   
 Paramters:  
 
@@ -33,3 +34,4 @@ With data:
   
 
 
+Capture and prepare the root image: its profile is hpc, and the network interface the diskless node will boot over is eth0, the driver modules for this network interface is e1000e. 

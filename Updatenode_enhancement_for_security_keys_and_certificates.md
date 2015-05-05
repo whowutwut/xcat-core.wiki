@@ -56,18 +56,23 @@ If need to update the host keys for a node with service node then the hostkeys m
 
 2\. Copy the host keys from management node to the target nodes; 
 
+Copy the keys /etc/xcat/hostkeys/ssh_host_dsa_key, /etc/xcat/hostkeys/ssh_host_rsa_key and ~/.ssh/id_rsa from management node to target nodes. Since the copy action has been implemented in the remoteshell (for linux) and aixremoteshell (for AIX) postscript, updatenode command could call the run postscript function 'updatenode -P remoteshell(aixremoteshell)' to rerun this remoteshell postscript on target nodes. Note: as of xCAT 2.8, we no longer put aixremoteshell in the postscripts table. remoteshell is used for both AIX and Linux nodes. aixremoteshell is called by remoteshell on AIX nodes. 
 
+These keys should be copied from service node if there is, so updatenode needs to figure out and update the service node firstly, then update the compute nodes. If the update of service node failed, then stop the update of compute nodes. 
 
 3\. Update the SSL RSA private key, certificate and CA files to the service node. 
 
 Since these SSL keys only needed by service node, this part of code will only run for service target nodes. 
 
+Copy the keys /etc/xcat/cert/server-cred.pem, /root/.xcat/client-cred.pem, /etc/xcat/cert/ca.pem, ~/.xcat/ca.pem from management node to the service node. Since the copy action has already been implemented in the postscripts servicenode, xcatserver and xcatclient, updatenode command could call the run postscript function 'updatenode -P servicenode,xcatserver,xcatclient' to rerun these postscripts on the target nodes. The xcatserver and xcatclient are only needed to run for Linux node. 
 
+Only part of the servicenode postscript code is used to update the SSL keys, so an option is needed to be added to make the servicenode postscript only do the SSL key update things. 
 
 4\. misc things 
 
 4.1. Setup the /etc/ssh/sshd_config and /etc/ssh/ssh_configon configuration files on the target nodes; 
 
+This will be done in remoteshell or aixremoteshell postscript. 
 
 4.2. Update the ~/.ssh/known_hosts on management node and service node; 
 
@@ -75,9 +80,11 @@ Remove the target node entries from the ~/.ssh/known_hosts before setting up the
 
 4.3. Transfer /etc/xcat/cfgloc to the service nodes 
 
+This will be done in servicenode postscript. 
 
 4.4. Restart the xcatd and sshd on the target node; 
 
+The sshd will be restarted in the remoteshell postscript and the xcatd will be restarted in the servicenode postscript. 
 
 4.5. Test the keys and certificates after the redelivering. 
 
@@ -87,6 +94,7 @@ SSH setup has already been tested in the 'xdsh -K'.
 
 \--devicetype type_of_device 
 
+The value will be transferred to 'xdsh' command directly. 
 
 ## Implementation details:
 

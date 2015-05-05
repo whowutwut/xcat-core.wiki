@@ -55,11 +55,13 @@ A new table will be created for storing this kind of data. It will be named 'hwi
   * comments 
   * disable 
 
+These attributes will also be added to the node definition so that they will be shown by lsdef command for a node. We can add more inventories in future releases. 
 
 Upon receiving the 'findme' command, xCAT will save the data in this new table. 
 
 ### Limitations
 
+The following shows the discovery types and if they support the node hardware inventory data collection for this release. 
 
   * switch discovery (yes) 
   * sequential discovery (yes) 

@@ -25,13 +25,17 @@ Table of Contents
 
   * Note: This function is experimental and not fully tested until xCAT 2.6.9. 
 
+This document illustrates how to deploy linux diskful and diskless compute nodes using a linux management node in a System x and POWER mixed cluster. A cluster with both Linux nodes and AIX nodes or both System x and POWER is called a “mixed cluster”. More scenarios will be supported in the future. 
 
+The process to set up a mixed cluster is quite similar with the process to set up a normal xCAT cluster, except there are a few special steps. This document will only cover the special steps required. Links to the documents covering the normal xCAT cluster setup are given when necessary. 
 
+This document assumes you are somewhat familiar with xCAT basic installation. Before starting this process it is assumed you have completed the following: 
 
   * The xCAT management node has been installed with SLES. 
   * The cluster network is configured. (The Ethernet network that will be used to perform the network boot of the nodes.) 
   * The service network is configured. (This is used to connect to the service processors or HMCs.) 
 
+This document covers the following two scenarios: 
 
   * An IBM POWER MN (management node) to deploy one System x CN (compute node) 
   * A System x MN to deploy one POWER CN 
@@ -42,6 +46,7 @@ Refer to [Setting_Up_a_Linux_xCAT_Mgmt_Node] for the steps to set up a managemen
 
 ### IBM POWER MN deploying a System x CN
 
+The following rpms should be installed on the POWER MN to manage the System x CN. These rpms are found in the xcat-core and xcat-dep tarballs. 
 
   * xCAT-nbroot-oss 
   * xCAT-nbroot-core 
@@ -61,6 +66,7 @@ For the POWER CN, please refer to [XCAT_pLinux_Clusters]
 
 ## Diskful installation
 
+The diskful installation is as the normal installation steps. Refer to the following documents for details on how to install a diskful CN: 
 
   * [XCAT_iDataPlex_Cluster_Quick_Start] 
   * [XCAT_pLinux_Clusters] 

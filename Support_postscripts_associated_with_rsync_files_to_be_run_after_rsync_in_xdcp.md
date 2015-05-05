@@ -11,11 +11,14 @@ Table of Contents
 
 ## Overview
 
+This design is to cover adding new function to the xdcp rsync support to allow a post-processing script to be run when a file (for example test) is sync'd to the node. If a &lt;test.post&gt; script exists in the same directory on the Management Node as the file &lt;test&gt;, the &lt;test.post&gt; script or executable is run on the destination node after the file &lt;test&gt; is sync'd to the node. If the file &lt;test&gt; is not updated on the node, the &lt;test.post&gt; is not run. A good example of the use, is to have a script to restart a daemon, when the configuration file is sync'd to the node. 
 
 ## Format of the synclist file
 
+The synclist file contains the configuration entries that specify where the files should be synced to. In the synclist file, each line is an entry which describes the location of the source files and the destination location of files on the target node. 
 
   
+The basic entry format looks like following: 
     
     path_of_src_file1 -&gt; path_of_dst_file1
     path_of_src_file1 -&gt; path_of_dst_directory ( must end in /) 2.5 or later
@@ -23,8 +26,11 @@ Table of Contents
     
 
   
+The path_of_src_file* should be the full path of the source file on the Management Node. 
 
+The path_of_dst_file* should be the full path of the destination file on target node. 
 
+The path_of_dst_directory should be the full path of the destination directory. 
 
 Since the synclist file is for common purpose, the target node need not be configured in it. 
 

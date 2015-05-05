@@ -17,6 +17,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+This document illustrates how to configure and use fadump on the RHEL6 diskless nodes on power 775 by xCAT. 
 
 
 ## Overview
@@ -32,10 +33,12 @@ For RHEL6, there're two rpm packages should be **deleted**:
   * dracut 
   * dracut-network 
 
+The pkglist file location is defined as an attribute in osimage object, can fetch it by 
     
     lsdef -t osimage -o &lt;osimage name&gt;
     
 
+The default location is **/opt/xcat/share/xcat/netboot/rh/&lt;profile&gt;.&lt;os&gt;.&lt;arch&gt;.pkglist**. You can create the customeized pkglist file, and change the pkglist attribute in osimage object with 
     
     chdef -t osimage -o &lt;osimage name&gt; pkglist=&lt;the customized pkglist file path&gt;
     
@@ -47,9 +50,11 @@ Download the [dracut], [dracut-network], [dracut-kernel] and [kexec-tools]. Save
     createrepo  &lt;the rpms save path&gt;
     
 
+The other packages directory is defined as the **otherpkgdir**attribute in osimage object. It can be got and changed by xCAT command like the paglist file. 
 
 ### Modify the other package list file
 
+Create a other packages list file, like /install/custom/netboot/rh/fadump.otherpkgs.pkglist. Add the 4 rpms into this file: 
     
     dracut
     dracut-kernel
@@ -57,16 +62,20 @@ Download the [dracut], [dracut-network], [dracut-kernel] and [kexec-tools]. Save
     kexec-tools
     
 
+The other packages list file is defined as the **otherpkglist**attribute in osimage object. It can be got and changed by xCAT command like the paglist file. 
 
 ### The exclude file
 
+The base diskless image excludes the **/boot** directory, but it is required for kdump. Update the _&lt;profile&gt;.exlist_ and remove the entry for **/boot**. Usually, the _&lt;profile&gt;.exlist_ file is located in _/opt/xcat/share/xcat/netboot/&lt;platform&gt;_, and the user-customized _&lt;profile&gt;.exlist_ should be located in _/install/custom/netboot/&lt;platform&gt;/_. Then run _packimage_ or _liteimg_ command. 
 
 ### Define dump attribute
 
+Change the **dump** attribute in osimage object: 
     
     chdef -t osimage -o &lt;osimage name&gt; dump=fadump:nfs://&lt;nfs_server_ip&gt;/&lt;fadump_path&gt;
     
 
+The **&lt;nfs_server_ip&gt;** can be excluded if the destination NFS server is the service or management node. 
     
     chdef -t osimage -o &lt;osimage name&gt; dump=fadump:nfs:///&lt;fadump_path&gt;
     
@@ -92,6 +101,7 @@ If 512M@32M is not large enough, you should change the crashkernelsize larger li
 
 ### The enablekdump postscript
 
+This postscript _enablekdump_ is used to start the kdump service when the node is booting up. 
     
      chdef -t node &lt;node range&gt; -p postscripts=enablekdump
     
@@ -102,6 +112,7 @@ Run **genimage &lt;osimage name&gt;**, **packimage &lt;osimage name&gt;**, **nod
 
 ### Notes
 
+Currently, only _NFS_ is supported for the setup of kdump. 
 
 If the _dump_ attribute is not set, the fadump service will not be enabled. 
 

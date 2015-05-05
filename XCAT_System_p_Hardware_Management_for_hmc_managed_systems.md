@@ -37,15 +37,19 @@ Table of Contents
 
 ## Introduction
 
+This document provides information about xCAT Management Node (MN) implementation for setting up hardware connections between the xCAT MN, HMC and attached IBM System P hardware. It will provide the xCAT commands and instructions used to create node objects, setup the HMC connections, and execute administration tasks to support for System P Cecs and LPARs. 
 
+This document applies mainly for HMC controlled system p servers. For information on managing the system Power 775 servers, see 
 [XCAT_Power_775_Hardware_Management]. 
 
 For information with System P IBM Flex systems, see 
 [XCAT_system_p_support_for_IBM_Flex] 
 
+The IBM Hardware Management Console(HMC) provides a standard user interface for configuring and operating partitioned and SMP systems. The HMC supports features that enable a system administrator to manage configuration and operation of partitions as well as monitor system events in a System P environment. 
 
 ### Terminology
 
+The following terms will be used in this document: 
 
 **Frame (frame) node**: A node with nodetype set to _frame_ represents a high end System P server 24 inch frame. For example, here is a frame node: 
     
@@ -102,13 +106,17 @@ In above example, the attributes:
 
 ## System P setup with HMC Discovery
 
+This section describes the xCAT implementation where the HMC does the hardware discovery to the System P servers. It has been found that some xCAT admins prefer to setup DHCP server on the HMC for the HW VLAN System P connections. This means that the System P admin will execute hardware discovery to the System P Frames and CECs using the HMC GUI. They will also manually create the LPAR configurations and assign the proper resources using the HMC. You can reference the HMC documentation here: http://www.redbooks.ibm.com/redbooks/pdfs/sg247491.pdf 
 
 ### ** System P Hardware and HMC Discovery setup**
 
+The xCAT hardware management with HMC as the hardware control point (hcp) is supported for System P hardware (P5,P6,P7) with minimal HMC V6.1.3 driver working with xCAT 2.4 or later releases. The admin uses the HMC GUI for the hardware discovery, attaches the Frame and CECs, and creates the LPARs using the tools from the HMC GUI. 
 
+The HMCs should be configured with static ip addresses working in a VLAN network that can communicate to the xCAT MN. For this HMC support environment, the DHCP server will be configured by the HMC where there is second private service VLAN that is connected to the System P BPAs (Frame) and the FSPs (Cecs). 
 
 #### **Setting up the HMC network for use by xCAT**
 
+The following are minimal steps required to Setup the HMC network for Static IP,and enable SSH ports working with HMC GUI. Reference the HMC website and documentation for more details. 
 
   * Open the HMC GUI, Select **HMC Management**, then **Change Network Settings**. 
   * Select **Customize Network Configuration**, and then** LAN Adapters **. 
@@ -130,13 +138,16 @@ In above example, the attributes:
 
 ### Setup HMC objects on xCAT MN
 
+The xCAT admin needs to define each System P HMC being used in the xCAT database. This requires that HMC node objects are created with proper HMC attributes. Each HMC needs to have a proper network connection, where the HMC node has proper name resolution working with the xCAT MN. 
 
+The xCAT database needs to contain the proper authentication working with HMC userid (hscroot)and the HMC password. The admin can create a global HMC security setting in the **passwd** table if all the HMCs are using the same userid and password. 
 
   * **Add the default account for hmc**
     
     chtab key=hmc passwd.username=hscroot passwd.password=abc123
     
 
+The admin needs to create an HMC node object using the mkdef or chdef commands for each HMC. The admin can also set the username and password directly to the HMC node object which will be added to the **ppchcp** table. This is useful when a specific HMC has a username and/or password that is different from the default one specified in the passwd table. For example, to create an HMC node object for hmc1 and set a unique username or password for it: 
     
     mkdef -t node -o hmc1 groups=hmc,all nodetype=ppc hwtype=hmc mgt=hmc username=hscroot password=abc1234
     
@@ -176,14 +187,17 @@ After you setup the ssh keys to the HMC with the rspconfig command, xCAT will no
 
 Run the **rscan** command to each HMC to gather the Frame, Cec, and LPAR information. This command can be used to display the information in several formats and can also write the Frame, Cec, andLPAR information directly to the xCAT database. In this example we will use the "-z" option to create a stanza file that contains the information gathered by **rscan** that will be used for the Frame, Cec, and LPAR node definitions. 
 
+To write the stanza format output of **rscan** to a file called "hmc1node.stanza" run the following command. We are assuming, for our example ,that the hmc name returned from lsslp was hmc1. 
     
     rscan -z hmc1 &gt; hmc1node.stanza
     
 
+This stanza file can then be checked and modified as needed. For example you may need to add a different name for the some of the node definition or add additional attributes and values. Once the stanza file has been updated with the proper LPAR node information, we will execute the **mkdef** command to place the node definitions into the xCAT database 
     
     cat hmc1node.stanza |  mkdef -z 
     
 
+The stanza file for P7 CEC and LPAR node object will look something like the following. 
     
     Server-8231-E2C-SN1094BER:
            objtype=node
@@ -237,6 +251,7 @@ Ensure that ssh is installed on the AIX xCAT management node. If you are using a
 
 #### Define the necessary attributes
 
+The Lpar , CEC, or BPA has been defined in the nodelist, nodehm, nodetype, vpd, ppc tables. 
 
 #### Define the HMC as a node(Only for P5/P6 with HMC)
 
@@ -281,6 +296,7 @@ Download the Microcode update package and associated XML file from the IBM Web s
     http://www14.software.ibm.com/webapp/set2/firmware/gjsn.
     
 
+Create the /tmp/fw directory, if necessary, and copy the downloaded files to the /tmp/fw directory. 
 
   
 Run the rflash command with the --activate flag to specify the update mode to perform the updates. See the "flash" manpage for more information. 
@@ -322,6 +338,7 @@ Download he Microcode update package and associated XML file from the IBM Web si
     http://www14.software.ibm.com/webapp/set2/firmware/gjsn
     
 
+Create the /tmp/fw directory, if necessary, and copy the downloaded files to the /tmp/fw directory. 
 
   
 Run the rflash command with the --activate flag to specify the update mode to perform the updates. 

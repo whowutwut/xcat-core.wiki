@@ -36,9 +36,11 @@ Table of Contents
 
 ### IBM Bootable Media Creator and Advanced Settings Utility - Introduction
 
+The IBM Toolscenter for System X and Bladecenter, see &lt;http://publib.boulder.ibm.com/infocenter/toolsctr/v1r0/index.jsp&gt;, has introduced a number of utilities that are interesting for the automated setup and deployment of systems. One of the things that we'd like to do is to allow xCAT to use IBM.s Bootable Media Creator (**BoMC**) tool set to flash the firmware on all the subsystems of a machine. The tool downloads all of the required updates from IBM.s website and then creates a Linux netboot image that will run the firmware updates in a consistent and controlled fashion. We'd also like to use IBM's Advanced Settings Utility (**ASU**) to set the CMOS values that control the server operating environment in a consistent fashion. xCAT allows us to take these tools and the images they create and make them work in the xCAT netboot framework.
 
 Since the Bootable Media Creator and Advanced Settings Utility are licensed products they can not be distributed as part of xCAT and must be acquired separately.
 
+The **BoMC** has a dependency on network connectivity to [www.ibm.com](http://www.ibm.com/). If your cluster does not have good external network connectivity, you can create the environment on a machine that does, we'll refer to it as a .surrogate. and still use it on your cluster in a .static. configuration.
 
 ### The Theory on How This Works
 
@@ -46,6 +48,7 @@ Since the Bootable Media Creator and Advanced Settings Utility are licensed prod
 
 ##### Preparation
 
+Collect the tools (**BoMC **and **ASU**) and create or refresh a repository of firmware updates. You use the **mktoolscenter** script to do this. This phase must occur on a machine that has network connectivity. In the simple case this is the management node of the cluster. In the case of a .surrogate. it isn't . it's just a machine with a similar architecture, OS and xCAT installed (but not necessarily configured) to give you the scripts and libraries required. If you have a firewall you may need to specify a proxy host, port, userid and password . options are provided to allow that to occur if required.
 
 ##### Distribution
 
@@ -61,6 +64,7 @@ Note that a repository is .static. and that unless you go thru the preparation s
 
 xCAT allows for OS and architecture specific versions of code and data using a directory path convention . that convention can be used to differentiate between versions of the **BoMC** tool set and later CMOS values that we will set up using **ASU**. Since firmware updates are rarely architecture or operating system version specific but device drivers and other tools that can be delivered using **BoMC** can be - this is a useful framework. It is also potentially useful to have a different set of firmware that would apply to a different version of the operating system . but we don't have to follow it slavishly and we won't as you'll see.
 
+The path that we wil use is /&lt;installroot&gt;/netboot/&lt;osver&gt;/&lt;arch&gt;/&lt;profile&gt; where:
 
 &lt;installroot&gt; is by default /install but can be set to something different in the site table (site.installdir).
 
@@ -70,10 +74,12 @@ xCAT allows for OS and architecture specific versions of code and data using a d
 
 &lt;profile&gt; is the name of an appropriate profile in the nodetype table. In our case it does not need to be in the nodetype table it just needs to be a unique name.
 
+To invoke the tools we will use the nodeset command with the argument netboot=&lt;osver&gt;-&lt;arch&gt;-&lt;profile&gt;. An example would be:
 
     Nodeset node1 netboot=toolscenter-x86_64-bomc
 
 
+The default path as we set up the environment will be:
 
 ~~~~
     /<installroot>/netboot/toolscenter /<arch>/bomc
@@ -83,6 +89,7 @@ xCAT allows for OS and architecture specific versions of code and data using a d
 
 **ASU** has a batch command facility that we will use. You put whatever commands you wish to execute into a file and assuming that they apply to the machine that you running on **ASU** will execute them. The firmware table provides the mapping of node or node group to **ASU** batch file.
 
+There are many different ways that you can associate CMOS setttings with nodes. You can choose to do it by machine type, by group or by specific node. Different machine types may have unique CMOS mappings and at times different firmware versions may introduce new functions that will have new mappings. A set of proposed CMOS settings are supplied for a number of popular machine types. If you have an **ASU** batch file prepared you can use that as well. If you don't have one and you have a machine whose configuration you like . you can create one using the **ASU** .show. function and an editor.
 
 ### The Practice of Making it Work
 
@@ -125,6 +132,7 @@ After the **BoMC** image is created you are given the opportunity to set up the 
 ~~~~
 
 
+Our dialog is shown.
 
 
 
@@ -265,6 +273,7 @@ Now were ready. We tell xCAT to flash the node:
 ~~~~
 
 
+These netboot parameters are appropriate because we selected the defaults during the setup . yours may be different. Once xCAT completes the required steps it will move the node to the next step in the chain - generally a reboot. The steps that are performed are:
 
   1. Collect machine inventory - machine type, adapters and firmware versions.
   2. NFS mount (RW) the repository to get access to the firmware updates and a place for logs.
@@ -283,6 +292,7 @@ Node specific log files are saved in subdirectories of the repository. For examp
   4. **asu.error** . stderr from asu . generally a 0 length file
   5. **UXSPI_tc&lt;ip_address&gt;_&lt;machine_type&gt;_&lt;date&gt;.log** . this is detailed output from bomc on actions it took
 
+The most important log file is .bomc.log. as it will show you summary output.
 
 #####  Common Problems
 
@@ -303,6 +313,7 @@ If you see a log file that complains about:
     One or more updates did not succeed. Please verify all required hardware is present and that all pre-requisites are met.
 
 
+Then you should scan the log to see if the only .errors. are that the update is not applicable to this system configuration.
 
 ~~~~
            Status:         ***Install did not succeed***:
@@ -314,12 +325,15 @@ You can ignore this. Future versions of bomc will better differentiate between n
 
 ####  Execution, Step 3 - Verify the Configuration
 
+There may be some cases where either due to a hardware problem or a operational issue a firmware or CMOS update fails or is not applied immediately. Some things are expected, for example . a reboot may be required to change the hyper-threading state of a processor or in the case of Blades you may need to force the reacquisition of firmware VPD by the management module to be able to see firmware updates. Others are not expected but in any case it is useful to verify the changes that have been made.
 
+To ensure that changes made take effect the end of the update process includes a reboot of the system - so that part is taken care of. If we have Blades we still need to telnet into the management module and do an:
 
 ~~~~
     info -reload fw
 ~~~~
 
+To allow us to see firmware updates on the Blades. If you prefer to use the management module web browser interface you can use that as well to force the firmware VPD to be reloaded.
 
 ### Background Information - Building an ASU Batch File
 
@@ -337,6 +351,7 @@ Here is a sample ASU batch file for a uEFI system, e.g. HS22, x3550-M2, etc:
 ~~~~
 
 
+The normal form of a line is &lt;command&gt; &lt;object&gt; &lt;data&gt;. loaddefault is a .macro. that sets multiple objects to predefined (default) data values. You use the set command to set individual objects. &lt;data&gt; values that are not single words must be quoted. A fragment of the output of the **ASU** show command looks something like this:
 
 ~~~~
     IBM Advanced Settings Utility version 3.50.68G

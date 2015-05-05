@@ -12,8 +12,8 @@ Table of Contents
     - [**Upgrade mysql-connector for LoadLeveler on SLES11 SP3**](#upgrade-mysql-connector-for-loadleveler-on-sles11-sp3)
     - [**Setup the ODBC on the Service Node**](#setup-the-odbc-on-the-service-node)
       - [Test the ODBC connection](#test-the-odbc-connection)
-- [](#)
-- [](#-1)
+- [Connected!](#connected)
+- [Tables in xcatdb](#tables-in-xcatdb)
 - [**Removing MySQL xcatd database**](#removing-mysql-xcatd-database)
 - [**Rerunning mysqlsetup -i **](#rerunning-mysqlsetup--i-)
 - [**Migrate to AIX 7.1**](#migrate-to-aix-71)
@@ -48,6 +48,7 @@ Although this should be a one time setup, the MySQL documentation should also be
 Before you install verify you have enough free space. Increase if needed. On AIX, the /usr file system will be installed with MySQL, which is quite large. Check the size of the rpm ( currently &gt; 500meg). **During the install, you will need at least 1.25 GB free space in the /usr directory.**
 
 
+On AIX and Linux: the xCAT database will be created in /var/lib/mysql. Make sure /var has free space to do this. An estimate is at least 1 mbyte free,** but leave room for growth as xCAT tables are added and expanded.
 
 
 **On AIX: **The xCAT RPM called xcat-mysql is provided to help simplify the installation of MySQL on an AIX system. Download the xcat-mysql-2.*.gz. From this website:https://sourceforge.net/projects/xcat/files/
@@ -67,6 +68,7 @@ Note: as of Oct 2010, the AIX deps package will automatically install the perl-D
 
 
 
+On Redhat: MySQL comes as part of the OS. Ensure that the following rpms are installed on your Management Node:
 
 ~~~~
     perl-DBD-MySQL*
@@ -81,11 +83,13 @@ Note: as of Oct 2010, the AIX deps package will automatically install the perl-D
 
 
 
+The best way to install RedHat5+, Fedora and Centos MySQL is using YUM. If you have YUM setup for your OS install on the MN the run the following:
 
 
 
     yum install mysql-server mysql mysql-bench mysql-devel mysql-connector-odbc
 
+On RHEL7:MariaDB comes as part of the OS.  Ensure that the following rpms are installed on the MN.
 
 ~~~~
     mariadb-devel-5.*
@@ -98,6 +102,7 @@ Note: as of Oct 2010, the AIX deps package will automatically install the perl-D
     unixODBC*
 ~~~~
 
+On SLES12:MariaDB comes as part of the OS.  Ensure that the following rpms are installed on the MN.
 
 ~~~~
 
@@ -183,8 +188,10 @@ You can setup the hostname access list manually following this process.
 **Stop: Did you notice as of xCAT 2.3.1, you can use the mysqlsetup script provided by xCAT to automatically accomplish all the following manual steps. If you ran mysqlsetup -i, then you can skip to "Create the lists of hosts that will have permission to access the database." mysqlsetup adds the Management Server to the list, you will need to add any service nodes.**
 
 
+This section takes you through setting up the the MySQL environment, starting the server and connecting to the interactive program to create server definitions and perform queries.
 
 
+This example assumes:
 
 
 
@@ -217,15 +224,18 @@ Substitute your addresses and desired database administration, password and data
     chgrp -R mysql .
 ~~~~
 
+On Linux: The mysql user id and group already exists, and the permissions are already correct when MySQL is installed.
 
   * Using the mysql userid, execute the script that will create the MySQL data directory and initialize the grant tables.
 
+On AIX:
 
 ~~~~
      /usr/local/mysql/scripts/mysql_install_db --user=mysql
 
 ~~~~
 
+On Linux:
 
 ~~~~
     /usr/bin/mysql_install_db --user=mysql
@@ -282,6 +292,7 @@ If not unlimited, change the ulimit setting on AIX to the following, for this se
     ulimit -t unlimited
 ~~~~
 
+On AIX, Edit the /etc/security/limits file, to make these limits stay unlimited for root through reboot or the start of the MySQL server may fail.
 
 ~~~~
     root:
@@ -299,6 +310,7 @@ Note you should not set nofiles to unlimited (-1). This may cause problems for s
 
   * **Start the MySQL server**(running as root must use the --user option).
 
+On AIX:
 
 ~~~~
     /usr/local/mysql/bin/mysqld_safe --user=mysql &
@@ -306,6 +318,7 @@ Note you should not set nofiles to unlimited (-1). This may cause problems for s
 
 (may need to hit enter to get prompt back)
 
+On Linux:
 
 ~~~~
     /usr/bin/mysqld_safe --user=mysql &
@@ -341,11 +354,13 @@ if SLES with Mariadb
 Note the mysql root id must have been setup, see below.
 
 
+On AIX:
 
 ~~~~
      /usr/local/mysql/bin/mysqladmin -u root -p shutdown
 ~~~~
 
+On Linux
 
 ~~~~
     /usr/bin/mysqladmin -u root -p shutdown
@@ -375,10 +390,13 @@ Mariadb on SLES
 
 If command fails,
 
+On AIX, check the /usr/local/mysql/data/mn20.err file.
 
+On Linux, check /var/log/mysqld.log.
 
   * Setup MySQL to automatically start after a reboot of the Management Node.
 
+On AIX, add the following line before the xcatd line (so that it starts before it) in the /etc/inittab:
 
 ~~~~
     mysql:2:once:/usr/local/mysql/bin/mysqld_safe --user=mysql &
@@ -393,12 +411,14 @@ If command fails,
 
   * Set the MySQL root password in the MySQL database
 
+On AIX:
 
 ~~~~
 
     /usr/local/mysql/bin/mysqladmin -u root password 'new-password'
 
 
+On Linux:
 
     /usr/bin/mysqladmin -u root password 'new-password'
 ~~~~
@@ -406,6 +426,7 @@ If command fails,
 
   * Log into the MySQL interactive program.
 
+On AIX:
 
 ~~~~
 
@@ -413,6 +434,7 @@ If command fails,
 ~~~~
 
 
+On Linux:
 
 ~~~~
      /usr/bin/mysql -u root -p
@@ -449,11 +471,13 @@ If you have not already done so,
 
   * Log into the MySQL interactive program.
 
+On AIX:
 
 ~~~~
     /usr/local/mysql/bin/mysql -u root -p
 ~~~~
 
+On Linux:
 
 ~~~~
      /usr/bin/mysql -u root -p
@@ -547,6 +571,7 @@ end_xcat_table
 
 
 
+The following shows you how to view the tables. At this point no tables have been defined in the xcatdb yet. Run again after the database is populated.
 
 ~~~~
 
@@ -571,6 +596,7 @@ If you are using the mysqlsetup script from xCAT2.3.1 or later, this section wil
 See [mysqlsetup](http://xcat.sourceforge.net/man1/mysqlsetup.1.html).
 
 You must backup your xCAT data before populating the xcatdb database. 
+There are required default entries that were created in the SQLite database when the xCAT RPMs were installed on the Management Node, and they must be migrated to the new MySQL database.
 
 ~~~~
     mkdir -p ~/xcat-dbbackdumpxCATdb -p ~/xcat-dbback
@@ -583,11 +609,13 @@ Note: if you get an error, like "Connection failure: IO::Socket::SSL: connect: C
 
 **Creating the /etc/xcat/cfgloc file** tells xcat what database to use. If the file does not exists, it uses by default SQLite, which is setup during the xCAT install by default. The information you put in the files, corresponds to the information you setup when you configured the database.
 
+Create a file called /etc/xcat/cfgloc and populate it with the following line:
 
 ~~~~
     mysql:dbname=xcatdb;host=mn20|xcatadmin|xcat201
 ~~~~
 
+The dbname is the xcatdb you previously created. The host must match what is in site.master for the Management Node which you entered as a resolvable hostname that could access the database with the "Grant ALL" command. The xcatadmin and password must match what was setup when you setup your xcatadmin and password when you created the xcatadmin and password.
 
 Finally change permissions on the file, so only root can read, to protect the password.
 
@@ -624,11 +652,13 @@ Note: If you have errors, you can go back to using SQlite, by moving /etc/xcat/c
 
 Start the xcatd daemon using the MySQL database.
 
+On AIX:
 
 ~~~~
     xcatstart (xCAT2.4 use restartxcatd)
 ~~~~
 
+On Linux:
 
 ~~~~
     service xcatd restart
@@ -655,6 +685,7 @@ Start the xcatd daemon using the MySQL database.
 
   * Install ODBC package and MySQL connector.
 
+On AIX:
 
 You need the unixODBC package included in the dep-aix-xxxx.tar.gz file. As of xCAT2.5 , the unixODBC will automatically be installed. The mysql-connector-odbc package is included in xcat-mysql-xxxx.tar.gz. You will need to install X11.base.lib AIX package as a prerequisite to installing the mysql-connector-odbc* package. Both .gz files were downloaded when xCAT and MySQL were set up the xCAT Management Node, but mysql-connector-odbc* was not automatically installed with the instmysql script provided. To install the packages use the following commands:
 
@@ -662,7 +693,9 @@ You need the unixODBC package included in the dep-aix-xxxx.tar.gz file. As of xC
     rpm -i unixODBC-*rpm -i mysql-connector-odbc-*
 ~~~~
 
+On Linux:
 
+These packages come as part of the OS. Please make sure the following packages are installed on your management node.
 
 For RedHat and Fedora:
 
@@ -781,17 +814,20 @@ If you use the mysqlsetup command above and have setup the ODBC, you can skip to
 
   * For LoadLeveler, need additional MySQL configuration, login interactive pgm:
 
+On AIX:
 
 ~~~~
 
     /usr/local/mysql/bin/mysql -u root -p
 ~~~~
 
+On Linux:
 
 ~~~~
      /usr/bin/mysql -u root -p
 ~~~~
 
+Then for Linux and AIX:
 
 ~~~~
     mysql > SET GLOBAL log_bin_trust_function_creators=1;
@@ -803,6 +839,7 @@ If you use the mysqlsetup command above and have setup the ODBC, you can skip to
     First update the odbcinst.ini file with the correct libmyodbc.so name.
 
 
+On AIX, RH and Fedora:
 
 First find the ODBC driver. For AIX, RH and Fedora:
 
@@ -814,6 +851,7 @@ First find the ODBC driver. For AIX, RH and Fedora:
     Driver = /usr/lib/libmyodbc3.so
 ~~~~
 
+On SLES:
 
 First find the ODBC driver.
 
@@ -827,7 +865,9 @@ First find the ODBC driver.
     Driver = /usr/lib64/unixODBC/libmyodbc3.so
 ~~~~
 
+Then update the obdc.ini files with the DSN information for ODBC. Use SERVER, and DATABASE name as defined in the /etc/xcat/cfgloc file. DRIVER and PORT are fixed.
 
+On AIX, RH and Fedora:
 
 ~~~~
     vi /etc/odbc.ini
@@ -839,6 +879,7 @@ First find the ODBC driver.
     DATABASE = xcatdb
 ~~~~
 
+On SLES:
 
 ~~~~
     vi /etc/unixODBC/odbc.ini
@@ -851,6 +892,7 @@ First find the ODBC driver.
     DATABASE = xcatdb
 ~~~~
 
+On All OS's:
 
   * Put the xcatadmin id and password for xcatdb database on the root's home directory so that user root will not have to specify them when accessing the database through ODBC. The SERVER, DATABASE, USER and PASSWORD must match was put in the /etc/xcat/cfgloc file.
 
@@ -930,7 +972,9 @@ If you use the odbcsetup script, you can skip to  Test the ODBC connection.
 
 If you do not use the odbcsetup script:
 
+Then sync the **.odbc.ini**, odbcinst.ini, and odbc.ini files to the service nodes. The service is the node group name for all the service nodes.
 
+On AIX:
 
 ~~~~
     xdcp service -v /etc/odbcinst.ini /etc/odbcinst.ini
@@ -939,6 +983,7 @@ If you do not use the odbcsetup script:
 ~~~~
 
 
+On RH and Fedora:
 
 ~~~~
     xdcp service -v /etc/odbcinst.ini /etc/odbcinst.ini
@@ -947,6 +992,7 @@ If you do not use the odbcsetup script:
 ~~~~
 
 
+On SLES
 
 ~~~~
     xdcp service -v /etc/unixODBC/odbcinst.ini /etc/unixODBC/odbcinst.ini
@@ -956,6 +1002,7 @@ If you do not use the odbcsetup script:
 
 **IF using LoadLeveler on SLES, then you must do the following on each Service Node:**
 
+On SLES, If you are using the LoadLeveler product with the MySQL database, you must replace the OS version of mysql-connector-odbc-* with the mysql-connector-odbc-5.1.8. Go to http://dev.mysql.com/downloads/connector/odbc/#downloads and select "Linux-Generic". Download mysql-connector-odbc-5.1.8-linux-glibc2.3-x86-64bit.tar.gz and untar/unzip:
 
 IF MyODBC-unixODBC-*.rpm is installed on the service node, you need to remove it and replace it using the steps below:
 
@@ -980,6 +1027,7 @@ IF MyODBC-unixODBC-*.rpm is installed on the service node, you need to remove it
     mysql-connector-odbc-5.1.8-linux-glibc2.3-x86-64bit/lib/libmyodbc3S.la
 ~~~~
 
+Copy the libraries under the extracted tar file's lib directory to /usr/lib64
 
 ~~~~
      cd mysql-connector-odbc-5.1.8-linux-glibc2.3-x86-64bit/lib/
@@ -988,6 +1036,7 @@ IF MyODBC-unixODBC-*.rpm is installed on the service node, you need to remove it
 
 ##### Test the ODBC connection
 
+On AIX, as root:
 
 ~~~~
     /usr/local/bin/isql -v xcatdb
@@ -1000,6 +1049,7 @@ or as non-root user:
 
 ~~~~
 
+On Linux, as root:
 
 ~~~~
     /usr/bin/isql -v xcatdb
@@ -1012,6 +1062,7 @@ or as non-root user:
 ~~~~
 
 
+Connected!
 ---------------
 sql-statement
 help[tablename]
@@ -1025,6 +1076,7 @@ SQL> SHOW TABLES;
 ~~~~
 
 
+Tables in xcatdb
 ---------------
 ...
 nodelist
@@ -1058,6 +1110,7 @@ disable |text       |YES   |      |NULL |
 
 ## **Removing MySQL xcatd database**
 
+To remove the database, first run a backup:
 
 ~~~~
     mkdir -p ~/xcat-dbback
@@ -1066,11 +1119,13 @@ disable |text       |YES   |      |NULL |
 
 Stop the xcatd daemon
 
+On AIX:
 
 ~~~~
     stopsrc -s xcatd
 ~~~~
 
+On Linux:
 
 ~~~~
     service xcatd stop
@@ -1078,11 +1133,13 @@ Stop the xcatd daemon
 
 Now remove the database.
 
+On AIX:
 
 ~~~~
      /usr/local/mysql/bin/mysql -u root -p
 ~~~~
 
+On Linux:
 
 ~~~~
     /usr/bin/mysql -u root -p
@@ -1108,11 +1165,13 @@ Install the MySQL database into SQLite
 
 Start xcatd
 
+On AIX:
 
 ~~~~
     restartxcatd
 ~~~~
 
+On Linux:
 
 ~~~~
     service xcatd start
@@ -1143,6 +1202,7 @@ the xcatd daemon should be stopped.
 
 After the OS migration:
 
+The new rpm can be obtained from the xcat mysql package on the web:
 
 http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_AIX/xcat-mysql-201007271215.tar.gz/download
 
@@ -1164,11 +1224,13 @@ When migrating to a new xCAT level of MySQL go through the entire setup again. T
   2. Stop xcatd daemon.On AIX: xcatstop '**(xCAT2.4 stopsrc -s xcatd)****On Linux: service xcatd stop**
   3. Stop the MySQL daemon.
 
+On AIX:
 
 ~~~~
     /usr/local/mysql/bin/mysqladmin -u root -p shutdown
 ~~~~
 
+On Linux:
 
 ~~~~
     /usr/bin/mysqladmin -u root -p shutdown
@@ -1195,6 +1257,7 @@ When migrating to a new xCAT level of MySQL go through the entire setup again. T
     1071 - Specified key was too long; max key length is 1000 bytes
 
 
+Check the Default char set of xcatdb database and change to Latin1, if needed:
 
 ~~~~
     Log into the MySQL interactive program
@@ -1216,12 +1279,14 @@ When migrating to a new xCAT level of MySQL go through the entire setup again. T
 
 Log into the MySQL interactive program
 
+On AIX:
 
 ~~~~
 
 /usr/local/mysql/bin/mysql -u root -p
 ~~~~
 
+On Linux:
 
 ~~~~
 
@@ -1238,6 +1303,7 @@ Log into the MySQL interactive program
 
 ## If you lose MySql root password
 
+This web site gives instructions on how to recover if you forget your MySQL root password. This is different from the OS root password.
 
 ~~~~
     http://www.cyberciti.biz/faq/mysql-reset-lost-root-password/
@@ -1264,6 +1330,7 @@ Application, such as Loadleveler which use triggers must have the admin and root
     ERROR 1227 (42000) at line 4: Access denied; you need the SUPER privilege for this operation
 
 
+To grant SUPER priviledge authority logon as root in interactive mode on the Management Node (MySQL server)
 
 ~~~~
     GRANT ALL PRIVILEGES ON *.* TO 'root' @'localhost' identified by 'root_pw' WITH GRANT OPTION;
@@ -1293,3 +1360,4 @@ Show results
 
 
 ## Document Test Record
+Tested by Ting Ting Li on Aug. 6 2014 against xCAT 2.8.5

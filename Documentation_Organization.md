@@ -12,6 +12,7 @@ Table of Contents
 
 _**This is old info!**_
 
+The goal for xcat documentation is that we have a single source for each type of documentation. Then we can automatically convert it, or link to it from a bunch of places, but we only have one source to maintain. Here's where the source of each type of documentation should be: 
 
 
 ## Reference Material

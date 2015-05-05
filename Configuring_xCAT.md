@@ -25,6 +25,7 @@ For a sample Networks Setup, see the following example in Appendix_A
 
 ### **passwd Table**
 
+The password should be set in the passwd table that will be assigned to root when the node is installed. You can modify this table using tabedit. To change the default password for root on the nodes, change the system line. To change the password to be used for the BMCs (x-series only), change the ipmi line. 
     
     tabedit passwd
     #key,username,password,cryptmethod,comments,disable
@@ -34,6 +35,7 @@ For a sample Networks Setup, see the following example in Appendix_A
 
 ### **Setup DNS**
 
+To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN: 
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set 
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers. 
@@ -71,6 +73,7 @@ Nothing to do here - the TFTP server is done by xCAT during the Management Node 
 
 #### **(Optional)Setup the DHCP interfaces in site table**
 
+To set up the site table dhcp interfaces for your system p cluster, identify the correct interfaces that xCAT should listen to on your management node and service nodes:
 
 ~~~~
      chdef -t site dhcpinterfaces='pmanagenode|eth1;service|eth0'
@@ -78,6 +81,7 @@ Nothing to do here - the TFTP server is done by xCAT during the Management Node 
 
 #### **Initialize DHCP service** ####
 
+Create a new dhcp configuration file with a network statement for each network the dhcp daemon should listen on.
 
 ~~~~
      makedhcp -n

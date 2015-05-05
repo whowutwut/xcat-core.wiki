@@ -23,6 +23,7 @@ Table of Contents
 
 xCAT has supported the running of postscripts and postbootscripts for deployment of Linux node. This design is focus on how to support the running of postscripts and postbootscripts during deployment of Windows compute nodes.
 
+The basic functionalities:
 :*Support to run postscripts before the first reboot.
 :*Support to run postbootscripts after the first reboot.
 :*Support to pass arguments to postscripts and postbootscripts. The usage of how to pass arguments to postscripts and postbootscripts is same with Linux. e.g., postscripts="script1 p1 p2,script2,..."
@@ -34,14 +35,17 @@ xCAT has supported the running of postscripts and postbootscripts for deployment
 ##Interface==
 
 ###Customize the mypostscript.tmpl (Optional)===
+The mypostscript.tmpl is a template which is used to create the mypostscript script which includes environment variables and postscripts to run in compute node. The default path of it is /opt/xcat/share/xcat/templates/mypostscript/mypostscript.tmpl. If you want to customize it, copy it to /install/postscripts/mypostscript.tmpl and customize it with the rules in [Postscripts_and_Prescripts].
 
 ###Create post scripts and post boot scripts===
+The scripts can be any file which can be run in Windows OS.
 
 Since Windows OS recognizes the file type by the postfix, all the postscripts which are created for Windows compute node should have correct postfix like .bat, .cmd, .vbs, .ps1
 
 When running of postscripts, the running log will be written to c:\xcatpost\xcat.log. Admin can check the log at anytime for checking and debugging.
 
 ###Copy all the scripts to /install/winpostscripts===
+On the xCAT management node, copy the postscripts/postbootscripts to /install/winpostscripts. If there are files which will be called by your scripts, also copy them to /install/winpostscripts
  cp <scripts> /install/winpostscripts
 
 ###Set the scripts to postscript and postbootscripts attributes for corresponding nodes or osimage===
@@ -69,6 +73,7 @@ In existed code logic, there is a install/autoinst/<node>.cmd file which is used
  End if
 
 ###xcatwinpost.vbs and runpost.vbs
+Create a script named 'xcatwinpost.vbs' which will be used to initiate the postscript mechanism. Create a script named 'runpost.vbs' which will be used to run postscript and log debug messages.
 
 Both of the scripts will be installed at /install/winpostscripts/ on xCAT MN and SN by xCAT rpm. Them will be copied to compute node by section: '''Copy postscripts needed stuffs to compute node'''
 

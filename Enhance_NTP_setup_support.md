@@ -38,6 +38,7 @@ Table of Contents
 
 ## Overview
 
+This design is to add automatic setup of a NTP server on the Management Node. It also changes/improves the setup of NTP on the nodes. This can be implemented in 2.8.2 or even 2.8.3. 
 
 ### makentp
 

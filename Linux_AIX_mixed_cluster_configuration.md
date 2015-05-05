@@ -24,9 +24,11 @@ Table of Contents
 
 '''Note: this support is under investigation and not ready for general use!'''
 
+This “How-To” illustrates how to install AIX diskful and diskless compute nodes using Linux management node and AIX service node. 
 
 A cluster with both Linux nodes and AIX nodes is called “mixed cluster”. XCAT 2 only supports Linux management node to manage AIX service node and compute nodes for now. More scenarios will be supported in the future.
 
+The process to setup mixed cluster is quite similar with the process to setup the normal xCAT 2 AIX cluster, only with some special steps. This “How-To” will not illustrates all the steps to setup a normal  xCAT 2 AIX cluster, the link to the xCAT 2 AIX documentation is provided when necessary.
 
 ### What is Supported and What is Not 
 
@@ -61,12 +63,15 @@ MySQL is an easy one to use because it requires almost no code on the clients, w
 
 ## Install an AIX Service Node(s) 
 
+To configure a mixed cluster with Linux management node and AIX compute nodes,  there must be one or more  AIX service node machines to act as the AIX NIM Prime. All the necessary NIM resources will be created on the NIM Prime/Service Node (SN)  and then the AIX service nodes provides the NIM resources to the compute nodes.  In the current release, xCAT 2 only supports the scenario that the NIM Prime and service node is on the same machine.
 
+The AIX NIM Prime SN can be installed through various ways such as  AIX CD/DVD media or NIM.  The SSL and SSH filesets are needed by xCAT, so please make sure the SSL and SSH filesets are installed on the SN. You can refer to the two AIX installp bundle files xCATaixSSL.bnd and xCATaixSSH.bnd , which are shipped with the xCAT image core-aix-<version>.tar.gz file, for the detailed packages list.
 
 If the AIX servicenode is not install with xCAT, then run updatenode <servicenode> -s  to updatenode the /etc/xcatinfo file on the node.
 
 ## Define the  AIX Service Node(s) as xCAT nodes 
 
+The following documentation will help to define your nodes and service nodes to xCAT.  There will have to be additional setup for the mixed cluster.
 
 
 [XCAT_System_p_Hardware_Management_for_HMC_Managed_Systems]
@@ -75,6 +80,7 @@ If the AIX servicenode is not install with xCAT, then run updatenode <servicenod
 [Setting_Up_an_AIX_Hierarchical_Cluster]
 
 
+The “xcatdefaults” postscripts in the postscripts table are different on Linux management node and AIX management node.  In particular there are two xCAT scripts remoteshell for Linux and aixremoteshell for AIX. This is fixed in xCAT 2.8 ( you can define only remoteshell and it will take care of both Linux and AIX nodes).   We  are going to add the aixremoteshell script to the postscripts for the AIX nodes.   We are leaving the remoteshell script in for now ( it will fail on AIX).  Future releases of xCAT will merge these two and fix this problem. syncfiles only runs during install so will not actually be run during updatenode, thus having a duplicate will not be an issue.  You use updatenode -F to sync files. 
 
 Prior to xCAT 2.8, Your AIX Service node(s) should be created with these additional options:
 
@@ -84,6 +90,7 @@ Prior to xCAT 2.8, Your AIX Service node(s) should be created with these additio
  postscripts.postbootscripts=servicenode
 ~~~~
 
+The results of lsdef where your nodename is substituted for snode1 below should look something like the following:
 
 ~~~~
   lsdef snode1
@@ -191,6 +198,7 @@ You can then run all your service node postscripts from the MN:
 ~~~~
 
 
+To validate the service node setup, log in the service node and run tabdump site to see if it works.  Or run xdsh aixservice "/opt/xcat/sbin/tabdump site" from the MN. 
 
 ## Make the AIX images available on the Service Node 
 

@@ -13,6 +13,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+This guide describes the initial iteration of the xCAT support for booting AIX and Linux diskless node over an HFI network. 
 
   
 
@@ -41,12 +42,14 @@ rpm -Uvh xCAT-IBMhpc*.rpm
   
 2\. Download HFI packages 
 
+There are several separate packages required for boot over HFI including NIM server/HFI device driver/xCAT scripts. Contact IBM. 
 
 In this example, we assume all the packages have been downloaded and extracted to /hfi folder on management node. 
 
   
 3\. Update the /etc/hosts file 
 
+The examples in this guide assume the following IP addresses and hostnames. 
 
 10.0.0.208 c250mgrs03-pvt //management node 
 
@@ -76,6 +79,7 @@ Make sure /etc/hosts on Management node contains hostnames for the ethernet inte
 If there is no HMC configured to manage the Power 775 hardwares, you have to define the service nodes and compute nodes manually. If the hardwares are managed by HMC, you can use xCAT command "rscan" to generate the compute node definition. See man page of rscan for more details. 
 
   
+This is an example of service node definition: 
 
 # &lt;xCAT data object stanza file&gt;
 
@@ -132,6 +136,7 @@ tftpserver=10.0.0.208
 xcatmaster=10.0.0.208 
 
   
+This is an example of compute nodes definition: 
 
 For example; 
 
@@ -287,6 +292,7 @@ xdsh c250f07c02ap05 ifconfig hf0
   
 6\. Create a diskless image for the compute nodes. 
 
+Create a diskless image: 
 
 mknimimage -V -f -r -t diskless -s /percs/aiximages/aix 1040A_CN 
 
@@ -371,6 +377,7 @@ mkdsklsnode -i 1040A_CN c250f07c02ap09-hf0 --hfi -f -V
   
 16\. Open remote console 
 
+Open another window, login to the management node (ih1901) and run the following command to watch the installation from the console: 
 
 rcons c250f07c02ap09-hf0 
 
@@ -389,6 +396,7 @@ MN: c250mgrs04-pvt
 
 SN: c250f07c04ap01 
 
+CN: c250f07c04ap13 
 
   
 2\. All the steps are running on xCAT management node. For those commands running on server node, we are using xdsh to the service nodes to run the commands parallized. 
@@ -403,12 +411,15 @@ SN: c250f07c04ap01
 
 1\. After installing xCAT, increase the /boot file system size for service node since we need to use a customized kernel on service node, there will be two kernels existing on service nodes, /boot needs more space. 
 
+This is just for workarounds of customized kernel. After the kernel is accepted by Linux community, there will be only one kernel existing on service node, and we don't need to increase the /boot space at that time. 
 
+Change file /opt/xcat/share/xcat/install/rh/service.rhels6.ppc64.tmpl, search the line: 
 
 From: 
 
 part /boot --size 50 --fstype ext4 
 
+To: 
 
 part /boot --size 200 --fstype ext4 
 
@@ -454,6 +465,7 @@ xdsh c250f07c04ap01 ln -sf /boot/System.map-2.6.32hfi /boot/System.map
 Login to service node, change the "default=" setting to the new label with HFI support, for example: 
 
   
+Change from: 
 
   
 boot=/dev/sda1 
@@ -501,6 +513,7 @@ initrd=/initramfs-2.6.32-71.el6.ppc64.img
 append="rd_NO_LUKS rd_NO_LVM rd_NO_MD rd_NO_DM LANG=en_US.UTF-8 SYSFONT=latarcyrhebsun16 KEYTABLE=us console=hvc0 crashkernel=auto rhgb quiet root=UUID=e2123609-7080-45f0-b583-23d5ef27dbba" 
 
   
+TO: 
 
   
 boot=/dev/sda1 

@@ -22,7 +22,9 @@ Table of Contents
 
 ## Overview
 
+The "nics" table was recently added to satisfy a requirement from PCM development. The nics attributes are included as part of the xCAT "node" object definition, the nic attributes store the nics configuration information for the nodes. 
 
+This support was primarily intended to be used with the PCM product which has tools to automatically fill in these values. 
 
 For non-PCM customers entering these values can be tedious and error prone. 
 
@@ -68,6 +70,7 @@ nicaliases='eth0!alias1 alias2 alias3,eth2!alias3 alias4|alias5 alias6'
      [root@ls21n01 ~]#
     
 
+The requirement covered by this design is to povide a more user-friendly way to manage the node attributes stored in the nics table. Enhancements will be made to def commands and some other commands to make it easy to display/set nic attributes. 
 
 ## External Interface
 
@@ -83,6 +86,7 @@ nicaliases='eth0!alias1 alias2 alias3,eth2!alias3 alias4|alias5 alias6'
 
 When using the lsdef, chdef, and mkdef commands the expanded nics format will always be used. 
 
+The expanded format will be the nics attribute name and the nic name, separated by a "." (dot). (ie. &lt;nic attr name&gt;.&lt;nic name&gt; ) 
 
 For example, the expanded format for the "nicips" attribute might be: 
     

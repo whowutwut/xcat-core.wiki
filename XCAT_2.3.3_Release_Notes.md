@@ -7,6 +7,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+These are changes since the 2.3.2 release. Also see the [XCAT_2.3.2_Release_Notes]. 
 
 ## Changes in 2.3.3 Since 2.3.2
 

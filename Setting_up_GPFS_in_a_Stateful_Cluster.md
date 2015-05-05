@@ -26,7 +26,9 @@ Table of Contents
 
 ### Overview
 
+This document assumes that you have already purchased your GPFS product, have the Linux rpms or AIX packages available, and are familiar with the GPFS documentation: [GPFS library](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.gpfs.doc/gpfsbooks.html)
 
+These instructions are based on GPFS 3.3, GPFS 3.4 and GPFS 3.5. If you are using a different version of GPFS, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 
@@ -37,6 +39,7 @@ Before proceeding with these instructions, you should have the following already
 
 ### Linux
 
+To set up GPFS in a stateful cluster, follow these steps:
 
 #### Install/Build GPFS
 
@@ -273,6 +276,7 @@ If the createrepo command is not found, you may need to install the createrepo r
 
 If your nodes are already installed with the correct OS, and you are adding GPFS software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
+The updatenode command will be used to add the GPFS software and run the postscripts using the pkglist and otherpkgs.pkglist files created above. Note that support was added to updatenode in xCAT 2.5 to install packages listed in pkglist files (previously, only otherpkgs.pkglist entries were installed). If you are running an older version of xCAT, you may need to add the pkglist entries to your otherpkgs.pkglist file or install those packages in some other way on your existing nodes.
 
 You will want updatenode to run zypper or yum to install all of the packages. Make sure their repositories have access to the base OS rpms:
 
@@ -443,6 +447,7 @@ Include GPFS in your image:
 
 If your nodes are already installed with the correct OS, and you are adding GPFS software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
+The updatenode command will be used to add the GPFS software and run the postscripts. To have updatenode install both the OS prereqs and the base GPFS packages, complete the previous instructions to add GPFS software to your image.
 
 Update the software on your nodes:
 
@@ -473,6 +478,7 @@ GPFS installation documentation advises having all your nodes running and instal
 
 Follow the GPFS documentation to create your GPFS cluster, define manager nodes, quorum nodes, accept licenses, create NSD disk definitions, and create your filesystems. Once you have verified that your GPFS cluster is operational and that the GPFS filesystems are available to the currently active nodes, you can add your remaining compute nodes to the GPFS cluster.
 
+The mmaddnode command will accept a file containing a list of node names as input. xCAT can help you create this file. Simply run the xCAT nodels command against the desired noderange and redirect the output to a file. For example:
 
 ~~~~
        nodels compute > /tmp/gpfsnodes
@@ -485,6 +491,7 @@ Follow the GPFS documentation to create your GPFS cluster, define manager nodes,
 
 ### Starting GPFS on cluster nodes
 
+There are several ways you can start GPFS on your cluster nodes.
 
 ##### Manually start GPFS
 
@@ -492,12 +499,14 @@ Use the xCAT xdsh command to run the GPFS mmstartup command individually on all 
 
 ##### GPFS autoload option
 
+The mmchconfig command allows you to set a cluster-wide option to automatically start GPFS anytime a node is booted:
 
 ~~~~
       mmchconfig autoload=yes
 ~~~~
 
 
+The default setting for this option is "autoload=no". When you are first setting up GPFS across your cluster, you will probably choose NOT to turn this on until after you have initially installed all your nodes and done some cluster-wide verification.
 
 ##### TEAL GPFS Connector Feature (optional)
 

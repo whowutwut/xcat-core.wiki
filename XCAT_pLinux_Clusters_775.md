@@ -64,7 +64,9 @@ Table of Contents
 
 ## Introduction
 
+This cookbook provides instructions on how to use xCAT to create and deploy a Linux cluster on IBM power 775 system machines.  For other power hardware use [XCAT_pLinux_Clusters].
 
+The power system machines have the following characteristics:
 
   * May have multiple LPARs (an LPAR will be the target machine to install an operating system image on, i.e. the LPAR will be the compute node).
   * The Ethernet card and SCSI disk can be virtual devices.
@@ -72,6 +74,7 @@ Table of Contents
 
 xCAT supports three types of installations for compute nodes: Diskfull installation (Statefull), Diskless Stateless, and [Diskless Statelite](XCAT_Linux_Statelite). xCAT also supports hierarchical clusters where one or more service nodes are used to handle the installation and management of compute nodes. (Instructions and references will be given later in this document for setting up a hierarchical cluster.)
 
+This document will guide you through installing xCAT on your management node, configuring your cluster, deploying a Linux operating system to your compute nodes, and optionally upgrading firmware on your power system hardware.
 
 
 
@@ -122,6 +125,7 @@ Here is a summary of the steps required to set up the cluster and what this docu
 
 ## Discover and Define Your System p 775 Hardware
 
+The next steps are to discover your hardware on the nextwork, defined it in the xCAT database, configure xCAT's hardware control, and do the initial definition of the LPARs as the compute nodes. These steps are explained in the following document :
 
   *  [XCAT_Power_775_Hardware_Management]
  
@@ -131,7 +135,9 @@ After performing those steps  return here and continue on in this document.
 ## Additional Management Node (EMS) setup
 
 
+The xCAT Management Node must be configured and running on the DB2 database on P775,  before installing the following cluster hardware components.
 
+This section describes the additional setup required for the Power 775 support. This includes the setup of the cluster hardware components and the installation of TEAL, ISNM, and LoadLeveler on the xCAT management node. TEAL, ISNM and LoadLeveler have dependencies on each other so all three must be installed.
 
 ### Downloading and Installing DFM and hdwr_svr
 
@@ -139,6 +145,7 @@ Refer to the following documentation for downloading and installing DFM and hdwr
 
 ### Obtain additional packages for HFI network
 
+To work with HFI network in Power 775 clusters, the following RPMs and scripts must be obtained from IBM and put on the xCAT MN in the suggested directories. These packages and files should exist as part of the IBM LTC RH6 customized kernel:
 
     /hfi/dd/kernel-2.6.32-*.ppc64.rpm
     /hfi/dd/kernel-headers-2.6.32-*.ppc64.rpm
@@ -165,6 +172,7 @@ Download the Teal prerequisite rpm packages and the Teal product rpms to your xC
     /install/post/otherpkgs/rhels6/ppc64/teal
 
 
+The Teal prerequisites are:
 
      gdbm-1.8.3-5
      readline-4.3-2
@@ -173,10 +181,12 @@ Download the Teal prerequisite rpm packages and the Teal product rpms to your xC
      pyodbc-2.1.7-1   ***  this is in the latest xCAT deps package
 
 
+Other than pyodbc, these rpms were most likely installed with your base RedHat installation. If these rpms are not installed, run a command similar to the following to install:
 
      yum install gdbm.ppc64 readline.ppc64 python.ppc64 perl-Module-Load.ppc64
 
 
+The Teal rpms for the xCAT EMS are:
 
     teal-base-1.1.0.0-1.ppc64.rpm -used with base Teal support
     teal-ll-1.1.0.0-1.ppc64.rpm -used with LL teal
@@ -185,11 +195,13 @@ Download the Teal prerequisite rpm packages and the Teal product rpms to your xC
     teal-pnsd-1.1.0.0-1.ppc64.rpm -used with PE  pnsd teal
 
 
+There are other Teal rpms for GPFS that will be required on the Power 775 cluster. GPFS is not required on the EMS, but will be required on GPFS I/O server nodes The teal-gpfs-sn-1.1.0.0-1 rpms has dependencies for gpfs.base and libmmantras.so.
 
     teal-gpfs-1.1.0.0-1.ppc64.rpm     -used with base GPFS
     teal-gpfs-sn-1.1.0.0-1.ppc64.rpm  -used with GPFS server nodes
 
 
+To install:
 
 ~~~~
      yum install pyodbc
@@ -197,7 +209,9 @@ Download the Teal prerequisite rpm packages and the Teal product rpms to your xC
      rpm -Uvh ./teal*.rpm
 ~~~~
 
+The teal executables are located in /opt/teal/bin directory on the EMS. For more information on Teal please refer to the Teal documentation. (Need to add pointer when available)
 
+Teal tables should viewed using tllsalert and tllsevent commands, or xCAT database commands (e.g. tabedit, tabdump).
 
 For full list of teal commands: https://sourceforge.net/apps/mediawiki/pyteal/index.php?title=Command_Reference
 
@@ -208,6 +222,7 @@ If there are changes to be made for Teal tables, they should be made only using 
     tlrmevent : remove select/all events that are not associated with an alert that is still being saved in the alert log.
 
 
+Typically a user will do these steps to manage Teal alerts and maintain the Teal tables:
 
     Resolve the active/open alerts and then remove them with tlchalert
 ~~~~
@@ -231,8 +246,10 @@ Download the ISNM packages to the xCAT MN and place them in a directory such as
      rpm .ivh rsct.core.utils-3.1.0.2-10266.ppc.rpm rsct.core-3.1.0.2-10266.ppc.rpm  src-1.3.1.1-10266.ppc.rpm
 
 
+Obtain RSCT from: https://www14.software.ibm.com/webapp/iwm/web/preLogin.do?lang=en_US&amp;source=stg-rmc
 
 
+There is one hdwr_svr lib that is not in the package that must be manually placed in /usr/lib on the Managment Node. ( This will be fixed soon). Right now the lib is in the following backing tree:
 
     /project/spreldenali/build/rdenali1107b/export/ppc64_redhat_6.0.0/usr/lib/libnetchmcx.so
     cp -p libnetchmcx.so /usr/lib
@@ -240,6 +257,7 @@ Download the ISNM packages to the xCAT MN and place them in a directory such as
 
 ### Discover and define hardware components
 
+The System P hardware components must be discovered, configured and defined in the xCAT database. If you haven't done so already, follow the steps in [XCAT_Power_775_Hardware_Management].
 
 ### Install and Configure ISNM
 
@@ -266,13 +284,16 @@ Note: you should have already installed the hardware server ISNM-hdwr_svr*.rpm a
 
 #### **Check the hardware component and site definitions.**
 
+The CNM HFI network requires that the Power 775 frame and cecs be physically installed and properly defined in the xCAT DataBase. This activity should have already been accomplished following the xCAT Power 775 Hardware Management guide. The CNM HFI network requires the following additional data to be defined in the xCAT DB.
 
+Check that the correct Topology has been set in the site table. The topology definition is based on the the number of CECs and type of HFI network configured for your Power 775 cluster.
 
      lsdef -t site -i topology   (should be one of supported configs 8D, 32D, 128D)
      If there is no topology value found you can set the value with xCAT chdef command
      chdef -t site  topology=32D
 
 
+Check to make sure that the frame and the CECs node objects have the proper definitions. The frame must be connected to the EMS with DFM, and the frame number is assigned in the "id" attribute. The lsdef frame lists all the frame objects in your cluster, check that each frame has the frame number defined id=&lt;frame #&gt; . If the frame number is not correct, you should execute xCAT command "rspconfig" to set the frame number. The command below will set "id" to 17 for frame17 node, and will update frame number to 17 in the BPA .
 
      lsdef  frame -i id  (check id attribute to see frame id number assigned for each frame object&gt;
      rspconfig frame17 frame=17
@@ -281,6 +302,7 @@ Note: you should have already installed the hardware server ISNM-hdwr_svr*.rpm a
 
 
 
+Check to make sure that the Power 775 cluster has the proper node attributes defined in the xCAT DB.
 
      lpars/octants - nodes should have hwtype=lpar, hcp and parent has the proper CEC node assigned.
      fsp nodes - should have hwtype=fsp, hcp is set to itself, and parent has proper CEC node assigned.
@@ -289,6 +311,7 @@ Note: you should have already installed the hardware server ISNM-hdwr_svr*.rpm a
      frame nodes - should have hwtype=frame, hcp is set to itself, and parent is blank or will have a building block number
 
 
+Check to make sure that the cec node objects have the proper "supernode" attribute defined. The supernode will specify the HFI configuration being used by the cec. You should also make sure the cage id is properly defined where the "id" attribute matches the cage position for the CEC node. The CNM daemon and configuration commands will setup the Master ISR identifier for each cec. This will allow the HFI communications to work between the Power 775 cluster.
 
      lsdef  cec -i id,supernode  (check that supernode and id attributes are correct for each cec object)
      chdef  f17c01  supernode=0,0   (will set HFI supernode setting)
@@ -296,15 +319,19 @@ Note: you should have already installed the hardware server ISNM-hdwr_svr*.rpm a
 
 #### **Hardware server connections**
 
+The CNM hardware server daemon will be started as part of the Power 775 Hardware setup working with DFM. The hardware server daemon is used by both xCAT and CNM to track the hardware connections between the xCAT EMS and the Frame/BPA and CEC/FSPs. There are two different connections "tooltype" used with the hardware server daemon and the xCAT mkhwconn command. The tooltype "lpar' is used by the xCAT DFM support, and the tooltype "fnm" is used by the CNM support.
 
     mkhwconn frame17 -t -T fnm   (will make the HW connection for the frame17  frame and cecs (drawers))
     mkhwconn cec -t -T fnm
 
 
+The hardware server daemon works with the /var/opt/isnm/hdwr_svr/data/HmcNetConfig file. The expectation is that HmcNetConfig file will get created as part of the first mkhwconn execution working with xCAT DFM . The CNM will add additional connections for the "fnm" HW connections.
 
+There are hardware server log files that are created and saved under /var/opt/isnm/hdwr_svr/log directory. If you have issues with hardware server daemon, you may want to check the recent "hdwr_svr.log.*" log files. If you need to take a hardware server daemon dump, you can execute "kill -USR1 &lt;hdwr_svr.pid&gt; (this will create the hdwr_svr dump file)
 
 #### ** Start CNMD and setup Master ISR ID&nbsp;:**
 
+Once all the xCAT definitions are properly updated with CNM configuration data, It is time to start up the CNM daemon and load ounthe proper ISR data in the CECs. Make sure that all the CECs have been powered off prior to the initialization of the CNM daemon. This is necessary to setup the proper HFI configuration data in the Frame and CECs. You can execute the CNM command "chnwm" to activate or deactivate the CNM daemon for AIX EMS
 
     /opt/isnm/cnm/bin/chnwm -d  (take down the CNM daemon)
     rpower cec  off             (power down all cecs)
@@ -349,6 +376,7 @@ Setting up a hierarchical cluster assumes more advanced knowledge of xCAT node d
 
 ## Complete the Definition of the Compute Nodes
 
+The hardware management documents explained how to get the LPARs of the CECs defined as nodes in the xCAT database. Before deploying an OS on the nodes, you must set some additional attributes of the nodes.
 
 ### Define xCAT groups
 
@@ -377,6 +405,7 @@ See the following [Node_Group_Support],for more details on how to define xCAT gr
 Make sure site.master is the address or name known by the node
 
 
+To change site.master to this address:
 
 
 
@@ -397,6 +426,7 @@ For valid options:
 
 ### Configure conserver
 
+The xCAT rcons command uses the conserver package to provide support for multiple read-only consoles on a single node and the console logging. For example, if a user has a read-write console session open on node node1, other users could also log in to that console session on node1 as read-only users. This allows sharing a console server session between multiple users for diagnostic or other collaborative purposes. The console logging function will log the console output and activities for any node with remote console attributes set to the following file which an be replayed for debugging or any other purposes:
 
 ~~~~
     /var/log/consoles/<management node>
@@ -409,6 +439,7 @@ Note: conserver=&lt;management node&gt; is the default, so it optional in the co
 
 Each xCAT node with remote console attributes set should be added into the conserver configuration file to make the rcons work. The xCAT command **makeconservercf** will put all the nodes into conserver configuration file /etc/conserver.cf. The makeconservercf command must be run when there is any node definition changes that will affect the conserver, such as adding new nodes, removing nodes or changing the nodes' remote console settings.
 
+To add or remove new nodes for conserver support:
 
     makeconservercf
     service conserver stop
@@ -417,6 +448,7 @@ Each xCAT node with remote console attributes set should be added into the conse
 
 ### Check rcons(rnetboot and getmacs depend on it)
 
+The functions rnetboot and getmacs depend on conserver functions, check it is available.
 
     rcons pnode1
 
@@ -446,10 +478,12 @@ You can force the lpar shutdown with:
 
 If there's only one Ethernet adapter on the node or you have specified the installnic or primarynic attribute of the node, using following command can get the correct mac address.
 
+Check for *nic definition, by running
 
     lsdef pnode1
 
 
+To set installnic or primarynic:
 
     chdef -t pnode1 -o blade01 installnic=eth0 primarynic=eth1
 
@@ -465,6 +499,7 @@ If there are more than one Ethernet adapters on the node, and you don't know whi
 
 
 
+The output looks like following:
 
     pnode1:
     Type Location Code MAC Address Full Path Name Ping Result Device Type
@@ -478,6 +513,7 @@ And the Mac address will be written into the xCAT mac table. Run to verify:
 
 ### Update the mac table with the address of the node(s) for Power 775
 
+To set installnic or primarynic:
 
     chdef -t node -o c250f07c04ap13 installnic=hf0 primarynic=hf1
 
@@ -506,6 +542,7 @@ Restart the dhcp service:
 
 xCAT supports the running of customization scripts on the nodes when they are installed. You can see what scripts xCAT will run by default by looking at the xcatdefaults entry in the xCAT postscripts database table. The postscripts attribute of the node definition can be used to specify the comma separated list of the scripts that you want to be executed on the nodes. The order of the scripts in the list determines the order in which they will be run.
 
+To check current postscript and postbootscripts setting:
 
     tabdump postscripts
 
@@ -553,6 +590,7 @@ For Power 775 nodes, you can also initiate network boot using the [rbootseq](htt
 
 ## Stateless Node Deployment
 
+The following section (and its subsections) is the standard xCAT procedure for building and deploying a linux stateless image. Some of the example commands refer to the x86_64 architecture, but the procedure is the same on ppc64. Just replace x86_64 with ppc64. Also, when it comes time to boot the nodes, use rnetboot instead of rpower.
 
 In addition, to build and deploy  a stateless image on a **p775** cluster, do these additional things when following the procedure below:
 
@@ -629,6 +667,7 @@ You can specify the &lt;os&gt;, &lt;arch&gt; and &lt;profile&gt; value to the rm
 ~~~~
 
 
+Or, you can specify one imagename to the command:
 
 ~~~~
     rmimage <imagename>
@@ -695,6 +734,7 @@ If you have any Service Nodes:
   * service xcatd start
 
 
+The document:
 
 [Setting_Up_a_Linux_xCAT_Mgmt_Node#Appendix_D:_Upgrade_your_Management_Node_to_a_new_Service_Pack_of_Linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
 gives a sample procedure on how to update the management node or service nodes to a new service pack of Linux.

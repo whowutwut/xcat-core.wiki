@@ -61,6 +61,7 @@ Table of Contents
 
 xCAT supports clusters of all sizes. This document is a collection of hints, tips, and special considerations when working with large clusters, especially clusters with more than 128 nodes.
 
+The information in this document should be viewed as example data only. Many of the suggestions are based on anecdotal experiences and may not apply to your particular environment. Suggestions in different sections of this document may recommend different or conflicting settings since they may have been provided by different people for different cluster environments. Often there is a significant amount of flexiblity in most of these settings -- you will need to resolve these differences in a way that works best for your cluster.
 
 
 In addition to this document, more recommendations on tuning can be found at https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/Welcome%20to%20High%20Performance%20Computing%20%28HPC%29%20Central/page/System%20X%20Cluster%20Tuning%20Recommendations .
@@ -108,6 +109,7 @@ For details on setting up a Hierarchical xCAT cluster see:
 
 Many services are used during node deployment, depending on the operating system and type of compute nodes: DHCP, TFTP, bootp, HTTP, NFS, conserver, and others. Any one of these services can become a bottleneck when trying to deploy too many nodes from a single server.
 
+The xCAT hierarchical support provides different options for distributing these services across your service nodes. Adjusting the way these services are distributed may provide increased deployment performance and stability.
 
 
 
@@ -205,6 +207,7 @@ Author's note: I do not have specific instructions on what needs to be set up in
 
 ### Other Services
 
+There are many other services that xCAT can distribute and automatically configure on your service nodes. To see a complete list:
 
 ~~~~
       tabdump -d servicenode
@@ -242,12 +245,15 @@ For any of the suggestions listed below that you would like to apply to your AIX
 [xcatchroot](http://xcat.sourceforge.net/man1/xcatchroot.1.html)
 ~~~~
 
+This command allows you to modify the diskless image so that the tuning parameters are set during your node boot. Changes with **xcatchroot** could include anything that you wish to modify using the AIX **vmo** or **no** commands, system parameters, etc. **xcatchroot** can also be used to check and verify attributes. An important note is that changing some attributes in the diskless image will also require a bosboot to be run against that image. To run the bosboot against the image, you will need to run **nim -o check** image. It is a good idea to run the **nim -o check** of the image once any modifications have been done.
 
 ## System Tuning Settings for Linux
 
+The "best practices" tuning settings for large linux clusters are documented in:
 
 [Linux System Tuning Recommendations](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/Welcome%20to%20High%20Performance%20Computing%20%28HPC%29%20Central/page/Linux%20System%20Tuning%20Recommendations)
 
+That web page is based on experience with many large linux clusters. It contains settings for:
 
   * the ARP cache
   * network settings
@@ -263,7 +269,9 @@ Address Resolution Protocol (ARP) is a network protocol that maps a network laye
 
 In very large networks, the ARP table can become overloaded, which can give the appearance that the cluster software is slow.
 
+There are several ARP tuning values that can be set on AIX. Read the discussion on "ARP Cache Tuning" in the ["AIX Performance Guide"](http://publib.boulder.ibm.com/infocenter/aix/v7r1/topic/com.ibm.aix.prftungd/doc/prftungd/prftungd_pdf.pdf)
 
+The following are the default settings for ARP attributes in AIX 7.1:
 
 ~~~~
      arpqsize = 12
@@ -274,6 +282,7 @@ In very large networks, the ARP table can become overloaded, which can give the 
 
 With these settings, the ARP table can hold 149 buckets (arptab_nb), with 7 entries per bucket (arptab_bsiz), for a total of 1043 entries. If a server connects to more than 1043 hosts concurrently, the system will purge an entry from the ARP table and replace it with a new request. Up to 12 requests (arpqsize) can be queued while this is processing. Entries will remain in the table for 20 minutes (arpt_killc).
 
+Once you have determined the appropriate values for your cluster, you can change change the attributes by running the **no** command with the new values:
 
 ~~~~
      no -r .o arptab_nb=256
@@ -286,6 +295,7 @@ You must reboot your server for these changes to take affect.
 
 ### Tuning AIX Network Attributes
 
+The following AIX attribute settings are recommended on all servers and compute nodes in large clusters:
 
 ~~~~
       no -p -o tcp_recvspace=524288
@@ -304,6 +314,7 @@ You must reboot your server for these changes to take affect.
 
 ### Tuning AIX ulimits
 
+Check ulimit settings:
 
 ~~~~
        ulimit -a
@@ -447,6 +458,7 @@ value than the default value of 8.
 
 ### Carefully Choose Statelite Persistent Files
 
+One special consideration for NFS tuning is statelite persistent files. By default, the management node or service nodes provide the NFS server for the statelite compute nodes. If you define statelite persistent files in the [litefile](http://xcat.sourceforge.net/man5/litefile.5.html) table that the compute nodes will do a lot of writing to, this can cause performance problems on the NFS server side if it is not sized and configured properly for that load. Since many statelite compute nodes are served by a single MN or SN, when the compute nodes all write to a statelite file, the load is multiplied on the MN/SN. For **diskfull** compute nodes, these writes are not an issue, because each compute node handles it own writes. But in a statelite cluster, you must carefully consider which files are defined as statelite persistent files, how often writes are done to them, and how your NFS servers are sized. Examples of files that are typically defined as statelite files that can cause this problem are:
 
   * GPFS trace files
   * The AIX error log file (/var/adm/ras/errlog). When the default crontab entries run errclear on all of the compute nodes at the same time, this causes a lot of writes to the NFS server. One option for this particular case is to reduce the frequency of the crontab entries.
@@ -469,6 +481,7 @@ For MNs and SNs that act as the NFS servers, often the performance bottleneck ca
 
 If you are using RMC for cluster monitoring, you may need to increase the TCP/IP buffer sizes on your xCAT management node only to prevent incorrect node status from being returned. If the buffer size is too low for the number of nodes in the cluster, a node could be reported as down even though it can be reached using ping and the RMC subsystem on the node is active.
 
+To temporarily increase the TCP/IP buffer size on AIX, run the following from the command line:
 
 ~~~~
      no -o udp_recvspace=262144
@@ -510,12 +523,14 @@ See the AIX documentation for detailed command usage information. Note: To use l
 
 For a discussion of apache2 tuning, see the external web page: ["Apache Performance Tuning"](http://httpd.apache.org/docs/2.0/misc/perf-tuning.html)
 
+The default settings for Apache 2 on Red Hat and SLES may not allow enough simultaneous HTTP client connections to support the installation of more than about 50 nodes at a time. To enable greater scaling, the MaxClients and ServerLimit directives need to be increased from 150 to 1000. On Red Hat, change (or add) these directives in
 
 ~~~~
      /etc/httpd/conf/httpd.conf
 ~~~~
 
 
+On SLES (with Apache2), change (or add) these directives in
 
 ~~~~
      /etc/apache2/server-tuning.conf
@@ -526,6 +541,7 @@ For a discussion of apache2 tuning, see the external web page: ["Apache Performa
 
 Note: this information was contributed by Jonathan Dye and is provided here as an example. The details may have to be changed for distro or apache version.
 
+This is simplest if you set noderes.nfsserver to a separate apache server, and then you can configure it to reverse proxy and cache. For some reason mod_mem_cache doesn't seem to behave as expected, so you can use mod_disk_cache to achieve a similar result: make a tmpfs on the apache server and configure its mountpoint to be the directory that CacheRoot points to. Also tell it to ignore /install/autoinst since the caching settings are really aggressive. Do a recursive wget to warm the cache and watch the tmpfs fill up. Then do a bunch of kickstart installs. Before this, the apache server on the xcat management node may have been a bottleneck during kickstart installs. After this change, it no longer should be.
 
 Here's the apache config file:
 
@@ -556,6 +572,7 @@ Here's the apache config file:
 
 conserver is an application used on xCAT management and service nodes which allows multiple users to watch serial console at the same time. On AIX large cluster, the default PTY setting prevents conserver forking too many consoles for compute nodes at the same time. It is strongly suggested to tune following PTY setting if there are more than one hundred nodes in the cluster.
 
+The default PTY setting on AIX 71D is:
 
 ~~~~
      > lsattr -El pty0
@@ -567,6 +584,7 @@ conserver is an application used on xCAT management and service nodes which allo
 
 
 
+The ATTnum is used by pts devices and can be enlarged by:
 
 ~~~~
      > chdev -l pty0 -a ATTnum=2048
@@ -592,6 +610,7 @@ After appliy the changes, restart conserver by:
 
 See "IBM Tuning Guide for High Performance Computing Applications for IBM Power 6": &lt;http://www.ibm.com/developerworks/wikis/download/attachments/137167333/Power6_optimization.pdf?version=1&gt;
 
+This document contains recommended compiler options, discussion of using SMT (simultaneous multi-threading), running legacy executables, MPI performance optimizations, high performance libraries, and benchmark results.
 
 
 
@@ -600,11 +619,13 @@ See "IBM Tuning Guide for High Performance Computing Applications for IBM Power 
 
 When using GPFS with IP over IB, you may need to address connection backlog issues when a high rate of incoming connection requests result in connection failures.
 
+To temporarily change the somaxconn setting on Linux, run the following from the command line:
 
 ~~~~
 echo "8124" > /proc/sys/net/core/somaxconn
 ~~~~
 
+To permanently change this parameter, add the following to /etc/sysctl.conf and reboot the Linux server:
 
 ~~~~
 net.core.somaxconn=8192
@@ -612,6 +633,7 @@ net.core.somaxconn=8192
 
 ## Tuning for PE and LAPI
 
+The Parallel Environment Installation Guide includes information on tuning for network performance. The PE documents are available here: ["Parallel Environment (PE) Library"](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe.doc/pebooks.html)
 
 Review these documents for additional settings and detailed explanations:
 
@@ -621,12 +643,14 @@ Review these documents for additional settings and detailed explanations:
 
 ### Linux
 
+To enable more than 8 tasks in shared memory:
 
 ~~~~
      echo 268435456 > /proc/sys/kernel/shmmax
 ~~~~
 
 
+To avoid socket send and receive buffer overflow:
 
 ~~~~
      echo 1048576 > /proc/sys/net/core/wmem_max
@@ -637,6 +661,7 @@ Review these documents for additional settings and detailed explanations:
 ~~~~
 
 
+To avoid datagram reassembly failures when MP_UDP_PACKET_SIZE is greater than the MTU:
 
 ~~~~
      echo 1048576 > /proc/sys/net/ipv4/ipfrag_low_thresh
@@ -644,13 +669,16 @@ Review these documents for additional settings and detailed explanations:
 ~~~~
 
 
+To enable jumbo frames:
 
 ~~~~
      ifconfig eth<x> mtu 9000 up
 ~~~~
 
 
+The switch must be configured with jumbo frame enabled.
 
+To turn off interrupt coalescing on device eth0 on Power Linux:
 
 ~~~~
      ifdown eth0
@@ -661,7 +689,9 @@ Review these documents for additional settings and detailed explanations:
 ~~~~
 
 
+The path to e1000.ko may vary with kernel level.
 
+To allow multiple core dumps:
 
 ~~~~
       echo 1 > /proc/sys/fs/suid_dumpable
@@ -670,6 +700,7 @@ Review these documents for additional settings and detailed explanations:
 ~~~~
 
 
+To obtain more dmesg detail:
 
 ~~~~
       echo 1 > /proc/sys/kernel/print-fatal-signals
@@ -687,6 +718,7 @@ Verify this check passes for PE.
 
 ### AIX
 
+To avoid socket send and receive buffer overflow:
 
 ~~~~
       no -o sb_max=8388608
@@ -694,6 +726,7 @@ Verify this check passes for PE.
 
 
 
+To turn off interrupt coalescing on device ent0 for better latency:
 
 ~~~~
       ifconfig ent0 detach
@@ -704,6 +737,7 @@ Verify this check passes for PE.
 
 If your user applications are using large pages, see The PE 5.2.1 Operation and Use Guide: ["Using POE with AIX Large Pages"](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe521j.opuse1.doc/am102_upoetech.html)
 
+On all compute nodes:
 
 ~~~~
      vmo -p -o lgpg_regions=64 -o lgpg_size=16777216
@@ -743,12 +777,14 @@ xCAT provides several settings that may affect the management of your large-scal
 
 ## Site Table Attributes
 
+The xCAT site table contains many global settings for your xCAT cluster. To display current values, run the command:
 
 ~~~~
       lsdef -t site -l
 ~~~~
 
 
+This will only list those attributes that have been explicitly set in your site table. Many other attributes are supported. To list all possible attribute names, a brief description of each, and default values, go to http://xcat.sourceforge.net/man5/site.5.html or run:
 
 ~~~~
       lsdef -t site -h
@@ -820,7 +856,9 @@ As of xCAT 2.8.3, there is available the **useflowcontrol** attribute in the sit
 
 If xcatmaxconnection = 64 and xcatmaxbatchconnections = 50, then the daemon will only allow 50 concurrent connections from the nodes. This will allow 14 connections still to be available on the management node for xCAT commands (e.g nodels).
 
+These attributes may be changed based on the size of your cluster. When increasing, consider the other tunables that also may need to increase in this document. xcatmaxbatchconnections should always be less than xcatmaxconnections.
 
+On a new install of xCAT 2.8.3 or later release, useflowcontrol will be set to yes. It is not supported on AIX.
 
 ## Command Flags
 
@@ -849,6 +887,7 @@ xCAT provides several commands to make management of large clusters easier. Here
 
 ## Consolidating xCAT Database Entries
 
+The xCAT database contains over 50 different tables, although for most clusters you only need entries in a small number of commonly used tables. The majority of the tables are keyed by the xCAT node name. For very large clusters, consolidating individual node entries into entries keyed by a nodegroup name can reduce the amount of information stored in the database, and make handling the data more manageable.
 
 
 
@@ -880,6 +919,7 @@ An efficient approach is to:
 
 **Remove the 'syncfiles' postscript from the postscripts attribute**
 
+That means the syncfiles process will NOT be run during the boot of node.
 
 ~~~~
     chtab node=xcatdefaults  postscripts.postscripts=syslog,remoteshell
@@ -919,6 +959,7 @@ Run 'xdcp -i -F' to sync the files to the osimage if there's sync file need to b
 
 ### rpower Interval (pSeries)
 
+The xCAT site table has a powerinterval setting that can be used to specify the number of seconds that the rpower command will wait between performing actions on each target object. You can use this to control the cluster boot up speed in large p-Series clusters. This can help stagger DHCP, tftp, http, and NFS requests to your service nodes when simultaneously booting large numbers of stateless or statelite nodes and may impact how you choose to distribute these services across your cluster. You will need to experiment to find a value that works best for your cluster size and hardware:
 
 ~~~~
       chdef -t site powerinterval=2
@@ -931,5 +972,7 @@ Default is 0.
 
 If the service nodes are running as diskful systems and there are two or more disks on the service nodes, using disks mirror on the service nodes is an effective way to provide high availability for the service nodes. In case of hard disks faiure, another mirrored disk can take over, after the disk replacement, the mirror can help re-sync the data to the new disk.
 
+On AIX, the commands mirrorvg and unmirrorvg can be used to manage the rootvg mirror with another disk.
 
+On Linux, both the RedHat kickstart and SuSE autoyast provide options to support disk mirror when performing operating system deployment. The kickstart template file /opt/xcat/share/xcat/install/rh/service.raid1.rhel6.ppc64.tmpl and autoyast template file /opt/xcat/share/xcat/install/sles/service.raid1.sles11.tmpl give examples on the disks mirror. The command dmraid can be used to manage the disks mirror on Linux.
 

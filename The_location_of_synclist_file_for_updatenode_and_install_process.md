@@ -46,10 +46,12 @@ You can set the synclist path using the following command:
   
 For example: 
 
+The location of synclist file for the diskfull installation of sles11 with 'compute' as the profile 
     
     /install/custom/install/sles/compute.sles11.synclist
     
 
+The location of synclist file for the diskless netboot of sles11 with 'service' as the profile 
     
     /install/custom/netboot/sles/service.sles11.synclist
     
@@ -64,6 +66,7 @@ For example:
 
 If you want to sync files to the node 'node1' which uses the '61cosi' nim image as its profile (The profile attribute is set the osimage for an AIX node), you need to do following things to set the synclist. 
 
+Create a synclist file in any directory. For example: /tmp/61cosi.AIX.synclist Set the full path of the synclist file in the attribute osimage.synclists for the nim image '61cosi' in the osimage table. 
     
     chdef -t osimage -o 61cosi synclists=/tmp/61cosi.AIX.synclist
     

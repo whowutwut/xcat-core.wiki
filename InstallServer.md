@@ -29,6 +29,7 @@ Here is the code I used to make a diskless install image. To run it just run:
 
 ~~~~
 
+This is not tested anywhere but on my cluster. YMMV.
 
 **mkinstall**
 
@@ -320,6 +321,8 @@ So since that's the image I made, I want to boot to it.
 
 ## Installing
 
+The rest is all just done using normal xCAT commands. Run: nodeset &lt;servicenodes&gt; netboot.
+The biggest problem I had when doing this initially was that the 10GbE card runs at 9000MTU by default and my switch wasn't set to handle that. So when I added the MTU in there it made everything work fine.
 
 Hopefully this helps someone else.
 

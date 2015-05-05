@@ -77,6 +77,7 @@ compute
     compute.rhels6.ppc64.pkglist 
     compute.rhels6.ppc64.otherpkgs.pkglist 
 
+Copy the following files to /install/postscripts: 
 
     IBMhpc.postscript 
     IBMhpc.postbootscript 
@@ -135,6 +136,7 @@ compute
   
 
 
+Compilers: 
 
   * XL C/C++ V11.1 
   * XL Fortran V13.1 

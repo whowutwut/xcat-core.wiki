@@ -44,6 +44,7 @@ Also, for diskless boot on Linux, remove the following line in /opt/xcat/share/x
 
 #### Add perl packages(Only for xCAT 2.6.6 later version )
 
+The configiba has been written by SHELL. But for Mellanox OFED on sles, there are some packages which are dependent on the perl modules. So for diskless/statelite boot on sles, we should remove the following line in /opt/xcat/share/xcat/netboot/sles/compute.exlist to add perl packages: 
 
 ~~~~      
     ./usr/lib/perl5*
@@ -85,6 +86,7 @@ After doing this run:
 ~~~~      
 
   
+To install diskful AIX nodes: 
 
 ~~~~  
     
@@ -93,6 +95,7 @@ After doing this run:
 ~~~~      
 
   
+To install diskless boot AIX nodes: 
 
 ~~~~  
     
@@ -111,6 +114,7 @@ It's assumed that there are IB adapters in MN. Use a ping test from management n
   
 **Note:**
 
+On SLES there is an issue with openibd that a **compute node reboot or openbid restart** resets two settings in /etc/sysctl.conf, which have been modified by configiba script. So for every reboot or openibd restart, the admin will have to update the settings manually. The following three commands help to do that efficiently from the management node: 
  
 ~~~~     
     xdsh xcat01 sed -i 's/net.ipv4.conf.ib0.arp_filter=0/net.ipv4.conf.ib0.arp_filter=1/g'

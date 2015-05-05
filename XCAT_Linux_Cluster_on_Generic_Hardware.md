@@ -29,6 +29,7 @@ You need to configure the [ipmi settings](http://sumavi.com/sections/ipmi-settin
     nodech <node> ipmi.bmc=10.3.0.34
     
 
+This command lists the settings: 
     
     nodels <noderange>nodehm ipmi
     

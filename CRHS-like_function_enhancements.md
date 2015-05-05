@@ -43,6 +43,7 @@ In this design, we use an example cluster for simplicity. The example cluster ha
 
 frame name: frame1a is the A side of BPA in frame #1, and frame1b is the B side of BPA in frame #1, and so on. 
 
+CEC name: from f1c1-f1c16 (in frame1) to f16c1-f16c16 (in frame 16) 
 
 HMC name: the frame1 through frame 8 are managed by hmc1(10.0.0.101), the frame 9 through frame 16 are managed by hmc2(10.0.0.102) 
 
@@ -52,9 +53,11 @@ group name: group fsp will be used to represent all CEC nodes, and group bpa wil
 
 the service network will be running with IP addresses in subnet 10.0.0.0/255.255.0.0. But the 172.20.0.0/255.255.0.0 will be used for the random ip addresses assigned to all the FSPs/BPAs in the first power on process. 
 
+The IP of core switch in service network is 10.0.0.254. 
 
 frame #1 will be connected to port 1 on the core switch, with port name "Gi1/1", frame #2 will to connected to "Gi1/2", and so on. 
 
+The 2 sides of BPA in frame1 will get IP from DHCP (on xCAT MN): 10.0.1.1/10.0.1.2, 2 sides of BPA in frame2 will get 10.2.1.3/10.2.1.4, and so on. 
 
 FSPs in frame #1 will get IP from 10.0.2.1 to 10.0.2.16, FSP in frame #2 will get IP from 10.0.2.17 to 10.0.2.32 
 
@@ -70,6 +73,7 @@ Note: If it is a migration scenario such as migrating the CSM CRHS environment t
 
 Each FSP side and BPA side should have one ip address assigned, and Each ip address should have a hostname defined, the FSPs and BPAs are indexed by hostnames. 
 
+The ip addresses for FSPs and BPAs are got from the DHCP server on xCAT management node, the DHCP service process in the hardware discovery is a little bit complex, there are two types of ip addresses allocation mechanism that can be used in the hardware discovery process: random ip addresses or permanent ip addresses. 
 
 DHCP service can be configured to use dynamic ip range in the DHCP configuration file, or use the MAC addresses and ip addresses mapping in leases file. When using dynamic ip range, each DHCP client will be assigned a random ip address at first, after that, the previous ip address and the lease expire information will be used to determine if the DHCP client will get a new ip address when the DHCP client restarts. When using MAC addresses and ip addresses mapping in DHCP leases file, each DHCP client will get a specific ip address, we call it permanent ip address, if the DHCP client MAC address and ip address mapping is configured in the DHCP leases file, after that, the DHCP client will get the same ip address upon each restart. 
 
@@ -79,6 +83,7 @@ DHCP service can be configured to use dynamic ip range in the DHCP configuration
 
 Either the solution "Random ip addresses" or solution "Permanent ip addresses" can be used, the administrator needs to select one solution as the ip addresses assignment mechanism. 
 
+The HMC host names should be resolvable through /etc/hosts or DNS before proceeding with the hardware discovery process. 
 
 ### 1.3 Planning for mapping between the hostnames and physical hardware components
 
@@ -88,8 +93,11 @@ xCAT currently supports two ways to specify the mapping between the hostnames an
 
 ## 2\. Setup DHCP server on MN
 
+The DHCP service process in the hardware discovery is a little bit complex. All the FSPs and BPAs ip addresses are obtained from DHCP server on xCAT management node or standalone DHCP server, and the ip addresses tend to be changed dynamiclly. The floating FSP/BPA ip addresses are hard to maintain and error prone, so a better solution is to use the permanent ip addresses, the permanent ip addresses is clearer and easier to mantain. 
 
+The method that system x hardware discovery feature is being used can work for system p also, before the FSPs and BPAs first power on, an ip addresses range will be added into dhcpd.conf or dhcpsd.conf file, during the FSPs and BPAs first power on, the FSPs and BPAs will get floating ip addresses, then lsslp command will get the mac addresses for all the FSPs and BPAs and writes the ip addresses and mac addresses mapping information into DHCP leases file, after that, lsslp log in the ASMI and restart the network interfaces for all the FSPs and CECs then all the FSPs and BPAs will get permanent ip addresses. 
 
+To avoid confliction between the "random ip addresses" and "permanent ip addresses", two separate subnets can be used. In this design, we will use subnet 172.20.0.0/255.255.0.0 for the floating ip addresses and use subnet 10.0.0.0/255.255.0.0 for the permanent ip addresses. 
 
 So the process will be: 
 
@@ -127,6 +135,7 @@ Some information mentioned in the "Planning" section should be added into xCAT t
 
 #### 4.1.1 Update nodelist table
 
+The "nodelist" table stores all the hostnames and groups information for all the nodes. Before proceeding with the hardware discovery process, the "nodelist" table needs to be updated to include all the FSPs and BPAs hostnames information. 
     
     
     #node,groups,status,appstatus,primarysn,comments,disable
@@ -151,6 +160,7 @@ In the nodelist table, each node may have different status and appstatus in the 
 
 #### 4.1.2 Update hosts table(optional)
 
+The "hosts" table stores the hostnames and ip addresses for all the nodes. For hardware discovery scenario, the hostnames and ip addresses information for all the FSPs and BPAs should be in "hosts" table before proceeding with the hardware discovery process. This step is optional, if you do not want to assign specific ip address to each FSP or BPA and does not care about using the random DHCP ip addresses for all the FSPs and BPAs, the "hosts" table does not need to be updated. Please be aware that using the random DHCP ip addresses will increase the maintainance effort because you do not exactly know which hardware component has which ip address, at the same time, using random DHCP ip addresses opens an error windows that the FSPs/BPAs ip addresses may be changed during the FSPs/BPAs reboot, the FSPs/BPAs ip addresses change will result in HMC connection lost then you have to do some manual steps to recover. However, the random DHCP ip addresses solution should be able to work well for most of the scenarios, CSM CRHS has been using this solution for a long while. 
     
     
     hosts table
@@ -174,6 +184,7 @@ Note: If the CECs have two FSPs installed such as the POWER 595 systems, both th
 
 #### 4.2.1 Use switch port information
 
+The switch port method uses the switch connection information to determine which hardware component that the hostname is pointing to. The "switch" table needs to be updated to indicate which switch port the FSP/BPA connects to. For example: 
 
 Each frame and CEC should have an entry in the "switch" table to indicate which switch port it is connected to. For example: 
     
@@ -199,10 +210,12 @@ Since all the FSPs and BPAs have got ip addresses though the ip addresses are ra
 
 Run: lsslp -s BPA -z -i 10.0.0.1 --vpdtable &gt; /stanza/file/path 
 
+OR 
 
 Run: lsslp -s FSP -z -i 10.0.0.1 --vpdtable &gt; /stanza/file/path 
 
   
+The vpd methods uses the MTMS and parent information to determine which hardware component that the hostname is pointing to. For high end servers environment, the "vpd" table needs to be updated to include the BPA MTMS information and the FSP side information, if the systems only have one FSP for each CEC, then the FSP side information is not necessary in vpd table. For the low end servers environment, the "vpd" table needs to be updated to include the FSP MTMS information. All the MTMS information for the BPAs or FSPs can be obtained from the stanza file /stanza/file/path. Here is an example of the stanza file content: 
     
     
     "","99200G1","9A00-100","A",,,
@@ -212,6 +225,7 @@ Run: lsslp -s FSP -z -i 10.0.0.1 --vpdtable &gt; /stanza/file/path
     "","99410D1","9A00-100","B",,,
     
 
+Copy the stanza file content to the vpd table, add the host names for each item, then the vpd table will look like: 
     
     
     #node,serial,mtm,side,asset,comments,disable
@@ -233,6 +247,7 @@ For high end CECs, the "ppc" table also needs to be updated to include the cage 
 
 ## 5\. Discover the HMCs, FSPs and BPAs
 
+The basic logic of lsslp command can be described as: 
 
   1. Run openslp command to get SLP responses from all the HMCs, BPAs or FSPs. 
   2. Parse the SLP responses, generate the nodes attributes based on the SLP responses information and the xCAT tables information described in section "Update xCAT tables". 
@@ -241,6 +256,7 @@ For high end CECs, the "ppc" table also needs to be updated to include the cage 
   5. If the --makedhcp flag is specified, update DHCP leases file to include the MAC and ip addresses mapping, and internally call makedhcp to setup the DHCP service. 
   6. If the --resetnet flag is specified, the rspconfig will login the ASMI and reset the network interfaces on BPAs or FSPs to let the BPAs or FSPs get the new ip addresses from DHCP server 
 
+The --makedhcp can not be used without -w flag. 
 
 Here are several common configuration scenarios, different lsslp flags will be used in the different scenarios, if the random ip address solution is selected, then use the steps in 5.1; if the permanent ip address solution is selected, then use the steps in 5.2. 
 
@@ -303,6 +319,7 @@ Note: the rspconfig --resetnet does not need to rerun the slp client to perform 
 
 ## 6\. Connect FSPS and BPAs to HMC
 
+There are two ways to specify the HMC for each FSP and BPA, use the xCAT table or through the mkhwconn -p flag, either way can be used. 
 
 Here is an example of the xCAT table method: 
     
@@ -330,6 +347,7 @@ Run mkhwconn fsp -t
 
 ## 8\. Run rspconfig to setup the frame numbers
 
+To setup the frame numbers, the frame numbers information should first be added to ppc table: 
     
     
     ppc table:

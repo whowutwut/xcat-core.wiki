@@ -18,6 +18,7 @@ Table of Contents
 
 ### **Get the xCAT Installation Source**
 
+There are two options to get the installation source of xCAT: 
 
   1. download the xCAT installation packages 
   2. or install directly from the internet-hosted repository 
@@ -34,6 +35,7 @@ If not able to, or not want to, use the live internet repository, choose this op
 
 Go to the [Download xCAT](Download_xCAT) site and download the level of xCAT tarball you desire. Go to the [xCAT Dependencies Download](http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_Linux/) page and download the latest snap of the xCAT dependency tarball. (The latest snap of the xCAT dependency tarball will work with any version of xCAT.) 
 
+Copy the files to the Management Node (MN) and untar them: 
   
 ~~~~  
     mkdir /root/xcat2
@@ -250,10 +252,12 @@ Add xCAT commands to the path by running the following:
     source /etc/profile.d/xcat.sh
     
 
+Check to see the database is initialized: 
     
     tabdump site
     
 
+The output should similar to the following: 
 
 ~~~~    
     key,value,comments,disable
@@ -313,6 +317,7 @@ If you need to update the xCAT RPMs later:
   * **If the management node does not have access to the internet**: download the new version of xCAT from [Download xCAT](Download_xCAT) and the dependencies from [xCAT Dependencies Download](http://sourceforge.net/project/showfiles.php?group_id=208749&package_id=258529&release_id=608981) and untar them in the same place as before. 
   * **If the management node has access to the internet**, the commands below will pull the updates directly from the xCAT site. 
 
+To update xCAT: 
 
 \[RH\]: 
 

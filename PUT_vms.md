@@ -1,8 +1,11 @@
+Change a VM.  
   
+Currently uses generic parameters for most fields.  
   
 Required Parameters:  
 nodeRange - the nodes  
   
+Optional Parameters:  
 field - any number of these is allowed  
   
 Example:  

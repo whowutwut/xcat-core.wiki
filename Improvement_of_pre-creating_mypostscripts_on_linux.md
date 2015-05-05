@@ -63,9 +63,11 @@ With defect 3398 fix which is related to wget part in xcatdsklspost. In xcatdskl
 
 7) if failed, use "wget" with long name to get mypostscritps.$longname 
 
+This logic helps the case when site.precreatemypostscripts=1, but make the performance worse when it is 0 which is used by most of customers. It has to go through 3 wgets and one getpostsctipts.awk to get the mypostscript file. In the old way, we only made one call (getpostsctipts.awk) to get it. It is because of this performance problem, we are coming up with a new design. 
 
 ## Design
 
+The new design of generating and downloading the mypostscript files will be as follows. 
 
   * xdsh/xdcp will export an environment variable NODE on the ssh call which will contain the nodename as defined in the xCAT database. This will enable xcatdsklspost and xcataixpost to have a definitive way to know the node name. This nodename will be put in the /opt/xcat/xcatinfo file during updatenode execution by xcatdsklspost/xcataixpost. 
   * For install, a kernal parameter must be added to define the NODE parameter, which will be the node name as defined in the database. This nodename will be put in the /opt/xcat/xcatinfo file during install by xcatdsklspost. 
@@ -117,6 +119,7 @@ getpostscript.pm - Still support version2 but update the no version number path 
 
 ### getpostscript.pm changes
 
+On the server, getpostscript reads the site.precreatemypostscripts setting and determine the name of the file to return. 
 
   * If precreatemypostscript = 1: it reads the existing file for the node, and return the content of the /tftpboot/mypostscripts/mypostscript.$nodename file. If the file does not exist, generate the file and return the content. 
   * If precreatemypostscript not 1 or not set: it generates the file and return the content of the file 
@@ -149,6 +152,7 @@ updatenode is not a problem because it pushed the new xcatdsklspost down to the 
 
   * AIX and Linux 
 
+This design will try and merge the logic of building the Linux and AIX mypostscript file. Currently Linux uses logic in Template.pm and AIX uses logic in Postage.pm. An attempt will be made to use the same code for both. In doing that we will can support precreatemypostscript on AIX. 
 
 ## Alternate Design Considered
 
@@ -156,6 +160,7 @@ Let xcatdsklspost know the setting of site.precreatemypostscripts before hand
 
 (Considered but will not be implemented) 
 
+This is a chicken-and-egg problem. The setting is contained in mypostscript file. But we need it to get mypostscript file using that setting. The thought is to pass this value down to xcatdsklspost through a kernel parameter in the deployment case and as a parameter in the updatenode case. Let's make sure we cover everything: 
 
 1.1) stateless and statelite deployment, use kernel parameter 
 

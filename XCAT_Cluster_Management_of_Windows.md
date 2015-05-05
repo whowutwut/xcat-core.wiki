@@ -28,10 +28,12 @@ Table of Contents
 
 # Overview
 
+This page contains directions for installing a Windows 2008 Server Enterprise (x86 / x86_64) node with xCAT.  
 
 
 # Requirements
 
+The xCAT 2.1 and later need to be installed and setup on the management node.  
 
 
 # Example environment
@@ -44,6 +46,7 @@ A Windows PE node w1 (A node to install the Windows Server 2008 manually - the a
 
 ## Setup Samba on the management node
 
+The samba must be installed and setup on the mn1. During the installation, the compute node will use samba to connect to the mn1:/install/autoinst directory to get the installation configuration file (&lt;IP&gt;.cmd).  
 Make sure that a samba service is installed. To install samba, run the command: 
     
     yum install samba
@@ -66,6 +69,7 @@ Restart the Samba server.
 
 ## Make a samba directory
 
+Create a directory at the /install for transporting the files between the mn1 and w1. 
     
     # mkdir -p /install/support
 
@@ -74,6 +78,7 @@ Restart the Samba server.
 
 ## Get the installation ISO for Windows Server 2008
 
+The ISO's for Windows Server 2008 can be downloaded from here [http://www.microsoft.com/downloads/details.aspx?FamilyId=13C7300E-935C-...](http://www.microsoft.com/downloads/details.aspx?FamilyId=13C7300E-935C-415A-A79C-538E933D5424&WT.sp=_technet_,dcsjwb9vb00000c932fd0rjc7_5p3t&displaylang=en). But they won't be much use without a valid product key. 
 
 ## Copy the installation files to management node
 
@@ -89,21 +94,25 @@ A boot image is needed to be created on a windows node which has the same archit
 
 ## Download the Automated Install Kit (AIK)
 
+On the management node, download the Automated Install Kit (AIK) ISO from here: [http://www.microsoft.com/downloads/en/details.aspx?FamilyID=696DD665-9F76-...](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=696DD665-9F76-4177-A811-39C26D3B3B34&displaylang=en)  
 For example, the downloaded iso name is KB3AIK_EN.iso.  
 Since there is a samba service bas been setup on the management node mn1, copy all files from the AIK iso to a samba directory, then copy them to the windows PE node w1.  
 Mount the KB3AIK_EN.iso to a directory: 
     
     # mount -o loop KB3AIK_EN.iso /mnt
 
+Copy all the files to the samba directory: 
     
     # cp -a /mnt/* /install/support
 
 ## Install the AIK
 
+On the Windows image node w1, following the steps: start-&gt;compute-&gt;’Map Network Drive’ to make the samba mn1:/install to be a partition (for example: d:/) of the w1.  
 Get into the new partition and find the file named waik&lt;arch&gt; base on your architecture, and then run it to install the AIK on the w1. 
 
 ## Copy the xCAT tools to PE node
 
+On the management node, copy all files from the directory /opt/xcat/share/xcat/netboot/windows/ to the exported directory /install/support. (genimage.bat and startnet.cmd) 
     
     # cp -a /opt/xcat/share/xcat/netboot/windows/* /install/support/
 
@@ -113,12 +122,16 @@ xCAT supports to add the additional device drivers to the PE image, you can down
 For IBM system x server, the driver of network card (Broadcom) can be downloaded here: [http://www-947.ibm.com/support/entry/.../docdisplay?brand=5000020&amp;lndocid=MIGR-64537](http://www-947.ibm.com/support/entry/portal/docdisplay?brand=5000020&lndocid=MIGR-64537).   
 
 
+Create a new directory c:/drivers at the PE node w1.  
+Then run the downloaded driver file like brcm_dd_nic_11.7.4_windows_32-64.exe, and save the driver to the c:\drivers\\. 
 
 ## Generate the PE image on the PE node w1
 
+On the w1, copy files out from d:\support\ to the desktop.&lt;bk&gt; Open a command line window and change directory to the desktop, run following command to generate the PE image. 
     
     # genimage.bat amd64
 
+Then you can find a directory was created at c:/WinPE_64/pxe, you need to copy all the directories/files in the c:/WinPE_64/pxe to the mn1:/tftpboot. Since you already has a samba directory exported out, it can be used to transport files back to management node. 
 
 ## Define the compute node
 

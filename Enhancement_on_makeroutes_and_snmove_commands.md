@@ -13,6 +13,7 @@ Note: this is an xCAT design document, not an xCAT user document. If you are an 
 
 # makeroutes command
 
+The original makeroutes format was designed to create routes on the management node based on the data from CAT's **routes** table. The format was: 
     
       makeroutes [-r|--routename r1[,r2...]]
       makeroutes -d|--delete [-r|--routenames r1[,r2...]]
@@ -34,6 +35,7 @@ In this release, we want to be able set up the routes not only for the mn, but a
      "cn1","xcatsn21","yaboot",,"10.2.1.100",,,"eth0","eth0",,,"10.2.1.100",,,,**"r1,r2"**,,
     
 
+The routes table can be setup manually by the admin or use xcatsetup command. The node range will be added to the command, and -n,-g and -m will be removed to reduced confusion. All the routes handled by this command will be entered in the **routes** table and the routes will be referenced by the route name only. Here is the new format for this command: 
     
       makeroutes [noderange] [-r|--routename r1[,r2...]]
       makeroutes [noderange] -d|--delete [-r|--routenames r1[,r2...]]

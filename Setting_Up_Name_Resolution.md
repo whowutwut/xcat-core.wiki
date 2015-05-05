@@ -45,6 +45,7 @@ Next, put a regular expression in the hosts table. The following example will as
     
     chdef -t group -o compute ip='|node(\d+)|10.0.0.($1+0)|'
 
+Then run 
     
     makehosts compute
 
@@ -61,6 +62,7 @@ Note that it is the normal convention of xCAT that the short hostname is the pri
 
 #### Add the Cluster Networks to the Networks Table
 
+The makedns command (used later) will only add nodes into the DNS configuration that are on one of the networks defined in the xCAT [networks table](http://xcat.sourceforge.net/man5/networks.5.html). When you installed xCAT, it populated the networks table with the networks that the management node is connected to (i.e. has NICs configured for). If the cluster-facing NICs were not configured when xCAT was installed, or if there are more cluster networks that are only available via the service nodes, you must add them to the networks table now. 
 
 You can use the xCAT makenetworks command to gather cluster network information and create xCAT network definitions. See the makenetworks man page for details. 
 
@@ -72,6 +74,7 @@ Here is an example of adding a network to the networks table:
 
 #### Name Resolution Choices
 
+There are many different ways to configure name resolution in your cluster. Some of the common choices are: 
 
   1. In a basic (non-hierarchical) cluster, point all nodes to a DNS running on the management node. 
   2. In a basic (non-hierarchical) cluster, point all nodes to an external DNS running at your site. 
@@ -82,11 +85,13 @@ Each of these common choices will be discussed in turn. Hopefully, these example
 
 #### Option 1: All Nodes Use Management Node DNS
 
+This is the most common set up. In this configuration, a DNS running on the management node handles all name resolution requests for cluster node names. A separate DNS in your site handles requests for non-cluster hostnames. 
 
 Set site.forwarders to DNS servers outside of the cluster that can resolve non-cluster hostnames. The management node DNS will automatically forward requests that it can't handle to these name servers: 
     
     chdef -t site forwarders=50.1.2.254,50.1.3.254
 
+Once /etc/hosts is populated with all of the nodes' hostnames and IP addresses, configure DNS on the management node and start it: 
     
     makedns -n
     chkconfig named on     # linux
@@ -116,6 +121,7 @@ Set site.forwarders to DNS servers outside of the cluster that can resolve non-c
 
 Note: only the DNS on the management node will use the forwarders setting. The DNS servers on the service nodes will always forward requests to the management node. 
 
+Once /etc/hosts is populated with all of the nodes' hostnames and IP addresses, configure DNS on the management node and start it: 
     
     makedns -n
     chkconfig named on     # linux
@@ -149,6 +155,7 @@ Assuming you want to sync the management node's /etc/hosts file to the compute n
     
     /etc/hosts -&gt; /etc/hosts
 
+The file can be put anywhere, but let's assume you name it /install/custom/compute-image/synclist . 
 
 Make sure you have an OS image object in the xCAT database associated with your nodes: 
     

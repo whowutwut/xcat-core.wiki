@@ -12,6 +12,7 @@ Table of Contents
 
 [Howto_Warning](Howto_Warning) 
 
+This page gives directions for creating an xCAT server that utilizes your networks existing DHCP/DNS server. These directions are specific to CentOS 5.2 x86_64, but could be generalized for other installations 
 
 
 ## Assumptions
@@ -23,6 +24,7 @@ In this tutorial, the following assumptions are made:
 
 ## Network setup
 
+This setup assumes your xcat node has eth0 plugged into your network, along with the compute nodes. 
 
 ## Install the operating system
 
@@ -55,6 +57,8 @@ Enter the nodes into your DHCP and DNS servers unless they are already there. Th
 
 ## Setup the xCAT tables
 
+The Site table - this table defines your xCAT environment  
+The default values will probably look just like this: 
     
     tabdump site
     
@@ -96,6 +100,7 @@ Setup the noderes,passwd,chain and nodetype tables
     chdef -t group -o compute os=centos5.2 arch=x86_64 profile=compute nodetype=osi
     chdef -t group -o compute chain="runcmd=standby" ondiscover=nodediscover
 
+The networks table should look similar to this by default: 
     
     tabedit networks
      ,"10.10.10.0","255.255.255.0","eth0",,,"10.10.10.100","10.10.10.1",,,,
@@ -116,6 +121,7 @@ Install the node
 ~~~~
 
   
+To create a netboot image: 
 
 ~~~~ 
 cd /opt/xcat/share/xcat/netboot/centos  

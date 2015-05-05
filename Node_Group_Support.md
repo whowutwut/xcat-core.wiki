@@ -24,6 +24,7 @@ Note: Dynamic node group support is available in xCAT version 2.3 and later.
 In xCAT, the definition of a static group has been extended to include additional attributes that would normally be assigned to individual nodes. When a node is part of a static group definition it can inherit the attributes assigned to the group. This feature can make it easier to define and manage cluster nodes in that you can generally assign nodes to the appropriate group and then just manage the group definition instead of multiple node definitions. This feature is not supported for dynamic groups.
 
 
+To list all the attributes that may be set for a group definition you can run:
 
 
 ~~~~
@@ -46,6 +47,7 @@ Group definitions can be created using the mkdef command, changed using the chde
 
 ### Creating a static node group
 
+There are two basic ways to create xCAT static node groups. You can either set the "groups"attribute of the node definition or you can create a group definition directly.
 
 You can set the "groups"attribute of the node definition when you are defining the node with the mkdef or nodeadd command or you can modify the attribute later using the chdef or nodech command. For example, if you want a set of nodes to be added to the group "aixnodes",you could run chdef or nodech as follows.
 
@@ -61,18 +63,23 @@ or
 ~~~~
 
 
+The "-p"(plus) option specifies that "aixnodes"be added to any existing value for the "groups"attribute. The "-p"(plus) option is not supported by nodech command.
 
+The second option would be to create a new group definition directly using the mkdef command as follows.
 
 ~~~~
     mkdef -t group -o aixnodes members="node01,node02,node03"
 ~~~~
 
 
+These two options will result in exactly the same definitions and attribute values being created in the xCAT database.
 
 ### Creating a dynamic node group
 
+The selection criteria for a dynamic node group is specified by providing a list of "attr&lt;operator&gt;val" pairs that can be used to determine the members of a group. The valid operators include: "==", "!=", "=~"and "!~". The "attr" field can be any node definition attribute returned by the lsdef command. The "val" field in selection criteria can be a simple sting or a regular expression. A regular expression can only be specified when using the "=~" or "!~" operators. See &lt;http://www.perl.com/doc/manual/html/pod/perlre.html&gt; for information on the format and syntax of regular expressions.
 
 
+Operator descriptions:
 
 ~~~~
     == Select nodes where the attribute value is exactly this value.
@@ -83,6 +90,7 @@ or
 ~~~~
 
 
+The selection criteria can be specified using one or more "-w attr&lt;operator&gt;val"options on the command line.
 
 
 If the "val"field includes spaces or any other characters that will be parsed by shell then the "attr&lt;operator&gt;val" needs to be quoted.
@@ -99,6 +107,7 @@ For example, to create a dynamic node group called mygroup, where the hardware c
 
 
 
+To create a dynamic node group called pslesnodes, where the operating system name includes sles and the architecture includes ppc.
 
 ~~~~
     mkdef -t group -o pslesnodes -d -w os=~sles[0-9]+ -w arch=~ppc
@@ -106,6 +115,7 @@ For example, to create a dynamic node group called mygroup, where the hardware c
 
 
 
+To create a dynamic node group called nonpbladenodes where the node hardware management method is not set to blade and the architecture does not include ppc
 
 ~~~~
     mkdef -t group -o nonpbladenodes -d -w mgt!=blade -w 'arch!~ppc'

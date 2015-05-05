@@ -34,9 +34,11 @@ Table of Contents
 
 ## Overview
 
+This document illustrates how to use AIX **mksysb** backup images to clone AIX nodes.
 
 A **mksysb** image is the system backup image created by the AIX **mksysb** command. You can use this image to install other machines or to restore the machine that was the source of the mksysb.
 
+The process described below uses xCAT features to automatically run the necessary AIX and NIM commands.
 
   1. NIM is an AIX tool that enables a cluster administrator to centrally manage the installation and configuration of AIX and optional software on machines within a networked environment. This document assumes you are somewhat familiar with NIM. For more information about NIM, see the IBM AIX Installation Guide and Reference. (&lt;http://www-03.ibm.com/servers/aix/library/index.html&gt;)
 
@@ -52,7 +54,9 @@ Before starting this process it is assumed you have completed the following.
 
 ### **Define the HMC as an xCAT node**
 
+The xCAT hardware control support requires that the hardware control point for the nodes also be defined as a cluster node.
 
+The following command will create an xCAT node definition for an HMC with a host name of "hmc01". The groups, nodetype, hwtype, mgt, username, and password attributes must be set.
 
 ~~~~
     mkdef -t node -o hmc01 groups="hmc,all" nodetype=ppc hwtype=hmc mgt=hmc username=hscroot password=abc123
@@ -61,18 +65,22 @@ Before starting this process it is assumed you have completed the following.
 
 ### **Discover the LPARs managed by the HMC**
 
+This step assumes that the partitions are already created using the standard HMC interfaces.
 
 Use the **rscan** command to gather the LPAR information. This command can be used to display the LPAR information in several formats and can also write the LPAR information directly to the xCAT database. In this example we will use the "-z" option to create a stanza file that contains the information gathered by **rscan** as well as some default values that could be used for the node definitions.
 
+To write the stanza format output of **rscan** to a file called "mystanzafile" run the following command.
 
 ~~~~
     rscan -z hmc01 > mystanzafile
 ~~~~
 
 
+This file can then be checked and modified as needed. For example you may need to add a different name for the node definition or add additional attributes and values.
 
 **Note**: The stanza file will contain stanzas for things other than the LPARs. This information must also be defined in the xCAT database. It is not necessary to modify the non-LPAR stanzas in any way.
 
+The updated stanza file might look something like the following.
 
 ~~~~
     Server-9117-MMA-SN10F6F3D:
@@ -115,6 +123,7 @@ Use the **rscan** command to gather the LPAR information. This command can be us
 
 ### **Define xCAT cluster nodes**
 
+The information gathered by the **rscan **command can be used to create xCAT node definitions.
 
 
 Since we have put all the node information in a stanza file we can now pass the contents of the file to the **mkdef** command to add the definitions to the xCAT database.
@@ -157,11 +166,13 @@ Note: xCAT requires that openssl, openssh and other prerequisite software be ins
 
 **Note**: It is also possible to use an existing **mksysb** image.
 
+Once the target node is ready you can use the xCAT **mknimimage** command to create an xCAT osimage definition as well as the required NIM installation resources.
 
 An xCAT osimage definition is used to keep track of a unique operating system image. A different osimage definition should be created for each unique operating system that will be used in the cluster. (For example, you may have a specific image for your "I/O" nodes and another for your "compute" nodes.) The definition will be used by other xCAT commands to help automate the installation of the cluster nodes.
 
 In order to use NIM to perform a remote network boot of a cluster node the NIM software must be installed, NIM must be configured, and some basic NIM resources must be created.
 
+The **mknimimage** command will handle all the NIM setup as well as the creation of the xCAT osimage definition. It will not attempt to reinstall or reconfigure NIM if that process has already been completed. See the **mknimimage man** page for additional details.
 
 **Note:** If you wish to install and configure NIM manually you can run the AIX **nim_master_setup** command
 
@@ -223,6 +234,7 @@ You can also specify alternate or additional resources on the command line using
 
 **Note**: Another alternative is to run **mknimimage** without the additional resources and then simply add them to the xCAT osimage definition later. You can add or change the osimage definition at any time. When you initialize and install the nodes xCAT will use whatever resources are specified in the osimage definition.
 
+Once the initial osimage definition is created you can change it by using the **chdef** command. The xCAT osimage definition can be listed using the **lsdef** command and removed using the **rmnimimage** command. See the man pages for details.
 
 In some cases you may also want to modify the contents of the NIM resources. For example, you may want to change the bosinst_data file or add to the resolv_conf file etc. For details concerning the NIM resources refer to the NIM documentation.
 
@@ -233,6 +245,7 @@ You can list NIM resource definitions using the AIX **lsnim** command. For examp
 ~~~~
 
 
+To see the actual contents of a NIM resource use "nim -o showres &lt;resource name&gt;". For example, to get a list of the software installed in your SPOT you could run:
 
 ~~~~
     nim -o showres 610image
@@ -243,6 +256,7 @@ You can list NIM resource definitions using the AIX **lsnim** command. For examp
 
 ### **Define xCAT networks**
 
+Create a network definition for each network that contains cluster nodes. You will need a name for the network and values for the following attributes.
 
 **net** The network address.
 
@@ -275,9 +289,11 @@ However, depending on your specific situation, you may need to create additional
 
 NIM network definitions represent the networks used in the NIM environment. When you configure NIM, the primary network associated with the NIM master is automatically defined. You need to define additional networks only if there are nodes that reside on other local area networks or subnets. If the physical network is changed in any way, the NIM network definitions need to be modified.
 
+The following is an example of how to define a new NIM network using the NIM command line interface.
 
 **Step 1**
 
+Create a NIM network definition. Assume the NIM name for the new network is "clstr_net", the network address is "10.0.0.0", the network mask is "255.0.0.0", and the default gateway is "10.0.0.247".
 
 ~~~~
     nim -o define -t ent -a net_addr=10.0.0.0 -a snm=255.0.0.0 -a routing1='default 10.0.0.247' clstr_net
@@ -286,6 +302,7 @@ NIM network definitions represent the networks used in the NIM environment. When
 
 **Step 2**
 
+Create a new interface entry for the NIM "master" definition. Assume that the next available interface index is "2" and the hostname of the NIM master is "xcataixmn". This must be the hostname of the management node interface that is connected to the "clstr_net" network.
 
 ~~~~
     nim -o change -a if2='clstr_net xcataixmn 0' -a cable_type2=N/A master
@@ -296,6 +313,7 @@ NIM network definitions represent the networks used in the NIM environment. When
 
 If the new subnet is not directly connected to a NIM master network interface then you should create NIM routing information
 
+The routing information is needed so that NIM knows how to get to the new subnet. Assume the next available routing index is "2", and the IP address of the NIM master on the "master_net" network is "8.124.37.24". Assume the IP address on the NIM master on the "clstr_net" network is " 10.0.0.241". This command will set the route from "master_net" to "clstr_net" to be " 10.0.0.241" and it will set the route from "clstr_net" to "master_net" to be "8.124.37.24".
 
 ~~~~
     nim -o change -a routing2='master_net 10.0.0.247 8.124.37.24' clstr_net
@@ -323,12 +341,15 @@ See the NIM documentation for details on creating additional network and route d
 
 xCAT supports the running of customization scripts on the nodes when they are installed.
 
+This support includes:
 
   * The running of a set of default customization scripts that are required by xCAT.
 You can see what scripts xCAT will run by default by looking at the "xcatdefaults" entry in the xCAT "postscripts" database table. ( I.e. Run "tabdump postscripts".). You can change the default setting by using the xCAT **chtab** or **tabedit** command. The scripts are contained in the /install/postscripts directory on the xCAT management node.
   * The optional running of customization scripts provided by xCAT.
+There is a set of xCAT customization scripts provided in the /install/postscripts directory that can be used to perform optional tasks such as additional adapter configuration.
   * The optional running of user-provided customization scripts.
 
+To have your script run on the nodes:
 
   1. Put a copy of your script in /install/postscripts on the xCAT management node. (Make sure it is executable.)
   2. Set the "postscripts" attribute of the node definition to include the comma separated list of the scripts that you want to be executed on the nodes. The order of the scripts in the list determines the order in which they will be run. For example, if you want to have your two scripts called "foo" and "bar" run on node "node01" you could use the **chdef** command as follows.
@@ -346,7 +367,9 @@ See the following documentation for setting up pre,post and postboot scripts: [P
 
 #### **Add NTP setup script**
 
+To have xCAT automatically set up ntp on the cluster nodes you must add the **setupntp** script to the list of postscripts that are run on the nodes.
 
+To do this you can either modify the "postscripts" attribute for each node individually or you can just modify the definition of a group that all the nodes belong to.
 
 For example, if all your nodes belong to the group "compute" then you could add **setupntp** to the group definition by running the following command.
 
@@ -357,9 +380,11 @@ For example, if all your nodes belong to the group "compute" then you could add 
 
 #### **Add secondary adapter configuration script**
 
+To configure secondary adapters, see [Configuring_Secondary_Adapters].
 
 #### **Configure NIM to use nimsh and SSL**
 
+The NIM service handler (**nimsh**), is provided as an optional feature of NIM to be used in cluster environments where the standard **rsh** protocols are not secure enough.
 
 
 Although **nimsh** eliminates the need for **rsh**, in the default configuration it does not provide trusted authentication based on key encryption. To use cryptographic authentication with NIMSH, you can configure NIMSH to use OpenSSL in the NIM environment. When you install OpenSSL on a NIM client, SSL socket connections are established during NIMSH service authentication. Enabling OpenSSL provides SSL key generation and includes all cipher suites supported in SSL version 3.
@@ -368,10 +393,13 @@ Although **nimsh** eliminates the need for **rsh**, in the default configuration
 In order to facilitate the setup of **nimsh**, xCAT provides a sample customization called "confignimsh" that can be used to configure **nimsh** on the cluster nodes.
 
 
+This script will also configure **nimsh** to use SSL and will remove the /.rhosts file from the node. If you do not wish to have the .rhosts file removed from the node you must remove those lines from the **confignimsh** script before using it.
 
 
+This script should only be run on AIX standalone (diskfull) cluster compute nodes. It should NOT be run on the xCAT management node, service nodes or diskless nodes.
 
 
+The basic processes is:
 
   * Make sure the AIX openssl fileset gets installed on the management node and all the other cluster nodes. (Which should be done in any case.)
   * On the xCAT management node run the following command.'
@@ -405,6 +433,7 @@ After the nodes boot up you can verify that **nimsh** was set up correctly by ru
 
 
 
+To be sure that nimsh is actually using SSL you can run the command:
 
 ~~~~
     nimquery -a host=<nodename>
@@ -423,6 +452,7 @@ Example:
 
 
 
+The "_ssl:yes" indicates that **nimsh** is using SSL.
 
 
 Note: You could also set up **nimsh** at any time using the xCAT **updatenode** command to run the **confignimsh** script on the nodes.
@@ -432,6 +462,7 @@ Note: You could also set up **nimsh** at any time using the xCAT **updatenode** 
 Starting with xCAT 2.5, prescript support is provided to run user-provided scripts during the node initialization process. These scripts can be used to help set up specific environments on the servers that handle the cluster node deployment. The scripts will run on the install server for the nodes. (Either the management node or a service node.) A different set of scripts may be specified for each node if desired.
 
 
+One or more user-provided prescripts may be specified to be run either at the beginning or the end of node initialization. The node initialization on AIX is done either by the **nimnodeset** command (for diskfull nodes) or the **mkdsklsnode** command (for diskless nodes.)
 
 
 You can specify a script to be run at the beginning of the **nimnodeset** or **mkdsklsnode** command by setting the prescripts-begin node attribute.
@@ -465,6 +496,7 @@ Similarly, the last thing the command will do is run any scripts that were speci
 You can use the xCAT **xcat2nim** command to automatically create NIM machine and group definitions based on the information contained in the xCAT node and group definitions. By doing this you synchronize the NIM and xCAT names so that you can use the same target names when running either an xCAT or NIM command.
 
 
+To create NIM machine definitions you could run the following command.
 
 
 
@@ -475,6 +507,7 @@ You can use the xCAT **xcat2nim** command to automatically create NIM machine an
 
 
 
+To create NIM group definitions you could run the following command.
 
 ~~~~
     xcat2nim -t group -o aixnodes
@@ -482,6 +515,7 @@ You can use the xCAT **xcat2nim** command to automatically create NIM machine an
 
 
 
+To check the NIM definitions you could use the NIM **lsnim** command or the xCAT **xcat2nim** command. For example, the following command will display the NIM definitions of the nodes: node01, node02, and node03 (from data stored in the NIM database).
 
 
 
@@ -506,6 +540,7 @@ For example, to set up all the nodes in the group "aixnodes" to install using th
 ~~~~
 
 
+To verify that you have allocated all the NIM resources that you need you can run the "**lsnim -l**" command. For example, to check node "node01" you could run the following command.
 
 
 
@@ -515,6 +550,7 @@ For example, to set up all the nodes in the group "aixnodes" to install using th
 ~~~~
 
 
+The command will also set the "profile" attribute in the xCAT node definitions to "610sysb". Once this attribute is set you can run the **nimnodeset** command without the "-i" option.
 
 ### **Open a remote console (optional)**
 
@@ -522,12 +558,14 @@ You can open a remote console to monitor the boot progress using the xCAT **rcon
 
 **If you wish to monitor a network installation you must run rcons before initiating a network boot.**
 
+To configure conserver run:
 
 ~~~~
     makeconservercf
 ~~~~
 
 
+To start a console:
 
 ~~~~
     rcons node01
@@ -604,6 +642,7 @@ lsnim -l &lt;clientname&gt;
 
 ## Cleanup
 
+The NIM definitions and resources that are created by xCAT commands are not automatically removed. It is therefore up to the system administrator to do some clean up of unused NIM definitions and resources from time to time. (The NIM lpp_source and SPOT resources are quite large.) There are xCAT commands that can be used to assist in this process.
 
 
 
@@ -624,6 +663,7 @@ For example, to remove the NIM machine definition corresponding to the xCAT node
 
 
 
+The **xcat2nim** command is intended to make it easier to clean up NIM machine definitions that were created by xCAT. You can also use the AIX **nim** command directly. See the AIX/NIM documentation for details.
 
 
 

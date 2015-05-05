@@ -14,6 +14,7 @@ Table of Contents
 
 ## **Overview**
 
+This design is for a routine that will verify the Management Node installation and database setup after install or upgrade. It is expect that the routine will continuously be updated with new checks as we find they are needed. The following checks are needed and appropriate warnings will be display. 
 
 ### **General**
 

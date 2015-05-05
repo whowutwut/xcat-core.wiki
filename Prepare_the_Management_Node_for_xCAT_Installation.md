@@ -17,6 +17,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+These steps prepare the Management Node for xCAT Installation.
 
 
 
@@ -31,6 +32,7 @@ For a list of supported OS and Hardware, refer to  [XCAT_Features](XCAT_Features
 
 ### **\[RH\] Ensure that SELinux is Disabled**
 
+To disable SELinux manually:
 
 ~~~~
  echo 0 > /selinux/enforce
@@ -41,6 +43,7 @@ For a list of supported OS and Hardware, refer to  [XCAT_Features](XCAT_Features
 
 Note: you can skip this step in xCAT 2.8 and above, because xCAT does it automatically when it is installed.
 
+The management node provides many services to the cluster nodes, but the firewall on the management node can interfere with this. If your cluster is on a secure network, the easiest thing to do is to disable the firewall on the Management Mode:
 
 For RH:
 
@@ -60,7 +63,9 @@ If disabling the firewall completely isn't an option, configure iptables to allo
 
 ### **Set Up the Networks**
 
+The xCAT installation process will scan and populate certain settings from the running configuration. Having the networks configured ahead of time will aid in correct configuration. (After installation of xCAT, all the networks in the cluster must be defined in the xCAT networks table before starting to install cluster nodes.)  When xCAT is installed on the Management Node, it will automatically run makenetworks to create an entry in the networks table for each of the networks the management node is on. Additional network configurations can be added to the xCAT networks table manually later if needed. 
 
+The networks that are typically used in a cluster are:
 
 * Management network - used by the management node to install and manage the OS of the nodes.  The MN and in-band NIC of the nodes are connected to this network.  If you have a large cluster with service nodes, sometimes this network is segregated into separate VLANs for each service node.  See [Setting Up a Linux Hierarchical Cluster](Setting_Up_a_Linux_Hierarchical_Cluster) for details.
 * Service network -  used by the management node to control the nodes out of band via the hardware control point, e.g. BMC or HMC.  If the BMCs are configured in shared mode, then this network can be combined with the management network.
@@ -78,9 +83,12 @@ For a sample Networks Setup, see the following example: [Setting_Up_a_Linux_xCAT
 
 ### **Configure NICS**
 
+Configure the cluster facing NIC(s) on the management node.
 For example edit the following files:
 
 ~~~~
+On RH: /etc/sysconfig/network-scripts/ifcfg-eth1
+On SLES: /etc/sysconfig/network/ifcfg-eth1
 
  DEVICE=eth1
  ONBOOT=yes
@@ -93,10 +101,13 @@ For example edit the following files:
 
 If the public facing NIC on your management node is configured by DHCP, you may want to set '''PEERDNS=no''' in the NIC's config file to prevent the dhclient from rewriting /etc/resolv.conf.  This would be important if you will be configuring DNS on the management node (via makedns - covered later in this doc) and want the management node itself to use that DNS.  In this case, set '''PEERDNS=no''' in each /etc/sysconfig/network-scripts/ifcfg-* file that has '''BOOTPROTO=dhcp'''.
 
+On the other hand, if you '''want''' dhclient to configure /etc/resolv.conf on your management node, then don't set PEERDNS=no in the NIC config files.
 
 ### **Configure hostname**
 
+The xCAT management node hostname should be configured before installing xCAT on the management node. The hostname or its resolvable ip address will be used as the default master name in the xCAT site table, when installed. This name needs to be the one that will resolve to the cluster-facing NIC. Short hostnames (no domain) are the norm for the management node and all cluster nodes.  Node names should never end in  "-enx"  for any x. 
 
+To set the hostname, edit /etc/sysconfig/network to contain, for example:
 
 ~~~~
  HOSTNAME=mgt

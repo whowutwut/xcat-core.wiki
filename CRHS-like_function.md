@@ -42,14 +42,17 @@ xCAT MN can running any OS that xCAT 2.3 support: AIX, RedHat, and SLES, or any 
 No predefined object in xCAT DB is required, i.e. users can perform this function on a “fresh” xCAT MN. 
 
 1.2.2 Network configuration  
+To perform CRHS-like function, xCAT MN should be connected to the HMC service subnet (which is used for HMCs to connect to Frames and CECs). 
 
 1.2.3 Hardware  
+This function only supports P6 in xCAT 2.3. So Power 6 HMC, FSP and BPA are required. HMCs should be configured with correct IP addresses so that they can communicate with MN. Or, it can be configured as a DHCP client (this is the common case). 
 
   
 
 
 ### 1.3 How to perform xCAT CRHS-like functions
 
+There are 2 scenarios to perform this function. Users can choose either one, according their actual environment: 
 
   * HMC/FSP/BPA will finally be running with static IP addresses. Though, as mentioned in 1.2.3, the HMC/FSP/BPA probably has been configured as DHCP clients to receive dynamic IP addresses from DHCP server(s). Users may want their machines to be set to static IP addresses, to avoid any drawbacks of setting up one or more DHCP servers. 
   * HMC/FSP/BPA will finally be running with dynamic IP addresses. This is a more common case than above scenario. 
@@ -59,6 +62,7 @@ See following sections for the details of function flow for both 2 scenarios.
 ## 2\. Function flow
 
 **2.1 Scenario #1.** HMC/FSP/BPA will run with static IP addresses.  
+There are 2 possible initial configurations on HMC/FSP/BPA: 
 
 **2.1.1 HMC/FSP/BPA have been configured as DHCP clients:**
 
@@ -119,8 +123,10 @@ mkconn: to create the connection for a set of CECs/frames to a set of HMCs.
 **Description**
 
 mkconn _fsp_bpa_node_range_ -t 
+Create the connections for CECs and BPAs according the setting in ppc table, i.e. connection info need to be defined in ppc table firstly before running this command. This command can handle the connection for multiple CECs/BPAs to multiple hmc. Note: If a CEC is controlled by a BPA, this CEC cannot be assigned to an HMC individually, instead, the whole frame (BPA node represented) should be assigned to the HMC. That means in this case user should defined the relationship of BPA and CEC in ppc table before running this command (if run lsslp to discover BPA before FSP, lsslp can set the correct relationship in ppc table). 
 
 mkconn _fsp_bpa_node_range -p single_hmc_ [-P _fsp/bpa passwd_] 
+Connect CECs/BPAs to the HMC(single hmc node) specified after -p. This syntax does not need the connection defined before running command. This command can only handle multiple CECs/BPAs to one HMC. After a CEC is connected to the hmc successfully, the ppc table will be updated (if there is no connection info in ppc table, then the new info will be added, otherwise the old info will be changed.). 
 
 ### 3.2 rmconn
 

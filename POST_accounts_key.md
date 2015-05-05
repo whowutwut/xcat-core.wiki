@@ -1,3 +1,4 @@
+Create an account. This can be in the passwd table or in the active directory  
   
 Active Directory required fields:  
 clusterUser - a flag to indicate this is an active directory account  

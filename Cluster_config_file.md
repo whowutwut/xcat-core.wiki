@@ -21,9 +21,11 @@ Table of Contents
 
 ## Intro
 
+The cluster config file provides a convenient way for the user to give xcat (and potentially other software) high level info about the cluster. Using the xcatsetup cmd, xcat will read the file and prime the db so that it is ready for the discovery process. The contents of the cluster config file is organized into stanzas. Several of the stanzas contain xcat info (see below), but other stanzas can be added for other cluster software. These stanzas will be ignored by xcat. The other cluster software components should each read this file too and process only the stanzas they recognize. In this way, the user can specify all the high level info about the cluster in a single file, but we don't need one monolithic piece of software to process it all. 
 
 **Note**: for more specific info about the actual implementation, see the [xcatsetup man page](http://xcat.sourceforge.net/man8/xcatsetup.8.html). 
 
+The general format of the config file is: 
     
     xcat-site:
       domain = cluster.com
@@ -35,9 +37,11 @@ Table of Contents
       starting-ip = 10.200.0.1
     ...
 
+The xcat command that will read and process this file for all of the xcat-specific stanzas is: 
 
 **xcatsetup** [**-v**|**\--version**] [**-?**|**-h**|**\--help**] _cluster-config-file_
 
+Other cluster software components should have their own command that the admin can run to have it read the config file. 
 
 For reference for some of the other aspects of cluster set up, see: 
 
@@ -48,6 +52,7 @@ For reference for some of the other aspects of cluster set up, see:
 
 ## Context
 
+The overall cluster set up process is: 
 
   1. Follow chapters 1 &amp; 2 of [xCAT Top Cookbook](http://xcat.svn.sourceforge.net/viewvc/xcat/xcat-core/trunk/xCAT-client/share/doc/xCAT2top.pdf)
   2. Create cluster config file 
@@ -62,6 +67,7 @@ For reference for some of the other aspects of cluster set up, see:
 
 ## Cluster Config File Contents
 
+The config file is organized into stanzas. What follows below is each stanza name, what attributes are specified by the user in that stanza, and what xcatsetup will do with it. 
 
 **Note**: some of these keywords and the resulting actions have changed. See the [xcatsetup man page](http://xcat.sourceforge.net/man8/xcatsetup.8.html) for more accurate info about the keywords supported and the database attributes that are filled in. 
 
@@ -77,6 +83,7 @@ xcatsetup actions:
 
 ### xcat-service-lan
 
+This section will be implemented in a later phase. 
     
     xcat-service-lan:
      dhcp-dynamic-range = 10.200.100.1-10.200.100.254
@@ -155,6 +162,7 @@ xcatsetup actions:
      starting-ip = 10.203.0.1
      supernode-list = /tmp/supernodelist.txt
 
+The supernode-list file that can be optionally specified should have the format: 
     
     bpc01: 0, 1, 16
     bpc02: 17, 32

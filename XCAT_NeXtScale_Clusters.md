@@ -39,6 +39,7 @@ Table of Contents
 
 ![](http://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png) 
 
+This document describes the steps necessary to quickly set up a cluster with IBM NeXtScale servers. 
 
 
 ## Introduction
@@ -47,6 +48,7 @@ IBM NeXtScale combines networking, storage, and compute nodes in a single offeri
 
 ### Terminology
 
+The following terms will be used in this document: 
 
   * **MN** \- the xCAT management node. 
   * **Fan Power Controller (FPC)** \- The FPC is installed in the rear of the chassis and connected by ethernet to the MN. The FPC is used to list power and fan settings as well as logically reseat the NeXtScale servers. 
@@ -101,6 +103,7 @@ For a sample Networks Setup, see the following example: [Network_Table_Setup_Exa
 
 ### **passwd Table**
 
+The password should be set in the passwd table that will be assigned to root when the node is installed. You can modify this table using tabedit. To change the default password for root on the nodes, change the system line. To change the password to be used for the BMCs, change the ipmi line. 
     
     tabedit passwd
     #key,username,password,cryptmethod,comments,disable
@@ -113,6 +116,7 @@ For a sample Networks Setup, see the following example: [Network_Table_Setup_Exa
 
 ### Setup DNS
 
+To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN: 
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set 
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers. 
@@ -167,6 +171,7 @@ Note: The Flow for FPC IP addressing is
 2) You run a new command "configfpc" to discover each FPC 
 3) configfpc will change each discovered FPC default IP address to the permanent static IP address which is specified here as the ip attribute. 
 
+This chdef might look confusing at first, but once you parse it, it's not too bad. The regular expression syntax in xcat database attribute values follows the form: 
     
     |pattern-to-match-on-the-nodename|value-to-give-the-attribute|
     
@@ -176,12 +181,14 @@ You use parentheses to indicate what should be matched on the left side and subs
     |(.*)|($1)|
     
 
+This means match the entire nodename (.*) and substitute it as the value for mpa. This is what we want because for FPCs the mpa attribute should be set to itself. 
 
 For the ip attribute above, it is: 
     
     |fpc(\d+)|10.0.50.($1+0)|
     
 
+This means match the number part of the node name and use it as the last part of the IP address. (Adding 0 to the value just converts it from a string to a number to get rid of any leading zeros, i.e. change 09 to 9.) So for fpc07, the ip attribute will be 10.0.50.7. 
 
 For more information on xCAT's database regular expressions, see http://xcat.sourceforge.net/man5/xcatdb.5.html . To verify that the regular expressions are producing what you want, run lsdef for a node and confirm that the values are correct. 
 
@@ -196,6 +203,7 @@ If you don't want to use regular expressions, you can create a stanza file conta
     ...
     
 
+Then pipe this into chdef: 
   
 ~~~~  
     cat <stanzafile> | chdef -z
@@ -223,6 +231,7 @@ During the FPC discovery process all FPCs are discovered using the xCAT **config
 
 In large clusters the **configfpc** automated method for discovering is used to map each FPC MAC to the FPC port defined in the Ethernet switch SNMP data from which each chassis FPC is connected. 
 
+To use this method the xCAT switch and switches tables must be configured. The xCAT switch table will need to be updated with the switch port that each FPC is connected. The xCAT switches table must contain the SNMP access information. 
 
 Add the FPC switch/port information to the switch table. 
     
@@ -260,6 +269,7 @@ Discover and configure each the xCAT FPC node.
     There are no more FPCs with the default IP address to process
     
 
+Check the internet IP parameters values to make sure they were enabled properly on each FPC. 
     
     rspconfig cmm01 netmask gateway ip 
     
@@ -273,6 +283,7 @@ Discover and configure each the xCAT FPC node.
 
 ### Update the FPC firmware (optional)
 
+This section specifies how to update the FPC firmware. You can run the xCAT "rinv fpc01 firmware" command to list the fpc firmware level. 
     
     rinv  fpc01 firmware
     
@@ -280,8 +291,11 @@ Discover and configure each the xCAT FPC node.
     fpc01: BMC Firmware: 2.01
     
 
+The FPC firmware can be updated by running the rflash command and providing the FPC node name and the location of the file preceded by "http://" and the IP address of the xCAT MN interface which is on the same VLAN as the FPC. 
 
+Once the firmware is unzipped and the ibm_fw_fpc_&lt;fw level&gt;.rom file is placed in the /install/firmware directory, or another directory within /install on the xCAT MN, you can use the rflash command to update the firmware on one chassis at a time or on all chassis managed by xCAT MN. 
 
+The format of the rflash command is: 
     
     rflash fpc01 http://10.1.147.171/install/firmware/ibm_fw_fpc_fhet17a-2.02_anyos_noarch.rom
     
@@ -316,6 +330,7 @@ Now you can define the NeXtScale node definitions:
     nodeadd n[001-167] groups=ipmi,compute,all bmc=70.1.147.173 bmcpassword=PASSW0RD bmcusername=USERID cons=ipmi ip=70.1.147.163 mgt=ipmi 
 ~~~~    
 
+To change the list of nodes you just defined to a shared BMC port: 
   
 ~~~~  
     chdef -t group -o ipmi bmcport="0"
@@ -323,16 +338,19 @@ Now you can define the NeXtScale node definitions:
 
 If the BMCs are configured in shared mode, then this network can be combined with the management network. The bmcport attribute is used by bmcsetup in discovery to configure the BMC port. The bmcport values are "0"=shared, "1"=dedicated, or blank to leave the BMC port unchanged. 
 
+To see the list of nodes you just defined: 
     
 ~~~~
     nodels
 ~~~~    
 
+To see all of the attributes that the combination of the templates and your nodelist have defined for a few sample nodes: 
     
 ~~~~
     lsdef n100,n101,n104
 ~~~~    
 
+This is the easiest way to verify that the regular expressions in the templates are giving you attribute values you are happy with. (Or, if you modified the regular expressions, that you did it correctly.) 
 
 ### **Declare use of SOL**
 
@@ -363,10 +381,13 @@ Add the node ip mapping to the DNS.
 
 ### Switch Discovery
 
+This method of discovery assumes that you have the nodes plugged into your ethernet switches in an orderly fashion. So we use each nodes switch port number to determine where it is physically located in the racks and therefore what node name it should be given. 
 
+To use this discovery method, you must have already configured the switches as described in [Configure_Ethernet_Switches](XCAT_NeXtScale_Clusters/#configure_ethernet_switches).
 
 #### **Switch-related Tables**
 
+The table templates already put group-oriented regular expression entries in the switch table. Use lsdef for a sample node to see if the switch and switchport attributes are correct. If not, use chdef or tabedit to change the values. 
 
 If you configured your switches to use SNMP V3, then you need to define several attributes in the switches table. Assuming all of your switches use the same values, you can set these attributes at the group level: 
    
@@ -376,7 +397,9 @@ If you configured your switches to use SNMP V3, then you need to define several 
 ~~~~    
 
   
+To initiate any discover walk over to systems and **hit the power buttons**. For the switch you can power on all of the nodes at the same time. 
 
+On the MN watch nodes being discovered by: 
    
 ~~~~ 
     tail -f /var/log/messages
@@ -490,7 +513,9 @@ At this point, the BMCs should all be configured and ready for hardware manageme
 
 ### HW Settings Necessary for Remote Console
 
+To get the remote console working for each node, some uEFI hardware settings must have specific values. First check the settings, and if they aren't correct, then set them properly. This can be done via the ASU utility. 
 
+Create a file called asu-show with contents: 
 
 ~~~~    
     show DevicesandIOPorts.Com1ActiveAfterBoot
@@ -509,6 +534,7 @@ And create a file called asu-set with contents:
     set DevicesandIOPorts.RemoteConsole Enable
 ~~~~    
 
+Then use the [pasu](http://xcat.sourceforge.net/man1/pasu.1.html) tool to check these settings: 
  
 ~~~~   
     pasu -b asu-show ipmi | xcoll    # Or you can check just one node and assume the rest are the same
@@ -528,6 +554,7 @@ Now the remote console should work. Verify it on one node by running:
     rcons <node>
 ~~~~    
 
+To verify that you can see the genesis shell prompt (after hitting enter). To exit rcons type: ctrl-shift-E (all together), then "c", the ".". 
 
 You are now ready to choose an operating system and deployment method for the nodes.... 
 
@@ -547,12 +574,14 @@ You are now ready to choose an operating system and deployment method for the no
 
 ### **Begin Installation**
 
+The [nodeset](http://xcat.sourceforge.net/man8/nodeset.8.html) command tells xCAT what you want to do next with this node, [rsetboot](http://xcat.sourceforge.net/man1/rsetboot.1.html)tells the node hardware to boot from the network for the next boot, and powering on the node using [rpower](http://xcat.sourceforge.net/man1/rpower.1.html) starts the installation process: 
     
     nodeset compute osimage=mycomputeimage
     rsetboot compute net
     rpower compute boot
     
 
+Tip: when nodeset is run, it processes the kickstart or autoyast template associated with the osimage, plugging in node-specific attributes, and creates a specific kickstart/autoyast file for each node in /install/autoinst. If you need to customize the template, make a copy of the template file that is pointed to by the osimage.template attribute and edit that file (or the files it includes). 
 
 [Monitor_Installation](Monitor_Installation) 
 

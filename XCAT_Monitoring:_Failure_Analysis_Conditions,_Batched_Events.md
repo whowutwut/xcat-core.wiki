@@ -14,6 +14,7 @@ Table of Contents
 
 ## Integrate xCAT with event logging software
 
+The event logging software is closely tied with xCAT. It uses xCAT's database to store the events to the table defined by this software. xCAT's configuration/setup for the event logging software includes the following: 
 
   * xCAT's external table support allows 3rd party to add its own tables into xCAT's database. 
   * xCAT helps to set up the management domain for RMC monitoring to be used by the event logging software 
@@ -23,12 +24,14 @@ In order for consolidate all the events into one table, xCAT will also provides 
 
 ## HW service events collected from HMCs to EMS
 
+The SFP connector the event logging software collects the servicable events from a HMC. xCAT will configure the HMC so that it sends the events to the mn to be captured by the SFP connector. we need to reliably get all of the hw service events from the hmcs to the ems. Specifically, we don't want to miss events in the following situations: 
 
   1. when the mn is down for a period of time 
   2. when we failover to the backup mn 
   3. when an HMC goes down 
   4. when an HMC fails over to the backup hmc (if we even support this) 
 
+The proposed approach is to use the rmc batched event capability and create a condition on each hmc that monitors the sensor and tells errm to batch up the events in batch files on the hmc (probably with a short duration so service events come to the ems pretty quickly). The ems then needs some code that monitors the conditions on the hmcs and retrieves new batch files when created. It also needs to record which batch files have been retrieved so that when the ems first comes (back) up, it can look at its records and look at the batch files on the hmcs and retrieve any that haven't been retrieved yet. 
 
   
 

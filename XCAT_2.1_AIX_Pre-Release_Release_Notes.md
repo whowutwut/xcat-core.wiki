@@ -8,8 +8,10 @@ Table of Contents
 
 # xCAT 2.1 AIX Pre-Release (6/27/08) Release Notes
 
+This is a snapshot of the current support provided by xCAT for AIX. 
 
 **Limitations**  
+Cannot monitor serviceable events from the HMC. 
 
 **Coming Soon**
 

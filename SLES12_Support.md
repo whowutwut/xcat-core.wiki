@@ -11,6 +11,7 @@ Table of Contents
 **Note: this is an xCAT , not an xCAT user document. If you are an xCAT user, you are welcome to glean information from this design, but be aware that it may not have complete or up to date procedures.**
 
 
+This is a general guideline to support SLES12 release in XCAT.  Based on SUSE Release Notes, we created a list XCAT needs to be verified and updated to better support SLES12. We tested SLES12 support on the X86 KVM system, and also listed BUG# we found on the testing.
 
 Lists to be verified and updated
 ----------------------------------
@@ -55,6 +56,7 @@ Bug lists for SLES12 support
 4345  Utils->osver routine does not support Redhat7 or SLES12
 
 
+Other Design Considerations
 • Required reviewers: xCAT ALL
 • Required approvers: Li Guang Cheng
 • Database schema changes: N/A

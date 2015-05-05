@@ -18,9 +18,15 @@ Table of Contents
 - [Uncomment this efi line for x86_64 servers](#uncomment-this-efi-line-for-x86_64-servers-1)
 - [part /boot/efi --size 50 --ondisk /dev/sda --fstype efi](#part-bootefi---size-50---ondisk-devsda---fstype-efi-1)
           - [Associate partition file with osimage](#associate-partition-file-with-osimage)
-        - [Partitioning definition script(only for RedHat)](#partitioning-definition-scriptonly-for-redhat)
+        - [Partitioning definition script(for RedHat and Ubuntu)](#partitioning-definition-scriptfor-redhat-and-ubuntu)
           - [Create partition script](#create-partition-script)
           - [Associate partition script with osimage:](#associate-partition-script-with-osimage)
+        - [Partitioning disk file(For Ubuntu only)](#partitioning-disk-filefor-ubuntu-only)
+          - [Associate partition disk file with osimage:](#associate-partition-disk-file-with-osimage)
+        - [Partitioning disk script(For Ubuntu only)](#partitioning-disk-scriptfor-ubuntu-only)
+          - [Associate partition disk script with osimage:](#associate-partition-disk-script-with-osimage)
+        - [Additional preseed configuration file and additional preseed configuration script (For Ubuntu only)](#additional-preseed-configuration-file-and-additional-preseed-configuration-script-for-ubuntu-only)
+          - [Associate additional preseed configuration file or additional preseed configuration script with osimage:](#associate-additional-preseed-configuration-file-or-additional-preseed-configuration-script-with-osimage)
           - [Debug partition script](#debug-partition-script)
       - [** set the kernel options which will be persistent the installed system(Optional) **](#-set-the-kernel-options-which-will-be-persistent-the-installed-systemoptional-)
       - [**\[SLES\] set the netwait kernel parameter (Optional)**](#%5Csles%5C-set-the-netwait-kernel-parameter-optional)
@@ -31,6 +37,8 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+This section describes deploying stateful nodes.
+There are two options to install your nodes as stateful (diskful) nodes: 
 
   1. Use ISOs or DVDs, follow the Option 1 , Installing Stateful Nodes using ISOs or DVDs below.
   2. Clone new nodes from a pre-installed/pre-configured node, follow the Option 2,Installing Stateful Nodes Using Sysclone below.
@@ -41,9 +49,11 @@ Table of Contents
 
 ### Option 1: Installing Stateful Nodes Using ISOs or DVDs
 
+This section describes the process for setting up xCAT to install nodes; that is how to install an OS on the disk of each node. 
 
 #### **Create the Distro Repository on the MN**
 
+The [copycds](http://xcat.sourceforge.net/man8/copycds.8.html) command copies the contents of the linux distro media to /install/&lt;os&gt;/&lt;arch&gt; so that it will be available to install nodes with or create diskless images. 
 
   * Obtain the Redhat or SLES ISOs or DVDs. 
   * If using an ISO, copy it to (or NFS mount it on) the management node, and then run: 
@@ -58,6 +68,7 @@ Table of Contents
     copycds /dev/dvd       # or whatever the device name of your dvd drive is
 ~~~~      
 
+Tip: if this is the same distro version as your management node, create a .repo file in /etc/yum.repos.d with content similar to: 
 
 ~~~~     
     [local-rhels6.2-x86_64]
@@ -67,9 +78,11 @@ Table of Contents
     gpgcheck=0
 ~~~~      
 
+This way, if you need some additional RPMs on your MN at a later, you can simply install them using yum. Or if you are installing other software on your MN that requires some additional RPMs from the disto, they will automatically be found and installed. 
 
 #### **Select or Create an osimage Definition**
 
+The copycds command also automatically creates several osimage defintions in the database that can be used for node deployment. To see them: 
 
 ~~~~  
     
@@ -84,6 +97,7 @@ From the list above, select the osimage for your distro, architecture, provision
     lsdef -t osimage -z rhels6.2-x86_64-install-compute | sed 's/^[^ ]\+:/mycomputeimage:/' | mkdef -z
 ~~~~      
 
+This displays the osimage "rhels6.2-x86_64-install-compute" in a format that can be used as input to mkdef, but on the way there it uses sed to modify the name of the object to "mycomputeimage". 
 
 Initially, this osimage object points to templates, pkglists, etc. that are shipped by default with xCAT. And some attributes, for example otherpkglist and synclists, won't have any value at all because xCAT doesn't ship a default file for that. You can now change/fill in any [osimage attributes](http://xcat.sourceforge.net/man7/osimage.7.html) that you want. A general convention is that if you are modifying one of the default files that an osimage attribute points to, copy it into /install/custom and have your osimage point to it there. (If you modify the copy under /opt/xcat directly, it will be over-written the next time you upgrade xCAT.) 
 
@@ -91,6 +105,7 @@ But for now, we will use the default values in the osimage definition and contin
 
 #### **Install a New Kernel on the Nodes (Optional)**
 
+Create a postscript file called (for example) updatekernel: 
 
 ~~~~  
     
@@ -104,6 +119,7 @@ Add the following lines to the file:
     rpm -Uivh data/kernel-*rpm
 ~~~~      
 
+Change the permission on the file: 
 
 ~~~~      
     chmod 755 /install/postscripts/updatekernel
@@ -136,6 +152,7 @@ You could create a customized osimage partition file, say /install/custom/my-par
 
 ###### Create partition file
 
+The partition file must follow the partitioning syntax of the installer(e.g. kickstart for RedHat, AutoYaST for SLES， Preseed for Ubuntu).
 
 Here are examples of the partition file:
 
@@ -376,7 +393,86 @@ See [Use_RAID1_In_xCAT_Cluster](Use_RAID1_In_xCAT_Cluster/#deploy-diskful-nodes-
 See [Use_RAID1_In_xCAT_Cluster](Use_RAID1_In_xCAT_Cluster/#deploy-diskful-nodes-with-raid1-setup-on-sles) for more details.
 
 
-If none of these examples could be used in your cluster, you could refer to the [Kickstart documentation](http://fedoraproject.org/wiki/Anaconda/Kickstart#part_or_partition) or [Autoyast documentation](https://doc.opensuse.org/projects/autoyast/configuration.html#CreateProfile.Partitioning) to write your own partitions layout. Meanwhile, RedHat and SuSE provides some tools that could help generate kickstart/autoyast templates, in which you could refer to the partition section for the partitions layout information:
+** Ubuntu standard partition configuration on PPC64le **
+
+~~~~
+
+8 1 32 prep
+        $primary{ }
+        $bootable{ }
+        method{ prep } .
+
+256 256 512 ext3
+        $primary{ }
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext3 }
+        mountpoint{ /boot } .
+
+64 512 300% linux-swap
+        method{ swap }
+        format{ } .
+
+512 1024 4096 ext3
+        $primary{ }
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext4 }
+        mountpoint{ / } .
+
+100 10000 1000000000 ext3
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext4 }
+        mountpoint{ /home } .
+
+~~~~
+
+** Ubuntu standard partition configuration on X86_64 **
+
+~~~~
+
+256 256 512 vfat
+        $primary{ }
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ vfat }
+        mountpoint{ /boot/efi } .
+
+256 256 512 ext3
+        $primary{ }
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext3 }
+        mountpoint{ /boot } .
+
+64 512 300% linux-swap
+        method{ swap }
+        format{ } .
+
+512 1024 4096 ext3
+        $primary{ }
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext4 }
+        mountpoint{ / } .
+
+100 10000 1000000000 ext3
+        method{ format }
+        format{ }
+        use_filesystem{ }
+        filesystem{ ext4 }
+        mountpoint{ /home } .
+
+~~~~
+
+If none of these examples could be used in your cluster, you could refer to the [Kickstart documentation](http://fedoraproject.org/wiki/Anaconda/Kickstart#part_or_partition) or [Autoyast documentation](https://doc.opensuse.org/projects/autoyast/configuration.html#CreateProfile.Partitioning) or [Preseed documentation](https://www.debian.org/releases/stable/i386/apbs04.html.en#preseed-partman) to write your own partitions layout. Meanwhile, RedHat and SuSE provides some tools that could help generate kickstart/autoyast templates, in which you could refer to the partition section for the partitions layout information:
 
 * RedHat:
     * The file /root/anaconda-ks.cfg is a sample kickstart file created by RedHat installer during the installation process based on the options that you selected.
@@ -386,6 +482,8 @@ If none of these examples could be used in your cluster, you could refer to the 
     * Use yast2 autoyast in GUI or CLI mode to customize the installation options and create autoyast file
     * Use yast2 clone_system to create autoyast configuration file /root/autoinst.xml to clone an existing system
 
+* Ubuntu
+    * For detailed information see the files partman-auto-recipe.txt and partman-auto-raid-recipe.txt included in the debian-installer package. Both files are also available from the debian-installer source repository. Note that the supported functionality may change between releases.
 
 ###### Associate partition file with osimage 
 
@@ -395,18 +493,22 @@ If none of these examples could be used in your cluster, you could refer to the 
       nodeset <nodename> osimage=<osimage>
 ~~~~      
 
-When nodeset runs and generates the /install/autoinst file for a node, it will replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from your osimage template with the contents of your custom partitionfile. 
+For Redhat, when nodeset runs and generates the /install/autoinst file for a node, it will replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from your osimage template with the contents of your custom partitionfile. 
 
-##### Partitioning definition script(only for RedHat)
+For Ubuntu, when nodeset runs and generates the /install/autoinst file for a node, it will generate a script to write the partition configuration to /tmp/partitionfile, this script will replace the #XCA_PARTMAN_RECIPE_SCRIPT# directive in /install/autoinst/<node>.pre. 
 
+##### Partitioning definition script(for RedHat and Ubuntu)
+
+Create a shell script that will be run on the node during the install process to dynamically create the disk partitioning definition. This script will be run during the OS installer %pre script on Redhat or preseed/early_command on Unbuntu execution and must write the correct partitioning definition into the file /tmp/partitionfile on the node. 
 
 
 ###### Create partition script
 
+The purpose of the partition script is to create the /tmp/partionfile that will be inserted into the kickstart/autoyast/preseed template, the script could include complex logic like select which disk to install and even configure RAID, etc..
 
 **Note**: the partition script feature is not thoroughly tested on SLES, there might be problems, use this feature on SLES at your own risk.
 
-Here is an example of the partition script, the partitioning script is /install/custom/my-partitions.sh:
+Here is an example of the partition script on Redhat and SLES, the partitioning script is /install/custom/my-partitions.sh:
  
 ~~~~     
 instdisk="/dev/sda"
@@ -443,6 +545,30 @@ echo "part swap --recommended --ondisk $instdisk" >> /tmp/partitionfile
 echo "part / --size 1 --grow --ondisk $instdisk --fstype $FSTYPE" >> /tmp/partitionfile
 ~~~~ 
      
+The following is an example of the partition script on Ubuntu, the partitioning script is /install/custom/my-partitions.sh:
+
+~~~~
+
+if [ -d /sys/firmware/efi ]; then
+    echo "ubuntu-efi ::" > /tmp/partitionfile
+    echo "    512 512 1024 fat16" >> /tmp/partitionfile
+    echo '    $iflabel{ gpt } $reusemethod{ } method{ efi } format{ }' >> /tmp/partitionfile
+    echo "    ." >> /tmp/partitionfile
+else
+    echo "ubuntu-boot ::" > /tmp/partitionfile
+    echo "100 50 100 ext3" >> /tmp/partitionfile
+    echo '    $primary{ } $bootable{ } method{ format } format{ } use_filesystem{ } filesystem{ ext3 } mountpoint{ /boot }' >> /tmp/partitionfile
+    echo "    ." >> /tmp/partitionfile
+fi
+echo "500 10000 1000000000 ext3" >> /tmp/partitionfile
+echo "    method{ format } format{ } use_filesystem{ } filesystem{ ext3 } mountpoint{ / }" >> /tmp/partitionfile
+echo "    ." >> /tmp/partitionfile
+echo "2048 512 300% linux-swap" >> /tmp/partitionfile
+echo "    method{ swap } format{ }" >> /tmp/partitionfile
+echo "    ." >> /tmp/partitionfile
+
+~~~~
+
 ###### Associate partition script with osimage: 
 
 ~~~~  
@@ -451,21 +577,142 @@ echo "part / --size 1 --grow --ondisk $instdisk --fstype $FSTYPE" >> /tmp/partit
 ~~~~  
 
 
-Note: the 's:' preceding the filename tells nodeset that this is a script. When nodeset runs and generates the /install/autoinst file for a node, it will add the execution of the contents of this script to the %pre section of that file. The nodeset command will then replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from the osimage template file with "%include /tmp/partitionfile" to dynamically include the tmp definition file your script created.
+Note: the 's:' preceding the filename tells nodeset that this is a script. 
+For Redhat, when nodeset runs and generates the /install/autoinst file for a node, it will add the execution of the contents of this script to the %pre section of that file. The nodeset command will then replace the #XCAT_PARTITION_START#...#XCAT_PARTITION_END# directives from the osimage template file with "%include /tmp/partitionfile" to dynamically include the tmp definition file your script created. 
+For Ubuntu, when nodeset runs and generates the /install/autoinst file for a node, it will replace the "#XCA_PARTMAN_RECIPE_SCRIPT#" directive and add the execution of the contents of this script to the /install/autoinst/<node>.pre, the /install/autoinst/<node>.pre script will be run in the preseed/early_command.
  
+##### Partitioning disk file(For Ubuntu only)
+The disk file contains the name of the disks to partition in traditional, non-devfs format and delimited with space “ ”, for example, 
+
+~~~~
+/dev/sda /dev/sdb 
+~~~~
+
+If not specified, the default value will be used.
+
+###### Associate partition disk file with osimage: 
+
+~~~~  
+         chdef -t osimage <osimagename> -p partitionfile='d:/install/custom/partitiondisk'
+         nodeset <nodename> osimage=<osimage>
+~~~~  
+
+Note: the 'd:' preceding the filename tells nodeset that this is a partition disk file. 
+For Ubuntu, when nodeset runs and generates the /install/autoinst file for a node, it will generate a script to write the content of the partition disk file to /tmp/boot_disk, this context to run the script will replace the #XCA_PARTMAN_DISK_SCRIPT# directive in /install/autoinst/<node>.pre. 
+
+
+##### Partitioning disk script(For Ubuntu only)
+The disk script contains a script to generate a partitioning disk file named "/tmp/boot_disk". for example, 
+
+~~~~
+    rm /tmp/devs-with-boot 2>/dev/null || true; 
+    for d in $(list-devices partition); do 
+        mkdir -p /tmp/mymount; 
+        rc=0; 
+        mount $d /tmp/mymount || rc=$?; 
+        if [[ $rc -eq 0 ]]; then 
+            [[ -d /tmp/mymount/boot ]] && echo $d >>/tmp/devs-with-boot; 
+            umount /tmp/mymount; 
+        fi 
+    done; 
+    if [[ -e /tmp/devs-with-boot ]]; then 
+        head -n1 /tmp/devs-with-boot | egrep  -o '\S+[^0-9]' > /tmp/boot_disk; 
+        rm /tmp/devs-with-boot 2>/dev/null || true; 
+    else 
+        DEV=`ls /dev/disk/by-path/* -l | egrep -o '/dev.*[s|h|v]d[^0-9]$' | sort -t : -k 1 -k 2 -k 3 -k 4 -k 5 -k 6 -k 7 -k 8 -g | head -n1 | egrep -o '[s|h|v]d.*$'`; 
+        if [[ "$DEV" == "" ]]; then DEV="sda"; fi; 
+        echo "/dev/$DEV" > /tmp/boot_disk; 
+    fi;  
+~~~~
+
+If not specified, the default value will be used.
+
+###### Associate partition disk script with osimage: 
+
+~~~~  
+         chdef -t osimage <osimagename> -p partitionfile='s:d:/install/custom/partitiondiskscript'
+         nodeset <nodename> osimage=<osimage>
+~~~~  
+
+Note: the 's:' prefix tells nodeset that is a script, the 's:d:' preceding the filename tells nodeset that this is a script to generate the partition disk file. 
+For Ubuntu, when nodeset runs and generates the /install/autoinst file for a node, this context to run the script will replace the #XCA_PARTMAN_DISK_SCRIPT# directive in /install/autoinst/<node>.pre. 
+
+##### Additional preseed configuration file and additional preseed configuration script (For Ubuntu only)
+
+To support other specific partition methods such as RAID or LVM in Ubuntu, some additional preseed configuration entries should be specified, these entries can be specified in 2 ways:
+
+    'c:<the absolute path of the additional preseed config file>', the additional preseed config file
+     contains the additional preseed entries in "d-i ..." syntax. When "nodeset", the     
+    #XCA_PARTMAN_ADDITIONAL_CFG# directive in /install/autoinst/<node> will be replaced with 
+    content of the config file, an example:
+
+~~~~
+
+d-i partman-auto/method string raid
+d-i partman-md/confirm boolean true
+
+~~~~ 
+
+    's:c:<the absolute path of the additional preseed config script>',  the additional preseed config
+     script is a script to set the preseed values with "debconf-set". When "nodeset", the 
+    #XCA_PARTMAN_ADDITIONAL_CONFIG_SCRIPT# directive in /install/autoinst/<node>.pre will be replaced 
+    with the content of the script, an example: 
+
+~~~~
+
+debconf-set partman-auto/method string raid
+debconf-set partman-md/confirm boolean true
+
+~~~~ 
+
+If not specified, the default value will be used.
+
+###### Associate additional preseed configuration file or additional preseed configuration script with osimage: 
+
+Associate additional preseed configuration file by:
+
+~~~~  
+         chdef -t osimage <osimagename> -p partitionfile='c:/install/custom/configfile'
+         nodeset <nodename> osimage=<osimage>
+~~~~  
+
+Associate additional preseed configuration script by:
+
+~~~~  
+         chdef -t osimage <osimagename> -p partitionfile='s:c:/install/custom/configscript'
+         nodeset <nodename> osimage=<osimage>
+~~~~  
+
+
+
+
 ###### Debug partition script
 
-If the partition script has any problem, the os installation will probably hang, to debug the partition script, you could specify sshd in the kernel parameter and then kickstart will start the sshd when Anaconda starts, then you could login the node using ssh to debug the problem
+If the partition script has any problem, the os installation will probably hang, to debug the partition script, you could enable the ssh access in the installer during installation, then login the node through ssh after the installer has started the sshd.
+For Redhat, you could specify sshd in the kernel parameter and then kickstart will start the sshd when Anaconda starts, then you could login the node using ssh to debug the problem:
 
 ~~~~
 chdef <nodename> addkcmdline="sshd"
 nodeset <nodename> osimage=<osimage>
 ~~~~
 
+For Ubuntu,  you could insert the following preseed entries to /install/autoinst/<node> to tell the debian installer to start the ssh server and wait for you to connect:
+
+~~~~
+d-i anna/choose_modules string network-console
+d-i preseed/early_command string anna-install network-console
+
+d-i network-console/password-disabled boolean false
+d-i network-console/password           password cluster
+d-i network-console/password-again     password cluster
+~~~~
+** Note: For the entry "d-i preseed/early_command string anna-install network-console",if there is already a "preseed/early_command"  entry in /install/autoinst/<node>,  the value "anna-install network-console" should be appended to the existed "preseed/early_command"  entry carefully, otherwise, the former will be overwritten. 
 
 #### ** set the kernel options which will be persistent the installed system(Optional) **
 
+The attributes “linuximage.addkcmdline” and “bootparams.addkcmdline” are the interfaces for the user to specify some additional kernel options to be passed to kernel/installer for node deployment. There are some scenarios that users want to specify some kernel options persistent after installation, that is, the specified kernel options will be effective(can be found in /proc/cmdline) among normal system reboots after installation.  
 
+This can be finished by specifying the persistent kernel options with the prefix "R::", for example, to specify the redhat7 kernel option “net.ifnames=0” persistent:
 
 ~~~~
 
@@ -479,6 +726,7 @@ chdef -t osimage -o rhels7-ppc64-install-compute -p addkcmdline="R::net.ifnames=
 
 If there are quite a few(e.g. 12) network adapters on the SLES compute nodes, the os provisioning progress might hang because that the kernel would timeout waiting for the network driver to initialize. The symptom is the compute node could not find os provisioning repository, the error message is "Please make sure your installation medium is available. Retry?".
 
+To avoid this problem, you could specify the kernel parameter "netwait" to have the kernel wait the network adapters initialization. On a node with 12 network adapters, the netwait=60 did the trick.
 
 ~~~~
   chdef <nodename> -p addkcmdline="netwait=60"
@@ -514,6 +762,7 @@ After the initial install of the distro onto nodes, if you want to update the di
 
 ### Option 2: Installing Stateful Nodes Using Sysclone
 
+This section describes how to install or configure a diskful node (we call it a golden-client), capture an osimage from this golden-client, then the osimage can be used to install/clone other nodes. See [Using_Clone_to_Deploy_Server](Using_Clone_to_Deploy_Server) for more information.
 
 Note: this support is available in xCAT 2.8.2 and above. 
 
@@ -521,7 +770,9 @@ Note: this support is available in xCAT 2.8.2 and above.
 
 If you want to use the **sysclone** provisioning method, you need a golden-client. In this way, you can customize and tweak the golden-client’s software and configuration according to your needs, and verify it’s proper operation. Once the image is captured and deployed, the new nodes will behave in the same way the golden-client does. 
 
+To install a golden-client, follow the section [Installing_Stateful_Linux_Nodes#Option_1:_Installing_Stateful_Nodes_Using_ISOs_or_DVDs](Installing_Stateful_Linux_Nodes/#option-1-installing-stateful-nodes-using-isos-or-dvds). 
 
+To install the systemimager rpms on the golden-client, do these steps on the mgmt node: 
 
   * Download the xcat-dep tarball which includes systemimager rpms. (You might already have the xcat-dep tarball on the mgmt node.) 
 
@@ -559,11 +810,13 @@ If you want to use the **sysclone** provisioning method, you need a golden-clien
 
 #### **Capture image from the Golden Client **
 
+On the mgmt node, use [imgcapture](http://xcat.sourceforge.net/man1/imgcapture.1.html) to capture an osimage from the golden-client. 
  
 ~~~~     
     imgcapture <my-golden-client> -t sysclone -o <mycomputeimage>
 ~~~~      
 
+Tip: when imgcapture is run, it pulls the osimage from the golden-client, and creates the image files system and a corresponding osimage definition on the xcat management node.
 
 ~~~~
  lsdef -t osimage <mycomputeimage> to check the osimage attributes. 

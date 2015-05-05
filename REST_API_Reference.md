@@ -270,6 +270,7 @@ Table of Contents
 
 
 #Token Resources#
+The URI list which can be used to create tokens for account .
 
 
 ---
@@ -294,14 +295,17 @@ Aquire a token for user 'root'.
 
 ---
 #Node Resources#
+The URI list which can be used to create, query, change and manage node objects.
 
 
 ---
 
 ---
 ##\[URI:/nodes\] - The node list resource.##
+This resource can be used to display all the nodes which have been defined in the xCAT database.
 
 ###GET - Get all the nodes in xCAT.###
+The attributes details for the node will not be displayed.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -322,6 +326,7 @@ Get all the node names from xCAT database.
 ---
 ##\[URI:/nodes/{noderange}\] - The node resource##
 ###GET - Get all the attibutes for the node {noderange}.###
+The keyword ALLRESOURCES can be used as {noderange} which means to get node attributes for all the nodes.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -357,6 +362,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the attributes mgt=dfm and netboot=yaboot.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/nodes/node1?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"mgt":"dfm","netboot":"yaboot"}'
 
@@ -373,6 +379,7 @@ Refer to the man page:[mkdef](http://xcat.sourceforge.net/man1/mkdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create a node with attributes groups=all, mgt=dfm and netboot=yaboot
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"groups":"all","mgt":"dfm","netboot":"yaboot"}'
 
@@ -392,6 +399,7 @@ Delete the node node1
 ---
 ##\[URI:/nodes/{noderange}/attrs/{attr1,attr2,attr3 ...}\] - The attributes resource for the node {noderange}##
 ###GET - Get the specific attributes for the node {noderange}.###
+The keyword ALLRESOURCES can be used as {noderange} which means to get node attributes for all the nodes.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -421,12 +429,14 @@ Refer to the man page:[makehosts](http://xcat.sourceforge.net/man8/makehosts.8.h
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the mapping of ip and hostname record for node 'node1'.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/host?userName=root&password=cluster&pretty=1'
 
 ---
 ##\[URI:/nodes/{noderange}/dns\] - The dns record resource for the node {noderange}##
 ###POST - Create the dns record for the node {noderange}.###
+The prerequisite of the POST operation is the mapping of ip and noderange for the node has been added in the /etc/hosts.
 
 Refer to the man page:[makedns](http://xcat.sourceforge.net/man8/makedns.8.html).
 
@@ -435,6 +445,7 @@ Refer to the man page:[makedns](http://xcat.sourceforge.net/man8/makedns.8.html)
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the dns record for node 'node1'.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/dns?userName=root&password=cluster&pretty=1'
 
@@ -461,6 +472,7 @@ Refer to the man page:[makedhcp](http://xcat.sourceforge.net/man8/makedhcp.8.htm
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the dhcp record for node 'node1'.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/dhcp?userName=root&password=cluster&pretty=1'
 
@@ -560,6 +572,7 @@ Refer to the man page:[rpower](http://xcat.sourceforge.net/man1/rpower.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the power status to on
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/nodes/node1/power?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"action":"on"}'
 
@@ -597,6 +610,7 @@ Refer to the man page:[renergy](http://xcat.sourceforge.net/man1/renergy.1.html)
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Turn on the cappingstatus to [on]
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/nodes/node1/energy?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"cappingstatus":"on"}'
 
@@ -882,6 +896,7 @@ Refer to the man page:[rbeacon](http://xcat.sourceforge.net/man1/rbeacon.1.html)
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Turn on the beacon.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/nodes/node1/beacon?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"action":"on"}'
     [
@@ -1024,12 +1039,14 @@ Refer to the man page:[xdcp](http://xcat.sourceforge.net/man1/xdcp.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:[msg1,msg2...],errocode:errornum}.
 
 **Example:**
+Copy files /tmp/f1 and /tmp/f2 from xCAT MN to the node2:/tmp.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node2/nodecopy?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"src":["/tmp/f1","/tmp/f2"],"target":"/tmp"}'
     no output for succeeded copy.
 
 ---
 ##\[URI:/nodes/{noderange}/vm\] - The virtualization node {noderange}.##
+The node should be a virtual machine of type kvm, esxi ...
 
 ###PUT - Change the configuration for the virtual machine {noderange}.###
 Refer to the man page:[chvm](http://xcat.sourceforge.net/man1/chvm.1.html).
@@ -1079,6 +1096,7 @@ Refer to the man page:[mkvm](http://xcat.sourceforge.net/man1/mkvm.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the vm node1 with a 30G disk, 2048M memory and 2 cpus.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/vm?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"disksize":"30G","memorysize":"2048","cpucount":"2"}'
 
@@ -1103,6 +1121,7 @@ Remove the vm node1 by force and purge the disk.
 
 ---
 ##\[URI:/nodes/{noderange}/vmclone\] - The clone resource for the virtual node {noderange}.##
+The node should be a virtual machine of kvm, esxi ...
 
 ###POST - Create a clone master from node {noderange}. Or clone the node {noderange} from a clone master.###
 Refer to the man page:[clonevm](http://xcat.sourceforge.net/man1/clonevm.1.html).
@@ -1120,6 +1139,7 @@ Refer to the man page:[clonevm](http://xcat.sourceforge.net/man1/clonevm.1.html)
 * The messages of creating Clone target.
 
 **Example1:**
+Create a clone master named "vmmaster" from the node1.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/vmclone?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"tomaster":"vmmaster","detach":"yes"}'
     {
@@ -1130,11 +1150,13 @@ Refer to the man page:[clonevm](http://xcat.sourceforge.net/man1/clonevm.1.html)
 
 ---
 **Example2:**
+Clone the node1 from the clone master named "vmmaster".
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/nodes/node1/vmclone?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"frommaster":"vmmaster"}'
 
 ---
 ##\[URI:/nodes/{noderange}/vmmigrate\] - The virtualization resource for migration.##
+The node should be a virtual machine of kvm, esxi ...
 
 ###POST - Migrate a node to targe node.###
 Refer to the man page:[rmigrate](http://xcat.sourceforge.net/man1/rmigrate.1.html).
@@ -1188,17 +1210,20 @@ Refer to the man page:[copycds](http://xcat.sourceforge.net/man8/copycds.8.html)
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:[msg1,msg2...],errocode:errornum}.
 
 **Example1:**
+Create osimage resources based on the ISO specified
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/osimages?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"iso":"/iso/RHEL6.4-20130130.0-Server-ppc64-DVD1.iso"}'
 
 ---
 **Example2:**
+Create osimage resources based on an xCAT image or configuration file
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/osimages?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"file":"/tmp/sles11.2-x86_64-install-compute.tgz"}'
 
 ---
 ##\[URI:/osimages/{imgname}\] - The osimage resource##
 ###GET - Get all the attibutes for the osimage {imgname}.###
+The keyword ALLRESOURCES can be used as {imgname} which means to get image attributes for all the osimages.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1239,6 +1264,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the 'osvers' and 'osarch' attributes for the osiamge.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/osimages/sles11.2-ppc64-install-compute/?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"osvers":"sles11.3","osarch":"x86_64"}'
 
@@ -1255,6 +1281,7 @@ Refer to the man page:[mkdef](http://xcat.sourceforge.net/man1/mkdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...],errocode:errornum}.
 
 **Example:**
+Create a osimage obj with the specified parameters.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/osimages/sles11.3-ppc64-install-compute?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"osvers":"sles11.3","osarch":"ppc64","osname":"Linux","provmethod":"install","profile":"compute"}'
 
@@ -1274,6 +1301,7 @@ Delete the specified osimage.
 ---
 ##\[URI:/osimages/{imgname}/attrs/attr1,attr2,attr3 ...\] - The attributes resource for the osimage {imgname}##
 ###GET - Get the specific attributes for the osimage {imgname}.###
+The keyword ALLRESOURCES can be used as {imgname} which means to get image attributes for all the osimages.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1339,14 +1367,17 @@ Delete the stateless image for the specified osimage
 
 ---
 #Network Resources#
+The URI list which can be used to create, query, change and manage network objects.
 
 
 ---
 
 ---
 ##\[URI:/networks\] - The network list resource.##
+This resource can be used to display all the networks which have been defined in the xCAT database.
 
 ###GET - Get all the networks in xCAT.###
+The attributes details for the networks will not be displayed.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1377,12 +1408,14 @@ Refer to the man page:[makenetworks](http://xcat.sourceforge.net/man8/makenetwor
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the networks resources base on the network configuration on xCAT MN.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/networks?userName=root&password=cluster&pretty=1'
 
 ---
 ##\[URI:/networks/{netname}\] - The network resource##
 ###GET - Get all the attibutes for the network {netname}.###
+The keyword ALLRESOURCES can be used as {netname} which means to get network attributes for all the networks.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1418,6 +1451,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the attributes mgtifname=eth0 and net=10.1.0.0.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/networks/network1?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"mgtifname":"eth0","net":"10.1.0.0"}'
 
@@ -1434,6 +1468,7 @@ Refer to the man page:[mkdef](http://xcat.sourceforge.net/man1/mkdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create a network with attributes gateway=10.1.0.1, mask=255.255.0.0 
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/networks/network1?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"gateway":"10.1.0.1","mask":"255.255.0.0"}'
 
@@ -1453,6 +1488,7 @@ Delete the network network1
 ---
 ##\[URI:/networks/{netname}/attrs/attr1,attr2,...\] - The attributes resource for the network {netname}##
 ###GET - Get the specific attributes for the network {netname}.###
+The keyword ALLRESOURCES can be used as {netname} which means to get network attributes for all the networks.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1473,6 +1509,7 @@ Get the attributes {groups,mgt,netboot} for network network1
 
 ---
 #Policy Resources#
+The URI list which can be used to create, query, change and manage policy entries.
 
 
 ---
@@ -1504,6 +1541,7 @@ Get all the policy objects.
 ###GET - Get all the attibutes for a policy {policy_priority}.###
 It will display all the policy attributes for one policy resource.
 
+The keyword ALLRESOURCES can be used as {policy_priority} which means to get policy attributes for all the policies.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1556,6 +1594,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create a new policy 10.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/policy/10?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"name":"root","commands":"rpower"}'
 
@@ -1579,6 +1618,7 @@ Delete the policy 10.
 ###GET - Get the specific attributes for the policy {policy_priority}.###
 It will get one or more attributes of a policy.
 
+The keyword ALLRESOURCES can be used as {policy_priority} which means to get policy attributes for all the policies.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1599,14 +1639,17 @@ Get the name and rule attributes for policy 1.
 
 ---
 #Group Resources#
+The URI list which can be used to create, query, change and manage group objects.
 
 
 ---
 
 ---
 ##\[URI:/groups\] - The group list resource.##
+This resource can be used to display all the groups which have been defined in the xCAT database.
 
 ###GET - Get all the groups in xCAT.###
+The attributes details for the group will not be displayed.
 
 Refer to the man page:[lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html).
 
@@ -1658,6 +1701,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the attributes mgt=dfm and netboot=yaboot.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/groups/all?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"mgt":"dfm","netboot":"yaboot"}'
 
@@ -1683,12 +1727,14 @@ Get the attributes {mgt,netboot} for group all
 
 ---
 #Global Configuration Resources#
+The URI list which can be used to create, query, change global configuration.
 
 
 ---
 
 ---
 ##\[URI:/globalconf\] - The global configuration resource.##
+This resource can be used to display all the global configuration which have been defined in the xCAT database.
 
 ###GET - Get all the xCAT global configuration.###
 It will display all the global attributes.
@@ -1748,6 +1794,7 @@ Refer to the man page:[chdef](http://xcat.sourceforge.net/man1/chdef.1.html).
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change/Add the domain attribute.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/globalconf/attrs/domain?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"domain":"cluster.com"}'
 
@@ -1768,6 +1815,7 @@ Remove the domain configure.
 
 ---
 #Service Resources#
+The URI list which can be used to manage the host, dns and dhcp services on xCAT MN.
 
 
 ---
@@ -1796,6 +1844,7 @@ Refer to the man page:[makedhcp](http://xcat.sourceforge.net/man8/makedhcp.8.htm
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the dhcpd.conf and restart the dhcpd.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/services/dhcp?userName=root&password=cluster&pretty=1'
 
@@ -1809,6 +1858,7 @@ Refer to the man page:[makehosts](http://xcat.sourceforge.net/man8/makehosts.8.h
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create the ip/hostname records for all the nodes to /etc/hosts.
 
     #curl -X POST -k 'https://127.0.0.1/xcatws/services/host?userName=root&password=cluster&pretty=1'
 
@@ -1975,6 +2025,7 @@ Get all the columns from tables nodetype and noderes for node1 and node2.
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Change the nodetype.arch and noderes.netboot attributes for nodes node1,node2.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/tables/nodetype,noderes/nodes/node1,node2?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"nodetype":{"arch":"x86_64"},"noderes":{"netboot":"xnba"}}'
 
@@ -2078,6 +2129,7 @@ Get row which net=192.168.1.0,mask=255.255.255.0 from networks table.
 * No output when execution is successfull. Otherwise output the error information in the Standard Error Format: {error:\[msg1,msg2...\],errocode:errornum}.
 
 **Example:**
+Create a route row in the routes table.
 
     #curl -X PUT -k 'https://127.0.0.1/xcatws/tables/routes/rows/routename=privnet?userName=root&password=cluster&pretty=1' -H Content-Type:application/json --data '{"net":"10.0.1.0","mask":"255.255.255.0","gateway":"10.0.1.254","ifname":"eth1"}'
 

@@ -27,9 +27,11 @@ In a large cluster where service nodes are needed, the networks is often configu
 
 [[img src=F1.JPG]] [[img src=F2.JPG]] [[img src=F3.JPG]] 
 
+There is often need to be able to ping or ssh from the MN to the CNs. However, in case 1 and 3, the MN and the CNs are not in a same network, the SN will be used as gateway to connect the MN to the CNs. xCAT will help setting up the routes automatically if it is required by the user. 
 
 ### Implementation
 
+There are two steps involved in setting up the IP connection between the MN and CNs. The first is to configure the SNs to enable **IP forwarding**. The second is to setup the routing table on the MN. In order the make it automated, the user needs to input the requirements into xCAT database. 
 
 #### Setup service node IP forwarding
 
@@ -48,9 +50,11 @@ Routing will be specified in the **routes** table. The table has the following c
 
 For PERCS cluster, the routing info will be specified in the xCAT configuration file and this table will be populated by the **xcatsetup** command. 
 
+The routes specified in the xCAT **routes** table will be added to the Kernel IP routing table for the os by **makeroutes** command. 
 
 #### makeroutes command
 
+This new command will read the routing info from xCAT's **routes** table and then add the routes to the Kernel IP routing table for the os. It also gets all the gateways from the table, if a gateway is a service node, it then make servicenode.ipforward=1 and then goes to the service node and enable the ipforwarding on that service node. 
     
        **makeroutes -v|-h**
        **makeroutes [-r routenames]**  

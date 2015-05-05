@@ -20,6 +20,7 @@ Table of Contents
 
 {{:Design Warning}} 
 
+This min-design is to provide the xCAT command interfaces which are for OS Distro Update. This osdistroupdate command is not exposed to end user, just for internal use. So there is no manpage, and only usage. The osdistroupdate command will provide creating/deleting/listing os distro update functions. This min-design is responsible for the the xCAT command interfaces and xCAT plugin. The xCAT plugin will invoke the function subroutines which Xu Xian implements. Wu Xian is responsible for the basic functions, such as download the os updates online and create the repodata on the mn. 
 
 
 ## External of osdistroupdate
@@ -78,11 +79,13 @@ Table of Contents
 
 ### the osdistroupdate command
 
+The internal commands in xCAT are put into /$install/xcat/sbin, such as fsp-api, lpar_netboot.expect, gatherfip . Considering the osdistroupdate is an internal command, and we will put the osdistroupdate command in /$install/xcat/sbin. osdistroupdate will be a link to ../bin/xcatclientnnr . This link will be created in the xCAT-client.spec file, such as: 
 
 ln -sf ../bin/xcatclientnnr $RPM_BUILD_ROOT/%{prefix}/sbin/osdistroupdate 
 
 ### the osdistroupdate.pm plugin
 
+The osdistroupdate.pm plugin will be in the /$install/xcat/lib/perl/xCAT_plugin directory. Almost all the functions will be implemented in the osdistroupdate.pm plugin. 
 
 #### preprocess_request() in the osdistroupdate.pm plugin
 
@@ -90,6 +93,7 @@ In the preprocess_request() of the osdistroupdate.pm plugin, there is a parse_ar
 
 #### process_request() in the osdistroupdate.pm plugin
 
+The process_request() of the osdistroupdate.pm plugin is the main function. In the process_request(), the procedure is as following: 
     
     (1)get the option from the hash $request, such as  my $opt = $request-&gt;{opt};
     (2) If $opt-&gt;{l}== 1 , it will invoke the list_updates( $request, $callback)
@@ -173,3 +177,4 @@ if $rc = 0, the data will be an array, and looks like [h1, h2, h3...]. And h1,h2
 For create_updates/delete_update, if $rc=0 or 1, the data will be an array, and looks like [msg1, msg2, msg3 ...]; 
 
   
+The 3 subroutines will be implemented by PCM. 

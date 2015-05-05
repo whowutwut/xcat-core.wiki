@@ -21,6 +21,7 @@ Since lsslp command is a list command, we decide to move the configuration proce
 
 In this part we intend to use rscan to show the system x nodes and define them in database with rscan. It should be consistent with the existed code which used to show firebird nodes. 
 
+The rscan result will be modified as: 
     
      [root@x3850n02 xcat]# rscan cmm01
      type name id type-model serial-number mpa address
@@ -61,6 +62,7 @@ We intend to make a rspconfig command to configure the imms that are managed by 
      Set IP ***, mask ***, gw *** for imm
     
 
+To be consistent with rspconfig for FSP setup for flex - support added for network=* option for system x. This part will be put in rspconfig part of blade.pm 
 
 We already have support for CMM initnetwork and enable snmpcfg and sshcfg along with password. So there is no rspconfig work needed for CMM setup. 
 
@@ -78,3 +80,4 @@ For the concern of doing setup things in lsslp, I think we can only remove the s
 
 ## Removal of slpdiscover.pm
 
+Once we have confirmed that we have all of the function covered with rspconfig and updated the documentation we will want to disable this .pm. 

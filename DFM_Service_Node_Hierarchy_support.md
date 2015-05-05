@@ -25,12 +25,14 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+This Doc will describe the support for Hierarchy support using DFM. 
 
 
 ## Overview
 
 Previously support for DFM was restricted to all Direct FSP Management being performed from the Management Node. With the new support administrators will be able to configure the SN as the supported DFM control point for nodes which it manages. This document will describe the changes to xCAT required to support this configuration as well as the configuration information that will need to be defined to allow it to work properly. 
 
+This support will only be documenting the configuration of the xCAT DB and the Service Nodes to allow xCAT commands to automatically determine when to run on the SN and when to run on the EMS. 
 
   * Every node/nodegroup has explict noderes.servicenode, noderes.xcatmaster, etc., entries. The user must ensure that each servicenode listed in one of those attributes is also added to the servicenode table for correct servicenode install/configuration. 
   * The SN will need to have the Cluster Service Network ethernet interfaces defined during OS installation. Descriptions of what xCAT DB entries are needed and what postscripts need to run to configure the network interfaces. 
@@ -70,11 +72,13 @@ X
 DFM SN LPAR 
 X 
 
+OS image SN LPAR
 X 
 
 DFM SN CEC non-SN LPARs 
 X 
 
+OS image SN CEC non-SN LPARs 
 X 
 
 DFM non SN CECs 
@@ -83,20 +87,26 @@ X
 DFM non SN CEC LPARs 
 X 
 
+OS image non SN CEC LPARs 
 X 
 
 Note: While DFM for the SN CEC non-SN LPARs is performed by the MN, these LPARs have their OS support provided by the SN. This is done for scaling reasons as a very large cluster would have too many LPARs to support from a single place if it were to support OS images for them all from the MN. 
 
 ## xCAT DB attributes
 
+This section will discuss the xCAT DB attributes which determine the MN and SN hierarchy configuration and control. 
 
+The noderes.servicenode entry is used to override the default of the MN by naming a specific SN to be used instead. This can be used to control areas like xdsh by associating an lpar node definition with a noderes.servicenode setting. DFM can be redirected to a SN by associating an FSP or BPA node definition with a specific SN using the noderes.servicenode setting. This control will allow the administrator to define specific associations depending on the capabilities which are being managed. In our previous example there were some CEC LPARs which need to have the OS served by the SN but the DFM controlled by the MN. Using the noderes.servicenode settings we can accomplish this mixed support. 
 
 ### LPARs
 
+The lpar node definitions for the SN CEC non-SN lpars will set noderes.servicenode to this SN. 
 
+The lpar node definitions for all non-SN CECs will set noderes.servicenode to this SN. 
 
 ### CECs and Frames
 
+The SN CEC definitions, which is the "parent" of the SN LPAR and all the other LPARs on the SN CEC, will NOT set its noderes.servicenode and therefore use the MN. 
 
 All the non-SN CECs definitions will set noderes.servicenode to SN. 
 
@@ -104,12 +114,15 @@ All Frame definitions will NOT set noderes.servicenode and therefore use the MN.
 
 ### Hosts table
 
+The xCAT hosts table is used to allow customers to define any other no OS install network interfaces that need to be defined on that host. We will use this capability to define the SN Cluster Service Network Ethernet interfaces. Adding the interface information for each SN in this table will result in the creation of the hostname entries required for hostname resolution. 
 
 Here is an example of what would be done to define a Cluster Service Network ethernet interface for a SN. 
 
 ## Installing RPMs for DFM on the SN
 
+This section will discuss which RPMs are required for the SN to be able to perform hardware control. It will also contain information on how the required RPMs will be distributed to the SN in AIX and Linux. Currently we will require the DFM and the hardware server RPMs. 
 
+The "[Setting_Up_an_AIX_Hierarchical_Cluster]" and "[Setting_Up_a_Linux_Hierarchical_Cluster]" documents will need to be updated to include the tasks of installing the DFM and hardware server RPMs on the service node. This information is currently missing from those sections. 
 
 Here is the excerpt from this document: 
 
@@ -178,6 +191,7 @@ We should put this part in the section Add required service node software in  [S
     mkdir -p /install/post/otherpkgs/aix/ppc64/dfm
     
 
+Copy the DFM and hdwr_svr the packages to the suggested target location on the xCAT MN: 
     
      /install/post/otherpkgs/aix/ppc64/dfm
     
@@ -193,10 +207,12 @@ And add the following into the bundle file:
      R:xCAT-dfm*
     
 
+The required software must be copied to the NIM lpp_source that is being used for the service node image. Assuming you are using AIX 7.1 you could copy all the appropriate rpms to your lpp_source resource (ex. 710SNimage_lpp_source) using the following commands: 
     
      nim -o update packages=all -a source=/install/post/otherpkgs/aix/ppc64/dfm 710SNimage_lpp_source
     
 
+The NIM command will find the correct directories and update the appropriate lpp_source resource directories. 
 
 After Initiate a network boot in [Setting_Up_an_AIX_Hierarchical_Cluster]  or Initiate a network boot for Power 775 support in [Setting_Up_an_AIX_Hierarchical_Cluster], the DFM and hdwr_svr will be installed on the AIX SN automatically. 
 
@@ -209,55 +225,69 @@ After Initiate a network boot in [Setting_Up_an_AIX_Hierarchical_Cluster]  or In
 
 ## Setting servicenode, xcatmaster and conserver for DFM HW Ctrl Cmds
 
+There are 5 different nodes which should be considered: SN-CEC, SN, SN-CEC-nonSN-LPARs, non-SN-CEC, and non-SN-CEC-LPARs. The values of the noderes.servicenode and noderes.xcatmaster attributes of the CEC nodes will determine whether the HW Ctrl Cmds will be done by the DFM on the MN directly, or be distributed to the SN. The values of the noderes.servicenode and noderes.xcatmaster attributes of the LPARs nodes will determine whether the software management will be done on the MN directly, or distributed to the SN. The **rcons** will use the nodehm.conserver attribute in [#Conserver] session which will determine who should have the console for each node. 
 
 _1\. For the SN-CECs_
 
   * Key Attributes: 
 
+The noderes.servicenode and noderes.xcatmaster attributes of these CEC are not set, or set to MN. 
 
   * HW Ctrl: 
 
+The HW ctrl commands will be done by the DFM on the MN directly. 
 
 _2\. For the SN:_
 
   * Key Attributes: 
 
+The nodehm.conserver, noderes.servicenode and noderes.xcatmaster attributes of these SN are not set, or set to MN. 
 
   * HW Ctrl&nbsp;: 
 
+The HW ctrl commands will be done by the DFM on the MN directly. 
 
   * Software Management(serving the boot image, xdsh, etc.): 
 
+The software management commands will be done on the MN directly. 
 
 _3\. For the SN-CEC-nonSN-LPARs:_
 
   * Key Attributes: 
 
+The nodehm.conserver attribute are not set, or set to MN. The noderes.servicenode and noderes.xcatmaster attributes are set to SN for these LPARs nodes. 
 
   * HW Ctrl: 
 
+The HW ctrl commands will be done by the DFM on the MN directly. 
 
   * Software Management(serving the boot image, xdsh, etc.): 
 
+The software management commands will be distributed to the SN. 
 
 _4\. For the non-SN-CECs_
 
   * Key Attributes: 
 
+The noderes.servicenode and noderes.xcatmaster attributes of these CECs are set to SN. 
 
   * HW Ctrl: 
 
+The HW ctrl commands will be distributed to the SN. 
 
 _5\. For the non-SN-CEC-LPARs_
 
   * Key Attributes: 
 
+The nodehm.conserver, noderes.servicenode and noderes.xcatmaster attributes of these LPARs are set to SN. 
 
   * HW Ctrl: 
 
+The HW ctrl commands will be distributed to the SN. 
 
   * Software Management(serving the boot image, xdsh, etc.): 
 
+The software management commands will be distributed to the SN. 
 
 _For Example:_
 
@@ -271,9 +301,11 @@ _For Example:_
 
 ## DFM configuration for hardware server connections
 
+This section will discuss what needs to be configured and defined on the SN to allow for DFM to use hardware server to communicate to the CECs and Frames. 
 
 Since the CEC and Frame node definitions are already created on the MN, this step is primarily using this data to create the entries in the hardware server configuration file. This task is done by running the **mkhwconn** command for each FSP of the CECs and BPA of the Frame. The **mkhwconn** command will run on the MN. 
 
+Currently, xCAT supports creating hdwr_svr connections for xCAT(tool type: lpar) and CNM(tool type: fnm). 
 
 _1\. hdwr_svr connections for xCAT(tool type: lpar)_
 

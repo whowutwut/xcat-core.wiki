@@ -18,15 +18,19 @@ Table of Contents
 
 Note: this design is for xCAT 2.8 and 2.9 release 
 
+This specific enhancement applies to more than just updatenode, but the discussion about it was started during the updatenode enhancement work, so it is documented in this design. 
 
+To improve the performance/scaling of getting &amp; running postscripts during node deployment and updatenode, we propose adding the following: 
 
 ### Put /install/postscripts in diskless images as /xcatpost
 
+This could be implemented in 2.9 
 
 Since today we use the -N flag of wget to download the postscripts, it will only download files that are newer than what is on the node. And since, be default, we don't remove /xcatpost, updatenode should normally not have to download anything. But for each boot of diskless nodes, they don't have /xcatpost yet. We should enhance packimage and liteimg to copy /install/postscripts into the image at /xcatpost. This way, only postscripts that have changed since then will have to be downloaded by wget. 
 
 ### Add Option to Create mypostscripts Ahead of Time
 
+This is implemented in 2.8 and later The biggest load on the MN/SN during the postscript phase of deploying a lot of nodes is xcatd handling the getpostscript.awk request and querying the db for all of the db attrs needed. We could add a site attribute (maybe called precreatemypostscripts?) to instruct xcat at nodeset and updatenode time to query the db once for all of the nodes passed into the cmd and create the mypostscript file for each node and put them in a directory in /tftpboot. (This would be similar to the processing of the template files and creating the node-specific files in /install/autoinst.) 
 
 BTW, we want to put the mypostscript files in /tftpboot instead of /install, because in general we want to move in the direction of having all of the node-specific info in /tftpboot and have /install as just generic data. We've had a wish list item about this for years ([Wish_List_for_xCAT_2#Someday...]). Even though we haven't done this item, we at least don't want to go in the opposite direction. Plus, if we put the mypostscript files in /install, then the user has to know when to rsync /install if they don't have /install mounted (like in the nfs-based statelite case). 
 
@@ -34,12 +38,15 @@ Nodeset and updatenode should call a function in Postage.pm that can handle doin
 
 We would instruct users in the Large Scale Clusters doc to set site.precreatepostscripts and they would have to know to rerun nodeset if they changed db attrs that the postscripts use. For this reason, we would also recommend that they also set site.dhcpsetup=n so that nodeset wouldn't run makedhcp every time. 
 
+The xcatdsklspost (and post.xcat for diskful) script would then try to first wget the node's mypostscript file in /tftpboot. If it is not available, then it would run getpostscript.awk in the traditional way. 
 
 ### Add a Template for mypostscript
 
+This is implemented in 2.8 and later This isn't part of the performance enhancement, but is related function: we could add a template for the mypostscript like we have a template for the kickstart and autoyast files. This template could have the whole environment variable section with what db attrs should be plugged in for them. Postage.pm would process the template and add the list of postscript invocations. In this way, users could add additional db attrs that should be available to the postscripts. 
 
 #### The Template for mypostscript
 
+The mypostscript.tmpl will be put in {$XCATLROOT}/xcat/share/xcat/templates/mypostscript/ . If users customize the mypostscript.tmpl, they should copy the mypostscript.tmpl to {$INSTALLROOT}/postscripts/ , and then edit it. The mypostscript for each node will be named as mypostscript.nodename, and all the mypostscript.nodename will be put in the /tftpboot/mypostscripts/ directory. 
 
 If site.precreatemypostscripts is set to 1 or yes, when run nodeset/updatenode, it will search the {$INSTALLROOT}/postscripts/mypostscript.tmpl firstly. If the {$INSTALLROOT}/postscripts/mypostscript.tmpl exists, it will use the template to generate mypostscript for each node. Otherwise, it will use {$XCATLROOT}/xcat/share/xcat/templates/mypostscript/mypostscript.tmpl 
 
@@ -51,6 +58,7 @@ If site.precreatemypostscripts is set to 1 or yes, when run nodeset/updatenode, 
      export NODE 
     
 
+The $NODE will be matched by $node in our code. 
 
 In the template, there is "NTYPE=$NTYPE", the $NTYPE is matched by the $ntype which is got in the code. The $NTYPE value can be "service" or "compute". "service" means this node is a service node. "compute" means this node is a compute node. 
 
@@ -62,6 +70,7 @@ So, notice that: for this simple variable, it should be matched by another varia
       export MACADDRESS
     
 
+This syntax means that get the value of the attribute from the Table and its key is $NODE. It doesn't support the cases which table has 2 keys. 
 
 3\. The value of one variable. There are some complex logic to get the values. The syntax is VARNAME=#Subroutine:modulename::subroutinename:$NODE# or VARNAME=#Subroutine:modulename::subroutinename#. For example: 
     
@@ -80,9 +89,11 @@ For the tag, the related subroutine will get the attributes' values and deal wit
 
 tabdump(&lt;TABLENAME&gt;) 
 
+The &lt;TABLENAME&gt; only could be non-"node key" table and two keys table, such as networks, passwd. And &lt;TABLENAME&gt; also couldn't be log related tables. The site table is used so frequent that the &lt;TABLENAME&gt; couldn't be the site table. And each attribute=value pair will be delimited by "||" . We may put special characters in the comments attribute. So the comments attribute will be put as the last in the list, and the parsing should be more carefull. 
 
 In one table, if the key is the node, you should use #TABLE:tablename:$NODE:attribute#, instead of tabdump(). 
 
+The content of the template for mypostscript: 
     
      ## beginning of all attributes from the site table
      #SITE_TABLE_ALL_ATTRIBS_EXPORT#
@@ -203,7 +214,9 @@ In one table, if the key is the node, you should use #TABLE:tablename:$NODE:attr
 
 ### Remove first sleep in postscript process
 
+This will be implemented in 2.9 using new xcatd function "throttling mechanism". 
 
   
 
 
+There is a sleep at the begining of xcatdsklspost (and post.xcat for diskful) for a node to wait for a random amount of time. This was added there so that the node will not connect to the server at the same time for wget and for getpostscripts. Now we have changed wget to use http instead of vsftp, it is more reliable. Since we are using site table variables to stagger rpower command for node deployment and using xdsh fanout to stagger the updatenode command, it is not a problem any more for nodes to send the requests to the server all at the same time. Hence we can remove this first sleep. 

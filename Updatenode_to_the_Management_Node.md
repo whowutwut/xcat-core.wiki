@@ -20,9 +20,11 @@ Table of Contents
 In release 2.8, we are adding the ability to managed the xCAT Management Node with xCAT on the Management Node. Although it is a special node and some function is restricted, like updatenode -k, we would like to be able to run other xCAT command to update the Management Node. 
 
   
+The following sections outline a design for the additional xCAT functions that should be able to run on the Management Node. 
 
 ## **xcatconfig**
 
+The first step was defining the Management Node in the xCAT database. Function has been added in xcatconfig to define the Management node in the database such tht xCAT commands have a reliable way to recognize it as the Management node. To do this run: 
     
     xcatconfig -m
     
@@ -47,6 +49,7 @@ updatenode should be able to run syncfiles, postscripts and install rpms. update
 
 ### Syncfiles and postscripts
 
+Currently updatenode requires a defined synclist in a defined image for the node, to know what synclist to run. It runs the postscripts defined for the nodes per the postscripts table. Since the Management Node today does not have a defined image in provmethod, I am suggesting we enhance the setup of the Management Node (MN) in the database to include defining a special **osimage** name for the MN. This would allow us a place to store the synclist file location and a list of postscripts and postbootscripts. I think in most cases the ones defined in the postscripts table (especially the defaults) would not apply to the MN. 
     
     tabdump osimage
     #imagename,groups,profile,imagetype,provmethod,rootfstype,osname,osvers,osdistro,

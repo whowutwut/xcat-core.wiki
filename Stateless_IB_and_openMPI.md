@@ -8,3 +8,4 @@ With regards to Infinipath (i.e. PSM interface) openMPI uses /dev/shm folder ins
     
     none            /dev/shm     tmpfs  defaults,size=100m 0 2
 
+One thing to take care of with infinipath is that the temporary flles created in /dev/shm are not automatically removed, so whichever resource manager you are using it should cleanup after the job finishes (i.e. using epilogue/prologue scripts) 

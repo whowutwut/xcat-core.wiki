@@ -40,10 +40,13 @@ Table of Contents
 
 ## Overview
 
+This documentation illustrates how to setup a second management node, or standby management node, in your cluster to provide high availability management capability when there is no shared disks configured between the two management nodes. If DB2 is used in your cluster, this documentation only applies to xCAT 2.5 or newer releases. 
 
 When the primary xCAT management node fails, the administrator can easily have the standby management node take over role of the management node, and thus avoid long periods of time during which your cluster does not have active cluster management function available. 
 
+The xCAT high availability management node(HAMN) feature is not designed for automatic setup or automatic failover, this documentation will describe how to synchronize various data between the primary management node and standby management node automatically, and describe how to perform some manual steps to have the standby management node takeover the management node role when failures occur on the primary management node. However, high availability applications such as IBM Tivoli System Automation(TSA) can be used to achieve automatic failover, this documentation also describes how to configure HAMN with IBM Tivoli System Automation(TSA) to perform automatic failover. 
 
+The primary management node will be taken down during the failover process, so any NFS mount or other network connections from the compute nodes to the management node should be temporarily disconnected during the failover process. If the network connectivity is required for compute node run-time operations, you should consider some other way to provide high availability for the network services unless the compute nodes can also be taken down during the failover process. This also implies: 
 
     1\. This HAMN approach is primarily intended for clusters in which the management node manages diskful 
 nodes or linux stateless nodes. This also includes hierarchical clusters in which the management node only
@@ -67,6 +70,7 @@ failing over to the standby management node.
 
 ## Setup Database Replication
 
+The most important data that needs to be kept synchronized on the primary management node and standby management node is the xCAT database. Most of the commercial database systems and some free database systems such as Postgresql and MySQL provide a database replication feature. The database replication feature can be used for high availability capability. The configuration for database replication is quite different with various database systems, so this documentation can not cover all of the configuration scenarios. This documentation will focus on database replication configuration for DB2, and will also provide some documentation links for the replication setup for some of the other database systems. You can refer to the "Setup DB2 as the xCAT Database" document link at [Setting_Up_DB2_as_the_xCAT_DB] for more details on how to setup DB2 as the xCAT database. 
 
 ### **DB2 High Availability Disaster Recovery (HADR) Setup**
 
@@ -74,6 +78,7 @@ DB2 High Availability Disaster Recovery (HADR) is a database replication feature
 
 HADR communication between the primary and the standby is through TCP/IP, so the primary database server and standby database server do not need to be in the same subnet. 
 
+This documentation will only describe some basic configuration steps for HADR setup. There may be some configuration deviations in different cluster environments, so please refer to the following links for more details: 
 
   1. Redbook "High Availability and Disaster Recovery Options for DB2 on Linux UNIX and Windows" http://www.redbooks.ibm.com/abstracts/sg247363.html 
   2. DB2 Information Center http://publib.boulder.ibm.com/infocenter/db2luw/v9r5/index.jsp?topic=/com.ibm.db2.luw.admin.ha.doc/doc/c0011748.html 
@@ -84,6 +89,7 @@ Please be aware that all the DB2 commands in this section should be run as xcatd
 
 Before proceeding with the DB2 HADR setup, all the DB2 clients should be disconnected from the DB2 database server. For the xCAT environment, the only DB2 clients should be xcatd, so the xcatd on both management node and service nodes need to be stopped using the command stopsrc -s xcatd. If there is any other DB2 client running on the management node, you need to disconnect all the clients. 
 
+One way to ensure that all are disconnectd is on the management node, run the following: 
    
 ~~~~ 
       su - xcatdb
@@ -104,6 +110,7 @@ Several configuration parameters need to be updated for HADR on both the primary
 
 #### **Backup xcatdb on Primary Management Node**
 
+The xcatdb on the primary management node and standby management node should be synchronized before setting up the HADR, otherwise, we will run into errors when trying to start HADR. 
 
 Note: as of xCAT 2.6, the xcatdb instance directory for DB2 can be change by setting the site table databaseloc attribute to the filesystem you would like to use. Our example below uses the default of /var/lib/db2. If you have changed that in the site.databaseloc setting, then use your new directory. For example: if databaseloc is set to the following: 
 
@@ -129,6 +136,7 @@ as xcatdb
 ~~~~     
 
   
+The command output will be something like: 
 
   
 
@@ -144,6 +152,7 @@ Note: if you get an error, like "SQL1035N The database is currently in use. SQLS
 
 #### **Restore xcatdb on Standby Management Node**
 
+Copy the xcatdb backup from the primary management node to standby management node: 
 
 ~~~~     
     scp -rp /var/lib/db2/backup xcatdb@aixmn2:/var/lib/db2/
@@ -189,6 +198,7 @@ Use the following commands to configure the HADR parameters.
 Substitute the IP addresses in the example with your addresses. 
 
   
+On primary management node:
 
 ~~~~     
     su - xcatdb
@@ -207,6 +217,7 @@ Substitute the IP addresses in the example with your addresses.
     db2 CONNECT RESET
 ~~~~     
 
+On Standby management node:
 
   
 
@@ -225,6 +236,7 @@ Substitute the IP addresses in the example with your addresses.
 
 #### **Start HADR**
 
+On the standby management node, start HADR as the standby database: 
 
   
 
@@ -234,6 +246,7 @@ Substitute the IP addresses in the example with your addresses.
 ~~~~     
 
   
+On the primary management node, start HADR as the primary database: 
 
 ~~~~     
     db2 DEACTIVATE DATABASE XCATDB
@@ -293,16 +306,19 @@ HADR can be in the wrong state even if the "START HADR" command returns successf
 ~~~~     
 
   
+The attributes "Role", "State" and "ConnectStatus" need to be checked. For an operating HADR environment, the "Role" should be "Primary" or "Standby"; the "State" should be "Peer" and the "ConnectStatus" should be "Connected". If any of the attributes are not correct, you need to go back to check the HADR settings and try to restart the HADR, if the problem persists, refer to DB2 documentation or contact the DB2 service team. 
 
 #### **Test Database Synchronization**
 
 After the HADR setup is done, we should verify the database synchronization between the primary management node and standby management node. Here are the recommended steps: 
 
+On the primary management node: 
 
   1. start xcatd, for example, using startsrc -s xcatd on AIX 
   2. Add a new testnode 
   3. stop xcatd, for example, using stopsrc -s xcatd on AIX 
 
+On the standby management node: 
 
   1. Takeover as the HADR primary using command "db2 TAKEOVER HADR ON DATABASE XCATDB USER xcatdb USING cluster" 
   2. startxcatd, for example, using startsrc -s xcatd on AIX 
@@ -310,6 +326,7 @@ After the HADR setup is done, we should verify the database synchronization betw
   4. Delete the testnode from database 
   5. stop xcatd, for example, using stopsrc -s xcatd on AIX 
 
+On the primary management node: 
 
   1. Takeover as the HADR primary using command "db2 TAKEOVER HADR ON DATABASE XCATDB USER xcatdb USING cluster" 
   2. start xcatd, for example, using startsrc -s xcatd on AIX 
@@ -327,22 +344,26 @@ Stop HADR :
 
 Note: On the HADR standby database server, after the HADR is stopped, the database is in "ROLL-FORWARD PENDING" state and the xcatdb can not be activated, this error is returned: "SQL1117N A connection to or activation of database "XCATDB" cannot be made because of ROLL-FORWARD PENDING. SQLSTATE=57019", for the SQLSTATE=57019 , use the command "db2 ROLLFORWARD DATABASE XCATDB TO END OF LOGS AND COMPLETE" to fix this problem. 
 
+Check xcatdb configuration :
 
 ~~~~     
     db2 CONNECT TO XCATDB
     db2 GET DB CFG
 ~~~~     
 
+Takeover HADR role: 
 
 ~~~~     
     db2 TAKEOVER HADR ON DATABASE XCATDB USER xcatdb USING cluster
 ~~~~     
 
+OR 
 
 ~~~~     
     db2 TAKEOVER HADR ON DATABASE XCATDB USER xcatdb USING cluster BY FORCE
 ~~~~     
 
+The "BY FORCE" option should be used only if the primary database server is not functional. 
 
 ### **Database Replication for Postgresql**
 
@@ -351,6 +372,7 @@ Postgresql does provide the feature "Continuous Archiving and Point-In-Time Reco
 However, this feature actually uses the "backup on the primary database server" and "restore on the standby database server". Because PITR is not real-time replication, the backup interval is configured manually in the postgresql.conf file, and the recovery interval is configured in recovery.conf. It will save a lot of database logging files and these logging files take large amounts of disk space (each logging file uses about 16MB disk space). Based on these considerations, using the database backup command pg_dump and restore command pg_restore seems to be a better solution for the xCAT postgresql database replication. 
 
   
+On the primary management node:
 
 add crontab entries to: 
 
@@ -373,6 +395,7 @@ Here is an example of the crontab entries for user root:
 ~~~~     
 
   
+On the standby management node:
 
 stop the xcatd and Postgresql. 
 
@@ -403,6 +426,7 @@ Add a crontab entry to restore the database, here is an example of the crontab e
 
 ### **Database Replication for Other Database Systems**
 
+This documentation will not cover the details for setting up replication for the database systems other than DB2. Here are some useful links for setting up database replication for various database systems supported by xCAT. 
 
  
 ~~~~  
@@ -413,13 +437,17 @@ sqlite: sqlite does not provide replication feature. However, since sqlite is a 
 
 ## File Synchronization
 
+To make the standby management node be ready for an easy take over, there are a lot files that should be kept synchronized between the primary management node and standby management node. 
 
 A straightforward way to keep files synchronized is to use rsync. rsync is shipped with xCAT as part of the xcat-dep on AIX and also shipped with Linux distribution. You can see more details on the official rsync website http://samba.org/rsync/. You can use crontab to automate the synchronization. This documentation will use rsync and crontab as the file synchronization solution. You can use your own file synchronization solution as long as it keeps the corresponding files synchronized between the primary management node and standby management node. 
 
 ### **SSL Credentials and SSH Keys**
 
+The SSL credentials need to be identical on the primary management node and standby management node. The xcatd requests submitted from service nodes and compute nodes depend on the SSL credentials. 
 
+To setup the ssh authentication between the primary management node, standby management node, service nodes and compute nodes, the ssh keys should be kept synchronized between the primary management node and standby management node. 
 
+The SSL credentials reside in the directories /etc/xcat/ca, /etc/xcat/cert and $HOME/.xcat/. The ssh keys are in the directory /etc/xcat/hostkeys. 
 
   
 Here is an example of the crontab entries for synchronizing the SSL credentials and SSH keys: 
@@ -498,6 +526,7 @@ It is recommended that you open a console to the standby management node prior t
     db2gcf -u -p 0 -i xcatdb
 ~~~~     
 
+This command will update the DB2 database configuration file "_/var/lib/db2/sqllib/db2nodes.cfg_" and start DB2. Note the path /var/lib/db2 is the default and may have been changed by setting the site table databaseloc attribute. 
 
 For Postgres, update the line "host all all x.x.x.x/32 md5" in file /var/lib/pgsql/postgresql.conf and update the line "listen_addresses = 'x.x.x.x'" in file /var/lib/pgsql/pg_hba.conf. 
 

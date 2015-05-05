@@ -10,6 +10,7 @@ Table of Contents
 
 **Note! This version has not been released yet!!!!!!!!!!!!!!!!**
 
+This is the summary of what's new in this release. Or you can go straight to [Download_xCAT]. 
 
 ## New Function and Changes in Behavior
 

@@ -72,9 +72,11 @@ Table of Contents
 
 
 
+This "How-To" describes how AIX diskless nodes can be deployed and updated using xCAT and AIX/NIM commands.
 
 NIM (Network Installation Management) is an AIX tool that enables a cluster administrator to centrally manage the installation and configuration of AIX and optional software on machines within a networked environment. This document assumes you are somewhat familiar with NIM. For more information about NIM, see the IBM AIX Installation Guide and Reference. (&lt;http://www-03.ibm.com/servers/aix/library/index.html&gt;)
 
+The process described below is one basic set of steps that may be used to boot AIX diskless nodes and is not meant to be a comprehensive guide of all the available xCAT or NIM options.
 
 Before starting this process it is assumed you have completed the following.
 
@@ -95,6 +97,7 @@ Before starting this process it is assumed you have completed the following.
 
 #### Define xCAT networks
 
+Create a network definition for each network that contains cluster nodes. You will need a name for the network and values for the following attributes.
 
 net - The network address.
 
@@ -103,6 +106,7 @@ mask - The network mask.
 gateway - The network gateway.
 
 
+This "How-To" assumes that all the cluster node management interfaces and the xCAT management node interface are on the same network. You can use the xCAT mkdef command to define the network.
 
 
 For example:
@@ -134,6 +138,7 @@ However, depending on your specific situation, you may need to create additional
 
 NIM network definitions represent the networks used in the NIM environment. When you configure NIM, the primary network associated with the NIM master is automatically defined. You need to define additional networks only if there are nodes that reside on other local area networks or subnets. If the physical network is changed in any way, the NIM network definitions need to be modified.
 
+To create the NIM network definitions corresponding to the xCAT network definitions you can use the xCAT xcat2nim command.
 
 For example, to create the NIM definitions corresponding to the xCAT "clstr_net" network you could run the following command.
 
@@ -144,9 +149,11 @@ For example, to create the NIM definitions corresponding to the xCAT "clstr_net"
 
 Manual method
 
+The following is an example of how to define a new NIM network using the NIM command line interface.
 
 Step 1
 
+Create a NIM network definition. Assume the NIM name for the new network is "clstr_net", the network address is "10.0.0.0", the network mask is "255.0.0.0", and the default gateway is "10.0.0.247".
 
 ~~~~
     nim -o define -t ent -a net_addr=10.0.0.0 -a snm=255.0.0.0 -a routing1='default 10.0.0.247' clstr_net
@@ -155,6 +162,7 @@ Step 1
 
 Step 2
 
+Create a new interface entry for the NIM "master" definition. Assume that the next available interface index is "2" and the hostname of the NIM master is "xcataixmn". This must be the hostname of the management node interface that is connected to the "clstr_net" network.
 
 ~~~~
     nim -o change -a if2='clstr_net xcataixmn 0' -a cable_type2=N/A master
@@ -165,6 +173,7 @@ Step 3 - (optional)
 
 If the new subnet is not directly connected to a NIM master network interface then you should create NIM routing information
 
+The routing information is needed so that NIM knows how to get to the new subnet. Assume the next available routing index is "2", and the IP address of the NIM master on the "master_net" network is "8.124.37.24". Assume the IP address on the NIM master on the "clstr_net" network is " 10.0.0.241". This command will set the route from "master_net" to "clstr_net" to be " 10.0.0.241" and it will set the route from "clstr_net" to "master_net" to be "8.124.37.24".
 
 ~~~~
     nim -o change -a routing2='master_net 10.0.0.241 8.124.37.24' clstr_net
@@ -187,27 +196,33 @@ See the NIM documentation for details on creating additional network and route d
 
 #### Define the HMC as an xCAT node for non P775 clusters
 
+The xCAT hardware control support requires that the hardware control point for the nodes also be defined as a cluster node.
 
+The following command will create an xCAT node definition for an HMC with a host name of "hmc01". The groups, nodetype, hwtype, mgt, username, and password attributes must be set.
 
     mkdef -t node -o hmc01 groups="all" nodetype=ppc hwtype=hmc mgt=hmc username=hscroot password=def456
 
 
 #### Discover the LPARs managed by the HMC
 
+This step assumes that the LPARs were already created using the standard HMC interfaces.
 
 Use the xCAT rscan command to gather the LPAR information. In this example we will use the "-z" option to create a stanza file that contains the information gathered by rscan as well as some default values that could be used for the node definitions.
 
+To write the stanza format output of rscan to a file called "mystanzafile" run the following command.
 
 ~~~~
     rscan -z hmc01 > mystanzafile
 ~~~~
 
 
+This file can then be checked and modified as needed. For example you may need to add a different name for the node definition or add additional attributes and values etc.
 
 Note: The stanza file will contain stanzas for objects other than the LPARs. This information must also be defined in the xCAT database. It is not necessary to modify the non-LPAR stanzas in any way.
 
 #### Define xCAT cluster nodes
 
+This section is to be used when the HMC is the primary hardware control point (hcp) for non P775 clusters. The information gathered by the rscan command can be used to create xCAT node definitions.
 
 
 Since we have put all the node information in a stanza file we can now pass the contents of the file to the mkdef command to add the definitions to the database.
@@ -227,6 +242,7 @@ You can use the xCAT lsdef command to check the definitions (ex. "lsdef -l node0
 
 #### Define xCAT P775 cluster nodes
 
+The P775 cluster nodes should have been defined as part of the execution for the P775 Hardware Management guide. Refer to the "System P775 Management Guide", ([XCAT_Power_775_Hardware_Management]) for implementation being used to support the Power 775 clusters.
 
 We expect that all the P775 cluster nodes have the proper attributes assigned for the hardware control environments. Since the P775 clusters require xCAT service nodes, the expectation is that the P775 diskless nodes will need to reference reference the xCAT SN for some of the server attributes. It is important the P775 compute nodes have specified the following server based attributes.
 
@@ -251,12 +267,16 @@ Make sure all node hostnames are added to /etc/hosts. Refer to:
 You can use the xCAT mkvm command to create additional logical partitions for diskless nodes in some cases.
 
 
+This command can be used to create new partitions based on an existing partition or it can replicate the partitions from a source CEC to a destination CEC.
 
 
+The first form of the mkvm command creates new partition(s) with the same profile/resources as the partition specified on the command line. The starting numeric partition number and the noderange for the newly created partitions must also be provided. The LHEA port numbers and the HCA index numbers will be automatically increased if they are defined in the source partition.
 
 
+The second form of this command duplicates all the partitions from the specified source CEC to the destination CEC. The source and destination CECs can be managed by different HMCs.
 
 
+The nodes in the noderange must already be defined in the xCAT database. The "mgt" attribute of the node definitions must be set to "hmc".
 
 
 For example, to create a set of new nodes. (The "groups" attribute is required.)
@@ -270,6 +290,7 @@ For example, to create a set of new nodes. (The "groups" attribute is required.)
 
 
 
+To create several new partitions based on the partition for node clstrn01.
 
 
 
@@ -294,12 +315,15 @@ XCAT supports both _static and dynamic node groups. See [Node_Group_Support] for
 
 xCAT supports the running of customization scripts on the nodes when they are installed. For diskless nodes these scripts are run when the /etc/inittab file is processed during the node boot up.
 
+This support includes:
 
   * The running of a set of default customization scripts that are required by xCAT.
 You can see what scripts xCAT will run by default by looking at the "xcatdefaults" entry in the xCAT "postscripts" database table. ( I.e. Run "tabdump postscripts".). You can change the default setting by using the xCAT chtab or tabedit command. The scripts are contained in the /install/postscripts directory on the xCAT management node.
   * The optional running of customization scripts provided by xCAT.
+There is a set of xCAT customization scripts provided in the /install/postscripts directory that can be used to perform optional tasks such as additional adapter configuration. (See the "configiba" script for example.)
   * The optional running of user-provided customization scripts.
 
+To have your script run on the nodes:
 
   1. Put a copy of your script in /install/postscripts on the xCAT management node. (Make sure it is executable.)
   2. Set the "postscripts" attribute of the node definition to include the comma separated list of the scripts that you want to be executed on the nodes. The order of the scripts in the list determines the order in which they will be run. For example, if you want to have your two scripts called "foo" and "bar" run on node "node01" you could use the chdef command as follows.
@@ -315,10 +339,13 @@ Note: The customization scripts are run during the boot process (out of /etc/ini
 
 #### Add customization prescripts (optional)
 
+This support will be available in xCAT 2.5 and beyond.
 
 
+The xCAT prescript support is provided to to run user-provided scripts during the node initialization process. These scripts can be used to help set up specific environments on the servers that handle the cluster node deployment. The scripts will run on the install server for the nodes. (Either the management node or a service node.) A different set of scripts may be specified for each node if desired.
 
 
+One or more user-provided prescripts may be specified to be run either at the beginning or the end of node initialization. The node initialization on AIX is done either by the nimnodeset command (for diskfull nodes) or the mkdsklsnode command (for diskless nodes.)
 
 
 For more information about using the xCAT prescript support refer to:[Postscripts_and_Prescripts]
@@ -328,7 +355,9 @@ For more information about using the xCAT prescript support refer to:[Postscript
 
 ####  Power 775 customization postscripts and prescripts
 
+This support will be available in xCAT 2.6 and beyond. Need help from Norm, Hua Zhong, and Power 775 admins to specify which postscripts and prescripts should be used on diskless client. It will help to identify some helpful debug and P775 cluster input here.
 
+The expectation is that P775 nodes will be working with HPC software which will need to be placed as part of the diskless images. The P775 admin should refereence the xCAT HPC Integration documentation to makes sure the HPC software is available.
 
   * [Setting_up_all_IBM_HPC_products_in_a_Statelite_or_Stateless_Cluster]
 
@@ -336,12 +365,14 @@ For more information about using the xCAT prescript support refer to:[Postscript
 
 Verify that the node definitions include the required information.
 
+To get a listing of the node definitions you can use the lsdef command. For example, to display the definitions of all nodes in the group "aixnodes" you could run the following command.
 
 ~~~~
     lsdef -t node -l -o aixnodes
 ~~~~
 
 
+The output for one diskless node might look something like the following:
 
 ~~~~
     Object name: clstrn02
@@ -384,9 +415,11 @@ For example, to set up all the nodes in the group "aixnodes" to boot using the S
 
 
 
+The command will define and initialize the NIM machines. It will also set the "provmethod" attribute in the xCAT node definitions to "61cosi ".
 
 Starting with xCAT version 2.5 you can also to specify the "configdump" attribute to specify the type of system do to configure. See the section called "ISCSI dump support" below for details.
 
+To verify that NIM has allocated the required resources for a node and that the node is ready for a network boot you can run the "lsnim -l" command. For example, to check node "node01" you could run the following command.
 
 ~~~~
     lsnim -l node01
@@ -400,8 +433,11 @@ Starting with xCAT version 2.5 you can also to specify the "configdump" attribut
 
 You can set up NIM to support a diskless boot of P775 nodes by using the xCAT mkdsklsnode command. This command uses information from the xCAT database and default values to run the appropriate NIM commands.
 
+These diskless images will be created on both the xCAT EMS, and on the xCAT service nodes. The xCAT EMS will contain information about the supported xCAT images, but most of the installation setup for diskless boot will be contained on the xCAT SN. Make sure that your diskless images have been created working with the mknimimage command in a previous step.
 
+The Power 775 cluster allows remote system dump support for diskless nodes. To set up the diskless dump support you must define the NIM dump resource and allocate the resource to the diskless node. If you already have created a diskless osimage then you can just create the NIM dump resource manually and add the name to the xCAT osimage definition.
 
+To create a NIM dump resource you could run a command similar to the following (or use SMIT):
 
 ~~~~
     nim -o define -t dump -a server=master -a location=/install/nim/dump/71BCNdskls_dump
@@ -409,6 +445,7 @@ You can set up NIM to support a diskless boot of P775 nodes by using the xCAT mk
 ~~~~
 
 
+To add this to the 71BCNimage osimage definition you could run the following:
 
 ~~~~
     chdef -t osimage -o 71BCNimage dump=71BSNdskls_dump
@@ -416,6 +453,7 @@ You can set up NIM to support a diskless boot of P775 nodes by using the xCAT mk
 
 
 
+The mkdsklsnode will check the xCAT DB for the "osimage" and the compute node. It will then update the diskless spot images to reference any additional updates found in the xCAT DB. For example, to set up all the nodes in the group "p775nodes" to boot using the SPOT (71BCNimage) named "71BCNimage" you could issue the following command.
 
 
 
@@ -435,6 +473,7 @@ Same as no-Power 775 clusters, to verify that NIM has allocated the required res
 
 #### Verifying the node initialization before booting (optional)
 
+Once the mkdsklsnode command completes you can check several things to see if it has been initialized correctly.
 
   * The /etc/bootptab and /etc/exports files.
   * The &lt;nodename&gt;.info file in the /tftpboot directory.
@@ -446,12 +485,14 @@ You can open a remote console to monitor the boot progress using the xCAT rcons 
 
 If you wish to monitor a network installation you must run rcons before initiating a network boot.
 
+To configure conserver run:
 
 ~~~~
     makeconservercf
 ~~~~
 
 
+To start a console:
 
 ~~~~
     rcons node01
@@ -543,6 +584,7 @@ lsnim -l <clientname>
 Note: The xCAT statelite implementation for AIX is not the same as the Linux implementation due to basic differences in the base operating systems and their deployment methods.
 
 
+The xCAT support for AIX diskless nodes includes options for using either a NIM "root" or a "shared_root" resource. You can choose either one for a diskless node deployment.
 
 
 If you choose the "root" resource then each node will get it's own unique mounted root file system. If the node is shut down and rebooted it will get the same root filesystem. Anything that the node wrote to it's root file system is preserved. This case is referred to as "stateful".
@@ -551,21 +593,26 @@ If you choose the "root" resource then each node will get it's own unique mounte
 If you choose a "shared_root" resource then the nodes will share the same root filesystem. When an individual node writes to it's root file system it is actually writing to local memory (using the AIX STNFS support). If the node is shut down and rebooted it will get the same root filesystem it originally started with. In this case anything that the node wrote to it's root file system is lost. Any node-specific information or configuration will have to be redone. This case is referred to as "stateless".
 
 
+The big advantage for using _stateless_ nodes is that they can all share a common "_shared_root_" resource and that there is very little network traffic since the nodes all write to local memory.
 
 
 For large scale cluster environments it may be advantageous to use a stateless implementation. However there will very likely be a need to have some subset of files or directories be persistent. There also may be a need to specify unique files or directories for each node.
 
 
+The xCAT on AIX "statelite" implementation provides this type of support. It basically provides the ability to "overlay" specific files or directories over the standard diskless-stateless support.
 
 
+The AIX stateless support is only available when using the diskless-stateless deployment method.
 
 
+The statelite setup on the node occurs early in the boot process. Information that is provided in statelite tables will be used during the boot process.
 
 
 Note: Statelite support must be used with caution especially when modifying system configurations files that are used early in the boot process. For, example if you try to use the /etc/objrepos as a statelite directory the diskless boot will hang. If you are not sure about how a system configuration file change will affect the system, you should try it on a test system before deploying the cluster nodes.
 
 #### Statelite options
 
+The xCAT for AIX statelite support includes the following three options:
 
 
 
@@ -574,15 +621,18 @@ Note: Statelite support must be used with caution especially when modifying syst
   2. **rw** \- Provide a file or directory for a node to use when booting, allow the node to write to the file, but on the next diskless boot the original (or latest) version of the file on the server will be used. ( read-write -non-persistent)
   3. **ro** \- Provide files or directories that can be overmounted read-only on the local files or directories. The directory or file will be mounted on the node while the node is running (not just during the boot process), and overmounted on the local version of the file or directory. Changes made to this file or directory on the server will be immediately seen in this file or directory on the node. This option requires that the file or directory to be mounted must be available in one of the entries in the litetree table
 
+The default option is "**rw**", which means if you leave the option attribute as blank,
 
 then the option will be treated as "rw" when the entry in litefile table is used.
 
 
+The examples provided below illustrate how to use these options.
 
 #### Statelite database tables
 
 In order to specify the information needed for xCAT to do the statelite setup you must update one or more of the xCAT statelite database tables.
 
+There are three xCAT database tables that may need to be updated to implement the xCAT statelite support.
 
   * The statelite table contains the location on an NFS server where a nodes persistent files and directories are stored. Any file marked persistent in the litefile table will be stored in the location specified in this table for that node.
 
@@ -671,7 +721,9 @@ Also see the examples described below.
 
 If you wish to set up something other than root user access to the statelite files or directories on the nodes you must also set up the new user and group IDs on the nodes. (For example, if you wish to set up a persistent logging directory to be written to by a different userid.)
 
+One way to accomplish this is to create a set of configuration files, that include the user information, and include them in the SPOT resource that will be used to boot the node.
 
+The list of configuration files you will need in order to get the exact same user information on the nodes is:
 
 ~~~~
     /etc/passwd
@@ -695,6 +747,7 @@ When the mkdsklsnode command is run during the deployment process it will use th
 
 You must add the required information to the statelite tables before you run mkdsklsnode.
 
+The "Result" sections below indicate some of the internal structure that is used in the xCAT for AIX implementation. (This may be useful for debug purposes.)
 
 
 
@@ -713,6 +766,7 @@ Assume that you have an xCAT node group named "aixstateless", that the server fo
 ~~~~
 
 
+This says that each node in the "aixstateless" node group will store their persistent data in the /nodedata file system mounted from the management node.
 
 Make sure you export any directories that are listed in this table before attempting to boot the nodes.
 
@@ -724,6 +778,7 @@ Make sure you export any directories that are listed in this table before attemp
 ~~~~
 
 
+This says that any node using the "61dskls" osimage should have a /logs/ directory, and that it should be persistent. Notice that a directory name must end in a "/".
 
 Result:
 
@@ -743,6 +798,7 @@ Assume that you want any node that uses the osimage named "61dskls" to boot usin
 
 ~~~~
 
+This says that any node using the "61dskls" osimage should have an /etc/FScfg file, and that it should be read-write.
 
   * Modify the litetree table. ( using tabedit or chtab)
 
@@ -752,6 +808,7 @@ Assume that you want any node that uses the osimage named "61dskls" to boot usin
 ~~~~
 
 
+This says that the initial version of the file should be taken from **"FSserver.cluster.com:/myfiles"**.
 
 Make sure you export any directories that are listed in this table before attempting to boot the nodes.
 
@@ -765,6 +822,7 @@ When the node writes to the file it is actually writing to local memory, (the no
 
 Provide the nodes with a unique configuration files to use when booting. The file should not be modified. ( read-only )
 
+The server for the NFS mounted directory is the management node (xcatmn). The osimage name is be "61dskls" and the configuration file is /etc/lppcfg.
 
   * Modify the litefile table. ( using tabedit or chtab)
 
@@ -774,6 +832,7 @@ Provide the nodes with a unique configuration files to use when booting. The fil
 ~~~~
 
 
+This says that any node using the "61dskls" osimage should have a /etc/lppcfg file, and that it should be read-only.
 
   * Modify the litetree table. ( using tabedit or chtab)
 
@@ -784,6 +843,7 @@ Provide the nodes with a unique configuration files to use when booting. The fil
 
 ~~~~
 
+This says that any node using the "61dskls" osimage should look for the litefile names, first in the "xcatmn:/statelite/" directory and, if not found, then look for it in "xcatmn:/" (ie. Take the file from the management node.). If the file is not found in either of these places the default will be to take the one that exists in the SPOT "instroot" location. If that doesn't exist then an empty file is created.
 
 Make sure you export any directories that are listed in this table before attempting to boot the nodes.
 
@@ -804,6 +864,7 @@ For example, a "directory" entry in the litetree table might look like the follo
 ~~~~
 
 
+This would mean that the NFS server would be the value of "$noderes.nfsserver" for this node definition and the location would be "/mydir/&lt;nodename&gt;".
 
 You could also use the variable support for the "statemnt" attribute of the statelite table. For example,
 
@@ -813,14 +874,19 @@ You could also use the variable support for the "statemnt" attribute of the stat
 ~~~~
 
 
+This would say to use the node's service node as the NFS server and "/foo/&lt;osimagename&gt;" as the persistent directory.
 
 #### Preserving AIX ODM configuration data on diskless-stateless nodes.
 
+The xCAT on AIX statelite support may be used to preserve the ODM database updates that are made on the cluster node. Normally any changes that were made on the node would be lost when the node is rebooted.
 
 When the ODM database is updated on the node a record of the update is saved in the /etc/basecust file. This file can be used to restore the database when the node is rebooted.
 
+To enable this you must use the statelite support to create the /etc/basecust file as a persistent file. If this file is available xCAT code will use it to restore the ODM during the boot process.
 
+Typically, for the initial boot of the node, the /etc/basecust would be empty. When the node is booted, devices may be configured etc. which changes the ODM and updates the /etc/basecust file. On subsequent boots the information in the /etc/basecust file is automatically restored.
 
+To set up the /etc/basecust file just add an entry to the litefile table.
 
 For example:
 
@@ -846,6 +912,7 @@ For example, in the litefile table you would add an entry similar to the followi
 
 When the nodes boot up you will then have to move the conslog file to a location outside of the persistent directory. (We have discovered that leaving the conslog file in a persistent directory can occasionally lead to a deadlock situation.)
 
+This can be done by using the xdsh command to run swcons on the cluster nodes.
 
 ~~~~
     xdsh <noderange> "/usr/sbin/swcons -p /tmp/conslog"
@@ -878,6 +945,7 @@ See the AIX/NIM documentation for more information on the diskless (thin server)
 
 #### Prerequisites
 
+The xCAT support for diskless system dump has the following prerequisites.
 
   * xCAT version 2.6 or higher
   * Hardware: POWER6 or later
@@ -909,6 +977,7 @@ See the AIX/NIM documentation for more information on the diskless (thin server)
 
 #### Configuring diskless dump
 
+The process for configuring xCAT diskless dump support is provided below. These additional steps should be integrated into the AIX diskless deployment process described above.
 
 All the software prerequisites listed above must be installed on the xCAT management node and any service nodes that are being used.
 
@@ -944,15 +1013,18 @@ Note: Run **export INUCLIENTS=1** from within xcatchroot environment before you 
 ~~~~
 
 
+To use the mknimimage command you should first update the NIM installp_bundle resource you are using for your diskless osimage. (ex. xCATaixCN71)
 
 IMPORTANT: All the prerequisite software must be copied to the lpp_source resource used for the compute nodes before attempt to update the SPOT.
 
+To see what software has been installed in the SPOT you can run:
 
 ~~~~
     nim -o showres 61spot
 ~~~~
 
 
+Once you are done updating the SPOT you must always run the NIM "check" operation.
 
 ~~~~
     nim -Fo check 61spot
@@ -971,6 +1043,7 @@ For example,
 ~~~~
 
 
+The "-D" option specifies that a dump resource should be created.
 
 When creating a dump resource there are several dump-related attributes that may be set.
 
@@ -984,6 +1057,7 @@ snapcollect \- Indicates whether snap data should be included with the dump. The
 
 If you already have created a diskless osimage then you can just create the NIM dump resource manually and add the name to the xCAT osimage definition.
 
+To create a NIM dump resource you could run a command similar to the following (or use SMIT):
 
 ~~~~
     nim -o define -t dump -a server=master -a location=/install/nim/61dskls_dump
@@ -991,6 +1065,7 @@ If you already have created a diskless osimage then you can just create the NIM 
 
 ~~~~
 
+To add this to the 61dskls osimage definition you could run the following:
 
 ~~~~
     chdef -t osimage -o 61dskls dump=61dskls_dump
@@ -1043,6 +1118,7 @@ Log on to the node or use xdsh to run the AIX sysdumpdev command.
 ~~~~
 
 
+The result should be something like the following.
 
 ~~~~
     primary /dev/hdisk0
@@ -1072,6 +1148,7 @@ For example, to initiate a system dump on a diskless node called "compute15" you
 ~~~~
 
 
+The time for the dump to complete will vary depending on the dump options you specify and your network performance etc., however, it could take 2 or more hours to complete in some cases.
 
 
 When you initiate a dump with the sysdumpstart command the node will be unavailable for the duration of the dump process. The node will automatically reboot after the dump completes.
@@ -1080,6 +1157,7 @@ When you initiate a dump with the sysdumpstart command the node will be unavaila
 If you wish to monitor the dump progress you can open a console for the node using the the rcons command. When you see the node rebooted you know the dump should be done. Once the node is rebooted you could also run the "sysdumpdev -L" command on the node to find out if the dump was successful.
 
 
+The dump file will be created in the NIM dump resource sub-directory created for the node on it's NIM master. The NIM master for the node will either be the xCAT management node or a service node. If the dump file is on a service node you must either copy it to the management node or log on to the service node to debug it.
 
 
 If the snapcollect attribute was set to "no" (which is the default) then you should get a dump file with a name something like "dump.&lt;date&gt;.BZ"
@@ -1155,6 +1233,7 @@ Use the following process to extract the dump file.
 Note: You may need to run "ulimit -f unlimited" command to set the file size limit.
 
 
+Once you have the dump.&lt;date&gt;.BZ file you can uncompress it using the AIX dmpuncompress command. For example:
 
 
 
@@ -1165,6 +1244,7 @@ Note: You may need to run "ulimit -f unlimited" command to set the file size lim
 
 
 
+The AIX dmpuncompress command restores the original dump files that were compressed at dump time. The compressed dump file is removed and replaced by an expanded copy. The expanded file has the same name as the compressed version, but without the .BZ
 
 #### NIM snap and showdump operations
 
@@ -1183,6 +1263,7 @@ For example, to run the NIM command on the xCAT service node named "SN27".
 
 ##### Snap operation
 
+The NIM "snap" operation allows you to gather system configuration data from a node at any time without having to initiate a system dump. ("nim -o snap -a snap_flags=&lt;value&gt; nodename") The default value for "snap_flags" is "-a" which means it gathers all system configuration information. See the AIX documentation for details on the AIX snap command usage and the "nim -o snap" operation.
 
 
 For example:
@@ -1193,6 +1274,7 @@ For example:
 
 
 
+The snap file (ex. snap.pax.2010.02.17.11:47:38.Z) will be saved in the dump
 
 resource directory. If the snap operation is run again it will remove the existing snap file.
 
@@ -1204,6 +1286,7 @@ resource directory. If the snap operation is run again it will remove the existi
 Use the NIM "showdump" operation to see what dump files are available for a node.
 
 
+To run the command on the management node.
 
 
 
@@ -1232,11 +1315,13 @@ For example, after you have run the dmpuncompress command you could run the foll
 
 
 
+The "unix_64" should be the one contained in the corresponding SPOT (ex. "/install/nim/spot/&lt;spotname&gt;/usr/lib/boot/unix_64")
 
 
 If kdb does not work correctly you should check the build levels of the unix_64 and dump file. If they do not match then kdb will not work.
 
 
+To check the build levels you could run the following commands.
 
 
 
@@ -1264,6 +1349,7 @@ When you run the mknimimage command to create a new xCAT osimage definition it w
 ~~~~
 
 
+These resources will be added to the xCAT osimage definition. When you initialize a node using this definition the mkdsklsnode command will include all the resources when running the "nim -o dkls_init" operation.
 
 See the NIM documentation for more information on supported diskless resources.
 
@@ -1299,6 +1385,7 @@ For example, when mkdsklsnode defines the diskless node there are default values
 
 ### Cleanup
 
+The NIM definitions and resources that are created by xCAT commands are not automatically removed. It is therefore up to the system administrator to do some clean up of unused NIM definitions and resources from time to time. (The NIM lpp_source and SPOT resources are quite large.) There are xCAT commands that can be used to assist in this process.
 
 #### Removing NIM machine definitions
 
@@ -1316,6 +1403,7 @@ For example, to remove the NIM machine definition corresponding to the xCAT node
 
 
 
+The previous example assumes that the NIM machine definition is the same name as the xCAT node name. If you had used the "-n" option when you created the NIM machine definitions with mkdsklsnode then the NIM machine names would be a combination of the xCAT node name and the osimage name used to initialize the NIM machine. To remove these definitions you must provide the rmdsklsnode command with the name of the osimage that was used.
 
 
 For example, to remove the NIM machine definition associated with the xCAT node named "node2" and the osimage named "61spot" you could run the following command.
@@ -1332,6 +1420,7 @@ For example, to remove the NIM machine definition associated with the xCAT node 
 If the NIM machine is currently running or the machine definition was left in a bad state you can use the rmdsklsnode "-f" (force) option. This will stop the node and deallocate any resources it is using so the machine definition can be removed.
 
 
+The rmdsklsnode command is intended to make it easier to clean up NIM machine definitions that were created by xCAT. You can also use the AIX nim command directly. See the AIX/NIM documentation for details.
 
 
 
@@ -1364,6 +1453,7 @@ If necessary, you can also remove the NIM definitions directly by using NIM comm
 
 **diskless node**
 
+The operating system is not stored on local disk. For AIX systems this means the file systems are mounted from a NIM server. NIM also supports the concept of a dataless system which has some limited disk space that can be used for certain file systems. See the "Special Cases" section below for information on using additional NIM features.
 
 
 **diskful node **
@@ -1372,6 +1462,7 @@ For AIX systems this means that the node has local disk storage that is used for
 
 #### NIM diskless resources
 
+The following list describes the required and optional resources that are managed by NIM to support diskless and dataless clients.
 
 
 **boot** \- Defined as a network boot image for NIM clients.
@@ -1430,6 +1521,7 @@ For AIX systems this means that the node has local disk storage that is used for
     It is copied to the /etc/resolv.conf file in the client's root directory.
     A resolv_conf resource is optional for both diskless and dataless clients.
 
+The AIX/NIM resources for diskless/dataless machines will remain allocated and the node will remain initialized until they are specifically unallocated and uninitialized.
 
 #### **NIM Commands**
 

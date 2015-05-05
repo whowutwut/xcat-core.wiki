@@ -54,6 +54,7 @@ xCAT comes with a rich set of functions for manipulating tables. Tables can be c
 
 And you'll get the description of all the fields in the table. 
 
+To edit a table you can run the tabedit command: 
   
 ~~~~  
     tabedit <tablename>
@@ -65,6 +66,7 @@ By default you'll be placed in a vi editor with the table contents displayed. By
     export EDITOR=emacs
 ~~~~     
 
+Then you can edit tables with emacs when running tabedit.  
 Another way to edit tables are with the nodech, chtab and chdef commands. These commands come with man pages that show their usage but with these commands you edit tables via the command line as opposed to entering an editor. For example: 
  
 ~~~~   
@@ -106,6 +108,7 @@ Run the following to get the full list
 ~~~~
 ### **site Table**
 
+The site table controls settings that are primarily used for the management node in how xCAT will behave. For example, it specifies the port that the client and server will communicate on, the tftp directory, information for DNS, and most importantly: Who is the master xCAT server? This becomes more important as service nodes are running, because service nodes run xcatd's as well as the master node.  
 
 
 When you install you get a minimum configuration, similar to the following: 
@@ -137,6 +140,7 @@ Now that you have some basic parameters for your management node, you need to ge
 
 You don't need to surround everything by quotes, xCAT will do that for you. But for fields that have commas in them like the groups line does above, you need to wrap the parameter in quotes. After you save it and then view it again you'll see that xCAT has placed quotes around it. 
 
+One last note on this table: 
 
 If your node has an alias, like node01-eth1 then you must not put node01-eth1 in there. Likewise if you have an infiniband adapter, don't put node01-ib0 in the nodelist table. Just put node01. 
 
@@ -168,10 +172,12 @@ So, assuming you put all your ipmi nodes into a compute group and you followed t
     #node,bmc,bmcport,username,password,comments,disable
     "compute","/\z/-bmc/",,"USERID","PASSW0RD",,
 
+This tells you: For every node in the compute group, take its hostname and add -bmc to it, then talk to it with user name: USERID and password PASSW0RD  
 If you have more than one group, other nodes that don't belong to the compute nodegroup, then you can copy that line and change compute to something else, like login or storage or whatever group you defined. If you only have ipmi nodes you do not need to fill out the mp or mpa table. That is used for blades and other devices. 
 
 ### **mpa Table**
 
+This is where you put the information for a BladeCenter management module. For one blade center management module with hostname mm01, an entry might look like this: 
  
 ~~~~   
     #mpa,username,password,comments,disable
@@ -231,18 +237,23 @@ You have to define the networks that your management server is attached to. The 
     #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,nodehostname,comments,disable
     mgmt,"10.0.0.0","255.255.0.0","eth0","10.0.0.1","10.0.0.1","10.0.0.1","10.0.0.1",,,"10.0.0.208-10.0.0.250",,,
 
+The above shows a network that I have arbitrarily named mgmt. The network is 10.0.0.0 and it is a class B network: 255.255.0.0. The management node interface that talks to it is eth0. Then this network's dhcpserver, tftpserver, nameserver, &amp; ntpserver is all the same server: 10.0.0.1, which also happens to be my management server. Finally there is a dynamic range of IP addresses: 10.0.0.208-10.0.0.250. Its pretty small, but enough to discover 43 nodes. 
 
 ### **noderes Table**
 
+The noderes table defines the resources of the nodes. This includes all of the servers it uses to boot to a usable state and all the types of boot ups it will do. Again this is usually as easy as doing something like: 
     
     #node,servicenode,netboot,tftpserver,nfsserver,monserver,nfsdir,installnic,primarynic,cmdinterface,xcatmaster,current_osimage,next_osimage,nimserver,comments,disable
     compute,,pxe,,,,/install,eth1,eth0,,10.0.0.1,,,,,
 
+The blanks are assumed by xCAT to be the management server, in this case 10.0.0.1. pxe is what we use for standard pxe boot and iscsiboot.  
+This can get tricky in some cases:  
 1\. primary interface for ipmi machines is the one where the BMC is set to. If you want to install over a different nic, go ahead. By default IBM nodes have eth0 as the port with the BMC on it, but if you stick a PCI card that has network adapters on it, that may change.  
 2\. In xCAT 1.3 there was a precedence of the top one was used over the first one. That's not true in xCAT2. Just make a node only matches one stanza unless they are disjoint lines. (i.e: one line doesn't have the same fields that another does defined.) 
 
 ### **passwd Table**
 
+This one is easy. Just put the passwords for the things you'll need: 
 
 ~~~~    
     #key,username,password,comments,disable
@@ -251,12 +262,15 @@ You have to define the networks that your management server is attached to. The 
     "system","Administrator","cluster",,
 ~~~~
 
+The omapi is done by xCAT and that is used to communicate with DHCP. The system 'root' key is the password that will be assigned to root for Linux node installs. The Administrator password is for Windows installs. Most places will be fine with one or the other. 
 
 ### **chain Table**
 
+This table is for chaining initial boot sequences and other advanced chaining rules that we won't go into here. Essentially, you can automatically discover a machine, flash its bios, set its CMOS settings, set the BMC settings, then boot to an operating system after that to run a job and then boot to another operating system after that. The chain table tells the destiny of the node and what to do. Read the xCAT documentation [here](https://xcat.svn.sourceforge.net/svnroot/xcat/xcat-core/trunk/xCAT-client/share/doc/). 
 
 ### **switch Table**
 
+This table is used to map the node to a switch and a port. The reason you have to fill this out is because this is where the autodiscovery happens. A node boots up, xCAT gets signaled, it checks to see if he knows who it is, if he doesn't he queries the switches to see who it is. An example of this table is simply: 
  
 ~~~~   
     n001,switch1,1
@@ -268,6 +282,7 @@ As you can see, this switch configuration has n001 connected to switch1 in port 
 
 ### **nodetype Table**
 
+This is the table where you tell the node what to install! Its simple: node name (or group), architecture, operating system, and template for that operating system. Here's an example: 
   
 ~~~~  
     #node,os,arch,profile,nodetype,comments,disable
@@ -299,3 +314,4 @@ Here, node n9999 has its windows key so that automatic installs can happen and t
 
 ## Summary
 
+This was a fast tour through **some** of the widely used xCAT tables! For more information on your specific OS and hardware requirements, check the other on-line docs. 

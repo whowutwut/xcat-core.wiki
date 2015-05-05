@@ -1,6 +1,7 @@
 [Design_Warning](Design_Warning)
 
 
+The xCAT postscripts framework needs the following enhancements: 
 
   * The postscript should not hang, no matter what the configuration error is. 
   * The node should not be in an infinite provisioning loop, no matter what the configuration error is. 

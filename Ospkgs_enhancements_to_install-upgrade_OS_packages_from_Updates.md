@@ -10,6 +10,7 @@ Table of Contents
 
 {{:Design Warning}} 
 
+The Mini-design of the item ospkgs enhancements to install/upgrade OS packages from Updates is as following: 
 
 ## Background
 
@@ -21,9 +22,11 @@ In xCAT, there are two methods to support osimage definition:
 
 It's flexible to use the second method in xCAT. Actually, we recommend the customers to define the osimage, and set the provmethod to one osimage, instead of install/netboot/statelite. 
 
+Currently, the pkgdir in the ospkgs scripts only supports one package path, and the kerneldir isn't support in the ospkgs. 
 
 ## Main Points
 
+There are two parts in this item which will support for the second method of the osimage which is set to the provmethod, not support for the first method: 
 
 1\. Support pkgdir with multiple paths in the ospkgs 
 
@@ -51,6 +54,7 @@ At present, the osimage definition may be as following:
        rootimgdir=/install/netboot/rhels6.2/ppc64/testimg
     
 
+To support the multiple paths of pkgdir and the kerneldir in the ospkgs, the osimage will be defined as following: 
     
     Object name: testimg
        exlist=/opt/xcat/share/xcat/netboot/rh/compute.exlist
@@ -70,3 +74,4 @@ At present, the osimage definition may be as following:
     
 
   
+The ospkgs script will create the repos files for the kerneldir, and for each paths in the pkgdir. And when install/upgrade os packages, the repos files will be used. 

@@ -23,6 +23,7 @@ Note: this section describes how to create a stateless image using the genimage 
 
 ### Create the Distro Repository on the MN
 
+The [copycds](http://xcat.sourceforge.net/man8/copycds.8.html) command copies the contents of the linux distro media to /install/&lt;os&gt;/&lt;arch&gt; so that it will be available to install nodes with or create diskless images. 
 
   * Obtain the Redhat or SLES ISOs or DVDs. 
   * If using an ISO, copy it to (or NFS mount it on) the management node, and then run: 
@@ -35,6 +36,7 @@ Note: this section describes how to create a stateless image using the genimage 
     copycds /dev/dvd       # or whatever the device name of your dvd drive is
     
 
+Tip: if this is the same distro version as your management node, create a .repo file in /etc/yum.repos.d with content similar to: 
     
     [local-rhels6.2-x86_64]
     name=xCAT local rhels 6.2
@@ -43,11 +45,13 @@ Note: this section describes how to create a stateless image using the genimage 
     gpgcheck=0
     
 
+This way, if you need some additional RPMs on your MN at a later, you can simply install them using yum. Or if you are installing other software on your MN that requires some additional RPMs from the disto, they will automatically be found and installed. 
 
 ### Using an osimage Definition
 
 **Note: To use an osimage as your provisioning method, you need to be running xCAT 2.6.6 or later.**
 
+The provmethod attribute of your nodes should contain the name of the osimage object definition that is being used for those nodes. The [osimage object](http://xcat.sourceforge.net/man7/osimage.7.html) contains paths for pkgs, templates, kernels, etc. If you haven't already, run [copycds](http://xcat.sourceforge.net/man8/copycds.8.html) to copy the distro rpms to /install. Default osimage objects are also defined when copycds is run. To view the osimages: 
 
 ~~~~    
     lsdef -t osimage          # see the list of osimages
@@ -65,6 +69,7 @@ From the list found above, select the osimage for your distro, architecture, pro
 
 ~~~~     
 
+This displays the osimage "rhels6.3-x86_64-netboot-compute" in a format that can be used as input to mkdef, but on the way there it uses sed to modify the name of the object to "mycomputeimage". 
 
 Initially, this osimage object points to templates, pkglists, etc. that are shipped by default with xCAT. And some attributes, for example otherpkglist and synclists, won't have any value at all because xCAT doesn't ship a default file for that. You can now change/fill in any [osimage attributes](http://xcat.sourceforge.net/man7/osimage.7.html) that you want. A general convention is that if you are modifying one of the default files that an osimage attribute points to, copy it into /install/custom and have your osimage point to it there. (If you modify the copy under /opt/xcat directly, it will be over-written the next time you upgrade xCAT.) An important attribute to change is the rootimgdir which will contain the generated osimage files so that you don't over-write an image built with the shipped definitions. To continue the previous example: 
 
@@ -83,6 +88,7 @@ You likely want to customize the main pkglist for the image. This is the list of
     chdef -t osimage mycomputeimage pkglist=/install/custom/netboot/rh/compute.rhels6.x86_64.pkglist
 ~~~~     
 
+The goal is to install the fewest number of rpms that still provides the function and applications that you need, because the resulting ramdisk will use real memory in your nodes. 
 
 Also, check to see if the default exclude list excludes all files and directories you do not want in the image. The exclude list enables you to trim the image after the rpms are installed into the image, so that you can make the image as small as possible. 
 
@@ -144,6 +150,7 @@ Now that you have associated an osimage with nodes, if you want to list a node's
 
 ### Generate and pack your image
 
+There are other attributes that can be set in your osimage definition. See the [osimage man page](http://xcat.sourceforge.net/man7/osimage.7.html) for details. 
 
 #### **Building an Image for a Different OS or Architecture**
 
@@ -162,6 +169,7 @@ Run [genimage](http://xcat.sourceforge.net/man1/genimage.1.html) to generate the
 
 Before you pack the image, you have the opportunity to change any files in the image that you want to, by cd'ing to the rootimgdir (e.g. /install/netboot/rhels6/x86_64/compute/rootimg). Although, instead, we recommend that you make all changes to the image via your postinstall script, so that it is repeatable. 
 
+The genimage command creates /etc/fstab in the image. If you want to, for example, limit the amount of space that can be used in /tmp and /var/tmp, you can add lines like the following to it (either by editing it by hand or via the postinstall script): 
  
 ~~~~    
     tmpfs   /tmp     tmpfs    defaults,size=50m             0 2
@@ -197,13 +205,16 @@ Now pack the image to create the ramdisk:
 
 **Note: This procedure assumes you are using xCAT 2.6.1 or later.**
 
+The _kerneldir_ attribute in _linuximage_ table can be used to assign a directory containing kernel RPMs that can be installed into stateless/statelite images. The default for _kernerdir_ is _/install/kernels_.  To add a new kernel, create a directory named _&lt;kernelver&gt;_ under the _kerneldir_, and genimage will pick them up from there. 
 
+The following examples assume you have the kernel RPM in /tmp and is using the default value for _kerneldir_ (_/install/kernels_).  
 
 *The RPM names below are only examples, substitute your specific level and architecture.*
 
 
 **[RHEL]:**
 
+The RPM kernel package is usually named: _kernel-&lt;kernelver&gt;.rpm_.
 For example, **kernel-2.6.32.10-0.5.x86_64.rpm** means _kernelver_=**2.6.32.10-0.5.x86_64**. 
 
 ~~~~ 
@@ -225,6 +236,7 @@ Run genimage/packimage to update the image with the new kernel.
 
 **[SLES]:** 
 
+The RPM kernel package is usually separated into two parts: _kernel-&lt;arch&gt;-base_ and _kernel_&lt;arch&gt;. 
 For example, /tmp contains the following two RPMs:
 
 ~~~~     
@@ -234,6 +246,7 @@ For example, /tmp contains the following two RPMs:
 &nbsp;
 
 *2.6.27.19-5.1.x86_64* is **NOT** the kernel version,  2.6.27.19-**5-**x86_64 is the kernel version.  
+The "5.1.x86_64" is replaced with "5-x86_64". 
 
 ~~~~
     mkdir -p /install/kernels/2.6.27.19-5-x86_64/
@@ -256,6 +269,7 @@ Since the kernel version name is different from the kernel rpm package name, the
 
 #### **Installing New Kernel Drivers to Stateless Initrd**
 
+The kernel drivers in the stateless initrd are used for the devices during the netboot. If you are missing one or more kernel drivers for specific devices (especially for the network device), the netboot process will fail. xCAT offers two approaches to add additional drivers to the stateless initrd during the running of **genimage**. 
 
   * Use the '-n' flag to add new drivers to the stateless initrd 
 
@@ -265,6 +279,7 @@ Since the kernel version name is different from the kernel rpm package name, the
 
 Generally, the genimage command has a default driver list which will be added to the initrd. But if you specify the '-n' flag, the default driver list will be replaced with your &lt;new driver list&gt;. That means you need to include any drivers that you need from the default driver list into your &lt;new driver list&gt;. 
 
+The default driver list: 
  
 ~~~~    
  

@@ -33,6 +33,7 @@ After some investigation, we propose that: put all the paths into the autoyast/k
 
 ## External
 
+The multiple paths of pkgdir will be separated by "," such as: 
 
 pkgdir=/install/rhels6.2/ppc64,/install/updates 
 
@@ -46,6 +47,7 @@ After running nodeset/makedhcp, and do the full installation. We can check that 
 
 ## Internal
 
+The main work is focused on generating the repositories in the kickstart/autoyast file. After running nodeset, 
 
 For rhels, the repositories in the kickstart file looks like: 
     
@@ -78,6 +80,7 @@ For sles, we should add "signature-handling" tag, and add the "add-on" tag in au
 
 So we need to modify the templates for installation, and the anaconda.pm/sles.pm/Template.pm. 
 
+The subroutine subvars() of Template.pm will generate the kickstart/autoyast file according to the compute.&lt;osver&gt;.&lt;arch&gt;.tmpl or service.&lt;osver&gt;.&lt;arch&gt;.tmpl . 
 
 ### **Code changes in linux os image template files**
 
@@ -86,6 +89,7 @@ For rhels, in the /opt/xcat/share/xcat/install/rh/compute.&lt;osver&gt;.&lt;arch
     #INSTALL_SOURCES#
     
 
+This tag will be used in the subvars() of Template.pm and generate the related repositories for rhels anaconda. 
 
 For sles, the "signature-handling" tag will be added into the /opt/xcat/share/xcat/install/sles/compute.&lt;osver&gt;.&lt;arch&gt;.tmpl or service.&lt;osver&gt;.&lt;arch&gt;.tmpl, and there is “add-on” tag in the template: 
     
@@ -96,6 +100,7 @@ For sles, the "signature-handling" tag will be added into the /opt/xcat/share/xc
        &lt;/add-on&gt;
     
 
+The tag #INSTALL_SOURCES# will be used in the subvars() of Template.pm and generate the related repositories for sles autoyast. 
 
 ### **Code changes in anaconda.pm/sles.pm/Template.pm**
 

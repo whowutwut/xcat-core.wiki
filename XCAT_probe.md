@@ -20,8 +20,10 @@ For a long time, I noticed that xCAT was not easy to use for a new hand or even 
 
 A item for the xCAT probe was there for a long time (I remember from 2.6), but we always thought it was low priority and has been deferred for two releases. I think it's time to start some work for this item. I known our DEV resource is tight in 2012, so I'd like to split this item to several phases. I'll try to figure out a base version for internal use to collect comments and start the next phase when it's necessary. (The prototype for the first phase is almost ready, I can check it in soon) 
 
+Command is named 'xcatproble'. It will be used to probe any xCAT related problems. The command request will be sent to xcatd so that the hierarchy can be supported. I referred to the doc 'Health Check Script Framework' that covers the checking with scripts. My opinion is the checking for the core functions of xCAT like&nbsp;:cfg of mn/sn, provisioning, osimage, cfg of network should be done through xCAT plugins (easy to code, better performance and easy to maintain), the functions for the checking of specific node like 'IB, HPC software' will be done by the scripts that easy for customer to customize (In next phase). 
 
   
+The mini design for the xcatprobe, any comments are appreciated. 
 
 
 ## External interface:
@@ -35,6 +37,7 @@ xcatprobe noderange [-V]
     Check the database configuration; 
     
 
+Comments: LKV: This seems really difficult since there are so many allowable configurations. 
 
 [wxp]: I think just check which DB is used and is the configuration of db correct. 
 
@@ -76,9 +79,13 @@ xcatprobe -n [-V]
 
 ### xcatprobe noderange
 
+Check the validation of attributes for nodes. Check the atts: os, arch, profile, netboot, netserver, installnic, mac, mgt, provmethod, bmc, hcp ... 
 
+Check the osimage for the nodes. Refer to the 'xcatprobe -i'. 
 
+Check the provision resource for the nodes. Check the dhcp cfg in the dhcp lease file; Check the bootloader configuration files for yaboot, pxe, xnba; Check the autoyast/anaconda cfg file; (Only check the existence of the files in first phase) 
 
+Check the node status after the deployment; (Next phase) 
 
 ### xcatprobe -i osimage
 
@@ -107,11 +114,15 @@ For the osimage specified by -a -p -o
 
 ### xcatprobe -s
 
+Check the service syslog,dhcpd,tftpd,httpd are running on MN/SN. 
 
 ## Performance consideration:
 
+The running of the checking on the separated service nodes will be done parallelly; 
 
+On MN/SN, the database access should be done in one access for all nodes. 
 
+The output message for the node specific should be displayed in summarized format for all the nodes instead of one by one. The nodes which have the same error will be displayed together. 
 
 ### The format of the output:
 

@@ -75,6 +75,7 @@ Hardware requirements for your xCAT management node are dependent on your cluste
 
 Go to the [Download_xCAT] site and download the level of xCAT tarball you want. Go to the [xCAT Dependencies Download](http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_Linux) page and download the latest xCAT dependency tarball. 
 
+Copy the xCAT tarball files to the Management Node (MN) and untar them: 
    
 ~~~~ 
     mkdir /root/xcat2
@@ -127,12 +128,14 @@ xCAT depends on several packages that come from the Linux distro. Follow this se
   
 **[RHEL] Setup repository**
 
+To make the necessary RHEL RPM prereqs available to the xCAT install process, mount the RHEL CD/DVD or ISO and then create a repo file in /etc/yum.repos.d that points to it. 
 
   
 **If you have the RHEL iso files:**
 
 **If the RHEL distro only has one iso file:**
 
+Copy the iso file to any directory, such as /iso 
 
 ~~~~    
     mkdir /iso
@@ -147,6 +150,7 @@ Mount the iso file to a directory such as /iso/rhels5.2
     mount -o loop RHEL5.2-Server-20080430.0-ppc-DVD.iso /iso/rhels5.2
 ~~~~    
 
+Create a YUM repository file, for example, rhel-dvd.repo, under directory /etc/yum.repos.d. The YUM repository contents should look like: 
  
 ~~~~   
     [rhe-5-server]
@@ -188,6 +192,7 @@ change directory to where the RHEL CD image is and run
     rpm --import RPM-GPG-KEY-redhat-release
 ~~~~    
 
+Check that the repo is set up correctly by looking for one rpm: 
  
 ~~~~   
     yum list screen
@@ -207,6 +212,7 @@ If you have a SLES ISO:
     zypper ar [../../../iso/1 file:///iso/1] sles11
 ~~~~    
 
+Check that the repo is set up correctly by looking for one rpm: 
   
 ~~~~  
     zypper search --match-exact -s screen
@@ -230,6 +236,7 @@ If your management node _has access_ to the internet, you can simply create a fi
     file:///etc/pki/rpm-gpg/RPM-GPG-KEY]
 ~~~~    
 
+Check that the repo is set up correctly by looking for one rpm: 
  
 ~~~~   
     yum list screen
@@ -362,6 +369,7 @@ At last, in this directory, run following command to create the local repository
     zypper install xCAT
 ~~~~    
 
+To get to xCAT commands 
   
 ~~~~  
     source /etc/profile.d/xcat.sh
@@ -419,6 +427,7 @@ Do not install xCATsn*- this is only for a service node.
   
 Note: The tftp client in the open firmware of Power 5 is only compatible with tftp-server instead of atftp-xcat/atftp rpm which is required by xCAT2. So you have to remove the atftp-xcat/atftp rpm with --nodeps flag first and then install the tftp-server. This is not required for Power6 or later. 
 
+The rpms installed on the MN, without the optional rpms, should look similar to this: 
 
   
 
@@ -466,12 +475,14 @@ Add command to the path:
 ~~~~    
 
   
+Check to see the database is initialized: 
  
 ~~~~   
     tabdump site
 ~~~~    
 
   
+The output should similar to the following: 
  
 ~~~~   
     key,value,comments,disable
@@ -581,6 +592,7 @@ end_xcat_table
   
 All networks in the cluster must be defined in the networks table which can be modified with the command chtab,chdef or with the command tabedit . 
 
+The xCAT 2 installation ran the command makenetworks which created the following entry: 
 
 ~~~~    
     # tabdump networks
@@ -686,6 +698,7 @@ Do the following before the upgrade:
        cat /etc/*release*
 ~~~~    
 
+Then you can choose either upgrade from DVD (D.2) or upgrade use installer (D.3). 
 
 ### **D.2 Upgrade from DVD**
 
@@ -707,6 +720,7 @@ Here are the basic steps:
 
 2. Modify the yum repository file under /etc/yum.repos.d, for example: 
 
+Change from: 
 
 ~~~~    
     [rhe-6.0-server]

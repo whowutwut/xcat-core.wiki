@@ -18,12 +18,16 @@ Table of Contents
 ![](https://sourceforge.net/p/xcat/wiki/XCAT_Documentation/attachment/Official-xcat-doc.png)
 
 
+This doc only works for xCAT 2.8 and beyond, for the previous xCAT versions, use [Configuring_Secondary_Adapters_Old](Configuring_Secondary_Adapters_Old) instead.
 
 
 ## Introduction
 
+The **nics** table and the **confignics** postscript can be used to automatically configure additional **ethernet** and **Infiniband** adapters on nodes as they are being deployed. ("Additional adapters" means adapters other than the primary adapter that the node is being installed/booted over.)
 
+The way the confignics postscript decides what IP address to give the secondary adapter is by checking the nics table, in which the nic configuration information is stored.
 
+To use the nics table and confignics postscript to define a secondary adapter on one or more nodes, follow these steps:
 
 ## Define configuration information for the Secondary Adapters in the nics table
 
@@ -92,6 +96,7 @@ Using *def commands is much easier and cleaner:
 
 ~~~~
 
+Once you have this entry in the xCAT nics table, you can run:
 
 
 ~~~~
@@ -125,9 +130,11 @@ By default, confignics does not configure the install nic. Can use flag "-s" to 
 ~~~~
 
 
+Option "-s" write the install nic's information into configuration file for persistance. All install nic's data defined in nics table will be written also.
 
 ## Add network object into the networks table
 
+The nicnetworks attribute only defined the network object name which used by the ip address. Other information about the network should be define in the networks table. Can use tabedit to add/ modify the networks objects.
 
 ~~~~
     #netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,ntpservers,logservers,dynamicrange,staticrange,staticrangeincrement,nodehostname,ddnsdomain,vlanid,domain,comments,disable
@@ -143,6 +150,7 @@ By default, confignics does not configure the install nic. Can use flag "-s" to 
 
 xCAT 2.8.3 or later can ignore this step.
 
+The confignics and configeth are written in perl. Should install perl on the compute node. refer [set up pkglists](XCAT_pLinux_Clusters#Set_up_pkglists) for more detail.
 
 [Note] AIX user in xCAT 2.8.3 or later should use postscript configeth_aix instead of configeth.
 
@@ -169,6 +177,7 @@ Run the
  updatenode <noderange> -P "confignics -r" to remove the undefined eth2 on the compute node.
 ~~~~
 
+The complete result is:
 
 ~~~~
     # ifconfig

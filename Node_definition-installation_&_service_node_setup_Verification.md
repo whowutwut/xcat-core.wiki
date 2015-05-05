@@ -1,5 +1,6 @@
 {{:Design Warning}} 
 
+The verification for node (Include service node or compute node) definitioin and status after the installation/netboot is very important for user to know that the node is ready for installation or has been installed succeeded. This mini-design lists the items that should be checked before and after the installation for a node. The check activity should be implemented in a perl script and called by the nodecheck command. 
 
   
 Verify the node definition before the install/netboot: 

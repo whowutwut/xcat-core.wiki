@@ -85,4 +85,5 @@ If you have GPFS updates, copy them to the following location:
 ~~~~
 
 Note3: Several products require special Java rpms to run their license acceptance scripts. 
+The correct versions of these rpms are identified in the respective product documentation. 
 Ensure the Java rpms are included in the corresponding product otherpkgs directory. 

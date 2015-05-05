@@ -37,12 +37,14 @@ Table of Contents
 
 ### Save your node information
 
+To create a stanza file of your node definitions (all group), run the following: 
     
     lsdef -z all
     
 
 ### Save your networks information
 
+To create a stanza file of your network information, run the following: 
 
   
 
@@ -52,6 +54,7 @@ Table of Contents
 
 ### Clean up tftpboot
 
+To clean up the node information in tftpboot 
     
       nodeset all offline
     
@@ -187,6 +190,7 @@ For AIX or Linux:
 
 ### **Clean up system files that were updated by xCAT (optional)**
 
+There are multiple system configuration files that may have been updated while using xCAT to manage your cluster. In most cases you can determine what files have been updated by understanding the function of the commands that you run or by reading the xCAT documentation. There is no automated way to know what files should be cleaned up or removed. You will have to determine on a case by case basis whether or not a particular file should be updated to remove any leftover entries. 
 
   
 For example, on AIX management nodes the /etc/profile and /etc/environment files are automatically updated by xCAT when it was installed. They include updates to the PATH (for xCAT and possibly MySQL) and PERL5LIB environment variables. It is not likely that these additions would cause a problem if they were left in the files but you can remove them if desired. 
@@ -200,3 +204,4 @@ For DB2: See [Removing xCAT from DB2](Setting_Up_DB2_as_the_xCAT_DB/#removing-xc
 For MySQL: [Removing MySQL xcatd Database](Setting_Up_MySQL_as_the_xCAT_DB/#removing-mysql-xcatd-database) 
 
 ## Document Test Record
+Tested by Ting Ting Li on Aug. 6 2014 against xCAT 2.8.5

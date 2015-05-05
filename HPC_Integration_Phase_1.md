@@ -36,7 +36,9 @@ Table of Contents
      	5U6	Phase 1 of HPC integration w/xCAT 
     
 
+This design documents the changes required to xCAT to support the first phase of integration of with HPC software. 
 
+The HPC software stack specifically addressed by this design: 
 
   * GPFS 
   * LoadLeveler 
@@ -69,7 +71,9 @@ Stateless Linux images need to be as small as possible to reduce the amount of m
 
 ### Statelite litefile entries
 
+The Linux statelite support requires that the litetable in the xCAT database identify all files in the image that are write-able, and those files which need to be made persistent across node reboots. It is each software product's responsibility to identify this list of files. xCAT will ship these sample filelists with this line item as the other software product developers provide them to us. These lists will continue to be updated in future xCAT releases as the lab continues its testing and investigation in this area. 
 
+These filelists will be shipped as litefile.csv files that can be cut/pasted into a tabedit session of the litefile table in the xCAT database. We are currently considering implementing a "table merge" enhancement to our xCAT tabrestore function to make loading these lists into the litefile table easier. That work will be done outside of this line item. 
 
 ### Documentation
 
@@ -161,11 +165,13 @@ xCAT has provided Linux stateless support since xCAT 1. The support that is ship
     * the server sends a copy of its mmsdrfs file to the node which the node puts in its /var/mmfs/gen directory 
     * the node then runs mmstartup to start GPFS 
 
+The following happens in “new” mode: 
 
   *     * the node contacts the server 
     * the server checks if the node is in the GPFS config (does mmlscluster and checks for the node). If the node is there, the daemon returns a msg that it is done. 
     * the server adds the node to the gpfs cluster (mmaddnode). 
 
+Controls in the server daemon config file allow specifiying the max number of nodes it will process at one time to not flood GPFS. 
 
 When we ran the scale cluster, we only needed to copy over the mmsdrfs file and did not need to do anything with /etc/fstab or /dev/xxx. I'm in the process of verifying if this work is still necessary. 
 

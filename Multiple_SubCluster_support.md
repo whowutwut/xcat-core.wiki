@@ -29,6 +29,7 @@ Table of Contents
   
 [Design_Warning](Design_Warning) 
 
+This design is replaced with [Multiple_Zone_Support] 
 
   
 
@@ -44,16 +45,21 @@ Table of Contents
 
 ## Overview
 
+Two new customer requirements are covered by this design. 
 
+The first requirement is to be able to take an xCAT Cluster managed by one xCAT Management Node and divide it into multiple subclusters. The nodes in each subcluster will share common ssh keys and root password. This allows the nodes in a subcluster to be able to ssh to each other without password, but cannot do the same to any node in another subcluster. 
 
 Note:We are calling these subclusters, because they share a common xCAT Management Node and database including the site table which defines the attributes of the entire cluster. 
 
+The second requirement is for mkvlan enhancements (TBD). 
 
 ## Multiple SubCluster support
 
+The multiple subcluster support requires several enhancements to xCAT. 
 
 ### root ssh keys
 
+Currently xCAT changes root ssh keys on the service nodes (SN) and compute nodes (CN) that are generated at install time to the root ssh keys from the Management node. It also changes the ssh hostkeys on the SN and CN to a set of pre-generated hostkeys from the MN. Putting the public key in the authorized-keys file on the service nodes and compute nodes allows passwordless ssh to the Service Nodes (SN) and the compute nodes from the Management Node (MN). This setup also allowed for passwordless ssh between all compute nodes and servicenodes. The pre-generated hostkey makes all nodes look like the same to ssh, so you are never prompted for updates to known_hosts 
 
 #### compute nodes
 
@@ -67,9 +73,11 @@ We will still use the MN root ssh keys on any service nodes. Service Nodes would
 
 ### root password
 
+Currently xCAT puts the root password on the node only during install. It is taken from the passwd table where key=system. The new subcluster support requires a unique password for each subcluster to be installed. 
 
 ### xCAT changes
 
+To support multiple subclusters we have the proposed changes: 
 
 #### **Table Changes**
 
@@ -158,6 +166,7 @@ chsubcluster will be used to do the following:
 
 ### Code changes
 
+This support affects several existing xCAT components: 
 
   * xdsh -k 
   * updatenode -K 
@@ -192,3 +201,4 @@ We would need maybe a new document on setting this type of cluster up and managi
 
 Needed mkvlan enhancements (TBD). But here a come comments about current support. 
 
+Currently it only supports Cisco and some modules of BNT switches (EN4093,G8000,G8124,G8264, 8264E). To support more BNT modules, we need to update the OID table because each BNT modules uses different OIDs for the same function (a very bad design by BNT). And to support other switch vendors like Juniper, a significant code change needs to be done because currently Juniper does not support vlan function through SNMP interface. We have to use its own libraries to have it done. This needs framework change in our vlan code. 

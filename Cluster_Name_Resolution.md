@@ -34,6 +34,7 @@ Table of Contents
 
 Setting up name resolution and having the nodes resolve to IP addresses is required in xCAT clusters.
 
+There are many different ways to configure name resolution in your cluster. Four of the common choices will be described in this section (look for **Option #:** headings):
 
   1. In a basic (non-hierarchical) cluster, point all nodes to a DNS running on the management node. This is the most common setup.
   2. In a basic (non-hierarchical) cluster, point all nodes to an external DNS running at your site. This requires that all of your nodes have network connectivity to your site.
@@ -116,6 +117,7 @@ and the following entries will be added to /etc/hosts:
 
 Starting with xCAT release 2.8 you may also specify additional network interface information in the xCAT node or group definitions.
 
+This information is used by the **makehosts** command to add the additional interface hostnames etc. to the /etc/hosts file. It is also used by xCAT adapter configuration postscripts to automatically configure the additional network interfaces on the node. See the section [Cluster_Name_Resolution/#specifying-additional-network-interfaces-for-cluster-nodes](Cluster_Name_Resolution/#specifying-additional-network-interfaces-for-cluster-nodes) for more information.
 
 Note that it is a convention of xCAT that for Linux systems the short hostname is the primary hostname for the node, and the long hostname is an alias. On AIX the order is typically reversed. To have the long hostname be the primary hostname, you can use the -l option on the [makehosts](http://xcat.sourceforge.net/man8/makehosts.8.html) command.
 
@@ -139,7 +141,9 @@ Edit "/etc/resolv.conf" to contain the cluster domain value you set in the site 
 
 #### **Option #1: Running DNS on Your Management Node**
 
+This is the most common set up. In this configuration, a DNS running on the management node handles all name resolution requests for cluster node names. A separate DNS in your site handles requests for non-cluster hostnames.
 
+There are several bits of information that must be included in the xCAT database before running the [makedns](http://xcat.sourceforge.net/man8/makedns.8.html) command.
 
 You must set the "forwarders" attribute in the xCAT cluster "site" definition. The "forwarders" value should be set to the IP address of one or more nameservers at your site that can resolve names outside of your cluster. With this set up, all nodes ask the local nameserver to resolve names, and if it is a name that the management node DNS does not know about, it will try the forwarder names.
 
@@ -153,6 +157,7 @@ For example, if the cluster domain is "mycluster.com", the IP address of the man
     chdef -t site domain=mycluster.com nameservers=100.0.0.41 forwarders=50.1.2.254,50.1.3.254
 ~~~~
 
+Once /etc/hosts is populated with all of the nodes' hostnames and IP addresses, configure DNS on the 
  management node and start it:
 
 ~~~~
@@ -161,9 +166,11 @@ For example, if the cluster domain is "mycluster.com", the IP address of the man
     startsrc -s named      # AIX
 ~~~~
 
+The resolv.conf files for the compute nodes will be created automatically using the "domain" and "nameservers" values set in the xCAT "network" or "site" definition.
 
 If you add nodes or change node names or IP addresses later on, rerun **makedns** which will automatically restart **named**.
 
+To verify the DNS service on management node is working or not:
 
 ~~~~
     nslookup <host> <mn's ip>
@@ -187,6 +194,7 @@ If you already have a DNS on your site network and you want to use it to solve t
 
   * Set the correct information of external dns into the /etc/resolv.conf on your xCAT MN.
 
+The "domain" and "nameservers" values must be set correctly in /etc/resolv.conf. Which should have the same values with the ones your set in the site table.
 
   * Manually set up your external dns server with correct named.conf and correct zone files
   * Add the TSIG to the named.conf of your external dns for makedns command to update external dns
@@ -225,15 +233,18 @@ When you have service nodes, the recommended configuration is to run DNS on the 
 
 **Option #3.1**: Using the management node as DNS server, the service nodes as forwarding/caching servers.
 
+This means the DNS server on the management node is the only one configured with all of the node 
 hostname/IP address pairs. The DNS servers on the service nodes are simply forwarding/caching the
  DNS requests to the management node.
 
 **Option #3.2**: Using the management node as DNS master, the service nodes as DNS slaves.(available in xCAT 2.8.4 and above)
 
+This means the DNS server on the management node is configured with all of the node hostname/IP address 
 pairs, and allowed to transfer DNS zones to the service nodes. The DNS servers on the service nodes are DNS 
 slaves, so that if the management node goes down for some reason, then you still have the service nodes to be
  able to do name resolution.
 
+The configurations are described below for the two options, note the differences marked as **Option #3.x**.
 
 Set site "forwarders" value to DNS servers outside of the cluster that can resolve non-cluster hostnames. The in-cluster DNS will automatically forward requests that it can't handle to these name servers:
 
@@ -244,6 +255,7 @@ Set site "forwarders" value to DNS servers outside of the cluster that can resol
 Note: for **Option #3.1**, only the DNS on the management node will use the "forwarders" setting. The DNS servers on the service nodes will always forward requests to the management node.
 Note: for Option #3.2, make sure servicenode.nameserver=2 before you run 'makedns -n'.
 
+Once /etc/hosts is populated with all of the nodes' hostnames and IP addresses, configure DNS on the management node and start it:
 
 ~~~~
    
@@ -267,6 +279,7 @@ For example:
     chdef -t network <my_network> nameservers="<xcatmaster>, MN_IP"   # for Option #3.2
 ~~~~
 
+The &lt;xcatmaster&gt; keyword will be interpreted as the value of the &lt;xcatmaster&gt; attribute of the node definition. The &lt;xcatmaster&gt; value for a node is the name of it's server as known by the node. This would be either the cluster-facing name of the service node or the cluster-facing name of the management node.
 
 **Note**: for Linux, the site "nameservers" value must be set to &lt;xcatmaster&gt; before you run **makedhcp**.
 
@@ -297,10 +310,13 @@ If you add nodes or change node names or IP addresses later on, rerun **makedns*
 
 #### **Creating node resolv.conf files on AIX - Overview**
 
+The resolv.conf files could be created manually or you could use the xCAT support to automate the creation of the files when the nodes are installed.
 
+This section provides an overview of the various ways you can set up resolv.conf files in an AIX cluster.
 
 ##### **Providing "domain" and "nameservers" values - AIX**
 
+The resolv.conf file requires a "domain" value and a "nameservers" value. When using xCAT on AIX you must provide this information in one of three ways:
 
 1) Create a NIM resolv_conf resource and include it in your xCAT osimage definition. To do this you must create a NIM reolv_conf resource on the xCAT management node and include it in the xCAT osimage definition you will use to install the cluster nodes.
 
@@ -340,6 +356,7 @@ If you choose to use a fully populated /etc/hosts file on every node, you must e
     chdef -t site nameservers=""
 ~~~~
 
+There are several methods you can use to update the /etc/hosts files on the nodes.
 
 1) Use the xCAT **xdcp** command to copy the new files to the nodes.
 
@@ -401,6 +418,7 @@ by xCAT to populate the /etc/hosts file with the extra interfaces (using the **m
 providing xCAT adapter configuration scripts with the information required to automatically configure the 
 additional interfaces on the nodes.
 
+To use this support you must set one or more of the following node definition attributes.
 
    * nicips - IP addresses for additional interfaces (NIC). (Required)
     nichostnamesuffixes - Hostname suffixes per NIC. This is a suffix to add to the node name to use for the hostname of the additional interface. (Optional)
@@ -411,7 +429,9 @@ additional interfaces on the nodes.
         (These are added to the /etc/hosts file when using **makehosts**).(Optional)
 
 
+The additional NIC information may be set by directly editing the xCAT "nics" table or by using the xCAT *defs commands to modify the node definitions.
 
+The details for how to add the additional information is described below. As you will see, entering this 
 information manually can be tedious and error prone. **This support is primarily targetted to be used in 
 conjunction with other IBM products that have tools to fill in this information in an automated way.**
 
@@ -421,6 +441,7 @@ conjunction with other IBM products that have tools to fill in this information 
 
 #### **Managing additional interface information using the xCAT *defs commands**
 
+The xCAT *defs commands ([mkdef](http://xcat.sourceforge.net/man1/mkdef.1.html), [chdef](http://xcat.sourceforge.net/man1/chdef.1.html), and [lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html)) may be used to manage the additional NIC information in the xCAT database.
 
 When using the these commands the expanded nic* attribute format will always be used.
 
@@ -429,6 +450,7 @@ When using the these commands the expanded nic* attribute format will always be 
 
 ##### **Expanded format for nic* attributes**
 
+The expanded format will be the nics attribute name and the nic name, separated by a "." (dot).(ie. <nic attr name>.<nic name> )
 
 For example, the expanded format for the "nicips" and "nichostnamesuffixes" attributes for a nic named "eth1" might be:
 
@@ -446,6 +468,7 @@ A "|" delimiter is used to specify multiple values for an interface. For example
     nichostnamesuffixes.eth2='-eth2|-eth2-lab'
 ~~~~
 
+This indicates that "eth2" gets two hostnames and two IP addresses. ( compute02-eth2 gets 60.0.0.7 and compute02-eth2-lab" gets "70.0.0.7".)
 
 For the "nicaliases" attribute a list of additional aliases may be provided.
 
@@ -454,13 +477,16 @@ For the "nicaliases" attribute a list of additional aliases may be provided.
     nicaliases.eth2='alias3|alias4'
 ~~~~
 
+This indicates that the "compute02-eth1" hostname would get the additional two aliases, alias1 alias2", included in the /etc/hosts file, (when using the **makehosts** command).
 
+The second line indicates that "compute02-eth2" would get the additonal alias "alias3" and that "compute02-eth-lab" would get "alias4"
 
 
 
 
 ##### **Setting individual nic attribute values**
 
+The nic attribute values may be set using the **chdef** or **mkdef** commands. You can specify the nic* values
  when creating an xCAT node definition with **mkdef** or you can update an existing node definition using **chdef**.
 
 **Note**: **chdef** does not support using the "-m" and "-p" options to modify the nic* attributes.
@@ -474,6 +500,7 @@ For the "nicaliases" attribute a list of additional aliases may be provided.
 
 **NOTE**: The management interface (eth0), that the "compute02" IP is configured on, is not included in the list of additional nics. Although adding it to the list of nics would do no harm.
 
+This "nicips" value indicates that there are two additional interfaces to be configured on node compute02, 
 eth1 and eth2. The "eth1" interface will get the IP address "11.10.1.2". The "eth2" interface will get two IP 
 addresses, "80.0.0.2" and "70.0.0.2".
 
@@ -483,10 +510,12 @@ addresses, "80.0.0.2" and "70.0.0.2".
     chdef -t node -o compute02 nichostnamesuffixes.eth1=-eth1 nichostnamesuffixes.eth2='-eth2|-eth2-lab'
 ~~~~
 
+This value indicates that the hostname for "eth1" should be "compute02-eth1". For "eth2" we had two IP 
 addresses so now we need two suffixes. The hostnames for "eth2" will be "compute02-eth2" and "compute02-
 eth2-lab". The IP for "compute02-eth2" will be "80.0.0.2" and the IP for "compute02-eth2-lab" will be 
 "70.0.0.2".
 
+The suffixes provided may be any string that will conform to the DNS naming rules.
 
 **Important Note**: According to DNS rules a hostname must be a text string up to 24 characters drawn from the
  alphabet (A-Z), digits (0-9), minus sign (-), and period (.). When you are specifying "nichostnamesuffixes" 
@@ -498,6 +527,7 @@ or "nicaliases" make sure the resulting hostnames will conform to this naming co
     chdef -t node -o compute02 nictypes.eth1=ethernet nictypes.eth2='ethernet|ethernet'
 ~~~~
 
+This value indicates that all the nics are ethernet. The valid "nictypes" values are: "ethernet", "infiniband", and "bmc".
 
 **niccustomscripts** example:
 
@@ -540,6 +570,7 @@ addition to the management interface we also wish to include information for the
     chdef -t node -o compute01 nicips.eth1='80.0.0.1' nichostnamesuffixes.eth1='-eth1' nictypes.eth1='ethernet' nicnetworks.eth1='clstrnet80'
 ~~~~
 
+This information will be used to configure the "eth1" interface, (in addition to the management interface (eth0)), during the boot of the node.
 
 Also, if you were to run "makehosts compute01" at this point you would see something like the following entries added to the /etc/hosts" file.
 
@@ -548,6 +579,7 @@ Also, if you were to run "makehosts compute01" at this point you would see somet
     80.0.0.1 compute01-eth1 compute01-eth1.cluster80.com
 ~~~~
 
+The domain names are found by checking the xCAT network definitions to see which one would include the IP address. The domain for the matching network is then used for the long name in the /etc/hosts file.
 
 **NOTE**: If you specify the same IP address for a nic as you did for the management interface then the nic 
 hostname will be considered an alias of the xCAT node hostname. For example, if you specified "60.0.0.1" for 
@@ -564,6 +596,7 @@ the eth1 "nicips" value then the /etc/hosts entry would be:
 
 In this example we'd like to configure additional "eth1" interfaces for a group of cluster nodes.
 
+The basic approach will be to create an xCAT node group containing all the nodes and then use a regular 
 expression to determine the actual "nicips" to use for each node.
 
 For this technique to work you must set up the hostnames and IP address to a have a regular pattern. For more 
@@ -574,11 +607,13 @@ In the following example, the xCAT node group "compute" was defined to include a
 
 For the "eth1" interfaces on these nodes we'd like to have "compute01-eth1" map to "80.0.0.1", and "compute02-eth1" to map to "80.0.0.2" etc.
 
+To do this we could define the "compute" group attributes as follows:
 
 ~~~~
     chdef -t group -o compute nicips='|\D+(\d+)|eth1!80.0.0.($1+0)|' nichostnamesuffixes='eth1!-eth1' nictypes='eth1!ethernet'
 ~~~~
 
+These values will be applied to each node in the "compute" group. So, for example, if I list the attributes of
  "compute08" I'd see the following nic* attribute values set.
 
 ~~~~
@@ -635,6 +670,7 @@ As of release 2.8.1, you can use a **simplified regular expression** leaving off
 
 ##### **Using expanded stanza file format**
 
+The xCAT stanza file supports the expanded nic* attribute format.
 
 It will contain the nic* attributes as described above.
 
@@ -659,6 +695,7 @@ Example:
            nicaliases.eth1="alias3|alias4"
 ~~~~
 
+The **lsdef** command may be used to create a stanza file in this format and the **chdef/mkdef** commands will read a stanza file in this format.
 
 
 
@@ -699,6 +736,7 @@ You can either specify the base nic* attribute name or the expanded name for a s
 
 #### **"otherinterfaces" vs. nic* attributes**
 
+The nic* attribute support will be replacing the support for the "otherinterfaces" node attribute in the xCAT 2.8.1 release.
 For now the "otherinterfaces" attribute will still be supported but it may be dropped in future releases.
 Any new network interface information should be provided using the new nic* attributes.
 
@@ -737,6 +775,7 @@ For a description of the nic* table attributes see the [nics](http://xcat.source
 In some cases you may have additional user application networks in your site that are not specifically used for cluster management.
 
 If desired you can create xCAT network definitions for these networks.
+This not only provides a convenient way to keep track of the network details but the information can also be used to help set up name resolution for these networks on the cluster nodes.
 When you add a network definition that includes a "domain" value then that domain is automatically included the xCAT name resolution set up. This will enable the nodes to be able to resolve hostnames from the other domains.
 
 For example, when you run [makedhcp -n](http://xcat.sourceforge.net/man8/makedhcp.8.html) it will list all 

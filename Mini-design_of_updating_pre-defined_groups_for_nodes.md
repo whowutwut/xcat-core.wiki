@@ -44,6 +44,7 @@ Part2. The subroutine parse_group is used to return group for the given MT.
 
 Note: for MT 7895, the 789522X and 789523X are belong to p260, 789542X is belong to p460. It is dealt in this subroutine. 
 
+The admin can add new (group, mt) pair or append a new mt for a specified group in groups2mtm. 
 
 Since there is many model(The last 3 characters of MTM) for the same machine Type(The first 4 characters of MTM), the machine Type is used as the key to find group. 
 

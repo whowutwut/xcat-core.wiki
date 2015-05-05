@@ -31,11 +31,13 @@ Table of Contents
 
 **Note: this function is no longer supported with 2.7 release of  xCAT or later**.
 
+To use the xCAT zVM GUI, refer to the xCAT documentation page [XCAT_Documentation]  section on using
 zVM in xCAT **xCAT Linux Cluster with zVM & zLinux**.
 
 
 ## The requirements for the xCAT web interface
 
+The xCAT web interface requires the following packages installed on the management node (short as MN): 
 
   1. IBM HTTP Server (on AIX) 
   2. Apache2 HTTP Server (on Linux) 
@@ -46,11 +48,13 @@ zVM in xCAT **xCAT Linux Cluster with zVM & zLinux**.
   7. xCAT-UI 
 
   
+The information for downloading xCAT and xCAT-UI packages can be accessed from xCAT website: [http://xcat.sf.net](http://xcat.sf.net/). If you are using xCAT to manage your cluster, you should know how to get and install the xCAT and xCAT-UI packages. 
 
   
 IBM HTTP Server V6.1 or higher is required, which can be downloaded from the "[IBM HTTP Server](http://www-01.ibm.com/software/webservers/httpservers/)" web site. IBM HTTP Server is based on [the Apache HTTP Server](http://httpd.apache.org/), developed by the Apache Software Foundation. There're many third-party modules written for Apache 2.0 that can be used for IBM HTTP Server. IBM HTTP Server is available for use free of charge but without IBM support. It's not packaged into the xCAT-web-dep rpm package because of the underlying legal issues. 
 
   
+The AIX platform lacks of many packages for PHP support, so the package "xCAT-web-dep" is created to include all the possible packages for PHP support. Besides, the PHP rpm package is also included into the xCAT-web-dep package.
 
   
 In order to support php, we also have to install several rpm packages on Linux. However, they are different on RHEL and SLES. On RHEL, "php" is used to support php; but on SLES, "apache2-mod_php5" and "php5" are used to support php.
@@ -70,6 +74,7 @@ You can unzip this tar ball, and get the directory named "_xcat-web-dep_", which
 
 ### **Install the php-related rpm package (only on Linux)**
 
+The php-related rpm packages have different names on Redhat and SuSE. You have to handle these two distributions separately. 
 
 #### **Install "php" on RHELS5.x**
 
@@ -104,6 +109,7 @@ may be the path of mod_php5.so is different from the example.
 
 ### **Install the xCAT-UI-deps rpm package**
 
+The xCAT-UI-deps rpm package can be found on the website [sourceforge.net/projects/xcat/files/xcat-dep/2.x_AIX AIX-xcat-dep] or [Linux-xcat-dep](http://sourceforge.net/projects/xcat/files/yum/xcat-dep/), you can use the "rpm -ivh" command or use yum to install xCAT-UI-deps. 
 
 ~~~~     
         rpm -ivh xCAT-UI-deps*.rpm
@@ -113,6 +119,7 @@ may be the path of mod_php5.so is different from the example.
 
 ### **Install the xCAT-UI rpm package**
 
+The latest _xCAT-UI_ rpm package can be found on the website [AIX xCAT-UI](https://sourceforge.net/projects/xcat/files/aix/devel/core-snap/) or [Linux xCAT-UI](https://sourceforge.net/projects/xcat/files/yum/devel/core-snap/), you can use the "rpm -ivh" command or use yum to install xCAT-UI. 
  
 ~~~~    
         rpm -ivh xCAT-UI*.rpm
@@ -143,9 +150,11 @@ You should see at least one line, which contains the account information for the
 
 #### **Redhat**
 
+The https protocol is enabled by default on RHEL, Fedora. You don't need to configure it manually. 
 
 #### **SuSE**
 
+There's one document "[Apache Howto SSL](http://en.opensuse.org/Apache_Howto_SSL)" on OpenSuSE's website, the same procedure works for SLES. 
 
   1. Make sure that apache starts with mod_ssl loaded.  
 a2enmod ssl 
@@ -160,6 +169,7 @@ cp /etc/apache2/vhosts.d/vhost-ssl.template /etc/apache2/vhosts.d/vhost-ssl.conf
 
 #### **AIX**
 
+There are two Technotes "[Guide to properly setting up SSL within the IBM HTTP Server](http://www-01.ibm.com/support/docview.wss?rs=177&uid=swg21179559#step2)" and "[Using the Key Management Utility](http://www-01.ibm.com/software/webservers/httpservers/doc/v1319/9atikeyu.htm)"on IBM HTTP Server website. 
 
   * Create the database. 
  
@@ -203,6 +213,7 @@ Example: "CN=weblinux.raleigh.com,O=temp,OU=temp,L=RTP,ST=NC,C=US"
 
 Point your browser (Firefox, Chrome, or Safari) to https://&lt;ip&gt;/xcat , to see whether "https://" works or not. 
 
+One more thing, because the SSL certificate is self-signed, you may meet the warning message in your 1st time to isit your HTTP server by "https://" protocol. The warning message shows "**The certificate for this website is invalid**", or "**The site's certificate is not-trusted**", or some other similar warnings, which depends on your web browser. 
 
 For such a situation, please feel free to import the certificate into your browser, and the warning message won't show again. 
 
@@ -235,6 +246,7 @@ Due to some compatibility issue, Internet Explorer is not permitted to access th
 
 ## Adding non-root users
 
+To add non-root users to be able to use the web interface, do the following. 
 
 First setup the non-root user as an xCAT user following this documentation. This will allow them to also use the CLI interface. If planning to use xdsh/xdcp or commands that use xdsh/xdcp (e.g. updatenode) then also follow the procedure in this document for setting up xdsh/xdcp for the non-root user. [Granting_Users_xCAT_privileges] 
 
@@ -255,3 +267,4 @@ If you want to limit the commands the non-root user can run, for example only xd
 
 ## The future
 
+TODO

@@ -12,9 +12,11 @@ Table of Contents
 
 ## Document Abstract
 
+This document provides a guide to security for xCAT on z/VM and Linux on System z. For technical support, please post your question(s) on the [mailing-list](https://lists.sourceforge.net/lists/listinfo/xcat-user). 
 
 ## User Access Control
 
+This section provides details on how to add users to xCAT and limit the scope of their usage. 
 
   
 In order to add a user to xCAT, you must modify two xCAT tables: policy and passwd. Below are the instructions on how to modify these tables. 
@@ -25,6 +27,7 @@ In order to add a user to xCAT, you must modify two xCAT tables: policy and pass
         # chtab priority=6.1 policy.name=joe policy.rule=allow
         
 
+The policy table controls which commands a user can run and which nodes the user can access. There is a unique priority number for each user. You must verify that the priority number you have chosen is not in use by viewing the existing policies in the policy table (`tabdump policy`). In the example above, a user named joe is added with a priority number of 6.1. 
 
   2. By default, a user is allowed to run all xCAT commands. To restrict a user to a specific set of commands, the policy.commands attribute must be modified to contain the specific set of commands. A complete list of xCAT commands can be found at [this link](http://xcat.sourceforge.net/man1/xcat.1.html). 
         
@@ -41,6 +44,7 @@ Multiple commands can be specified. Each command has to be separated by a comma.
         48aVyK0x4vqCc
         
 
+The password being encrypted is rootpw. It uses the Perl crypt routine with a random number between 0 and 12345678 as a seed. 
 
   4. Create an entry for the new user in the passwd table using the encrypted password created above 
         
@@ -52,6 +56,7 @@ More information can be found on granting xCAT user privileges by going to [this
 
 ## No Root Login
 
+This section provides details on how to setup a non-root login for xCAT and virtual machines provisioned by xCAT. 
 
   
 In some environments, system administrators cannot use root to access and manage their systems. The following setup provides an alternative way (via a sudoer) to access and manage systems. 
@@ -69,6 +74,7 @@ In some environments, system administrators cannot use root to access and manage
         # echo "xcat ALL=(ALL) NOPASSWD: ALL" &gt;&gt; /etc/sudoers
         
 
+The sudoer can be customized to run only a small set of commands. In this example, 
 
     * xcat - User name
     * ALL= - From any Host/IP

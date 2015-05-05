@@ -21,12 +21,14 @@ Table of Contents
 
 Service nodes are very important for the hierarchy clusters, the failure on a single service node may cause problems for hundreds of compute nodes, so the cluster administrator needs to monitor the service nodes closely and recover the failed service nodes as soon as possible. This documentation describes how to monitor the service nodes, and how to recover the service nodes when some specific service node fails.
 
+The examples in this documentation are based on the following cluster environment:
 
 
 Management Node: aixmn1(9.114.47.103) running AIX 7.1B and DB2 9.7
 
 Service Node: aixsn1(9.114.47.115) running AIX 7.1B and DB2 9.7
 
+Compute Node: aixcn1(9.114.47.116) running diskless AIX 7.1B
 
 
 
@@ -39,6 +41,7 @@ rmcmon is a xCAT built-in plug-in module based on IBM's Resource Monitoring and 
 
 In this documentation, the xCAT management node is acting as the monitoring server, if you want to use separate monitoring servers, refer to [Define_monitoring_servers](Monitoring_an_xCAT_Cluster/#define-monitoring-servers) for more details.
 
+This documentation describes how to setup monitoring for the following items on the service nodes, you may not want to monitor all of these items in your cluster, for example, the network services provided by the service nodes can be customized through xCAT configuration, some of the network services may not be configured on the service nodes. You can customize the monitoring settings based on your cluster configuration.
 
     1) Service nodes liveness
     2) xcatd
@@ -54,6 +57,7 @@ Follow the steps at [RMC_monitoring](Monitoring_an_xCAT_Cluster/#rmc-monitoring)
 
 ### **Pre-shipped Conditions for Service Nodes Monitoring**
 
+The package xCAT-rmc pre-shipps a lot of conditions for monitoring, and here are some specific conditions for service nodes monitoring, the condition name should be able to explain what the condition is for:
 
 ~~~~
     CheckTFTPonSN
@@ -81,6 +85,7 @@ Since we need to monitor the service nodes liveness, so the following condition 
 
 ### **Pre-shipped Responses**
 
+The package xCAT-rmc also ships some event responses that can be linked to any of the conditions, there are no responses designed for service nodes monitoring specifically, but the following responses might be useful for the service nodes monitoring:
 
 ~~~~
     BroadcastEventsAnyTime
@@ -100,6 +105,7 @@ You can create your own responses to meet your requirements for events notificat
 
 ### **Service Node Liveness Monitoring**
 
+The nodes liveness information is already in the nodelist table if you used "monadd rmcmon -n" to configure rmcmon, if you did not specify the "-n" flag with monadd command or you want to be notified for the node liveness status change, you can link one or more responses to the condition "NodeReachability" or "NodeReachability_B", the condition "NodeReachability_B" is a batch condition designed to reduce the network traffic if a lot of events occur at the same time, but the batch condition also implies that there will be some kind of delay between the events and notification, you can select either or them based on your cluster scalability and configuration. Here is an example:
 
 ~~~~
     mkcondresp NodeReachability BroadcastEventsAnyTime
@@ -242,6 +248,7 @@ When the file system usage or memory usage falls below the rearm threshold, you 
 ~~~~
 
 
+The lscondition &lt;condition_name&gt; displays the warning threshold and the rearm threshold, for example:
 
 ~~~~
     aixmn1:/#lscondition AnyNodeTmpSpaceUsed

@@ -69,3 +69,4 @@ Note that if the system hosting the iSCSI targets is rebooted, the "setupiscside
     
     tgtadm --mode target --op show
 
+To remotely access the node from linux, use rdesktop version 1.60 or later 

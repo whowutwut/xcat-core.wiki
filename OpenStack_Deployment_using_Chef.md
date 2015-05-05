@@ -18,7 +18,9 @@ Table of Contents
 
 ## Introduction
 
+This mini-design discusses how to use Chef to deploy OpenStack software. Chef is an an open-source automation configuration management tool written in Ruby and Erlang. It uses a pure-Ruby, domain-specific language (DSL) for writing system configuration "recipes" or "cookbooks". Chef was written by Opscode (http://www.opscode.com/chef/) and is released as open source under the Apache License 2.0. Chef is a DevOps tool used for configuring cloud services or to streamline the task of configuring a company's internal servers.Chef supports a wide variety of cloud providers including Amazon AWS, Google App Engine, OpenStack and so on. OpenStack (http://www.openstack.org/) is an open source software that provides infrastructure for cloud computing. 
 
+This doc discusses how to setup chef server and client within xCAT cluster and then kick off the OpenStack deployment using chef. We'll have the following assumption: 
 
   * All the nodes have an external network that has internet connection and a internal network. 
   * The OpenStack controller will not be the same as the xCAT management node. This is due to the conflict of OpenStack DHCP and xCAT DHCP server. 
@@ -32,14 +34,17 @@ Function #1 itself is a unique feature that allows user to use the chef deployin
 
 ## chef installation
 
+Chef comprises three main elements: a server, one (or more) nodes, and at least one workstation. 
 
 Server - The Chef Server acts as a hub that is available to every node in the Chef organization. This ensures that the right cookbooks (and recipes) are available, that the right policies are being applied, that the node object used during the previous Chef run is available to the current Chef run, and that all of the nodes that will be maintained by Chef are registered and known to the Chef Server. 
 
 Workstation - The workstation is the location from which cookbooks (and recipes) are authored, policy data (such as roles, environments, and data bags) are defined, data is synchronized with the Chef repository, and data is uploaded to the Chef Server. The workstation could be configured on the chef server. 
 
+Client - Each node contains a chef-client that performs the various infrastructure automation tasks that each node requires. 
 
 ### On Ubuntu
 
+The following 6 postscripts will be created, they will be installed under /install/postscripts directory. 
 
   1. install_chef_server It can be run on the mn as a script or on a node as a postscript to install and configure the chef server. It first installs the chef-server deb(or rpm) and then calls the config_chef_server script to modify the chef server configuration files. 
   2. install_chef_workstation It is run as a postscript on a node. It first download and installs the chef deb(or rpm) and then calls config_chef_workstation script to copy the admin.pem and chef-validator.pem from server to workstation, and then modify the knife.rb configuration file. 
@@ -48,6 +53,7 @@ Workstation - The workstation is the location from which cookbooks (and recipes)
   5. config_chef_workstation It is called by install_chef_workstation on Ubuntu and the chef kit on RH (discussed later). It copies the admin.pem and chef-validator.pem from server to workstation, and then modifies the knife.rb configuration file. 
   6. config_chef_client It is called by install_chef_client on Ubuntu and the chef kit on RH (discussed later). It copies chef-validator.pem from server to client, and then modifies the client.rb configuration file. 
 
+This is what the user will do when installing chef: 
 
 First assign a node as a chefserver, the node can be mn or any node. 
     
@@ -64,6 +70,7 @@ If chef server is not mn, first add install_chef_server to the postscripts table
        chdef -t node -o &lt;nodename&gt; -p postbootscripts=install_chef_server
     
 
+Then run updatnode or redeploy the node: 
     
        updatenode &lt;nodename&gt; -P install_chef_server
      or
@@ -72,10 +79,12 @@ If chef server is not mn, first add install_chef_server to the postscripts table
        rpower &lt;nodename&gt; reset
     
 
+To install chef workstation on nodes, first add install_chef_workstation to the postscripts table for the nodes, 
     
        chdef -t node -o &lt;noderange&gt; -p postbootscripts=install_chef_workstation 
     
 
+Then run updatenode or redeploy the node: 
     
        updatenode &lt;noderange&gt; -P install_chef_workstation 
      or
@@ -85,10 +94,12 @@ If chef server is not mn, first add install_chef_server to the postscripts table
     
 
   
+To install chef client on nodes, first add install_chef_client to the postscripts table for the nodes, 
     
        chdef -t node -o &lt;noderange&gt; -p postbootscripts=install_chef_client
     
 
+Then run updatenode or redeploy the node: 
     
        updatenode &lt;noderange&gt; -P install_chef_client
      or

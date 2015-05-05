@@ -12,7 +12,9 @@ Table of Contents
 
 #### Support for multiple hardware control points
 
+The existing xCAT hardware control structure does not support more than one hardware control point for each node, the multiple hardware control points support is needed in some configuration scenarios, such as the HMC redundancy and FSP redundancy, and the Direct Attach is also requiring to try different methods(fsp-api, ASMI and HMC) before indicating that the operation failed. This mini design will describe how to support multiple hardware control points for each node. 
 
+The main idea is to specify comma separated hardware control points with the node attribute ppc.hcp, then xCAT will try the hcps one by one until find a hardware control point that can succeed. If any of the hardware control point fails due to any reason, then sequentially try the next hcp specified in the hcp attribute. If all of the hcps failed, then tell the users why it fails on different hardware control points. When trying the hcps, the type of hcp can be determined by the hardware type of the hcp itself, the hcp has to be defined as a node in xCAT database anyway. Please notice that: if the hcp's type is fsp or bpa, it will run the command through fsp-api firstly; If it succeeds, the command will return; If it fails, the command will try the ASMI method secondly. 
 
 #### This feature can be used by several xCAT components and features:
 

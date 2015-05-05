@@ -38,7 +38,9 @@ Table of Contents
 
 **The support of xCAT in SoftLayer is still in development.**
 
+There are some cases in which it is useful to use xCAT to manage SoftLayer bare metal servers or virtual machines (CCIs), when SoftLayer doesn't currently provide the provisioning or management options needed. 
 
+There are some things unique about the SoftLayer environment that make it a little challenging to use xCAT there. This document gives some tips about how to configure things so that xCAT can be used. For some of these procedures this document shows both an automated procedure and an manual procedure. 
 
 **Currently, this document has only been written and validated for managing bare metal servers (not CCI virtual machines) and for provisioning SLES.**
 
@@ -66,6 +68,7 @@ Depending on your needs, you may choose to configure your management node somewh
 
 A centos 6.x management node was used when creating this document. If you choose to run a different distro on your mgmt node, some of the steps in this document will be slightly different.
 
+To configure the management node, follow the 1st half of [XCAT iDataPlex Cluster Quick Start](XCAT_iDataPlex_Cluster_Quick_Start) to install and configure the xCAT management node.  Install xCAT 2.8.5 or later.  Stop before you get to the section "Node Definition and Discovery". SoftLayer uses Supermicro servers, not iDataPlex, but they are both x86_64 IPMI-controlled servers, so they are very similar from an xCAT stand point. You don't need to follow all of the steps in [XCAT_iDataPlex_Cluster_Quick_Start], so here is a summary of the steps from that document that you should perform: 
 
   * (Your example configuration will be different.) 
   * (You can skip most of the section "Prepare the Management Node for xCAT Installation". The OS will already be installed. You don't need to disable SELinux or the firewall, xCAT will do that for you. The networks and nics will already be set up by SoftLayer, and will not be using DHCP. The time zone will already be set. You don't need to configure switches, because we will use another method for discovery. You can leave the hostname set the way it is (to the public NIC). The only affect this will have is the "master", "domain", and "nameservers" site attributes will need to be set to the private NIC after the xCAT software is installed.) 
@@ -74,6 +77,7 @@ A centos 6.x management node was used when creating this document. If you choose
   * Change the "master" and "nameservers" site attributes to be the private NIC IP address. Change the "domain" site attribute to the domain you will use for your cluster management network. 
   * In the "Configure xCAT" section, set up the networks table, passwd table, and DNS, but do **not** set up dhcp or conserver. 
 
+Other useful xCAT documentation: 
 
   * [The main xCAT documentation page](XCAT_Documentation) 
   * [xCAT command man pages](http://xcat.sf.net/man1/xcat.1.html)
@@ -85,6 +89,7 @@ Now use the [SoftLayer portal](https://manage.softlayer.com/) to request the bar
 
 ## Download the xCAT-SoftLayer RPM
 
+The utilities useful for running xCAT in a SoftLayer environment have been gathered into an RPM for convenience. This RPM is not installed by default when you install xCAT core, so you must explicitly install it now. 
 
 Note: currently the xCAT-SoftLayer RPM is only available in the development branch. You probably installed xCAT core from the stable branch (currently 2.8.x), so you won't find the xCAT-SoftLayer RPM there. But the development branch version (2.9) of the xCAT-SoftLayer RPM can be used with xCAT 2.8.x. 
 
@@ -95,6 +100,7 @@ Note: currently the xCAT-SoftLayer RPM is only available in the development bran
     yum install xCAT-SoftLayer-*.rpm
 ~~~~
 
+The xCAT-SoftLayer rpm requires the perl-ExtUtils-MakeMaker, perl-CPAN, perl-Test-Harness, and perl-SOAP-Lite rpms, so yum will also install those (if they aren't already installed). 
 
 ## Set Up the SoftLayer API
 
@@ -126,12 +132,14 @@ Note: currently the xCAT-SoftLayer RPM is only available in the development bran
 
 ## Get the Bare Metal Nodes Information and Define It to xCAT
 
+To query all of the SL bare metal servers available to this account and display the xCAT node attributes that should be set: 
     
 ~~~~
     getslnodes
 ~~~~
     
 
+To query a specific server or subset of servers:
 
  
 ~~~~
@@ -141,6 +149,7 @@ Note: currently the xCAT-SoftLayer RPM is only available in the development bran
 
 where &lt;hostname&gt; is the 1st part of one or more hostnames of the SL bare metal servers. 
 
+To create the xCAT node objects in the database, either copy/paste/run the commands output by the command above, or run: 
   
 ~~~~  
     getslnodes | mkdef -z
@@ -214,6 +223,7 @@ If the provisioning of nodes doesn't work perfectly the 1st time, access to the 
   * Option 2 - Configure VPN and Use the BMC Web Interface or IPMIView: this requires a Windows client (desktop or laptop) to establish a VPN from your client to your SoftLayer nodes' private network, and then using the SoftLayer tool IPMIView to open a console. We've had problems with this approach. 
   * Option 3 - Configure the Console for Use With xCAT rcons: this involves figuring out the serial console port # and speed for each node can configuring the BMC accordingly. Once this is set up correctly, it is the most convenient option because you can bring up any console simply by running rcons. This option is explained in Appendix A. 
 
+Choose the option that suits you, and follow the instructions below. 
 
 ## Option 1 - Connect to the Node's BMC Web Interface via VNC
 
@@ -275,6 +285,7 @@ Setting up VPN from your laptop/desktop to your SoftLayer account gives you dire
 
 Note: you can also VPN to SoftLayer using PPTP or Cisco AnyConnect, but i wasn't able to get that to work and you can only allow 1 userid from your SoftLayer account to do this. 
 
+Once you have a VPN connection to SoftLayer then there are a couple ways to get a console to a SoftLayer bare metal server: 
 
   * Point your laptop/desktop browser to the BMC IP address of the server you want a console for. Login and choose the Remote Console menu option. 
   * Download/install the IPMIView tool from http://downloads.service.softlayer.com/ipmi . 
@@ -519,6 +530,7 @@ Using sysclone is covered more fully in [XCAT_iDataPlex_Cluster_Quick_Start]. Us
 
 ## Prepare the xCAT Mgmt Node for Using Sysclone
 
+These steps only need to be done once, to prepare the xCAT mgmt node for using sysclone. 
 
   * Add the Adaptec aacraid device driver to the xCAT genesis initrd. Follow the example given in [XCAT_iDataPlex_Advanced_Setup#Adding_Drivers_to_the_Genesis_Boot_Kernel](XCAT_iDataPlex_Advanced_Setup/#adding-drivers-to-the-genesis-boot-kernel) . This is needed because many of the SoftLayer servers have this device. 
   * Install SystemImager on the xCAT mgmt node. The systemimager rpms are in the xcat-dep tarball, so you should already have that configured as a zypper archive on your mgmt node. (See section [XCAT_iDataPlex_Cluster_Quick_Start#Using_the_New_Sysclone_Deployment_Method](XCAT_iDataPlex_Cluster_Quick_Start/#using-the-new-sysclone-deployment-method) and the sections before that for the full context.) 
@@ -583,9 +595,11 @@ Follow these steps to prepare a golden node and then capture its image. Some of 
     imgcapture <my-golden-client> -t sysclone -o <myimagename>
 ~~~~
 
+This will rsync the golden node's file system to the xCAT mgmt node and put it under /install/sysclone/images/&lt;image-name&gt;. 
 
 ## Deploy the Image to a New Bare Metal Server
 
+Once the image has been captured, use these steps to deploy it to one or more nodes. All of these steps are performed on the xCAT mgmt node. 
 
   * **If the nodes to be deployed are not already up**, boot the nodes to the existing OS that is already on its hard disk: 
     
@@ -681,6 +695,7 @@ If you want more information about the underlying SystemImager commands that xCA
 
 It is possible to configure the SoftLayer node's BMCs to work with the xCAT rcons command. Once this is set up, the rcons command is a very convenient way to view the node's consoles. But initially setting it up is not simple. Basically, you need to configure conserver on the xCAT mgmt node, and then determine each node's serial console port # and speed and configure the BMC accordingly. 
 
+To determine the console port number and speed that should be used, and to configure everything accordingly, follow this procedure. Because the different Supermicro server models that SoftLayer uses are not consistent about the COM port and speed, this process is currently a little bit trial and error. 
 
 **On the xCAT management node:**
 

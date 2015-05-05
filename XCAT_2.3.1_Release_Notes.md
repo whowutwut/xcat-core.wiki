@@ -8,6 +8,7 @@ Table of Contents
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+These are changes since the 2.3 release. Also see the [XCAT_2.3_Release_Notes]. 
 
 ## New Function in 2.3.1 Since 2.3
 

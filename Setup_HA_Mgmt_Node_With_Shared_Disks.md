@@ -26,11 +26,15 @@ Table of Contents
 
 ## Overview
 
+This documentation illustrates how to setup a second management node, or standby management node, in your cluster to provide high availability management capability, using twin-tailed shared disks to share data between the two management nodes. If DB2 is used in your cluster, this documentation only applies to xCAT 2.6 or newer releases. 
 
+The examples given in this document are for AIX and RHEL 6 on system p hardware. The same approach can be applied to system x hardware and SLES, but the specific commands will be different. 
 
 When the primary xCAT management node fails, the administrator can easily have the standby management node take over role of the management node, and thus avoid long periods of time during which your cluster does not have active cluster management function available. 
 
+The xCAT high availability management node(HAMN) feature is not designed for automatic setup or automatic failover, this documentation describes how to configure and use shared disks to share data between the primary management node and standby management node, and describes how to perform some manual steps to have the standby management node takeover the management node role when the primary management node fails. However, high availability applications such as IBM Tivoli System Automation(TSA) can be used to achieve automatic failover, the documentation [Configure_HAMN_with_TSA] describes how to configure HAMN with IBM Tivoli System Automation(TSA) to perform automatic failover. 
 
+The nfs service on the primary management node or the primary management node itself will be shutdown during the failover process, so any NFS mount or other network connections from the compute nodes to the management node should be temporarily disconnected during the failover process. If the network connectivity is required for compute node run-time operations, you should consider some other way to provide high availability for the network services unless the compute nodes can also be taken down during the failover process. This also implies: 
 
 1\. This HAMN approach is primarily intended for clusters in which the management node manages diskful nodes or linux stateless nodes. This also includes hierarchical clusters in which the management node only directly manages the diskful or linux stateless service nodes, and the compute nodes managed by the service nodes can be of any type. 
 
@@ -42,10 +46,13 @@ Setting up HAMN can be done at any time during the life of the cluster, in this 
 
 xCAT HAMN requires that the operating system version, xCAT version and database version all be identical on the two management nodes. 
 
+The hardware type/model are not required to be the same on the two management nodes, but it is recommended to have similar hardware capability on the two management nodes to support the same operating system and have similar management capability. 
 
 Since the management node needs to provide IP services through broadcast such as DHCP to the compute nodes, the primary management node and standby management node should be in the same subnet to ensure the network services will work correctly after failover. 
 
+The HAMN setup can be performed at any time during the life of the cluster. This documentation assumes the HAMN setup is performed from the very beginning of the cluster setup. 
 
+The examples in this documentation are based on the following cluster environment: 
 
 Virtual IP Alias Address: 9.114.47.97 
 
@@ -57,9 +64,11 @@ You need to substitute the hostnames and ip address with your own values when se
 
 ## Configuring Shared Disks
 
+The steps to configure shared disks are quite different between AIX and Linux, the following two sections describe how to configure shared disks on AIX and Linux. And the steps do not apply to all shared disks configuration scenarios, you may need to use some slightly different steps according to your shared disks configuration. 
 
 ### Configuring Shared Disks on AIX
 
+The operating system is installed on the internal disks. 
 
 **1\. Connect the first shared drawer and verify you can see the disks.**
     
@@ -159,9 +168,11 @@ You need to substitute the hostnames and ip address with your own values when se
 
 **5\. Connect both servers to both both drawers.**
 
+To verify the shared disks are connected correctly, run the lspv command on both management nodes and look for the same PVID in the output. 
 
 In the following example, hdisk1, hdisk2 and hdisk3 have same PVIDs on both servers. 
 
+On the primary management node: 
     
      [aixmn1]/# lspv
      hdisk0          00f604c7c3c22499                    rootvg          active
@@ -170,6 +181,7 @@ In the following example, hdisk1, hdisk2 and hdisk3 have same PVIDs on both serv
      hdisk3          00f604c945ede480                    None
     
 
+On the standby management node: 
     
      [aixmn2]/# lspv
      hdisk0          00f604c7c3c22499                    rootvg          active
@@ -180,6 +192,7 @@ In the following example, hdisk1, hdisk2 and hdisk3 have same PVIDs on both serv
 
 **6\. Create a volume group and logical volume on the primary management node with no auto varyon during system reboot.**
 
+On the primary management node: 
 
   
 
@@ -206,6 +219,7 @@ After the volume group is created, varyon it before creating file systems on it.
 
 **7\. Create xCAT file systems on the primary management node with no auto mount during system reboot.**
 
+The following xCAT directories should be put on the shared disk for failover. If you have any applications specific data that need to be shared between the two management nodes, you can put the data on the shared disks also. 
     
     mkdir -p /etc/xcat
     mkdir -p /install
@@ -223,6 +237,7 @@ After the volume group is created, varyon it before creating file systems on it.
 
 **The given sizes are based on setting up a large Power 775 cluster. They may need to be increased or changed during the life of the cluster.**
 
+To verify the file systems, check the /etc/filesystems: 
     
     cat /etc/filesystems
     ...
@@ -254,6 +269,7 @@ After the volume group is created, varyon it before creating file systems on it.
 
 **8\. Test connectivity from the Standby node. Unmount and Varyoff the volume group on the primary management node.**
 
+On the primary management node, enter: 
     
     mount /etc/xcat
     mount /install
@@ -264,6 +280,7 @@ After the volume group is created, varyon it before creating file systems on it.
 
 **9\. Import the volume group and mount the filesystems on the standby management node. This will import the the volume group and file systems configuration automatically.**
 
+On the standby management node, enter: 
     
     importvg -y xcatvg hdisk1
     varyonvg xcatvg
@@ -286,11 +303,14 @@ After the volume group is created, varyon it before creating file systems on it.
 
 **1\. Connect the shared disk to both management nodes.**
 
+To verify the shared disks are connected correctly, run the sginfo command on both management nodes and look for the same serial number in the output. Please be aware that the sginfo command may not be installed by default on Linux, the sginfo command is shipped with package sg3_utils, you can manually install the package sg3_utils on both management nodes. 
 
+Once the sginfo command is installed, run sginfo -l command on both management nodes to list all the known SCSI disks, for example, enter: 
     
     sginfo -l
     
 
+Output will be similar to: 
     
     /dev/sdd /dev/sdc /dev/sdb /dev/sda
     /dev/sg0 [=/dev/sda  scsi0 ch=0 id=1 lun=0]
@@ -301,6 +321,7 @@ After the volume group is created, varyon it before creating file systems on it.
 
 Use the sginfo -s &lt;device_name&gt; to identify disks with the same serial number on both management nodes, for example: 
 
+On the primary management node: 
     
     [root@primary ~]# sginfo -s /dev/sdb
     Serial Number '1T23043224      '
@@ -308,6 +329,7 @@ Use the sginfo -s &lt;device_name&gt; to identify disks with the same serial num
     [root@primary ~]#
     
 
+On the standby management node: 
     
     [root@standby~]# sginfo -s /dev/sdb
     Serial Number '1T23043224      '
@@ -385,14 +407,17 @@ After that, umount the file system on the standby management node:
 
 2\. Set up a "Virtual IP address". The xcatd daemon should be addressable with the same Virtual IP address, regardless of which management node it runs on. The same Virtual IP address will be configured as an alias IP address on the management node (primary and standby) that the xcatd runs on. The Virtual IP address can be any unused ip address that all the compute nodes and service nodes could reach. Here is an example on how to configure Virtual IP on AIX and Linux: 
 
+On AIX: 
     
     ifconfig en0 9.114.47.97 netmask 255.255.255.192 firstalias
     
 
+On Linux: 
     
     ifconfig eth0:0 9.114.47.97 netmask 255.255.255.192
     
 
+The option "firstalias" will configure the Virtual IP ahead of the interface ip address, since ifconfig will not make the ip address configuration be persistent through reboots, so the Virtual IP address needs to be re-configured right after the management node is rebooted. This non-persistent Virtual IP address is designed to avoid ip address conflict when the crashed previous primary management is recovered with the Virtual IP address configured. 
 
 2\. Add the alias ip address into the /etc/resolv.conf as the nameserver. Change the hostname resolution order to be using /etc/hosts before using name server. For AIX, change to "hosts=local,bind" in /etc/netsvc.conf; for Linux change to "hosts: files dns" in /etc/nsswitch.conf. 
 
@@ -413,6 +438,7 @@ If not correct:
     
 
   
+Check the policy table to make sure the hostname (aixmn1) of the Management node will resolve to the Virtual ip 
     
     tabdump policy  
     "1.2","aixmn1",,,,,,"trusted",,
@@ -442,6 +468,7 @@ Verify xcat is running on DB2 by running:
 
 13\. Stop the xcatd daemon, TEAL,CNM,conserver from starting on reboot: 
 
+On AIX: 
     
       stopsrc -s xcatd
       chitab "xcatd:2:off:/opt/xcat/sbin/restartxcatd &gt; /dev/console 2&gt;&1"
@@ -472,6 +499,7 @@ Make sure that in /etc/rc.tcpip,the following lines are commented out.
     #start /usr/sbin/dhcpsd "$src_running" 
     
 
+On Linux: 
     
      service xcatd stop
      chkconfig --level 345 xcatd off  
@@ -527,6 +555,7 @@ on Linux:
 
 ## Setup xCAT on the Standby Management Node
 
+The standby management node can be configured with xCAT and DB2 as indicated by this flow: 
 
 1\. Make sure shared disks are not mounted on the standby management node and shutdown CNM. 
 
@@ -536,10 +565,12 @@ on Linux:
 
 Also configure the Virtual IP address during this setup. 
 
+On AIX: 
     
     ifconfig en0 9.114.47.97 netmask 255.255.255.192 firstalias
     
 
+On Linux: 
     
     ifconfig eth0:0 9.114.47.97 netmask 255.255.255.192
     
@@ -554,6 +585,7 @@ Also configure the Virtual IP address during this setup.
 
 6\. Check databaseloc directory 
 
+The /db2database directory should have been created when you executed the steps in **"Import the volume group on the standby management node"** section. Without the shared disk mounted, the file system is a local directory. We need to create a DB2 database instance in this directory before mounting the shared disk. This instance will be mounted over with the instance created on the Primary Management Node when the shared disk is mounted on the Standby. 
 
 You must increase the size of the / directory by 5Gigbytes for the creation of the DB2 instance, by running the following: 
     
@@ -563,11 +595,13 @@ You must increase the size of the / directory by 5Gigbytes for the creation of t
   
 7\. Setup the xcatdb id and group and install DB2. When setting up DB2 on the Standby, you must make sure that the xcatdb userid groupid and password match what is on the Primary EMS. This id is your DB2 database instance and will be mounting the database from the shared disk when the Standby takes over. Look up the xcatdb user id number and the xcatdb group id number on the Primary EMS. You can use lsuser, lsgroup for AIX , or just look in /etc/passwd and /etc/group. 
 
+On AIX: 
     
     mkgroup -a id=&lt;xcatdb group id number from the Primary EMS&gt; xcatdb
     mkuser pgrp='xcatdb' home='&lt;xcatdb home directory from Primary EMS&gt;' shell='/bin/ksh' id='&lt;xcatdb user id number from Primary EMS&gt;' xcatdb
     
 
+On Linux: 
     
     groupadd -g &lt;group id number from the Primary EMS&gt;  xcatdb
     useradd -d &lt;xcatdb home directory from the Primary EMS&gt;  -g xcatdb -u &lt;uid number from the Primary EMS&gt; -m -s /bin/bash xcatdb
@@ -575,12 +609,14 @@ You must increase the size of the / directory by 5Gigbytes for the creation of t
 
 Set the xcatdb password 
 
+On AIX (change passwd to match the password on the Primary EMS) 
     
     chpasswd -c
     xcatdb:&lt;passwd&gt;
     ctl-D
     
 
+On Linux ( change passwd to match the password on the Primary EMS) 
     
     chpasswd
     xcatdb:&lt;passwd&gt;
@@ -622,8 +658,11 @@ cat keys from /.ssh/id_rsa.pub on the standby management node and add them to /.
 
 14\. Make sure the time on the primary management node and standby management node is synchronized. Some tips on setting up the timezone and time on AIX: 
 
+Command echo $TZ returns the current timezone setting 
 
+Command date and chtz can be used to adjust the time and timezone. 
 
+To setup ntp on the management nodes on AIX: 
 
 Update the /etc/ntp.conf file with a valid ntp server. 
     
@@ -637,6 +676,7 @@ Use ntpq -p to show the peer status of the ntp server, should see * to left of s
 
 15\. Stop the xcatd daemon, TEAL,CNM,conserver, dhcpd from starting on reboot: 
 
+On AIX: 
     
      stopsrc -s xcatd
      chitab "xcatd:2:off:/opt/xcat/sbin/restartxcatd &gt; /dev/console 2&gt;&1"
@@ -669,6 +709,7 @@ Make sure that in /etc/rc.tcpip,the following lines are commented out.
     #start /usr/sbin/dhcpsd "$src_running"            
     
 
+On Linux: 
     
      service xcatd stop
      chkconfig --level 345 xcatd off  
@@ -710,10 +751,12 @@ Make sure that in /etc/rc.tcpip,the following lines are commented out.
 
 21\. If you are moving back to the Primary Management server remove the Virtual Alias IP. 
 
+On AIX: 
     
     ifconfig en0 delete 9.114.47.97
     
 
+On Linux: 
     
     ifconfig eth0:0 0.0.0.0 0.0.0.0
     
@@ -724,8 +767,11 @@ For the files that are changed constantly such as xcat database, /etc/xcat/*, we
 
 ### **SSL Credentials and SSH Keys**
 
+To setup the ssh authentication between the primary management node, standby management node, service nodes and compute nodes, the ssh keys should be kept synchronized between the primary management node and standby management node. 
 
+The SSL credentials reside in the directories /etc/xcat/ca, /etc/xcat/cert and $HOME/.xcat/. The ssh keys are in the directory /etc/xcat/hostkeys. These are on the shared disk. In addition we have the ssh keys under root's home directory in the ~/.ssh and that must be kept in sync. We only sync the key files and not the authorized_key file which has been setup so the Primary and Standby EMS's can ssh without a password prompt. 
 
+These keys will seldom change, so you can just do it manually when they do, or setup the below cron entry. 
 
 Here is an example of the crontab entries for synchronizing the SSH keys: 
 
@@ -781,6 +827,7 @@ Note:
 
 ## Cluster Maintenance Considerations
 
+The standby management node should be taken into account when doing any maintenance work in the xCAT cluster with HAMN setup. 
 
   1. Software Maintenance - Any software updates on the primary management node should also be done on the standby management node. 
   2. File Synchronization - Although we have setup crontab to synchronize the related files between the primary management node and standby management node, the crontab entries are only run in specific time slots. The synchronization delay may cause potential problems with HAMN, so it is recommended to manually synchronize the files mentioned in the section above whenever the files are modified. 
@@ -792,6 +839,7 @@ At this point, the HA MN Setup is complete, and customer workloads and system ad
 
 ## Failover
 
+There are two kinds of failover, planned failover and unplanned failover. The planned failover can be useful for updating the management nodes or any scheduled maintainance activities; the unplanned failover covers the unexpected hardware or software failures. 
 
 In a planned failover, you can do necessary cleanup work on the previous primary management node before failover to the previous standby management node. In a unplanned failover, the previous management node probably is not functioning at all, you can simply shutdown the system. 
 
@@ -812,6 +860,7 @@ If the management node is still available and running the cluster, perform the f
 
 Note xCAT must be stopped on all Service Nodes also, and LL if using the database. 
 
+On AIX: 
     
     stopsrc -s xcatd
     stopsrc -s teal
@@ -822,6 +871,7 @@ Note xCAT must be stopped on all Service Nodes also, and LL if using the databas
     stopsrc -s named
     
 
+On Linux: 
     
     service xcatd stop
     service cnmd stop
@@ -834,6 +884,7 @@ Note xCAT must be stopped on all Service Nodes also, and LL if using the databas
 
 **3\. unexport the xCAT NFS directories**
 
+The exported xCAT NFS directories will prevent the shared disk partitions from being unmounted, so the exported xCAT NFS directories should be unmounted before failover. 
     
     exportfs -ua
     
@@ -863,6 +914,7 @@ When trying to umount the file systems, if there are some processes that are acc
     fuser -uxc &lt;directory_name&gt;
     
 
+Then stop or kill all the processes that are accessing the shared disks file systems and retry the unmount. 
 
 **6\. (AIX Only)varyoff volume group**
     
@@ -871,10 +923,12 @@ When trying to umount the file systems, if there are some processes that are acc
 
 **7\. Unconfigure Virtual IP**
 
+On AIX: 
     
     ifconfig en0 delete 9.114.47.97
     
 
+On Linux: 
     
     ifconfig eth0:0 0.0.0.0 0.0.0.0
     
@@ -887,10 +941,12 @@ If the ifconfig command has been added to rc.local, remove it from rc.local.
 
 **1\. Configure Virtual IP**
 
+On AIX: 
     
     ifconfig en0 9.114.47.97 netmask 255.255.255.192 firstalias
     
 
+On Linux: 
     
     ifconfig eth0:0 9.114.47.97 netmask 255.255.255.192
     
@@ -904,6 +960,7 @@ You can put the ifconfig command into rc.local to make the Virtual IP be persist
 
 **3\. Mount file systems**
 
+On AIX: 
     
     mount /etc/xcat
     mount /install
@@ -911,6 +968,7 @@ You can put the ifconfig command into rc.local to make the Virtual IP be persist
     mount /db2database
     
 
+On Linux: 
     
     mount /dev/sdc1 /etc/xcat
     mount /dev/sdc2 /install
@@ -930,6 +988,7 @@ You can put the ifconfig command into rc.local to make the Virtual IP be persist
 
 **5\. Start the daemons on the EMS. Do not start CNM here. It will be started after the hardware connections are created.**
 
+On AIX: 
     
     startsrc -s dhcpsd
     restartxcatd
@@ -941,6 +1000,7 @@ You can put the ifconfig command into rc.local to make the Virtual IP be persist
     
 
   
+On Linux: 
     
     service dhcpd start
     service xcatd start
@@ -954,10 +1014,12 @@ You can put the ifconfig command into rc.local to make the Virtual IP be persist
 
 If you are running xCAT 2.6.10 or later, you do not have to do this step. Otherwise, for earlier versions of xCAT, the xcatd daemon on the Service Nodes will have stopped being able to access the database on the EMS when the EMS database was shutdown. The xcatd daemon will have to be restarted on each Service Node. Due to defect 3458311, which is also fixed in xCAT 2.6.10, this will require logging on to each Service node and running the following: 
 
+On AIX 
     
     restartxcatd
     
 
+On Linux 
     
     service xcatd stop
     service xcatd start
@@ -987,6 +1049,7 @@ If using DHCP verify that bootp is not running. If using bootp, verify it is ope
 
 **9\. (Optional)Setup os deployment environment**
 
+This step is required only when you want to use this new primary management node to perform os deployment tasks. 
 
 {{:HAMN_OS_Image}} 
 
@@ -994,6 +1057,7 @@ If using DHCP verify that bootp is not running. If using bootp, verify it is ope
 
 Because of the Virtual ip configuration and the other network configuration changes on the new primary management node, the NFS service needs to be restarted and the NFS exports need to be re-exported. 
 
+On AIX: 
     
     exportfs -ua
     stopsrc -g nfs
@@ -1001,6 +1065,7 @@ Because of the Virtual ip configuration and the other network configuration chan
     exportfs -a
     
 
+On Linux: 
     
     exportfs -ua
     service nfs stop

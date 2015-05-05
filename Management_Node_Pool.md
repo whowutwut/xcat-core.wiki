@@ -11,13 +11,17 @@ Table of Contents
 [Design_Warning](Design_Warning)
 
 
+The goal of this feature is to enable having many mgmt nodes in a single cluster, that are all active at the same time (i.e. can all be used by the admin to manage the cluster), and that share the mgmt load, and if any one of them goes down the cluster continues to run. 
 
+The advantages of this vs. the traditional HA failover/passive backup MN approach are: 
 
   * don't have to use failover software like pacemaker &amp; corosync, that we don't have support options for 
   * the redundant MNs can also be used to lighten the load on each of them 
   * the admin can be sure that the hw and software is working correctly on the additional MNs, because they can be used at any time 
 
+The approach will be to use the existing SN pool capabilities, with the enhancements listed in the rest of this design. The 1st mgmt node that is installed will be called the MN. The subsequent mgmt nodes will be called SNs. (It will be easier from a migration perspective to not change the terminology we have been using. We do have to make a distinction anyway for the primary MN, so it is more clear to call that one the MN and the rest SNs.) The admin will be able to manage the cluster from any of the MN/SNs. And it will be easy to turn one of the SNs into the MN. 
 
+This is an HA approach that the PCM/PCM-AE team is also interested in. 
 
 ## Assumptions
 

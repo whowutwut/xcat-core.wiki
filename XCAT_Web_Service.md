@@ -24,6 +24,7 @@ Representational State Transfer (REST) has been chosen as the architecture for t
 
 ## class="xcat-green-heading"Web Service Output
 
+The outputs supported by the Web Service are HTML, JSON and XML. HTML is the default format. The format can be specified by setting the 'format' field of a request. For example: 
 
 https://myxcatserver/xcatws/tables?format=json 
 

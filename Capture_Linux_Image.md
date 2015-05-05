@@ -23,13 +23,16 @@ Table of Contents
 
 xCAT provides the **imgcapture** command to capture an OS image from a running diskful Linux node, and prepares the rootimg directory, kernel and initial ramdisks for **liteimg**/**packimage** to generate the statelite/stateless rootimg.
 
+This command is very helpful, especially when there's already one diskful Linux node in which all the necessary applications are installed and configured, or the user needs to migrate the diskful environment to the diskless environment (including **statelite**/**stateless**).
 
 See man page [imgcapture](http://xcat.sourceforge.net/man1/imgcapture.1.html).
 
 
+The following are the steps to capture image.
 
 ### Prepare one diskful Linux node
 
+The diskful Linux node to be captured must be managed by the xCAT MN, and the remote shell between the xCAT MN and this node must be configured.
 
 ### Prepare the configuration files
 
@@ -37,6 +40,7 @@ See man page [imgcapture](http://xcat.sourceforge.net/man1/imgcapture.1.html).
 
 #### The .pkglist, .exlist and .postinstall files
 
+The following files will be used by the **imgcapture** command. And, they work the same as when genimage command is running. Refer to [Deploying Stateless Nodes](XCAT_iDataPlex_Cluster_Quick_Start/#deploying-stateless-nodes) to see how to configure these files.
 
 ~~~~
   <profile>.<osver>.<arch>.pkglist
@@ -46,6 +50,7 @@ See man page [imgcapture](http://xcat.sourceforge.net/man1/imgcapture.1.html).
 
 #### The exlist file
 
+The file is named:
 
 ~~~~
    <profile>.<osver>.<arch>.imgcapture.exlist file
@@ -112,12 +117,14 @@ Run nodeset to set the node status ready for network boot.
 ~~~~
 
 
+Or:
 
 ~~~~
      nodeset node1 statelite
 ~~~~
 
 
+Or:
 
 ~~~~
      nodeset node1 osimage=<osimagename>

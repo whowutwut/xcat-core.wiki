@@ -23,9 +23,13 @@ For a list of the Parallel Commands and their man pages:
 
 xCAT provides a command '**sinv'** that checks the software and firmware configuration in this cluster. 
 
+The command creates an inventory of the input software/firmware check, comparing to other machines in the cluster and produces an output of node that are installed the same and those that are not. 
 
+This command uses the xdsh parallel command, so it is in itself a parallel command, and thus can be run on multiple cluster nodes at one time and is hierarchical. 
 
+The sinv command is designed to check the configuration of the nodes in a cluster. The command takes as input command line flags, and one or more templates which will be compared against the output of the xdsh command, designated to be run on the nodes in the noderange. 
 
+The nodes will then be grouped according to the template they match and a report returned to the administrator in the output file designated or to stdout. 
 
 sinv supports checking the output from the rinv or xdsh command. 
 
@@ -35,11 +39,13 @@ For example, if you wanted to check the ssh level on all the nodes and make sure
     xdsh sn1 "rpm -qa | grep ssh " | xdshcoll > /tmp/sinv/sinv.template
 ~~~~      
 
+To execute sinv using the sinv.template generated above on the nodegroup, testnodes ,writing output report to /tmp/sinv.output, enter: 
  
 ~~~~     
     sinv  -c "xdsh testnodes rpm -qa | grep ssh" -p /tmp/sinv/sinv.template -o /tmp/sinv.output
 ~~~~      
 
+The report will look something like this, if every node matches: 
 
 ~~~~      
     Command started with following input.
@@ -56,5 +62,6 @@ For example, if you wanted to check the ssh level on all the nodes and make sure
     testnodes
 ~~~~      
 
+There are many options for matching and reporting supported by the sinv command, including support to run rinv and generate reports on firmware inventory. 
 
 See the [sinv ](http://xcat.sourceforge.net/man1/sinv.1.html) command for more information. 

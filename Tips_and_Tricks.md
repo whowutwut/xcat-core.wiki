@@ -32,11 +32,13 @@ Table of Contents
 
 ~~~~
 
+The above will change the default to US/Mountain - MST7MDT time. 
 
 * * *
 
 ## Wiping Node Hard Drives
 
+This tip comes from Shadd, off of the xcat mailing list: its a quick and dirty way to wipe the hard drives in the cluster. 
 
 ~~~~
   psh all dd if=/dev/urandom of=/dev/hda && dd if=/dev/zero of=/dev/hda 
@@ -94,6 +96,7 @@ If RHELS 6.x fails to install using xCAT 2.7 or later, then the problem could du
     Examining storage devices
     In interactive step cleardiskssel, can't continue
 
+One way to work around this, in the pre-partitioned drive install case, is to add the following line to the kickstart install template: 
     
 ~~~~
     clearpart --none

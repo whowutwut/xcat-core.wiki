@@ -14,6 +14,7 @@ Table of Contents
 
 ## Feature purpose
 
+To fill in the osimage attribute automatically when define or change define of osimage. The main osimage attributes included are: template(only for diskfull), pkglist, pkgdir, otherpkglist, otherpkgdir, exlist(only for diskless), postinstall(only for diskless), rootimgdir 
 
 ## External interface
 
@@ -28,6 +29,7 @@ Table of Contents
 
 note: The provmethod and profile options are pre-requisite for mkdef. If osvers or osarch is not specified, the corresponding value of the management node will be used. 
 
+The commands may work as the following: 
     
     [root@rhmn ~]# mkdef redhat6img -u profile=compute provmethod=statelite
     1 object definitions have been created or modified.
@@ -63,6 +65,7 @@ note: The provmethod and profile options are pre-requisite for mkdef. If osvers 
        template=/opt/xcat/share/xcat/install/rh/compute.rhels6.x86_64.tmpl
     
 
+The following examples show that the original options are alse working if option '-u' is added. 
     
     [root@rhmn ~]# chdef -t osimage -o redhat6img -u -n rh6img
     Changed the object name from redhat6img to rh6img.

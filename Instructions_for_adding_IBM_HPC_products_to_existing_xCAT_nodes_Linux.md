@@ -1,5 +1,6 @@
 If your nodes are already installed with the correct OS, and you are adding HPC software to the existing nodes, continue with these instructions and skip the next step to "Network boot the nodes".
 
+The updatenode command will be used to add the HPC software and run the postscripts using the pkglist and  otherpkgs.pkglist files created above. Note that support was added to updatenode in xCAT 2.5 to install
 packages listed in pkglist files (previously, only otherpkgs.pkglist entries were installed).  
 If you are running an older version of xCAT, you may need to add the pkglist entries to your otherpkgs.pkglist file or install those packages in some other way on your existing nodes.
 

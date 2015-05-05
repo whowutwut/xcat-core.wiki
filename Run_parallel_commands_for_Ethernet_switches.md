@@ -26,10 +26,12 @@ xdsh currently only supports password-less SSH when running remote commands on t
 
 ### Using existing attributes to store the SSH/Telnet username and password
 
+The switches table already has two columns: 
 
   * sshusername 
   * sshoassword 
 
+They were added for IB switches in xCAT 2.7. Now we can use them for Ethernet switches. We just need to expend the meaning of it to include both SSH and Telnet, though the names say "ssh". 
 
 ### Using --devicetype to identify Ethernet Switches
 
@@ -102,6 +104,7 @@ It is very easy to add a new Ethernet switch type. All you need to do is to add 
       post-command=NULL
     
 
+The **pre-command** here ("terminal length 0") is a switch command for disable the page breaks so that the output will come out as a whole page. You can modify it to be the equivalent command from XXX type. Please remember to add a semi-colon at the then. Now you can run xdsh for this type of switches: 
     
        xdsh myswitches --devicetype EthSwitch::XXX "some commands"
     

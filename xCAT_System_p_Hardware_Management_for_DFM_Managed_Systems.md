@@ -66,9 +66,12 @@ Table of Contents
 
 ## Introduction
 
+This document provides information about initializing, discovering, defining, and managing the **PowerLinux** (IBM Power 7R1/7R2/7R4 and IBM Power 8 S Class servers) hardware. **If not expressly stated, everything described in this document is supported in xCAT 2.7 and above.**
+Currently, xCAT support 3 kind of hardware arch to manage the **PowerLinux** machine, they are ppc64(RH and sles), x86_64(RH and sles) and ppc64le(RH7.1). 
 
 ### Terminology
 
+The following terms will be used in this document: 
 
 **xCAT DFM**: Direct FSP Management is the name that we use to describe the ability for xCAT software to communicate directly to the System p server's service processor without the use of the HMC for management. 
 
@@ -103,6 +106,7 @@ And
 **[RH on x86_64]:**
   * HARDWARESVR-1.2.0.0-x86_64-Linux-RHEL6
 
+The downloaded packages contain the installable rpm which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package: 
 
 If you followed the xCAT documentation to install xCAT on the mgmt node, you should already have the yum repositories set up to pull in whatever xCAT dependencies and distro RPMs are needed (libstdc++, libgcc, openssl, etc.). 
     
@@ -119,6 +123,7 @@ When setting up a new cluster, you can use the xCAT command [lsslp](http://xcat.
   * using dynamic IP addresses for FSPs 
   * direct FSP management (DFM) 
 
+The hardware discovery should be performed after the Management Node is installed and configured with xCAT as indicated by this flow: 
 
   1. Install the OS on the management node 
   2. Install the xCAT prereqs and xCAT software on the management node 
@@ -157,12 +162,14 @@ xCAT uses [SLP](http://en.wikipedia.org/wiki/Service_Location_Protocol) to disco
 
 #### **Enable SLP on Juniper Switches **
 
+The power linux cluster may be using the Juniper ethernet switch to support the FSP HW service VLANS. The information below was on how to enable Juniper switch working with igmp-snooping for SLP support. We recommend to remove the HW service vlans from igmp-snooping protocol settings. The default configuration for igmp-snooping on the IBM J48E switch is to enable igmp-snooping for all VLANs: 
     
     protocols {
            igmp-snooping {
            vlan all;
     
 
+The Juniper administrator commands to make this change are the following after entering into edit mode: 
     
     {master:0}[edit]
      admin@j48052# edit protocols igmp-snooping
@@ -185,6 +192,7 @@ Note:use the 'synchronize' if more than one switch configured in virtual chassis
 
 #### **Configure xCAT Service VLANs **
 
+This section provides the commands used to set up the xCAT HW service VLANs in the the xCAT database and dhcp server environment. 
 
 **Note**: if you are adding new additional hardware to an existing cluster (not initially creating the cluster) then you can skip this section. If you are adding new networks to the cluster, then you will need to execute some steps in this section. 
 
@@ -290,6 +298,7 @@ Verify that:
 
 #### Update dhcp configuration file
 
+Configure DHCP with the static ip/mac pairs so that it will always give the FSPs their permanent IP address from now on: 
 
 ~~~~     
     makedhcp -n
@@ -302,6 +311,7 @@ Verify that the proper IP/MAC pairs were configured in dhcp:
     cat /var/lib/dhcpd/dhcpd.leases # RHEL 6
 ~~~~     
 
+The FSPs will renew their DHCP lease from the DHCP server about every five minutes. So after the DHCP daemon on the MN is configured (via makedhcp), the FSPs will get their permanent IP addresses sometime between 0 and 5 minutes later. The [pping](http://xcat.sourceforge.net/man1/pping.1.html) command can be used to see if the FSPs have obtained their new IP addresses. If an FSP has obtained its permanent IP address, the pping result will be: "&lt;fsp ip&gt;: ping". 
 
 ~~~~     
     pping fsp
@@ -315,6 +325,7 @@ For the FSPs that can't refresh their IP addresses, the --resetnet option of the
 
   * Note: the rspconfig --resetnet command may fail if between the pping command and the rspconfig cmd, the FSP automatically renewed its lease and received the new IP address. In that case, run pping again to confirm. 
 
+To enable xCAT to connect to the FSPs, you must add the current passwords for the CEC/FSPs in the xCAT database. If the password for all of the CECs is the same, you can set the username/password in the passwd table: 
 
 ~~~~     
     chtab key=fsp,username=HMC passwd.password=xxx
@@ -366,6 +377,7 @@ Verify the hardware control setup is correct for the CECs:
 
 ### Update the CEC Firmware (optional), and Validate CECs Can Power Up
 
+The admin may need to upgrade the firmware of the CEC. This is accomplished by using the [rflash](http://xcat.sourceforge.net/man1/rflash.1.html) xCAT command from the xCAT MN. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT MN. 
 
 Use [rinv](http://xcat.sourceforge.net/man1/rinv.1.html) command to get the current firmware levels of the CECs: 
 
@@ -389,6 +401,7 @@ Make sure the pending-power-on side of the CEC's FSPs is set to temp. If not, se
 ~~~~ 
 
 Download the Microcode update package(end with rpm) and associated XML file from [Fix Central](http://www-933.ibm.com/support/fixcentral/). 
+The "Product Group" shall be "Power", "Product" shall be the Machine Type/Model of your power machine, and choose suitable entry in "Select from XXX" pulldown list. The files are similar to:
 
 ~~~~
     01SV810_108_081.rpm
@@ -402,6 +415,7 @@ Use the rflash command to update the firmware levels for the CECs. Then validate
     rinv cec firm 
 ~~~~ 
 
+The admin can now power on the CECs, and validate they come up to working state. You can monitor the power up of the CECs using the rpower and rvitals command. You are looking for the CECs to be "Operating" with a finished good state. If they are not in the "Operating" state, additional hardware debug will be necessary to understand the failure. 
  
 ~~~~    
     rpower cec on
@@ -411,6 +425,7 @@ Use the rflash command to update the firmware levels for the CECs. Then validate
 
 ### Define the LPAR Nodes with rscan
 
+The [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command reads the actual LPAR configuration in the CEC and creates node definitions in the xCAT database to reflect them. Before using rscan, you should put the cec in operating or standby state. 
 
 Run the [rscan](http://xcat.sourceforge.net/man1/rscan.1.html) command against all of the CECs to create a stanza file of LPAR node definitions: 
  
@@ -520,6 +535,7 @@ In order to customize the partitions more efficiently, the admin needs to know a
 
 #### Partitions Operations
 
+This section describes how to do partition for powerLinux hardware with DFM. There are four kinds of partition are supported right now: 1\. full partition 2\. physical partition 3\. VIOS partition 4\. normal LPAR 
 
 ##### Create Node Definitions for Partition
 
@@ -540,6 +556,7 @@ If you like to use the node definition updated with "rscan cec -w", you can modi
 
 **Note**: The 'hcp' and 'parent' attributes shall be set as the object name of the CEC that you'd like to create partition on. The customized partition must start with id '2', since rcons doesn't work for id '1' in some situations. 
 
+The node definition is similar to: 
 
 ~~~~ 
     [root@xcatmn ~]# lsdef cec01n01
@@ -592,6 +609,7 @@ After the partition is created, check the partition resources:
     cec01n01: Done
 ~~~~ 
 
+Check the resources for the new partition: 
 
 ~~~~     
     [root@xcatmn ~]# lsvm cec01n01
@@ -622,6 +640,7 @@ If you would like to modify the resources assigned of a partition, you can use [
     cec01n01: Success
 ~~~~
 
+Checking the resources after modifying:
 
 ~~~~
     
@@ -649,6 +668,7 @@ If you would like to modify the resources assigned of a partition, you can use [
 
 ##### Full partition Operation
 
+Option 'full' for **mkvm** can be used to create a full partition. 
 
 ~~~~
     
@@ -657,6 +677,7 @@ If you would like to modify the resources assigned of a partition, you can use [
 
 ~~~~
 
+Checking the resources: 
 
 ~~~~ 
     
@@ -752,6 +773,7 @@ If you would like to modify the resources assigned of a partition, you can use [
 
 #### Remove partition
 
+The command **rmvm** can be used to remove all the resources assigned to the specified partition. 
  
 ~~~~    
      rmvm cec01n01
@@ -764,6 +786,7 @@ If you would like to modify the resources assigned of a partition, you can use [
 
 #### create suitable vios OS image
 
+There will be two iso file for a single vios OS, the admin must run copycds for the two iso file in order: 
  
 ~~~~    
     copycds -n vios2.2.2.2 -a ppc64 /iso/dvdimage.v1.iso
@@ -786,6 +809,7 @@ After copycds, an osimage object will be created like this:
 
 #### configure the ip address for the vios partition
 
+To configure ip address for vios partition, you can either though adding ip,hostname pair into /etc/hosts or through the following command: 
 
 ~~~~     
     chdef node ip=x.x.x.x
@@ -833,6 +857,7 @@ After copycds, an osimage object will be created like this:
 
 ### configure virtual adapters for VIOS partition
 
+This section is about configuring virtual adapters. 
 
 #### list all the virtual adapter created for VIOS partition
 
@@ -1030,6 +1055,7 @@ All the hard disk are assigned to Volume Group rootvg, so we create a logical vo
 
 ### Set up the SSH keys for the user to the VIOS partition if need
 
+The following command can be used to set up the SSH key for VIOS partition. 
 
 ~~~~ 
     

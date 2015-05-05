@@ -1,3 +1,4 @@
+Change the boot state of the nodes.  
   
 Parameters:  
 boot - sets the boot state to boot. Has no value.  

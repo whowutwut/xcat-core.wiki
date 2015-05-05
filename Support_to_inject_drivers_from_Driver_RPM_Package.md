@@ -19,12 +19,14 @@ Table of Contents
 
 For driver rpm support, the location of driver rpm only can be specified from the osimage object. A new column linuximage.driverupdatesrc will be added to store the location of driver rpm. It's a attribute of osimage object. 
 
+The the value format of driverupdatesrc can be a comma seperated section of: dud:&lt;full path of driver update disk&gt; or rpm:&lt;full path of driver rpm package&gt;. If no tag, xCAT will consider it's the 'rpm' format. 
 
 For example: 
     
     dud:/install/dud/dd.img,rpm:/install/rpm/d.rpm
     
 
+The existed attribute 'netdrivers' (linuximage.netdrivers) will be used to specify the driver list that need to be loaded from the driver rpms. 
 
 If no 'netdrivers' specified, all the drivers from the driver rpms will be injected to the initrd. 
 
@@ -50,6 +52,7 @@ Note: After injecting of the new drivers, the initrd will be different from the 
 
 ## Code Logic
 
+The pseudo-code in following described the logic that injecting the drivers from driver disk and driver rpm to the initrd. 
 
 ### To generate the initrd for diskfull against rh:
     

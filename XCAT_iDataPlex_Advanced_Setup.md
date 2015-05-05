@@ -51,6 +51,7 @@ See [Using_Linux_Driver_Update_Disk] for information on using the driver update 
 
 ## **DB Table Regular Expression Example**
 
+The xCAT database tables support powerful regular expressions for defining a pattern-based configuration. This can make the tables much smaller in large clusters, and can also help for more dynamic configurations or defining a site-standard set of defaults once and applying to multiple clusters.
 
 Even though the syntax of the regular expressions looks complicated, once you understand the basics of the syntax, it is easy to make changes to the regular expressions to fit your cluster. As an example, we will change the IP addresses of the nodes from **172.20.100+_racknum_._nodenuminrack_** to **10.0.0._nodenum_**. The IP address is defined in the ip attribute and the relevant node group is idataplex, so we first query the regular expression using:
 
@@ -88,7 +89,9 @@ Any of the regular expressions can be changed in a similar way to suit your need
 
 ## Understanding the chain table
 
+The **chain** mechanism is the xCAT genesis system. Genesis is a customized Linux system, booted on the node, to do the discovery and configuration.
 
+The **chain** table is designed to store the tasks (For example: 'runcmd=bmcsetup', 'runimage=&lt;URL&gt;', 'osimage=&lt;image name&gt;', 'install', 'netboot', 'shell', 'standby' ...) which are planned to be run automatically during the discovery or configuration of a node. There are three related attributes **currstate**,**currchain** and **chain** in the chain table which are used to perform the **chain** mechanism.
 
 Genesis when running on the node sends 'get_task/get_next_task' request to xcatd. xcatd copies the **chain** attribute to the **currchain** attribute. xcatd then pops each task from the **currchain** attribute and puts it into the **currstate** attribute. It continues this until all tasks in the **currchain** attribute are completed (removed). The **currstate** attribute will show the current task which is running.
 
@@ -101,6 +104,7 @@ xCAT supports following types of task which could be set in the chain:
    runcmd=<cmd>
 ~~~~
 
+Currently only the 'bmcsetup' command is officially supplied by xCAT to run to configure the bmc of the compute node. You can find the 'bmcsetup' in /opt/xcat/share/xcat/netboot/genesis/x86_64/fs/bin/. You also could create your command in this directory and adding it to be run by 'runcmd=&lt;you cmd&gt;'.
 
 ~~~~
     runcmd=bmcsetup
@@ -117,12 +121,14 @@ URL is a string which can be run by 'wget' to download the image from the URL. T
 ~~~~
 
 
+The image.tgz should can be uncompressed by 'tar xvf image.tgz'. And image.tgz should include a file named 'runme.sh' which is a script to initiate the running of the image. Note: You could try to run 'wget http://$MASTER/image.tgz' manually to make sure the path has been set correctly.
 
 ~~~~
 
    osimage=<image name> or (install/netboot)
 ~~~~
 
+This task is used to specify that the compute node should run the OS deployment with osimage=&lt;image name&gt;. The install and netboot are also supported, but osimage=xxx is recommended for xCAT which version higher than 2.8.
 
 ~~~~
     osimage=rhels6.3-x86_64-install-compute
@@ -146,6 +152,7 @@ If you want to run a list of tasks during the discovery, set the tasks in the ch
 ~~~~
 
 
+These tasks will be run after the discovery.
 
 ### Run Task List to Configure a Node
 
@@ -228,6 +235,7 @@ If you just have a few nodes and do not want to use the templates to set up the 
 
 ## Updating Node Firmware
 
+The process for updating node firmware during the node discovery phase, or at a later time, is:
 
   * Download the firmware files from the [IBM Fix Central](http://www-933.ibm.com/support/fixcentral/options?selectionBean.selectedTab=find) web site. For example: &lt;http://www-933.ibm.com/support/fixcentral/options?selection=Hardware%3bSystems%3bibm%2fsystemx%3bSystem+x+iDataPlex+dx360+M4+server&gt;
   * Download the [UpdateXpress System Pack Installer](http://www-947.ibm.com/support/entry/portal/docdisplay?brand=5000016&lndocid=SERV-XPRESS) ( ibm_utl_uxspi) and its [documentation](http://www-947.ibm.com/support/entry/portal/docdisplay?lndocid=MIGR-5085892).
@@ -295,7 +303,9 @@ If you need to update CMOS/uEFI/BIOS settings on your nodes, download ASU (Advan
 
 ### Determine CMOS Settings for Your Server Model
 
+To see what CMOS settings are recommended, visit the [IBM Intelligent Cluster Best Recipe page](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=Intelligent+Cluster&product=ibm/systemx/1410&release=All&platform=All&function=all) and click on the link for your server model and look for a file with "cmos-settings" in the file name.
 
+Once you have the ASU RPM on your MN (management node), you have several **choices** of how to run it:
 
 ### Run ASU Out-of-Band
 
@@ -308,24 +318,28 @@ ASU can be run on the management node (MN) and told to connect to the IMM of a n
 
 In xCAT 2.8 and 2.7.7 a new command called [pasu](http://xcat.sourceforge.net/man1/pasu.1.html) is available to run the asu utility from the MN in parallel to many nodes at once. (If you are running 2.7.5 or 2.7.6 you can [download pasu](http://svn.code.sf.net/p/xcat/code/xcat-core/trunk/xCAT-client/bin/pasu) and save it in /opt/xcat/bin on your MN.)
 
+To display 1 ASU setting for a set of nodes:
 
 ~~~~
     pasu <noderang> show uEFI.RemoteConsoleRedirection
 ~~~~
 
 
+To set 1 ASU setting:
 
 ~~~~
     pasu <noderange> set uEFI.RemoteConsoleRedirection Enable
 ~~~~
 
 
+To check if the setting is the same on all nodes:
 
 ~~~~
     pasu compute show uEFI.RemoteConsoleRedirection | xcoll
 ~~~~
 
 
+To check if all settings are the same:
 
 ~~~~
     pasu compute show all | xcoll
@@ -366,6 +380,7 @@ If you want to set a lot of settings, you can put them in a file and run:
 
 ### Manually Install ASU on the Nodes
 
+Copy the RPM to the nodes:
 
 ~~~~
     xdcp ipmi ibm_utl_asu_asut78c-9.21_linux_x86-64.rpm /tmp
@@ -410,6 +425,7 @@ See [Updating_Node_Firmware](XCAT_iDataPlex_Advanced_Setup/#updating-node-firmwa
 
 ## Adding Drivers to the Genesis Boot Kernel
 
+The xCAT genesis boot kernel/initrd has most of the necessary IBM drivers built into it. If you need to add a driver for another type of hardware, you can put the driver on the xCAT MN and rebuild genesis with using the [mknb](http://xcat.sourceforge.net/man8/mknb.8.html) command. Here is an example of adding the [Adaptec AACRAID driver](https://www.adaptec.com/en-us/speed/raid/aac/linux/aacraid_linux_rpms_v1_2_1-40300_tgz.htm) to genesis:
 
   * Download the tar file and extract the rpm:
 
@@ -482,6 +498,7 @@ After this, replace the old module with the new one, rerun 'depmod' and 'mknb'. 
 
 ## **Configuring Secondary Adapters**
 
+To configure secondary adapters, see [Configuring_Secondary_Adapters](Configuring_Secondary_Adapters).
 
 ## Build a Compressed Image
 
@@ -836,6 +853,7 @@ end_xcat_table
 
 All networks in the cluster must be defined in the networks table which can be modified with the command chtab,chdef or with the command tabedit .
 
+The xCAT 2 installation ran the command makenetworks which created the following entry:
 
 ~~~~
     # tabdump networks
@@ -890,6 +908,7 @@ If you have any Service Nodes:
   * service xcatd start
 
 
+The documentation
 
 [Setting_Up_a_Linux_xCAT_Mgmt_Node#Appendix_D:_Upgrade_your_Management_Node_to_a_new_Service_Pack_of_Linux](Setting_Up_a_Linux_xCAT_Mgmt_Node/#appendix-d-upgrade-your-management-node-to-a-new-service-pack-of-linux)
 gives a sample procedure on how to update the management node or service nodes to a new service pack of Linux.

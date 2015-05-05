@@ -43,6 +43,7 @@ xCAT 2 is not an evolution or a rewrite of xCAT 1.x. xCAT 2 is a revolutionary n
 
 Note: the list of supported distros is constantly changing, but here's what's supported as of 10/3/2013. 
 
+The supported OS's vary depending on the node provisioning method... 
 
   * Traditional local disk and SAN provisioning using native deployment methods (kickstart, etc.): 
     * SLES10 SP2 or higher, SLES 11 SPx, SLES 12, RHEL 5.x &amp; 6.x, CentOS 5.x &amp; 6.x, SL 5.x &amp; 6.x, Fedora 8-19, Ubuntu 12.04 &amp; 13.04, AIX 6.1, 7.1 (all available Technology Levels), Windows 2008-2012, Windows 7 

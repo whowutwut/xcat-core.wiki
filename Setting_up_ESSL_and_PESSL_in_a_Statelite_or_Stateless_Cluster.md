@@ -16,7 +16,9 @@ Table of Contents
 
 
 ## Overview
+This document assumes that you have already purchased your ESSL and PESSL products, have the Linux rpms available, and are familiar with the ESSL and PESSL documentation: [http://publib.boulder.ibm.com/infocen.../esslbooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.essl.doc/esslbooks.html)
 
+These instructions are based on ESSL 5.1, PESSL 3.3.3 and PESSL 4.1.0. If you are using a different version of of these products, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 

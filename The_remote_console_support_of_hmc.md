@@ -24,6 +24,7 @@ Mini-design of sol/bmc setup for hmc [TOC]
 
 ## **Introduction**
 
+The remote console to the hmc is important for a cluster with large number of hmcs. Since hmc is working on a restrict linux, some commands and functions which are necessary for the remote console are not available for the general user id "hscroot". If xCAT would like to make sol/bmc setup work for "hscroot" user, some new hmc commands are needed to setup the sol and bmc in "hscroot" id. hmc people is working on two commands to turn on/off sol and setup the bmc, xCAT can use these commands to implement the remote console for hmc. 
 
 ## **Following commands will be added to the hmc for "hscroot" id**
 
@@ -71,18 +72,21 @@ xCAT has the command rspconfig to handle the configuration for the service proce
     rspconfig &lt;noderange&gt; solcfg={enable|disable}
     
 
+The hmc command 'chhmc' will be called directly (ssh) to handle the on/off operations. 
 
 ### **Setup the network for the bmc**
     
     rspconfig &lt;noderange&gt; network={[ip],[netmask] | *}
     
 
+The hmc will have a command to handle this. If specifying the argument 'network=*', the ip/netmask/gateway information will be gotten from xCAT DB. 
 
 ### **Setup the user/password for the bmc**
     
     rspconfig &lt;noderange&gt; bmc_userpwd={newuser,newpasswd}
     
 
+The hmc will have a command to handle this. The old user/passwd will be gotten from xCAT DB. After the successfully setup, the new user:passwd should be written into xCAT DB. 
 
 ### **Configure the interface mode for the bmc**
     
@@ -108,6 +112,7 @@ For the redundancy support, there are two service networks for failover. The hmc
 
 ### **Define the hmc object**
 
+There are two possible methods to defined the hmc in a cluster, we still need to investigate that whether they are workable. 
 
 **Method 1** 1\. Install the hmc hardware during the setup of a cluster.  
 2\. Manually collect the mac addresses of all hmcs. Assign hostname, 'OS level IP' and 'BMC level IP' to all hmcs. Add the hostname and 'OS level IP' mapping of hmcs in the /etc/hosts file.  

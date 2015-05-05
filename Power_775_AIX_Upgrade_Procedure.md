@@ -17,6 +17,7 @@ Table of Contents
 
 ## Introduction
 
+This documentation describes a process for upgrading the software and firmware on a AIX Power775 Cluster. 
 
 ## Step A: (Prep Work)
 

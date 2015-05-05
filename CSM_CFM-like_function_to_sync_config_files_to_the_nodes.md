@@ -30,6 +30,7 @@ Table of Contents
 
 # The enhancement of xdcp command for File Syncing
 
+The basis of this capability is the new -F option on xdcp, which inputs a file that lists from/to pairs of files/dirs that should be sync'd to the noderange (or diskless image) that is passed into xdcp. The format of this file is: 
     
     /install/syncfiles/etc/services -&gt; /etc/services/
     /etc/groups /etc/passwd -&gt; /etc
@@ -40,6 +41,7 @@ Each line can have one or more "from" files or dirs, but must have only one "to"
     
     xdcp compute -F /install/custom/install/sles11/compute.synclist
 
+This will sync all the files listed in compute.synclist to the nodes in the compute group. By default, if the -F option is used, -r with /bin/rsync is assumed. For rsync with xdcp, we only support the ssh remote shell for rsync.  
 xdcp will add the following rsync flags to the call to rsync unless the admin adds the -o flag to the call, where they can set their own rsync flags. The default rsync flags will be (-upogtz). 
 
 ## sync files into images:
@@ -49,6 +51,7 @@ xdcp will add the following rsync flags to the call to rsync unless the admin ad
 ## Hierarchy support for xdcp File Syncing:
 
 For hierarchical support where nodes are being updated by servicenodes, the following happens.  
+To sync files to the Service nodes for the range of compute nodes, run the following command. 
     
     xdcp compute  -F /tmp/compute.synclist
 
@@ -63,6 +66,8 @@ For the example, the /etc/passwd file from the Management Node will be put in /v
 
 ## Perform the File syncing periodically
 
+The options -F and -i on the xdcp cmd can be used manually by the admin, put into scripts, put on crontab, or used by FAM. This gives the user maximum control and flexibility.  
+The updatenode -F also can be put into scripts, crontab and FAM. 
 
   
 
@@ -73,6 +78,7 @@ For the example, the /etc/passwd file from the Management Node will be put in /v
     
     updatenode &lt;noderange&gt; [-F] [-S] [-P] [postscript,...]
 
+The updatenode command can be used to update the nodes which listed in the noderange. The update features include sync files to the nodes, perform the software maintenance and re-run the postscripts for the nodes.  
 By default, the updatenode command syncs files which defined in the synclist to the nodes, update the software packages of the nodes and re-run the postsrcipts which defined in the postscripts table for the nodes. 
 
 If run updatenode command with only -F option, it syncs files which configured in the synclist configuration file to the nodes. For Linux nodes, the synclist will be worked out from /install/custom/&lt;inst_type&gt;/&lt;distro&gt;/&lt;profile&gt;.&lt;os&gt;.&lt;arch&gt;.synclist; For AIX nodes, the path of synclist will be configured as an attribute of the osimage object. (Norm will handle the AIX part)  
@@ -96,6 +102,7 @@ Add the include capability into the synclist configuration file. (Will be done b
 ### 1\. Full install
 
 Add the xCAT postscript 'syncfiles' in the /install/postscripts/ to handle the file distribution function for the compute node. syncfiles will call the startsyncfiles.awk (for Linux) or startsyncfilesaix(for AIX) to initiate the xdcp operation from the Management Node or Service Node.  
+The work flow should be following: 
     
      getpostscript.awk -&gt; syncfiles -&gt; startsyncfiles.awk/startsyncfilesaix -&gt; xcatd -&gt;
        syncfiles.pm -&gt; get the synclist file -&gt; xdcp $node -f synclist
@@ -140,6 +147,7 @@ updatenode command will not re-run the otherpkgs postscript even if you specify 
 
 ### Linux:
 
+The packimage command automatically syncs the files to the root image if there is a synclist file in the defined location.  
 Run xCAT::Utils-&gt;getsynclistfile to get the synclist file for the genimage base on the $os, $arch and $profile variables.  
 Run following in the packimage command to sync files to the root image. 
     
@@ -147,6 +155,7 @@ Run following in the packimage command to sync files to the root image.
 
 ### AIX:
 
+The mkdsklsnode command automatically syncs the files to the spot and root resource if there is a synclist file defined in the osimage.synclist  
 Run xCAT::Utils-&gt;getsynclistfile to get the synclist file from the osimage.synclist.  
 Run following command in the mkdsklsnode command to sync files to the nim image. 
     

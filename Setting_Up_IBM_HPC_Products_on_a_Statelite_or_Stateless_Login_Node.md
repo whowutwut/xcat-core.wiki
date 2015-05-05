@@ -21,8 +21,11 @@ Table of Contents
 
 ## Overview
 
+The xCAT IBM HPC Integration function also provides instructions and sample files for setting up a "login" node in your xCAT cluster. In an HPC cluster, login nodes play a different role from compute nodes. Login nodes provide users access to the cluster and a system from which to compile and submit jobs, and to use development toolkits, etc. Login nodes typically have full product software packages, samples, and documentation installed, along with a variety of additional software support products to aid in application development, as compared to compute nodes which focus on a minimal runtime environment in order to maximize resources for running applications.
 
+These instructions address how to set up all IBM HPC products on a stateless/statelite login node. It is assumed that you have a basic knowledge of working with the IBM HPC products, have already purchased all of the IBM HPC products, have the product packages available, and are familiar with the sample files mentioned in xCAT documentation [IBM_HPC_Stack_in_an_xCAT_Cluster], each product's documentation [IBM Cluster Information Center](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.infocenter.doc/infocenter.html), and xCAT stateless/statelite documentations [XCAT_pLinux_Clusters] and [XCAT_AIX_Diskless_Nodes].
 
+These login node setup instructions include the following products:
 
   * GPFS
   * LoadLeveler (submit only)
@@ -35,7 +38,9 @@ Table of Contents
   * ESSL and PESSL
   * IBM full compilers and debuggers
 
+These instructions are based on GPFS 3.4.5, LoadLeveler 5.1, PE 5.3, ESSL 5.1 and PESSL 4.1. If you are using a different version of these products, you may need to make adjustments to the information provided here.
 
+This support will use xCAT to do basic product installation and configuration into stateless/statelite login nodes. The support is provided as sample files only. Before using this support, you should review all files first and modify them to conform to your environment.
 
 ## Set up stateless/statelite login node
 
@@ -181,6 +186,7 @@ and modify it or you can copy the contents of the file into your &lt;profile&gt;
 paste into your tabedit session, modify as needed for your environment, and save
 
 
+This assumes that you have already added the base litefile entries as described in the xCAT statelite documentation. When using persistent files, you should also make sure that you have an entry in your xCAT database statelite table pointing to the location for storing those files for each node.
 
 Included in the loadl list is an entry for the /home directory. Depending on how you are managing your shared home directory for the cluster, you may need to implement a postbootscript that mounts the correct shared home directory on the node onto /.statelite/tmpfs/home. See the wiki page [Setting_up_LoadLeveler_in_a_Statelite_or_Stateless_Cluster] for more notes on the LoadLeveler litefile entries.
 
@@ -189,6 +195,7 @@ Included in the gpfs list is an entry for the /gpfs directory which is the defau
 
   * Add to postinstall scripts:
 
+Copy the following postinstall file:
 
 ~~~~
      cp /opt/xcat/share/xcat/IBMhpc/compute.<osver>.<arch>.postinstall /install/custom/netboot/<ostype>/<profile>.postinstall
@@ -255,6 +262,7 @@ Include the HPC products in your image:
 
   * Copy all of your IBM HPC product software:
 
+Copy all of your IBM HPC product software to the following locations:
 
 ~~~~
       /install/post/otherpkgs/aix/ppc64/<product>
@@ -268,6 +276,7 @@ Include the HPC products in your image:
      compilers
 ~~~~
 
+The packages that will be installed by the xCAT HPC Integration support are listed in sample bundle files. Review the following file to verify you have all the product packages you wish to install (instructions are provided below for copying and editing this file if you choose to use a different list of packages):
 
 ~~~~
      /opt/xcat/share/xcat/IBMhpc/gpfs/gpfs.bnd
@@ -404,6 +413,7 @@ For example, if you want to establish PE links to PE 1.1.0.1 release, run comman
 ~~~~
 
 
+This can be automated by using xCAT prescripts, refer to the xCAT documentation [Postscripts_and_Prescripts] to see more details on how to do it.
 
 #### Network boot the node
 

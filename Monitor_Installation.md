@@ -32,6 +32,7 @@ You can also watch nodelist.status until it changes to "booted" for each node:
     nodels compute nodelist.status | xcoll
     
 
+Once all of the nodes are installed and booted, you should be able ssh to all of them from the MN (w/o a password), because xCAT should have automatically set up the ssh keys (if the postscripts ran successfully): 
     
     xdsh compute date
     

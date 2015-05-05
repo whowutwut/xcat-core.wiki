@@ -3,7 +3,7 @@
 Table of Contents
 
 - [Authorization model](#authorization-model)
-- [](#)
+- [Credential protection](#credential-protection)
 - [Redacted 'Backup'](#redacted-backup)
 - [Running as non-root](#running-as-non-root)
 
@@ -20,11 +20,13 @@ In xCAT 2.x, we employ a policy table that implements a rule based authorization
 * user (allowed to read non-secret information, read-only consoles)
 * technician (allowed to look up health details only)
 
+Credential protection
 =========================
 All attributes starting with 'secret.' are afforded protection throughout the stack.  At the lowest level, it is encrypted and the decryption is an option that is done on demand as requested (unlike expression evaluation which happens eagerly and results are in-memory constantly).  By default the decryption key is kept in the clear, with options to seal it to a password (requiring manual unlock on daemon start before real work can be done) or seal to TPM (which allows automated daemon start so long as TPM module is available.  Sealed to TPM should only be done if there is also a seal to password version available so that loss of TPM can be recovered through password.  When a backup of the configuration is done, a password should be provided to protect the master key so that the key is not in backup in plain text.  A user not wishing to mess with it just uses an empty string for password, but should do so explicitly.  Restore utility should try an empty string for password before prompting for a password if a utility did not receive a password via other mechanisms.
 
 Redacted 'Backup'
 ===========================
+Often times a dump of configuration for review by a less trusted third party is in order.  Backup utility should offer a facility to auto-redact.  This clearly marks the resultant backup file as redacted to prevent any attempt to 'restore'.  The default behavior would simply omit any cryptval data.  Identifier redaction is an option that may likely break expressions where applied.  If identifier redaction is performed, ip, mac addresses, node names, uuids would be replaced by iterating values.  A map from the dummy redacted values to real values is retained in a separate file to help someone map guidance from the dummy values to real values.
 
 
 Running as non-root

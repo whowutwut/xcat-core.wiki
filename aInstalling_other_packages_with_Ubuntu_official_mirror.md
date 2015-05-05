@@ -12,6 +12,7 @@ Table of Contents
 
 ## **Installing other packages with Ubuntu official mirror**
 
+The Ubuntu iso is being used to install the compute nodes only include packages to run a base operating system, it is likely that users will need to install additional Ubuntu packages from the internet Ubuntu repo or local repo, this section describes how to install additional Ubuntu packages.
 
 #### A1: Compute nodes can access the internet
 

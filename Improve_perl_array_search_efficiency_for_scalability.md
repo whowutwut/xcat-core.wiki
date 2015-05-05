@@ -8,6 +8,7 @@ Table of Contents
 
 {{:Design Warning}} 
 
+There are a lot of "grep(/something/, @arrayname)" in xCAT code, actually this is not an efficient way to search the array, especially in the scaling environment, we have been seeing significant performance problems in DBObjectdefs.pm in scaling environment caused by the "grep(/something/, @arrayname)", we need to go through xCAT code to improve the "grep(/something/, @arrayname)" if necessary. 
 
 Here is a mail got from Jarrod about the solution: 
 
@@ -33,3 +34,4 @@ grep { $_ eq $type },@list
     Will be faster as eq is faster than a regex.
     
 
+There are a few places in xcat that uses one of the above two best practices. 

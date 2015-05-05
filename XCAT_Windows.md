@@ -172,6 +172,7 @@ AIK is necessary for the deployment of Windows 7, Windows server 2008 and Window
 
 **Download AIK**
 
+On the management node, download the Automated Install Kit (AIK) ISO: [AIK](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=696DD665-9F76-4177-A811-39C26D3B3B34&displaylang=en). e.g. the downloaded iso name is KB3AIK_EN.iso.
 
 **Copy AIK Installation files to technode**
 
@@ -205,9 +206,11 @@ AIK is necessary for the deployment of Windows 7, Windows server 2008 and Window
 
 ADK is necessary for the deployment of Windows 8, Windows server 2012 and Windows Server 2012 r2. The ADK must be installed in the default directory.
 
+The ADK can be downloaded and installed from [ADK](http://www.microsoft.com/en-us/download/details.aspx?id=30652). If your 'technode' cannot access Internet, use any Windows node to download the ADK installation file and copy them to 'technode' and execute the installation.
 
 ### Copy the xCAT Tools to technode
 
+On the xCAT management node mn1, copy all files from the directory /opt/xcat/share/xcat/netboot/windows/ to the shared directory /install/support.
 
 ~~~~
     cp -a /opt/xcat/share/xcat/netboot/windows/* /install/support/
@@ -218,6 +221,7 @@ ADK is necessary for the deployment of Windows 8, Windows server 2012 and Window
 
 WinPE is a small Windows system which is running in memory to execute the deployment process. It needs to access network and hardware to complete the deployment. The basic drivers for network and hardware need be installed in WinPE. genimage.x command will search the c:&#92;drivers directory to get the additional drivers for WinPE.
 
+Copy the necessary drivers to technode:c:&#92;drivers
 
 ~~~~
     log in technode
@@ -252,6 +256,7 @@ Log into 'technode' and open a cmd window from start-&gt;run interface. In the c
 
 ### Download the Installation ISO of Windows Server 2008
 
+The ISO's for Windows Server 2008 can be downloaded from [iso](http://www.microsoft.com/downloads/details.aspx?FamilyId=13C7300E-935C-415A-A79C-538E933D5424&WT.sp=_technet_,dcsjwb9vb00000c932fd0rjc7_5p3t&displaylang=en).
 
 ### Generate Windows osimage
 
@@ -262,6 +267,7 @@ Run the copycds command on the mn1 to copy the files from ISO of windows server 
 ~~~~
 
 
+Then you can get a osimage definition like following:
 
 ~~~~
     lsdef -t osimage win2k8-x86_64-install-enterprise
@@ -285,9 +291,11 @@ During the deployment, the additional drivers will be searched from the mn1:/ins
 
 ### Customize the mypostscript.tmpl (Optional)
 
+The mypostscript.tmpl is a template which is used to create the mypostscript script which includes environment variables and postscripts to run in compute node. The default path is /opt/xcat/share/xcat/templates/mypostscript/mypostscript.tmpl. If you want to customize it, copy it to /install/postscripts/mypostscript.tmpl and customize it obeys the rules in [how to use mypostscript.tmpl](http://sourceforge.net/apps/mediawiki/xcat/index.php?title=Postscripts_and_Prescripts#Using_the_mypostscript_template).
 
 ### Create post scripts and post boot scripts
 
+The scripts can be any file which can be run in Windows OS.
 
 Since Windows OS recognizes the file type by the postfix, all the postscripts which are created for Windows compute node should have correct postfix like .bat, .cmd, .vbs, .ps1
 
@@ -295,6 +303,7 @@ When running of postscripts, the running log will be written to c:&#92;xcatpost&
 
 ### Copy all the scripts to /install/winpostscripts
 
+On the xCAT management node, copy the postscripts/postbootscripts to /install/winpostscripts. If there are files which will be called by your scripts, also copy them to /install/winpostscripts
 
 ~~~~
     cp <scripts> /install/winpostscripts
@@ -324,6 +333,7 @@ In the first pass support, the **precreatemypostscripts** must be enabled. That 
 
 For WinPE to enable the network device and hard driver on a specific node, the drivers of nics and hard disks need be injected to WinPE when creating it. That means it's possible to make multiple WinPEs for different hardware. Plus the restriction that deploying of different Windows versions need different version of WinPE, xCAT offers a mechanism for node/osimage to choose a proper WinPE for Windows deployment.
 
+Choose ADK or AIK base on the target d&#92;ployment Windows version. Copy the specify drivers for the WinPE to c:&#92;drivers and run genimage.cmd or genimage.bat base on the selected ADK or AIK to generate WinPE.
 
 A WinPE name needs be specified to identify the WinPE when running genimage.x
 
@@ -332,9 +342,11 @@ A WinPE name needs be specified to identify the WinPE when running genimage.x
 ~~~~
 
 
+The winpe will be created in c:&#92;WinPE_64&#92;media(or pxe)&#92;winboot/&lt;winpe name&gt;, you need to copy the whole directory **winboot** to /tftpboot/ on xCAT MN.
 
 ### Specify WinPE for osimage
 
+The WinPE is bound to osimage. Set the path of WinPE to the target osimage. Note: The value for winpepath attribute must be a relative path to /tftpboot directory. If the real path of winpe is '/tftpboot/winboot/winpe1/', the value for winpepath should be set to 'winboot/winpe1'.
 
 ~~~~
     chdef -t osimage win2k8-x86_64-install-enterprise winpepath=winboot/&lt;winpe name>
@@ -343,6 +355,7 @@ A WinPE name needs be specified to identify the WinPE when running genimage.x
 
 ### Enable the Proxydhcp Service on xCAT MN/SN
 
+To support multiple WinPE, the proxydhcp-xcat service must be enabled. You can enable it via setupproxydhcp attribute (this attribute belongs to xCAT management node or service node).
 
 Add the xCAT management node to xCAT database
 
@@ -381,6 +394,7 @@ By default, Windows OS will be installed to the first partition of first disk on
   * osimage.installto - The disk and partition that the Windows will be deployed to. The valid format is &lt;disk&gt;:&lt;partition&gt;. If not set, default value is 0:1 for bios boot mode(legacy) and 0:3 for uefi boot mode; If setting to 1, it means 1:1 for bios boot and 1:3 for uefi boot;
   * osimage.partitionfile - The path of partition configuration file. Since the partition configuration for bios boot mode and uefi boot mode are different, this configuration file should include two parts if customer wants to support both bios and uefi mode. If customer just wants to support one of the modes, specify one of them anyway.
 
+To simplify the setting, the [INSTALLTO] section also can be added in the partitionfile as an alternative setting of osimage.installto. The installto setting in partitionfile has high priority.
 
 ### The format of osimage.partitionfile
 
@@ -430,7 +444,9 @@ By default, Windows OS will be installed to the first partition of first disk on
 
 By default, the installnic will be configured through dhcp. The secondary nics will not be configured. This section describes how to use the nics table to configure the installnic and secondary nics.
 
+The interface name in Windows OS is like 'Local Area Connection' (first interface), 'Local Area Connection 2' (second interface) and 'Local Area Connection x' (next interface).
 
+The IP for nics need be configured in nics table like following. The corresponding entry in networks table must be configured correctly, otherwise the interface will be ignored if cannot find correct netmask for the ip from networks table.
 
 ~~~~
     **nics table**
@@ -448,7 +464,9 @@ In this example, the IP of interface 'Local Area Connection 2' will be set to '1
 
 ### Set Installnic
 
+The installnic (The nic which is installed on compute node for OS deployment) will only be set to static if the key site.setinstallnic is set to '1' or 'yes', otherwise the installnic will keep to get IP from dhcp server even if it is set in nics table.
 
+The node.installnic or node.primarynic is used to specify the name of instlalnic. For Windows deployment, it must be specified. Otherwise xCAT will consider all the interfaces in nics table as non-installnic.
 
 ~~~~
     chdef -t site clustersite setinstallnic=1
@@ -458,6 +476,7 @@ In this example, the IP of interface 'Local Area Connection 2' will be set to '1
 
 ### Set Gateway Attribute
 
+Only the gateway from the intallnic network will be set to default gateway for Windows compute node. The gateway which is set in other networks will be ignored.
 
 ## Define and Deploy Windows Compute Node
 

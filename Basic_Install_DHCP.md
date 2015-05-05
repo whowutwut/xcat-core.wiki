@@ -30,6 +30,7 @@ Before installing, these decisions need to be made:
 
 ### Network wiring
 
+This setup assumes your xCAT node has eth0 plugged into an existing network, connected to the internet and using DHCP. Eth1 is attached to the switch that the compute nodes are attached to. 
 
 ## Install the operating system
 
@@ -37,6 +38,7 @@ A basic Desktop install will do fine. Turn off the Firewall and SELinux to be ab
 
 ## Setup Networking
 
+Configure the Ethernet interfaces 
  
 ~~~~   
     vi /etc/sysconfig/network-scripts/ifcfg-eth0
@@ -85,6 +87,8 @@ Verify the install
 
 If the tabdump command works, xCAT is installed. If it doesn't work, check to ensure all previous steps completed sucessfully. 
 
+Configure the site table.  
+This will set the dns to forward requests for the (dns_ext_ip) network, set the domain to (cluster_dom), set the master and nameserver to (dns_et_ip), and set eth1 to be the dhcp server interface. 
  
 ~~~~   
     tabedit site
@@ -109,6 +113,7 @@ Setup the networks table
     tabedit networks
 ~~~~
 
+There should be an entry for each network the nodes need to access. In this case, DNS is forwarded to the 192.168.0.1 server: 
   
 ~~~~  
     tabedit networks
@@ -124,6 +129,7 @@ netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,dynamicrang
 
 ## Setup the xCAT tables
 
+These commands will insert lines into the noderes,passwd,chain and nodetype tables for a generic setup. Each table will default the the nodes group (compute). If there is a row for an individual node, those options will override the compute group options. 
 
 ~~~~    
     chdef -t group -o compute netboot=pxe tftpserver=(xcat_int_ip) nfsserver=(xcat_int_ip) installnic=eth0 primarynic=eth0
@@ -135,6 +141,7 @@ netname,net,mask,mgtifname,gateway,dhcpserver,tftpserver,nameservers,dynamicrang
 Add Nodes:  
 You can add nodes with one long command, or one table at a time. You can also use the chdef to change values in a table. 
 
+One long line: 
 
 ~~~~    
     nodeadd n01 groups=compute,all mac.interface=eth0 hosts.ip=x.x.x.x mac.mac=00:00:00:00:00:00 nodehm.mgt=ipmi nodehm.power=ipmi
@@ -163,11 +170,13 @@ Individual Tables:
     "n02","ipmi","ipmi",,,,,,,,,,
 ~~~~
 
+Create the hosts file 
  
 ~~~~   
     makehosts all
 ~~~~
   
+Create the DHCP file 
 
 ~~~~    
     makedhcp -n
@@ -218,8 +227,10 @@ If you want your nodes to be able to route to the Internet through the headnode,
     echo "echo 1 < /proc/sys/net/ipv4/ip_forward" >> /etc/rc.local
 ~~~~
 
+Then, run /etc/rc.local to have the change take effect, or reboot. 
 
   
+The xCAT server should now be completely configured. 
 
 Setup Images 
 
@@ -238,6 +249,7 @@ Install the node!
 
 ## Advanced features
 
+To create a netboot image: 
    
 ~~~~ 
     cd /opt/xcat/share/xcat/netboot/centos

@@ -18,7 +18,9 @@ Table of Contents
 
 For reliability, availability, and serviceability purposes users may wish to configure backup service nodes in hierarchical cluster environments. 
 
+The backup service node will be configured to be able to quickly take over from the original service node if a problem occurs. 
 
+This is not an automatic failover feature. You will have to initiate the switch from the primary service node to the backup manually. The xCAT support will handle most of the setup and transfer of the nodes to the new service node. 
 
 **TODO** \- What is the easiest way for the admin to get notified of SN failure????? 
 
@@ -28,6 +30,7 @@ Abbreviations used below:
 
 MN&nbsp;: - management node. 
 SN&nbsp;: - service node. 
+CN&nbsp;: - compute node. 
 
 ## Initial deployment
 
@@ -46,6 +49,7 @@ ISSUE: what about DNS or network routes etc.???
 **xcatmaster:**&nbsp;: The hostname of the xCAT service node _as known by the node_. 
 **servicenode:**&nbsp;: The hostname of the xCAT service node _as known by the management node_. 
 
+To specify a backup service node you must specify a comma-separated list of two service nodes for the "servicenode" value. The first one will be the primary and the second will be the backup for that node. 
 
 For the "_xcatmaster_" value you should only include the primary name of the service node _as known by the node_. 
 
@@ -63,7 +67,9 @@ In the following example assume the SN interface to the MN is on the "a" network
            chdef &lt;noderange&gt;  servicenode="xcatsn1a,xcatsn2a" xcatmaster="xcatsn1b"
     
 
+The process can be simplified by creating xCAT node groups to use as the &lt;noderange&gt; in the **chdef** command. 
 
+To create an xCAT node group containing all the nodes that have the service node "SN27" you could run a command similar to the following. 
     
             mkdef -t group -o SN27group -w  servicenode=SN27
     
@@ -93,6 +99,7 @@ For example, if the SN named "SN27" goes down you could switch all it's node to 
          snmove -s SN27
     
 
+The **snmove** command will check and set several node attribute values. 
 
     
 
@@ -108,15 +115,18 @@ For diskful nodes it will also run the NIM **niminit** command on the nodes and 
   
 3) **Reboot the diskless nodes**
 
+The diskless CNs will have to be re-booted to have them switch to the new SN. Shut down the diskless nodes and run the "**rnetboot**" command to reboot nodes. This command will get the new SN information from the xCAT database and perform a directed boot request from the node to the new SN. When the node boots up it will be configured as a client of the NIM master on the new SN. For example, to reboot all the nodes that are in the xCAT group "SN27group" you could run the following command. 
     
         rnetboot SN27group
     
 
+To shut down the nodes you can use the **xdsh** command to run the **shutdown** command on the nodes. If that doesn't work you can use the **rpower** command to shut the nodes down. 
 
 DO NOT try to use the **rpower** command to reboot the nodes. This would cause the node to try to reboot from the old SN. 
 
 ## Switching back
 
+The process for switching nodes back will depend on what must be done to recover the original service node. Essentially the SN must have all the NIM resources and definitions etc. restored before you can use it. 
 
 If all the configuration is still intact you can simply use the **snmove** command to switch the nodes back. 
 
@@ -127,7 +137,9 @@ For example:
         mkdsklsnode SN27group
     
 
+This command will check each node definition to get the osimage it is using. It will then check for the primary and backup service nodes and do the required configuration for the one that needs to be configured. 
 
+Once the SN is ready you can run the **snmove** command to switch the node definitions to point to it. For example, if you assume the nodes are currently managed by the "SN28" service node then could could switch them back to the "SN27" SN with the following command. 
     
         svmove SN27group -d SN27
     

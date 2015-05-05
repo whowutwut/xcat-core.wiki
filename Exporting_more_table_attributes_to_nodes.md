@@ -1,8 +1,10 @@
 {{:Design Warning}} 
 
+This is a low priority item, we just like the put the design here so that it will not be lost. 
 
 During the node deployment or updatenode -P command is called, a file called /xcatpost/mypostscripts (/xcatpost/myxcatpost_nodename for AIX) will be generated on the node which contains a list of postscripts to be run and some environmental variables. These environmental variables are mostly the node attributes that are defined in the xCAT tables. This file will be invoked on the node to run the given list of postscripts. 
 
+Currently the following table attributes are exported in this file: 
 
   * site table 
   * noderes: nfsserver, installnic, primarynic, routenames, xcatmaster 
@@ -35,3 +37,4 @@ For example:
        when multi-lines are returned from a selection string, the environmental variables will be env_name_1, env_name_2 etc.
     
 
+The Postage.pm will read this file, parse the contents and get the attributes from the tables efficiently. 

@@ -56,8 +56,11 @@ Note: This page is under construction.
 
 ## Introduction
 
+OpenStack (http://www.openstack.org/) is an Infrastructure as a Service (IaaS) cloud computing project that is free open source software released under the terms of the Apache License. The project is managed by the OpenStack Foundation, a non-profit corporate entity established in September 2012 to promote, protect and empower OpenStack software and its community.
 
+There are many ways to deploy OpenStack software. Two commonly used methods are using Chef or Puppet. Chef and Puppet are open source infrastructure and configuration management systems that automate software deployment to client nodes.
 
+This document discusses how to install OpenStack software using Chef in an xCAT cluster.
 
 Note: Preliminary support for using Puppet to install the Folsum version of OpenStack was added to xCAT 2.8.1, but has not been updated for Grizzly or follow-on. In order to focus limited development and test resources, xCAT will only provide support for using Chef in future releases.
 
@@ -96,6 +99,7 @@ It support 2 use cases:
 
 ### Terminology
 
+The following terms will be used in this document:
 
 xCAT Management node: xCAT Management node is used to manage one or more clouds cluster. And it's used to do hardware control, install OS on other nodes, software maintenance, cloud deployment and so on.
 
@@ -115,6 +119,7 @@ Secret Keys: (xCAT 2.8.4 and above feature) Encrypting a data bag requires a sec
 
 ### Example of Networking Planning
 
+OpenStack networking is a little complicated. There are several use cases in the OpenStack-Network(quantum) document. You can get more info from the following link:
 
 ~~~~
      http://docs.openstack.org/grizzly/openstack-network/admin/content/use_cases.html
@@ -133,6 +138,7 @@ In this part, I would like to introduce the network Planning for our solution. W
 
 From the above example figure, the xCAT management node is known as 'mgt', the chef-server node names are chefserver01-chefserver10, the chef-client node names are cloudAnode001-couldAnode240 in the CloudA, and the domain will be 'clusters.com'. All the nodes are not in the figure.
 
+There are 3 networks:
 
   1. Management network: is shared by the xCAT management, chef management and OpenStack management. In the above figure, we can see that the eth1 interface of each node will be in the management network. In this example, we use subnet 10.1.0.0 with a netmask of 255.255.0.0(/16) for it.
   2. Data Network: is used by the nova vm instances. From the above figure, we can see that the eth2 interface of each cloud node will be in the Data Network. In this example, we use subnet 172.16.0.0 with a netmask of 255.255.0.0(/16) for it.
@@ -172,6 +178,7 @@ Because the xCAT Management node could access the internet directly. So We can i
 
 When using the live internet repository, you need to first make sure that name resolution on your management node is at least set up enough to resolve sourceforge.net. Then make sure the correct repo files are in /etc/yum.repos.d:
 
+To get the current official release:
 
 ~~~~
     wget http://sourceforge.net/projects/xcat/files/yum/<xCAT-release>/xcat-core/xCAT-core.repo
@@ -186,6 +193,7 @@ for example:
 ~~~~
 
 
+To get the deps package:
 
 ~~~~
 wget http://sourceforge.net/projects/xcat/files/yum/xcat-dep/<OS-release>/<arch>/xCAT-dep.repo
@@ -225,12 +233,14 @@ Add xCAT commands to the path by running the following:
 ~~~~
 
 
+Check to see the database is initialized:
 
 ~~~~
     tabdump site
 ~~~~
 
 
+The output should similar to the following:
 
 ~~~~
     key,value,comments,disable
@@ -244,12 +254,14 @@ Add xCAT commands to the path by running the following:
 ~~~~
 
 
+Check to see the cloud table exists:
 
 ~~~~
      tabdump cloud
 ~~~~
 
 
+The ouput should similar to the following:
 
 ~~~~
      #node,cloudname,comments,disable
@@ -269,6 +281,7 @@ For a sample Networks Setup, see the following example: [Setting_Up_a_Linux_xCAT
 
 #### passwd Table
 
+The password should be set in the passwd table that will be assigned to root when the node is installed. You can modify this table using tabedit. To change the default password for root on the nodes, change the system line. To change the password to be used for the BMCs, change the ipmi line.
 
 ~~~~
     tabedit passwd
@@ -280,6 +293,7 @@ For a sample Networks Setup, see the following example: [Setting_Up_a_Linux_xCAT
 
 #### Setup DNS
 
+To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN:
 
   * Ensure that /etc/sysconfig/named does not have ROOTDIR set
   * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can't answer to these servers.
@@ -315,12 +329,14 @@ You usually don't want your DHCP server listening on your public (site) network,
 ~~~~
 
 
+Then this will get the network stanza part of the DHCP configuration (including the dynamic range) set:
 
 ~~~~
     makedhcp -n
 ~~~~
 
 
+The IP/MAC mappings for the nodes will be added to DHCP automatically as the nodes are discovered.
 
 #### Setup TFTP
 
@@ -471,8 +487,11 @@ Note: 1.if the cfgmgr.cfgserver is empty, the cfgserver will be &lt;xcatmaster&g
 
 2\. The &lt;roles_value&gt; could be allinone-compute, os-single-controller, os-l2-l3-networker, os-computer. These 4 roles are typical.
 
+The role allinone-compute will be used to deploy all of the services for Openstack in a single node.
 
+The role os-single-controller, os-l2-l3-networker, and os-computer should be used in one cloud. The os-single-controller will be for a controller node, and the controller node should be deployed at first. And the os-l2-l3-networker will be for one network node, and the network node should be deployed once the controller node has been set up successful. And the os-computer can be assigned to one(or multiple) compute node(s), and the compute node should be deployed after the network node has been set up successful.
 
+The users can check the roles in the chef cookbook repository, for example(/install/chef-cookbooks/grizzy-xcat/roles). And the &lt;roles_value&gt; can be set to a list of the chef roles. Once the chef-server has been set up, you can get more roles using chef's knife command.
 
 #### define the cloud and generate the cloud data
 
@@ -565,12 +584,14 @@ Now you can list the full names of the kit components from this kit:
 
 2\. add the chef_server_kit,chef_workstation_kit components to the image of the node that will be the chef server.
 
+To find out the name of the image for a node, run
 
 ~~~~
        lsdef <nodename> -i provmethod
 ~~~~
 
 
+Then run
 
 ~~~~
        addkitcomp -i <image_name> chef_server_kit,chef_workstation_kit
@@ -591,6 +612,7 @@ If the chef-server and the xCAT.MN are not the same node. when we install the OS
 
   * assign the postbootscripts mountinstall and loadclouddata
 
+The script mountinstall will run on the chef-server, and mount the /install directory from the xCAT management node. The OpenStack Chef cookbooks repository is in the /install directory. The loadclouddata will load the cloud info on the chef-server. Run the following command:
 
 ~~~~
      chdef <chefserver> -p postbootscripts=mountinstall,loadclouddata
@@ -616,6 +638,7 @@ When finishing this step, on the chef-server node, we will have completed that
 
 
 
+Once the cookbooks/roles are uploaded on the chef-server, the users can run the following command to see which roles can be used:
 
 ~~~~
      xdsh <chef-server_node> knife role list
@@ -624,6 +647,7 @@ When finishing this step, on the chef-server node, we will have completed that
 
 ### prepare the repository for chef-client nodes
 
+The chef-client nodes will be used to deploy OpenStack. Prepare the repository for openstack on all the OpenStack node(also the chef-client nodes):
 
 For redhat, you can get rdo-release-grizzly-3.noarch.rpm
 
@@ -636,6 +660,7 @@ And then put the rdo-release-grizzly-3.noarch.rpm will in the otherpkglist. You 
 
 ### Deploy OpenStack
 
+There are 2 solutions to setup the OpenStack:
 
   * Make the OpenStack setup at the end of the OS provision. install/deploy the &lt;controller&gt; at first, and then install/deploy the &lt;network_node&gt;, and install/deploy the &lt;compute_node&gt; at last.
   * At first, install all the OpenStack nodes(chef-client node) OS. And then use _updatenode_ command to deploy OpenStack.
@@ -789,6 +814,7 @@ For OpenStack Folsom release, please refer to [Configure_the_Puppet_Server_for_O
 
 For OpenStack Grizzly release:
 
+The OpenStack repository is automatically set up by puppet. There are new 'openstack::repo' modules that are included in the configuration.
 
 
 
@@ -821,6 +847,7 @@ Restart the puppet master on the xCAT management node to ensure all configuratio
 ~~~~
 
 
+Then run the following command to deploy the OpenStack controller node:
 
 ~~~~
        xdsh <controller_nodename> -s "puppet agent -t"
@@ -921,6 +948,7 @@ Apply a fix for RedHat:
 
 2\. Create a site manifest site.pp for OpenStack
 
+Copy [[site.pp for Grizzly release]] file to /etc/puppet/manifests/site.pp.
 
 
 3\. Input cluster info in the site manifest file site.pp
@@ -953,6 +981,7 @@ Now you can modify the file /etc/puppet/manifests/site.pp and input the network 
 
 4\. Add the nodes
 
+Create the directory and file to specify your nodes. For example, if 'node1' is your OpenStack controller node and 'node2' and node3' are your compute nodes:
 
 ~~~~
   mkdir /etc/puppet/manifests/nodes
@@ -968,6 +997,7 @@ Now you can modify the file /etc/puppet/manifests/site.pp and input the network 
 ### Configure the Puppet Server for OpenStack Folsom
 1\. Load the OpenStack modules
 
+The puppetlabs-openstack modules have been released for OpenStack Folsom.
 
 ~~~~
    puppet module install --version 1.1.0 puppetlabs-openstack
@@ -1039,6 +1069,7 @@ with
 ~~~~
 
 ## Testing OpenStack Cloud
+Once the controller and compute nodes are deployed, you can create a vm using OpenStack commands. Here is how:
 
 1\. On the controller, make sure all the services are up and running.
 
@@ -1190,6 +1221,7 @@ If anything else on the node needs to proxy out, (e.g. wget), you need to set a 
 ~~~~
 
 
+Then the /etc/environment on the node looks like this:
 
 ~~~~
        #cat /etc/environment
@@ -1230,12 +1262,14 @@ where mn_ip is the ip address of the xCAT management node that the node has acce
 
 ### Demo of Deploying OpenStack with Chef
 
+There is a demo of deploying OpenStack with Chef in xCAT cluster, and you can get the demo from the following link:
 
 ~~~~
      http://sourceforge.net/projects/xcat/files/OpenStack/xCAT_OpenStack_Demo.tar/download
 ~~~~
 
 
+Once you get the file xCAT_OpenStack_Demo.tar from the link, you can un-tar the xCAT_OpenStack_Demo.tar to get the details, such as the OpenStack Demo.ppt ,and the video files. The video has been divided in 4 parts:
 
   1. introduction
   2. configure the chef-server

@@ -1,3 +1,4 @@
+This guide describes the initial iteration of the xCAT support for booting a node over an HFI network with AIX 71B. 
 
   1. Install xCAT and DB2 on AIX management node. 
     1. Install and configure an xCAT management node. See the following xCAT document for details: [XCAT_AIX_Cluster_Overview_and_Mgmt_Node] 
@@ -76,6 +77,7 @@ Following are the required AIX packages:
         xcatmaster=10.0.0.208
 
   
+This is an example of the compute node's definition: 
         
         c250f07c02ap09-hf0:
         objtype=node

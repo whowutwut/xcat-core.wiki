@@ -51,6 +51,7 @@ Table of Contents
 
 **=============== NOTICE ====================**
 
+This is work in progress. It is not ready to be used or reviewed!!!!!! 
 
 ============================================****
 
@@ -72,6 +73,7 @@ IBM Flex System™ p260, p460, and 24L Power 7 server hardware management: Gener
 
 ### Terminology
 
+The following terms will be used in this document: 
 
   * **Direct FSP Management(DFM)** \- This is the name that we will use to describe the ability for xCAT software to communicate directly to the IBM FLex Power pblade's service processor without the use of the HMC for management. 
   * **Chassis Management Module(CMM)** \- This term is used to reflect the pair of management modules installed in the rear of the chassis which have an Ethernet connection. The CMM is used to discover the servers within the chassis and for some data collection regarding the servers and chassis. 
@@ -92,6 +94,7 @@ IBM Flex System™ p260, p460, and 24L Power 7 server hardware management: Gener
 
 **TBD**
 
+This requires the new xCAT Direct FSP Management(dfm) plugin and hardware server(hdwr_svr) plugin, which are not part of the core xCAT open source, but are available as a free download from IBM. You must download this and install them on your xCAT management node (and possibly on your service nodes, depending on your configuration) before proceeding with this document. 
 
 Download xCAT-dfm RPM: http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=ibm~ClusterSoftware&amp;product=ibm/Other+software/IBM+direct+FSP+management+plug-in+for+xCAT&amp;release=All&amp;platform=All&amp;function=all 
 
@@ -110,6 +113,7 @@ If you have been following the xCAT documentation, you should already have the y
 
 #### Overview
 
+The discovery procedure is used to simplify the cluster environment setup for the administrator especially for the cluster with thousands of nodes. Administrator needs to connect the ethernet and provide the power before the discovery process is started. Firstly, discover the CMM and configure the cmm node , then discover and configure the blade server/fsp. 
 
 #### Preparation for the discovery
 
@@ -169,8 +173,11 @@ Notes: Once you reset or restart the CMM, also run this command to avoid "Unsupp
 
 ### Update the CMM firmware (optional)
 
+The CMM firmware can be updated by loading the new **cmefs.uxp** firmware file using the CMM **update** command working with the http or tftp interface. Since the AIX xCAT MN does not usually support http, we have provided CMM update instructions working with tftp. The administrator needs to download firmware from IBM Fix Central. The compressed tar file will need to be uncompressed and unzipped to extract the firmware update files. You need to place the cmefs.uxp file in the /tftpboot directory on the xCAT MN for CMM update to work properly. 
 
+Once the firmware is unzipped and the cmefs.uxp is placed in the /tftpboot directory on the xCAT MN you can use the CMM **update** command to update the firmware on one chassis at a time or on all chassis managed by xCAT MN. More details on the CMM update command can be found at: http://publib.boulder.ibm.com/infocenter/flexsys/information/index.jsp?topic=%2Fcom.ibm.acc.cmm.doc%2Fcli_command_update.html 
 
+The format of the update command is: flash (-u) the CMM firmware file and reboot (-r) afterwards 
     
     update -T system:mm[1] -r -u tftp://&lt;server&gt;/&lt;update file&gt;
     
@@ -182,6 +189,7 @@ flash (-u), show progress (-v), and reboot (-r) afterwards
 
 Note: Make sure the CMM firmware file cmefs.uxp is placed in /tftpboot directory on xCAT MN. The tftp interface from the CMM will reference the /tftpboot as the default location. 
 
+To update firmware and restart a single CMM cmm01 from xCAT MN 70.0.0.1 use: 
     
     ssh USERID@cmm01 update -T system:mm[1] -v  -r -u tftp://70.0.0.1/cmefs.uxp
     
@@ -201,11 +209,14 @@ If you are experiencing a "Unsupported security level" message after the CMM fir
 
 ### CMM Security and Password Expiration
 
+The default security setting for the CMM is secure. This setting will require that the CMM user USERID password be changed within 90 days by default. You can change the password expiration date with the CMM accseccfg command. The following are examples of changing the expiration date. 
 
+Change the password expiration date to 300 days: 
     
      accseccfg -pe 300 -T mm[1]
     
 
+Change the expiration date to not expire: 
     
      accseccfg -pe 0 -T mm[1]
     
@@ -228,15 +239,18 @@ If the CMM user USERID password has expired and you are getting message stating 
 
 ### Creating blade node definitions
 
+The blade server definition can be created in two different ways: 
 
   * Create object definition of blade server in the Database first and run rscan -u to Discovery 
   * Create object definition of blade server by discovery directly 
 
 #### Create object definition of blade server in the Database first and run rscan -u to Discovery
 
+This implementation should only be used when there are uniformed blade configurations working in the chassis. If there are mixtures of single and double wide blades in the chassis, the admin will need to remove unused blade node objects. 
 
 ##### Define the blade server node definitions
 
+The attribute 'mpa' should be set to the node name of cmm. The attribute 'slotid' should be set to the physical slot id of the blade. The attribute 'hcp' should be set to the IP that admin try to assign to the fsp of the blade. 
     
     mkdef cmm[01-02]node[01-14] groups=all,blade mgt=fsp cons=fsp chdef -t group blade mpa='|cmm(\d+)node(\d+)|cmm($1)|
     'slotid='|cmm(\d+)node(\d+)|($2+0)|' hcp='|cmm(\d+)node(\d+)|10.0.($1+0).($2+0)|' mgt=fsp
@@ -270,6 +284,7 @@ If the CMM user USERID password has expired and you are getting message stating 
 
 ##### Run rscan -u to discover all the compute node servers.
 
+The 'rscan -u' will match the xCAT nodes which have been defined in the xCAT database and update them instead of create a new one. It will also provide an error message that specifies if the blade node object is not found in the xCAT database. This type of error should happen when there is a configuration where the chassis contains both single wide and double wide blade configurations. The admin can execute the rmdef command for any unused blade node objects. 
     
     rscan cmm -u
     
@@ -282,10 +297,12 @@ If the CMM user USERID password has expired and you are getting message stating 
 
 #### Create object definition of blade server by discovery directly
 
+The rscan command reads the actual configuration of blade server in the CMM and creates node definitions in the xCAT database to reflect them. Run the rscan command against all of the CMMs to create a stanza file for the definitions of all the compute node servers. 
     
     rscan cmm -z &gt;nodes.stanza
     
 
+The Power 7 compute node stanza file is like this: 
     
     SN#YL10JH184084:
            objtype=node
@@ -338,6 +355,7 @@ For Power 7 compute nodes the administrator will change the object name and hcp 
        slotid=1
     
 
+Then create the definitions in the database: 
     
     cat nodes.stanza | mkdef -z
    
@@ -354,6 +372,7 @@ In order to conveniently manage the blade servers, the customer may wan to have 
     rspconfig singlenode textid="cmm01node01"
     
 
+The following command can be used to change a group of blade device name to the node names that are defined in xCAT DB. 
     
     rspconfig blade textid=*
     
@@ -378,6 +397,7 @@ In order to conveniently manage the blade servers, the customer may wan to have 
 
 ### Update the FSP firmware (optional)
 
+This is accomplished by using the rflash xCAT command from the xCAT Management node. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT Management node. 
 
 1\. Use rinv command to get the current firmware levels of the blades' FSPs: 
     
@@ -458,6 +478,7 @@ Set the 'installnic' attribute to specify the mac address for which interface wi
 
 ### Make sure the blades are in the "on" state
 
+To check the state you can run: 
     
     rpower bladenoderange stat  
     

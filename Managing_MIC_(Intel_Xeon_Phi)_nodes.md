@@ -43,9 +43,11 @@ Table of Contents
 
 Xeon Phi is an Intel Coprocessor which is designed with Intel Many Integrated Core (MIC) Architecture. Xeon Phi coprocessor is shipped as a PCIe card which can be installed on Xeon server. Each Xeon server could install one or more (8 or more) Xeon Phi PCIe cards, the Xeon Phi Coprocessor is depending on Xeon Server to function and all the management work for Xeon Phi coprocessor need to be done through the Xeon server. The relationship between 'Xeon Phi coprocessor' and 'Xeon Server' is similar with the relationship between 'Virtual Machine Guest' and 'Hypervisor' in the virtualization industry . In this document, the 'Xeon Server' which has 'Xeon Phi Coprocessor' installed is called 'host node' for 'Xeon Phi Coprocessor' since it's a host of 'Xeon Phi' card. 'Xeon Phi Coprocessor' is called 'mic node' because of its arch is 'Intel Many Integrated Core (MIC) Architecture'.
 
+This document describes how to use xCAT to manage hardware discovery, hardware control and software installation for mic host and mic nodes in a cluster. 'mic node' can run in offload and native mode, this document only focus on the management for native mode that manage each mic card as a 'mic node'.
 
 xCAT supports the 'host node' to be stateful and stateless. The steps which are specific for stateful and stateless will be described separated with the marks **[stateful]** and **[stateless]**.
 
+This document will be organized that follows the procedure that how cluster administrator manages a 'Xeon Phi' cluster. Following is the usual management procedure for Xeon Phi cluster:
 
   * Build mpss kit for 'MPSS' rpm packages
   * **[stateful]** Install 'MPSS' on 'host node'
@@ -59,6 +61,7 @@ xCAT supports the 'host node' to be stateful and stateless. The steps which are 
   * Boot 'mic node' with corresponding ramfs
   * Use xCAT management tools 'rpower', 'rinv', 'rvitals', 'rscan', 'rflash' to manage the 'mic node'
 
+The example environment will be used in this document:
 
     **Host Node**:                        michost1
     **MIC Nodes**:                        michost1-mic0, michost1-mic1
@@ -80,6 +83,7 @@ Note: The Xeon Phi support is available in xCAT 2.8.2 and higher release. In xCA
 
 ## Build Kit for MPSS
 
+The Many Integrated Core (MIC) Platform Software Stack (MPSS) is a collection of software that is used to support all the functionalities of mic nodes. Without MPSS installed on 'host node', 'mic node' cannot be function.
 
 xCAT offers a kit package named 'mpss' to manage the install/update of MPSS rpms. Since MPSS rpms include binaries and drivers for specific kernel version, xCAT offers a 'Partial kit' that user could build complete kit from the 'partial kit' + 'MPSS rpms'.
 
@@ -110,6 +114,7 @@ xCAT offers a kit package named 'mpss' to manage the install/update of MPSS rpms
 ~~~~
 
 
+Then you can see a new created directory like 'mpss-3.1' which contains all the MPSS rpm packages. In the /kit/mpss-3.1/, you can see lots of rpms named mpss*.rpm.
 
   * Build the mpss kit
 
@@ -129,6 +134,7 @@ After a successful building, you can see a created complete kit package in /kit/
 ~~~~
 
 
+Then you can run 'lsdef -t kit' and 'lsdef -t kitcomponent' to display the added kit and kit component. In this example, the kit 'mpss-3.1-0.1.1-x86_64' and kit component 'mpss_compute-3.1-0.1.1-rhels-6-x86_64' will be displayed.
 
 
 
@@ -139,6 +145,7 @@ Xeon Phi cards are installed on 'host node' and all the management operations ar
 
 Note: currently, only Redhat Linux is supported for 'host node'.
 
+This document assumes:
 
   * You are familiar with the os deployment for 'host node' (System x server).
   * The definition for 'host node' has been created correctly.
@@ -154,6 +161,7 @@ Note: currently, only Redhat Linux is supported for 'host node'.
 ~~~~
 
 
+Then the mpss rpms will be installed to your 'host node' during os deployment. Or you could run 'updatenode &lt;host node&gt;' to install mpss rpms for an OS ready 'host node'.
 
 **[stateless]** Add the mpss kit component to the osimage of your 'host node'
 
@@ -167,6 +175,7 @@ Since configuring mic needs 'perl' pakcage to run on 'host node', you have to ad
     Add 'perl' package to .pkglist of host node osimage
 
 
+Then you need run 'genimage' command to install mpss rpms into the root image for stateless 'host node'
 
 ~~~~
     genimage rhels6.2-x86_64-netboot-compute
@@ -186,6 +195,7 @@ If you see the error message like following during install/update, try to reboot
 
 ### Configure Virtual Network Bridge
 
+The virtual network bridge needs to be created on the 'host node' to enable the 'mic node' communication with other 'mic node', 'host node' and even beyond the 'host' in the cluster.
 
 xCAT supports two types of Bridge on 'host node':
 
@@ -217,6 +227,7 @@ You can run updatenode command to create a new bridge in anytime
 
   * Configure **Internal Bridge**
 
+The Internal Bridge will be created automatically when you run 'nodeset' against a 'mic node'. But you need assign an IP and bridge type in 'host node' definition first.
 
 Set the IP and Bridge type for Internal Bridge 'micbr0'
 
@@ -274,6 +285,7 @@ Make sure the IP for 'mic node' is in the same network with 'Bridge IP', otherwi
 
 ### Set Bridge for Mic Node
 
+The Bridge name must be the one which set by 'xHRM' postscript (External Bridge) or the one which set in nics table (Internal Bridge).
 
 ~~~~
     chdef michost1-mic0 micbridge=xbr0    # set the External bridge
@@ -292,6 +304,7 @@ Note: Currently, setting of 'cpufreq' does not work. And set others attributes t
 
 ## Prepare the Osimage for Mic Node
 
+This section uses the terms **osimage** and **ramfs** to source that is used to boot mic node. Following are the concepts of them:
 
     **osimage** \- A directory which contains files to create ramfs for mic node. It's created by xCAT on xCAT management node and will be mounted to 'host node' so that all the host node could share the same build resource. Part of files which are used to create ramfs come from it.
     **ramfs** \- It is a cpio.gz file which will be loaded to mic node as root image for mic Linux system. The ramfs for each mic node needs to be created base on the osimage, Get generated ramfs will be put in /var/mpss of host node.
@@ -311,6 +324,7 @@ After the successful running of copycds, the directory '/install/mpss3.1' is cre
 
 Mic node only has 8G memory that will be shared by 64 cores. To reduce the memory usage by the Operating System which running on mic node, Intel supplies a reduced Linux kernel and basic file system. For end user, except the basic file system, there are several ways to add additional files or software for the mic file system.
 
+The additional file and software need be installed in the osimage (The directory is /install/&lt;osimage name&gt;) so that all ramfs for mic could get the additions.
 
 #### **Three Formats to Customize Osimage**
 
@@ -409,10 +423,12 @@ For installation of software which contains a lot files, xCAT recommends user to
 
 #### **Add Additional Libraries**
 
+The base file system for mic node includes some shared libraries for binaries to use. But sometimes you need the libraries which are built by customers themselves or installed from Intel compiler package, following steps can be followed to add additional libraries.
 
 Use '&lt;pkgdir of osimage&gt;/overlay/simple/s1,s2... + simple.cfg' format to add a bunch of libraries to /usr/lib64.
 
 Make a directory '/usr/lib64' at &lt;pkgdir of osimage&gt;/overlay/simple/
+Copy all the additional libraries to '&lt;pkgdir of osimage&gt;/overlay/simple/usr/lib64'
 Add a simple format configuration file at &lt;pkgdir of osimage&gt;/overlay/simple/usr/lib64/simple.cfg which contains configuration entry:
 
 ~~~~
@@ -485,6 +501,7 @@ xCAT supports to mount certain directories from nfs server to 'mic node' during 
 ~~~~
 
 
+The columns in litefile table:
 
     image: The name of mpss osimage
     file: To specify the source and destination of mount operation. The format must be: src:dest.
@@ -493,6 +510,7 @@ xCAT supports to mount certain directories from nfs server to 'mic node' during 
 
   * Set nfs server (Optional)
 
+This step is optional that if not set nfs server in statelite table, the nfs server will be the 'host node' of 'mic node'
 
 Set the nfs server in statelite table:
 
@@ -524,6 +542,7 @@ Note2: **[Stateless]** The flag 'fsid=0' needs be set for nfs export. e.g. /nfs 
 
 ### Service Node Consideration
 
+The osimage is locate at xCAT Management Node or Service Node, it will be mounted to 'host node' when run the 'nodeset' or 'rflash' commands. So if you have Service Node, the /install directory on Service Node should be synced from xCAT Management Node instead of a mount from Management Node. And after any change in the osimage, the syncing of /install directory to Service Node is necessary to be done again:
 
 ~~~~
     cd /
@@ -619,6 +638,7 @@ Before running rcons command against mic node, you need make sure the **screen**
 
   * Flash the firmware for mic node
 
+The 'Xeon Phi Card' has 'bootloader' (SMC) and 'firmware' (FLASH) which are used to boot mic node to standby stat. rflash command can be used to update the 'bootloader' and 'firmware' in the flash for the 'mic node'. By default, the up to date firmware will be searched from '/usr/share/mpss/flash' which installed by mpss kit for 'host node'.
 
 ~~~~
     rflash michost1-mic0

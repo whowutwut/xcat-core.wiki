@@ -214,6 +214,7 @@ Althought it is not currently used there is also a "domain" attribute in the xCA
 
 **Test resources**
 
+The multi-domain and nics table support will be provided for both AIX and Linux, and will include hierarchical as well as non-hierarchical clusters. 
 
 However, the primary focus should be a non-hierarchical linux cluster (for PCM support). 
 
@@ -303,5 +304,6 @@ option domain-search "&lt;domain1&gt;", "&lt;domain2&gt;"
 
 and restart dhcpd. 
 
+This should cause dhcp to put both of these domains in the computes nodes' /etc/resolv.conf file every time it gets a dhcp lease. If you just sync /etc/resolv.conf from the mgmt node to the compute nodes, it will be overridden each time the dhcp client renews its lease, unless you set PEERDNS=no in the relevant /etc/sysconfig/network-scripts/ifcfg-* file. 
 
 ) 

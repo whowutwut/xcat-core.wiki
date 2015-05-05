@@ -18,6 +18,7 @@ Table of Contents
 Directions for vSMP Foundation setup using xCAT and then explaining how to netboot an OS on the aggregated system. This example uses RHEL5.3, but any supported OS could be used in its place. 
 
   
+This document will guide you through the process of setting up xCAT first to boot a vSMP Foundation system and then to PXE boot an OS from vSMP Foundation. The example below has the following setup: 
 
   * 2 node vSMP Foundation system - hostnames: scalemp-1, scalemp-2 
   * vSMP Foundation for Cloud 2.1 images 
@@ -99,6 +100,7 @@ Define an entry in the networks table for the networks which need to be defined.
     ,"10.0.0.0","255.255.255.0","eth0","10.0.0.1","10.0.0.10","10.0.0.10","10.0.0.10",,,"10.0.0.11-10.0.0.254",,,
     
 
+Create an entry for a primary and secondary boot profiles in the boottarget table, referring to memdisk as the kernel and the vSMP Foundation image file as the initrd. 
 
 You will need to generate your own image files and place them in /tftpboot. Here I've generated a primary and secondary image of 2.1 and placed them in /tftpboot. 
     
@@ -168,3 +170,4 @@ Run nodeset on the vm node.
     nodeset scalemp-1-vsmp netboot
     
 
+That's it! Now powercycle the nodes and they should first load vSMP Foundation and then if the boot device in vSMP Foundation is set to PXE boot from the first NIC on the primary it will load the RHEL 5.3 netboot image. 

@@ -53,6 +53,7 @@ Table of Contents
 
 ### Install AIX prerequisite software
 
+To install the additional AIX software you have a choice of several different interfaces provided by AIX. Perhaps the easiest method is to use the SMIT (or "smitty") interface but you could also use the AIX geninstall, installp, or rpm commands if you like. Refer to the AIX documentation if you are not familiar with this support. (http://www-03.ibm.com/servers/aix/library/index.html)
 
 
 Important Note
@@ -66,6 +67,7 @@ After installing installp file sets you should run /usr/sbin/updtvpkg to make su
 
 #### openssl and openssh
 
+The openssl and openssh installp filesets are now available on AIX product media. (Starting in AIX 6.1.3.)
 
 
 You can check to see if these are installed by running the "lslpp" command. For example:
@@ -83,8 +85,11 @@ If they are not installed then use the AIX product media and standard AIX tools 
 
 #### expect, tk, and tcl
 
+This software is now shipped with AIX product media. (Starting in AIX 6.1.2.)
 
+They are normally installed with AIX but in some cases you will have to install them manually from the AIX media.
 
+Check if they are installed and install them if needed.
 
 If they are not available on the AIX media then you can get them from the "AIX Toolbox for Linux Applications" (http://www-03.ibm.com/systems/power/software/aix/linux/toolbox/alpha.html)
 
@@ -100,7 +105,9 @@ Note: The xCAT diskless dump support is available in xCAT version 2.5 and beyond
 
 By default xCAT uses the /install directory to store various xCAT and NIM resources. XCAT will create /install as a subdirectory of the / (root) file system. In some cases /install may not contain enough space for your intended use.
 
+To avoid this problem you could create a separate file system called /install on the management server to store the files that are to be used with xCAT and NIM. The size of this file system depends on your particular cluster.
 
+The largest files that will be stored in /install subdirectories will be the NIM resources required for installing AIX nodes. The space required for a unique set of AIX operating system installation resources is approximately 2.0 GB. If you will need to manage several levels of OS images you should plan on at least 2G for each.
 
 You can create the /install file system as part of the rootvg or in its own volume group. The following examples illustrate how to create the /install file system using the root volume group. To create a 5 GB file system called /install you could issue the AIX crfs command:
 
@@ -251,6 +258,7 @@ NOTE: Starting with xCAT version 2.8 you will be able to specify multiple cluste
 
 Note: This support will be available in xCAT 2.6.6 and beyond.
 
+The following is a list of the required software to support the HFI. This software is currently made available in the Pok CMVC build environment. The packages will be made available externally and this section will be updated at that time.
 
 
 ~~~~
@@ -269,6 +277,7 @@ By default the xCAT support will automatically set up ssh on all AIX cluster nod
 
 You will also have to make sure that the openssl and openssh software is installed on your nodes. This is covered in the cluster node installation documents listed below.
 
+To change the shell you must change the value of the useSSHonAIX attribute in the cluster site definition. For example:
 
 ~~~~
     chdef -t site useSSHonAIX=no
@@ -329,6 +338,7 @@ Have xCAT configure the network stanzas for DHCP and then start the dhcpsd daemo
     startsrc -s dhcpsd
 ~~~~
 
+To check the status of dhcpsd you could run the following command.
 
 
 
@@ -373,6 +383,7 @@ For example:
 
 In xCAT version 2.5 and beyond you may add an encrypted password to the table. If the password is encrypted you must also set the "cryptmethod" attribute so that the password can be set correctly on the nodes.
 
+The encrypted password must be a value encrypted with the "crypt" algorithm.
 
 For example, to get an encrypted value for the password "cluster" you could run the following command.
 
@@ -381,12 +392,14 @@ For example, to get an encrypted value for the password "cluster" you could run 
 ~~~~
 
 
+The result would be a value similar to the following.
 
 ~~~~
      xxj31ZMTZzkVA
 ~~~~
 
 
+To set the entry in the xCAT passwd table you could run the following:
 
 ~~~~
       chtab key=system passwd.username=root passwd.password=xxj31ZMTZzkVA  passwd.cryptmethod=crypt
@@ -406,6 +419,7 @@ For example:
 
 ### Set up NTP (optional)
 
+To enable the NTP services on the cluster, first configure NTP on the management node and start ntpd.
 
 Next set the "ntpservers" attribute in the site table. Whatever time servers are listed in this attribute will be used by all the nodes that boot directly from the management node.
 
@@ -452,6 +466,7 @@ For example, you will need a policy for the primary hostname that was used when 
 ~~~~
 
 
+The output would be somethng similar to the following:
 
 ~~~~
     Subject: CN=myMN.foo.bar"
@@ -494,15 +509,18 @@ If any NFS services are inoperative, you can stop and restart the entire group o
 ~~~~
 
 
+There are other system services that NFS depends on such as inetd, portmap, biod, and others.
 
   * TFTP
 
+To check if the TFTP daemon is running.
 
 ~~~~
     lssrc -a | grep tftpd
 ~~~~
 
 
+To stop and start tftp daeon.
 
 ~~~~
     stopsrc -s tftpd
@@ -526,6 +544,7 @@ If the NIM master has already been configured with NFSv3 and AIX images have alr
 ~~~~
 
 
+The nfs service needs to be restarted after the NFSv4 changes:
 
 ~~~~
      stopsrc -g nfs
@@ -562,6 +581,7 @@ Some basic terminology.
 
 ## Next Steps
 
+Once the xCAT management node is configured you can proceed to any of the following documents.
 
 If you are using Power 775 hardware you should use the hierarchical document listed below.
 

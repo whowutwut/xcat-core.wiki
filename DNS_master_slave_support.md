@@ -17,6 +17,7 @@ Table of Contents
 
 ## Background 
 
+This requirement is from the scenario where the users want to use xcat SN as DNS failover, but current xcat DNS structure can not support it because current SN acts as DNS forwarding/caching server, so when MN goes down, SN can not be working independently. See more details in the following defect:
 https://sourceforge.net/p/xcat/bugs/3863/
 
 ## Basic Idea 
@@ -30,11 +31,13 @@ Using DDNS master/slave configuration can meet this requirement, after making co
 * if they add their SN definitions in the db after they initially ran makedns -n, then they need to run makedns -n again after adding the SNs.
 * for the config of named.conf on the SN, it can still be done by AAsn.pm when xcatd starts on the SN.
 
+This setting(servicenode.nameserver=2) only impacts the behavior of "makedns -n" to generate a different /etc/named.conf supporting dns master/slave mode, "makedns <noderange>" or "makedns -d <noderange>" can just keep the current logic to update DNS records on MN(DNS master), then named will be responsible to transfer/sync them to slaves.
 
 ## Internal Implementation 
 
 ### ddns.pm 
 
+The code change in ddns.pm impacts /etc/named.conf on MN(dns master).
 
 Modify the logic for /etc/named.conf generation, get servicenode.nameserver value, if it's 2, indicates servicenode.node(can be noderange or nodegroup) should be set as dns slave, generate /etc/named.conf as below (only list the difference here).
 
@@ -49,9 +52,11 @@ Modify the logic for /etc/named.conf generation, get servicenode.nameserver valu
 
 === AAsn.pm ===
 
+The code change in AAsn.pm impacts /etc/named.conf on SNs(dns slaves), we need to add a new subroutine(for example make_named_conf_slave()) to generate /etc/named.conf with dns slave mode.
 
 In subroutine setup_DNS(), get all the SNs with servicenode.nameserver=2, if I'm in the list(my hostname should be my xcat nodename as known by the management node), then call make_named_conf_slave(), otherwise, keep the current logic($XCATROOT/sbin/makenamed.conf).
 
+The key points in /etc/named.conf on dns slaves are:
 
  # cat /etc/named.conf
  options {

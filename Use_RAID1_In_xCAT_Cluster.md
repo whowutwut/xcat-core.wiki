@@ -19,6 +19,7 @@ Table of Contents
 
 ## Overview
 
+This documentation describes how to use xCAT to deploy diskful nodes with RAID1 setup, and the procedure for RAID1 maintainence activities such as replacing a failed disk.
 
 All the examples in this documentation are based on three configuration scenarios:
 
@@ -78,6 +79,7 @@ And here is the RAID1 partitioning section in service.raid1.multipath.rhel6.ppc6
 ~~~~
 
 
+The samples above created one PReP partition, one 200MB /boot partition and one / partition on sda/sda and mpatha/mpathb. If you want to use different partitioning scheme in your cluster, modify this RAID1 section in the kickstart template file accordingly.
 
 Besides the partitioning in the kickstart template file, all the other steps to perform the diskful nodes installation are exactly the same as described in [XCAT_pLinux_Clusters]
 
@@ -99,6 +101,7 @@ Mount command shows the /dev/mdx devices are mounted to various file systems, th
 
 
 
+The file /proc/mdstat includes the RAID devices status on the system, here is an example of /proc/mdstat in the non-multipath environment:
 
 ~~~~
      [root@p6hv8n02 ~]# cat /proc/mdstat
@@ -119,6 +122,7 @@ Mount command shows the /dev/mdx devices are mounted to various file systems, th
 
 
 
+On the system with multipath configuration, the /proc/mdstat looks like:
 
 ~~~~
      [root@c250f17c01ap01 ~]# cat /proc/mdstat
@@ -138,6 +142,7 @@ Mount command shows the /dev/mdx devices are mounted to various file systems, th
 ~~~~
 
 
+The command mdadm can query the detailed configuration for the RAID partitions:
 
 ~~~~
     mdadm --detail /dev/md2
@@ -244,6 +249,7 @@ Here is the RAID1 partitioning section in service.raid1.sles11.tmpl:
 ~~~~
 
 
+The samples above created one 24MB PReP partition on each disk, one 2GB mirroed swap partition and one mirroed / partition uses all the disk space. If you want to use different partitioning scheme in your cluster, modify this RAID1 section in the autoyast template file accordingly.
 
 Since the PReP partition can not be mirroed between the two disks, some additional postinstall commands should be run to make the second disk bootable, here the the commands needed to make the second disk bootable:
 
@@ -257,6 +263,7 @@ Since the PReP partition can not be mirroed between the two disks, some addition
 ~~~~
 
 
+The procedure listed above has been added to the file /opt/xcat/share/xcat/install/scripts/post.sles11.raid1 to make it be automated. The autoyast template file service.raid1.sles11.tmpl will include the content of post.sles11.raid1, so no manual steps are needed here.
 
 Besides the changes in service.raid1.sles11.tmpl and post.sles11.raid1, all the other steps to perform the diskful nodes installation are exactly the same as described in [XCAT_pLinux_Clusters]
 
@@ -277,6 +284,7 @@ Mount command shows the /dev/mdx devices are mounted to various file systems, th
 ~~~~
 
 
+The file /proc/mdstat includes the RAID devices status on the system, here is an example of /proc/mdstat:
 
 ~~~~
      p6hv8n06:~ # cat /proc/mdstat
@@ -294,6 +302,7 @@ Mount command shows the /dev/mdx devices are mounted to various file systems, th
 ~~~~
 
 
+The command mdadm can query the detailed configuration for the RAID partitions:
 
 ~~~~
     mdadm --detail /dev/md1
@@ -408,6 +417,7 @@ Depends on the hot swap capability, you may simply unplug the disk and replace w
 
 ### Create partitions on the new disk
 
+The first thing we must do now is to create the exact same partitioning as on the new disk. We can do this with one simple command:
 
 ~~~~
      sfdisk -d /dev/<good_disk> | sfdisk /dev/<new_disk>

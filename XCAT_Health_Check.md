@@ -26,12 +26,15 @@ Table of Contents
 
   * /opt/xcat/bin/xhealthcheck 
 
+The xCAT command to initiate the health check action 
 
   * /opt/xcat/sbin/dohealthcheck 
 
+The script will be run on the target node (xCAT MN/SN or compute node) to parse the check request, call each check and generate the return message. 
 
   * /install/healthcheck/&lt;health check tools&gt;
 
+The 'health check tool' is an OS executable file which can perform some specific checking. 
 
   * /install/healthcheck/hc.checksum 
 
@@ -59,6 +62,7 @@ From the implementation perspective, the health check resources are offered by h
 
 ### The General Interface for dohealthcheck
 
+The json format will be used. This is also the interface that is used to offer functions for external UI. 
 
   * Input Interface: 
     
@@ -119,6 +123,7 @@ From the implementation perspective, the health check resources are offered by h
 
 ### Inside of xhealthcheck
 
+The inside code logic of xhealthcheck: 
 
   * 1\. Check the 'health check resource' have been installed in /install/healthcheck 
 

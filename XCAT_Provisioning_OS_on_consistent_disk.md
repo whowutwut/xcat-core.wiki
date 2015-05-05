@@ -13,6 +13,7 @@ Table of Contents
 Note: this is an xCAT design document, not an xCAT user document. If you are an xCAT user, you are welcome to glean information from this design, but be aware that it may not have complete or up to date procedures.
 
 ##Overview
+On p8LE bare metal machine, someone found that the ubuntu 14.10 won't be installed on consistent disk if there are multiple hard disk, such as 4 and more. We found that the disk name of the harddisk can be different when kernel runs. The requirement are:
 1. choose a consistent disk to provision OS
 2. if there were OS had been installed, we need to be able to reinstall it.  
 

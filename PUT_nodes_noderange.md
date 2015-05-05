@@ -1,3 +1,4 @@
+Change attributes for the nodes in the node range. 
 
 Parameters: parameters are passed down through the command 
 

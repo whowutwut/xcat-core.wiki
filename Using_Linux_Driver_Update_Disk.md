@@ -28,9 +28,11 @@ A "Driver Update Disk" is media which contains the drivers, firmware and related
 
 ### Locate the Driver Update Disk
 
+There are two approaches for xCAT to find the driver disk (pick one): 
 
   * Specify the location of the driver disk in the osimage object (This is ONLY supported in 2.8 and later) 
 
+The value for the 'driverupdatesrc' attribute is a comma separated driver disk list. The tag 'dud' must be specified before the full path of 'driver update disk' to specify the type of the file: 
   
 ~~~~  
     chdef -t osimage <osimagename> driverupdatesrc=dud:<full path of driver disk>
@@ -70,13 +72,17 @@ If putting the driver disk in <installroot>/driverdisk/<os>/<arch>:
 
 Note: this option is only supported in xCAT 2.8 and later. 
 
+The 'Driver RPM Package' is the rpm package which includes the drivers and firmware for the specific devices. The Driver RPM is the rpm package which is shipped by the Vendor of the device for a new device or a new kernel version. 
 
 ### Set the Driver Name and Location of Driver RPM Packages
 
+The Driver RPM packages must be specified in the osimage object. 
 
+Three attributes of osimage object can be used to specify the Driver RPM location and Driver names. If you want to load new drivers in the initrd, the 'netdrivers' attribute must be set. And one or both of the 'driverupdatesrc' and 'osupdatename' attributes must be set. If both of 'driverupdatesrc' and 'osupdatename' are set, the drivers in the 'driverupdatesrc' have higher priority. 
 
   * **netdrivers** \- comma separated driver names that need to be injected into the initrd. The postfix '.ko' can be ignored. 
 
+The 'netdrivers' attribute must be set to specify the new driver list. If you want to load all the drivers from the driver rpms, use the keyword **allupdate**. Another keyword for the netdrivers attribute is **updateonly**, which means only the drivers located in the original initrd will be added to the newly built initrd from the driver rpms. This is useful to reduce the size of the new built initrd when the distro is updated, since there are many more drivers in the new kernel rpm than in the original initrd. Examples: 
  
 ~~~~   
     chdef -t osimage <osimagename> netdrivers=megaraid_sas.ko,igb.ko
@@ -118,6 +124,7 @@ If 'osupdatename' is specified, the kernel shipped with the 'osupdatename' will 
 
 Note: 'geninitrd' + 'nodeset --noupdateinitrd' is useful when you need to run nodeset frequently for diskful nodes. 'geninitrd' only needs to be run once to rebuild the initrd and 'nodeset --noupdateinitrd' will not touch the initrd and kernel in /tftpboot/xcat/osimage/&lt;osimage name&gt;/. 
 
+The option '--ignorekernelchk' is used to skip the kernel version checking when injecting drivers from osimage.driverupdatesrc. To use this flag, you should make sure the drivers in the driver rpms are usable for the target kernel. 
 
 ## Note
 

@@ -77,31 +77,45 @@ Table of Contents
 
 ## Overview
 
+This xCAT section provides information about xCAT cluster recovery. It will introduce xCAT commands and procedures that will be used by the xCAT admin to manage the cluster for serviceability. The initial work for this document will focus on our xCAT support for P775 cluster, but we will include recovery scenarios for other xCAT clusters in the future.
 
 ### P775 Cluster Overview
 
+The P775 cluster has a unique cluster service support environment that requires special setup and recovery. We advise that the xCAT administrator to reference "High Performance clustering using the 9125-F2C" Cluster guide to gain more detail about the P775 hardware and service capabilities. This section will introduce xCAT information about P775 Fail In Place (FIP) support. It also provide a sections about different serviceability scenarios that the xCAT administrator may perform when trying to recover from hardware failures.
 
+There is a separate P775 HW/SW Hardware Service Procedures document which is being used to track various service recovery procedures that will be executed on the P775 cluster. This document will be used by the IBM Service teams to walk through the proper recovery procedures by Hardware teams. Some of these activities will require some execution by the xCAT administrator. We will try and provide step by step procedures for some of the critical xCAT administrator work activities related to hardware recovery.
 
 ## IBM Power 775 Availability Plus (P775A+, FIP)
 
+The IBM Power 775 Availability Plus (P775A+) also known as "Fail In Place" (FIP) is a policy with P775 hardware that allows to keep selected failed hardware resources in place on the overall P775 cluster for the duration of the maintenance contract in a given customer deployment. In a large cluster, when a hardware failure occurs in the system, a recovery action of some type takes place to allow the system to continue to function without the failing hardware. The principle behind P775A+ is for key components, or resources, to provide spares at the time of deployment of a cluster rather obtaining replacement parts for each instance of failure. As resources fail, spare will be consumed and the failed resources will not be repaired until absolutely necessary. The intention is to provide enough spares at time of deployment to never have to repair these key components.
 
+The Toolkit for Event Analysis and Logging (TEAL) product will monitor events and log failures using the Service Focal Point (SFP) through the HMC, and Integrated Switch Network Manager (ISNM) on the xCAT EMS with TEAL listeners. It will log all hardware failures and events in TEAL tables that are located in the xCAT data base on the xCAT EMS. The xCAT administrator can use TEAL commands to reference the different events and alerts found in the P775 cluster. The admin should reference the TEAL and the ISNM documentation that is provided in the "High Performance clustering using the 9125-F2C" Cluster guide for more information.
 
+The Product Engineer (PE) is the IBM Hardware Service representative for the P775 cluster, and there is the IBM service support team (SWAT) that will help evaluate whether the current P775A+ information has reached the P775 cluster threshold. They will analyze hardware failures and the current status for the P775 Frame, CECs, and Octants. They will work with the P775 customer,and xCAT administrator to provide the proper service plan to replace or move P775 CEC and Octant P775A+ resources.
 
 Note: There was a P775 product naming change from P775 Fail In Place (FIP) to IBM Power 775 Availability Plus (P775A+) very late in the release schedule, so you may see P775A+ referenced as FIP iterated through this document.
 
 ### P775 Octant Failures
 
+The P775A+ environment is specified as the FIP Swap policy as hot, warm, and cold. The "hot" swap policy is where they can use the extra nodes as part compute processing, which provides additional processing power for production or non production activities. The "warm" policy is specified where the P775A+ nodes are powered up and made available to the P775 cluster, but they are not used with any production work load. The "cold" swap policy is where the P775A+ node resources are physically powered down and are brought online when required. The xCAT administrator with help of IBM service will need to make a decision on how they want to enable the resources, where they may be able to allocate some P775A+ resources into all three swap policies. The xCAT admin needs to keep track of the P775A+ resources. It would be get to place these available octants in a xCAT node groups such as fip_available. then place any P775 failed octants in a FIP defective node group such as fip_defective.
 
+The administrator needs to understand the type of P775 octant (node), and the type of failure found. There are different recovery procedures identified based on which P775 resource has failed, and the type of P775 octant is affected. The type of P775 octants are known as compute, login, xCAT Server Node (SN), and GPFS I/O Server nodes.
 
+The P775 cluster is mostly populated with compute octants, where the LPARs are diskless and contain system resources for HFI, memory and CPUs. There are certain rules that xCAT administrator will follow to specify when the compute node octant should be considered as failed. For the compute node octant failures, the LoadLeveler (LoadL) product will check the state of the compute node failures, and will remove the failed nodes from the LoadL resource group. These failed octants will not scheduled any LoadL jobs to failed octants. The xCAT administrator will power off the failed LPAR node, and place the octant in FIP failed "fip_defective" node group.
 
+The login node allows customers to have access into the P775 cluster. This login node contains HFI, memory, CPUs, but will also contain an ethernet I/O interface for the outside login capability. These login nodes are not listed in the LoadL resource compute group, but do have connectivity to LoadL to schedule and monitor LoadL jobs.
 
+The xCAT Service Node (SN) nodes are very important in the P775 cluster, since they contain the most I/O resources. They are used to install and manage the diskless compute nodes, and they actively communicate back to the xCAT EMS. The xCAT SN node contains HFI, memory, CPUs, and most of the I/O resources (ethernet, disks) on the P775 CEC. Each xCAT SN should have a backup xCAT SN that can be used if there are software or hardware resource failures that make the xCAT SN unresponsive. The xCAT administrator will follow a xCAT SN failover procedure so the P775 compute nodes can continue to work from the xCAT SN backup node. The xCAT administrator needs to actively debug the xCAT SN failure, and try to get it working as soon as possible. If the xCAT SN has failures that make the octant be listed as P775A+ failed node, they will need to allocate the required I/O resources to a different FIP octant in the P775 cluster. We will provide selected xCAT SN fail over and FIP based procedures later in this document.
 
+The GPFS I/O Server node is predominantly used to connect the Disk Extension Controller resources in the P775 cluster to a GPFS cluster. The P775 GPFS I/O Server node contains the HFI, memory, CPU, and selected SAS/FC I/O resources that provide connectivity to the Disk Extension drawers and GPFS storage. There are TEAL GPFS collectors that keep track of the disk I/O events provided by the GPFS subsystems.
 
 For non compute octant failures with xCAT SN and GPFS I/O server nodes, the administrators may need to move PCI cards to a different P775 octant based on the type of octant failure. If the current P775 CEC does not contain a functional P775A+ octant in the same P775 CEC, the IBM PE service rep may need to move PCI cards to a P775A+ node in a different P775 CEC. This will require the xCAT administrator to logically swap the LPAR node of the failed octant to now take over the P775 octant location information of the FIP octant in the xCAT DB. The first attempt should be to swap a bad octant to a FIP octant in the same P775 CEC since the xCAT administrator only needs to power down one P775 CEC for its recovery. If that's not possible, and we need to use a different P775 CEC, the xCAT administrator will need to power down both P775 CECs as part of the recovery.
 
+There are 2 phases of P775 Availability Plus (P775A+) support. The first phase requires the administrator to do most of the recovery operations using TEAL, LoadL, GPFS and xCAT commands working through step by step procedures. The second phase of P775 Availability Plus support in future P775 releases will provide more automatic recovery activities, based on P775 octant failures.
 
 ### Recovery Commands and Tasks
 
+The xCAT administrator will execute commands for LoadL, Teal, GPFS, and xCAT. It is important the admin reference the man pages for each of the commands being used with FIP tasks. We have provided an overview of the xCAT commands that will be used with P775 recovery environment here.
 
   * [swapnodes](http://xcat.sourceforge.net/man1/swapnodes.1.html) \- swap the I/O and location information in the xCAT db between two nodes. This command will assign the IO adapters from the bad octant over to the specified good FIP octant, where the current LPAR node name is not changed. This would mean that any pertinent I/O assignments is still contained in the current node object, but the octant LPAR id, and possibly MTMS information is swapped. The failed octant is then listed as a bad FIP node and should not be referenced until it is repaired. The swapnodes command will make updates for the ppc and nodepos table attributes. It is very important that the PE rep communicates what the real physical octant location when I/O resources are moved to the new FIP location.
   * [chvm](http://xcat.sourceforge.net/man1/chvm.1.html)/[lsvm](http://xcat.sourceforge.net/man1/lsvm.1.html) \- For Power 775, chvm is used to change the octant configuration values for the I/O slots assignment to LPARs within the same CEC. The administrator should use lsvm to get the profile content as a file, edit the content file, and node name with ":" manually before the I/O information which will be assigned to each node. The profile content can be piped into the chvm command, or modified with the chvm -p flag.
@@ -116,9 +130,11 @@ Writing CNM Alerts in TEAL to  file /var/log/gatherfip.CNM.Events
 Writing CNM Link Down information to /var/log/gatherfip.CNM.links.down
 Writing deconfigred resource information to /var/log/gatherfip.guarded.resources
 Writing Hardware service events information to /var/log/gatherfip.hardware.service.events
+Created compressed tar FIP based file /var/log/&lt;xCAT EMS&gt;.gatherfip.&lt;date_time&gt;.tar.gz
 
   * [lsdef](http://xcat.sourceforge.net/man1/lsdef.1.html) \- the lsdef command is used the list attributes for xCAT table definitions. For P775A+ and service recovery, it is important to know the VPD information that is listed for the Frame and CECs in the P775 cluster. The important attributes for vpd are hcp (hardware control point), id (frame id # or cage id #), mtm (model type, machine) serial (serial #). The lsdef command is also used to validate the P775 LPAR or octant information. The important attributes listed with LPARs are cons (console), hcp (hardware control point), id (LPAR/octant id #), mac (Ethernet or HFI MAC address), parent (CEC object), os (operating system), xcatmaster (installation server xCAT SN or xCAT EMS).
 
+To gather information about Frame objects:
 
 ~~~~
       lsdef frame -i hcp,id,mtm,serial
@@ -130,6 +146,7 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+To gather information about CEC objects:
 
 ~~~~
       lsdef f17c04  -i hcp,id,mtm,serial
@@ -141,6 +158,7 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+To gather information about LPARs (octants), you need to reference different attributes:
 
 ~~~~
       lsdef c250f03c01ap01-hf0 -i cons,hcp,id,mac,os,parent,xcatmaster
@@ -169,9 +187,12 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 
 ### P775A+ (FIP) xCAT Administrator Scenarios
 
+This section provides the expected xCAT administrator tasks that is required for P775A+ activities. The expectation is that this section will continue to be updated with additional scenarios when more service and recovery information is known from our P775A+ and service activities.
 
 
+The xCAT administrator should keep a close watch in regard to P775 cluster activities. These include keeping track of any P775 cluster resources and understanding if there are any hardware, network, and software issues found. It is important that the P775 admin read through the "High Performance Clustering using the 9125-F2C" (P775 Cluster) guide , and gain a good understanding the TEAL and ISNM infrastructure and commands executed to track the P775 hardware and HPC software events. These include P775 hardware events from the Service Focal Point (SFP) that are created on the Hardware Management Console (HMC), and then placed in the Teal tables in the xCAT DB on the xCAT EMS. The P775 admin should also understand the ISNM commands used to manage the HFI switch environment, where there are ISNM tables in the xCAT DB, and configuration files placed on the xCAT EMS that will track the P775 HFI configuration and link errors.
 
+The administrator should setup xCAT "FIP" node groups that should be used working with P775A+ environment. There should be one xCAT node group called "fip_defective" for any found P775 defective nodes or octants. There should be a second xCAT node group "fip_available" that should list the P775A+ available nodes or octants. You can use the xCAT mkdef command to create the node groups, and then use the chdef command to associate any P775 nodes (octants) to the proper node group.
 
 ~~~~
     mkdef -t group -o fip_defective  (create a fip_defective group that should be empty)
@@ -181,6 +202,7 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 
 
 
+There is an xCAT script called "gatherfip" that is installed on the xCAT EMS that will track many of the P775 hardware and ISNM events. This script is available to the xCAT administrator to execute on the xCAT EMS where it will create files for ISNM, SFP, and deconfigured resources into files and a tar package in /var/log directory which can sent to IBM service team.
 
 ~~~~
      # gatherfip
@@ -192,7 +214,9 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+The xCAT administrator may want to check the current state of P775 frame, cecs, and lpars (octants). There are xCAT commands that can be used to track hardware configuration information. Here is some information for important xCAT commands rinv, rpower, lsdef, and lsvm that will provide current status of P775 cluster.
 
+The rinv command retrieves hardware configuration information for powercode (frame) and firmware (cec) levels using "firm" attribute. It also specifies any deconfigured resources with "deconfig" attributes from the FSP for the P775 CECs.
 
 ~~~~
      #rinv frame03 firm        (P775  frame)
@@ -224,6 +248,7 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+The rpower command is used to logically power off/on and track the state of P775 LPARs (octants), CEC (fsp), and frame (bpa). It has different attributes based on the hardware type of the node object(s) being targeted.
 
 ~~~~
      For Frame objects: rpower noderange [rackstandby|exit_rackstandby|stat|state]
@@ -239,7 +264,9 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+The lsdef command is used the list attributes for xCAT table definitions. For P775A+ and service recovery, it is important to know the VPD information that is listed for the Frame and CECs in the P775 cluster. The important attributes for P775 vpd are hcp (hardware control point), parent, id (frame id/cage id), mtm (model type machine) and serial number.
 
+To gather hcp and vpd information about Frame objects
 
 ~~~~
      # lsdef frame03 -i hcp,id,mtm,serial,parent   (P775 Frame)
@@ -252,6 +279,7 @@ Writing Hardware service events information to /var/log/gatherfip.hardware.servi
 ~~~~
 
 
+To gather hcp and vpd information about CEC objects
 
 ~~~~
      # lsdef cec01 -i hcp,id,mtm,serial,parent  (P775 CEC)
@@ -280,6 +308,7 @@ For xCAT LPARs(octants), it is important to reference a different set of attribu
 
 
 
+The lsvm command is used to list the octant configuration and I/O slots assignment for P775 CECs and LPARs. The administrator should use lsvm to get the profile content information to help track any I/O assignment changes being made to LPAR or CEC. This is very important to track the octant information for the xCAT SN when there are changes required with P775 nodes.
 
 ~~~~
      # lsvm cec10  (P775 CEC with I/O resources)
@@ -332,6 +361,7 @@ For xCAT LPARs(octants), it is important to reference a different set of attribu
 
 ### P775A+ (FIP) Compute Node Implementation
 
+The P775A+ activity with compute nodes/octants is to keep track of the different hardware issues found with compute nodes. IBM will provide the customer more P775 compute nodes than they paid for as part of P775A+, and has choices in regard to how they use the P775A+ (FIP) nodes. The P775A+ environment is specified by using a P775A+ Swap policy as hot, warm, and cold. The "hot" swap policy is where they can use the extra P775A+ nodes as part compute processing, which provides additional processing power for production or non production activities. The "warm" policy is specified where the P775A+ nodes are powered up and made available to the P775 cluster, but they are not used with any production work load. The "cold" swap policy is where the P775A+ node resources are physically powered down and are brought online when required. The xCAT administrator with help of IBM service will need to make a decision on how they want to enable the P775A+ resources. They may be able to allocate P775A+ (FIP) resources into all three swap policies. They will need to manually keep track on how the P775A+ resources are being allocated for their application workloads.
 
 When the compute node has lost CPU/memory resources or HFI link connections where the node is no longer appropriate to be used as a compute node with LoadLeveler application activity, then the xCAT administrator will need to remove the bad octant (node) from the LoadL resource pool so the node is no longer scheduled for any applications. Depending on the swap policy, the admin will decide which action is required.
 
@@ -339,12 +369,15 @@ When the compute node has lost CPU/memory resources or HFI link connections wher
   * warm swap policy - the administrator removes the bad node from the LoadL resource pool, places the bad octant/node in the P775A+ (FIP) failed node group fip_defective. They may then set up an additional FIP available compute node to be included in the LoadL resource pool.
   * cold swap policy - the administrator removes the bad node from the LoadL resource pool, places the bad octant/node in the P775A+ (FIP) failed node group fip_defective. Then they may need to power up the CEC that the FIP available node is in (if it is not already on), power on the octant to diskless boot the compute node, and then place the compute nodes in LoadL resource pool.
 
+The P775 admin needs to understand how the application environment is configured by LoadLeveler product. They require all the LoadL packages to be installed, and the configuration working appropriately for the P775 cluster. Please reference LoadLeveler documentation to gain more knowledge and detail about the LoadL commands and procedures used with P775A+ (FIP). [Tivoli Workload Scheduler LoadLeveler library](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.loadl.doc/llbooks.html) The P775 admin may also want to reference the xCAT/HPC Integration document on how to setup LoadL on your P775 cluster:
 
 [Setting_up_LoadLeveler_in_a_Statelite_or_Stateless_Cluster](Setting_up_LoadLeveler_in_a_Statelite_or_Stateless_Cluster)
 
 #### P775A+ Hot Swap Compute Node Scenario
 
+The P775A+ activity with P775 CN nodes/octants is to make sure that we have a selection of P775A+ nodes available in the current LoadL application workload resource configuration. This means that the hot or warm P775A+ nodes have been installed with the proper diskless images so they are ready to handle execution of applications working with LoadL configurations.
 
+The understanding is that the customer should keep the LoadL workload resources under the maximum threshold specified by P775A+ process. The customer may want to denote LoadL "features" resource pool configurations that can be used by the P775A+ available octants, and note selected features for partially restricted P775 octants where certain memory or CPU resources are tainted. The P775 admin needs to make sure all P775A+ FIP defective octants are no longer being allocated with active LoadL resources. If bad P775 octants get fixed by IBM service in the P775 cluster, they can be added back into LoadL configuration.
 
     *  Admin has noted a failure with compute node (f1c1lp25) with bad octant (25) in cec1 where resources (HFI, memory, CPU)
        have made the octant no longer is usable with the LoadL cluster. The P775 admin can note issues with resources through
@@ -377,7 +410,10 @@ When the compute node has lost CPU/memory resources or HFI link connections wher
 
 #### P775A+ Warm Swap Compute Node Scenario
 
+The P775A+ activity with P775 CN nodes/octants for the P775A+ warm compute node scenario is to make sure that we have a selection of P775A+ nodes are made available in the P775 cluster.
 Warm spares, consume less power and cooling energy because they are booted to partition standby and therefore are not used by applications. They come to full partition boot much more quickly than spare nodes that are powered off. 
+They also do not require a reIPL of their drawer to deploy them. The understanding is that the customer should keep the LoadL workload resources under the maximum threshold specified by P775A+ process. The customer may want to denote LoadL "features" resource pool configurations that can be used by the P775A+ available octants, and note selected features for partially restricted P775 octants where certain memory or CPU resources are tainted. 
+The P775 admin needs to make sure all P775A+ FIP defective octants are no longer being allocated with active LoadL resources. If bad P775 octants get fixed by IBM service in the P775 cluster, they can be added back into LoadL configuration.
 *  Admin has noted a failure with compute node (f1c1lp25) with bad octant (25) in cec1 where resources (HFI, memory, CPU) have made the octant no longer is usable with the LoadL cluster. The P775 admin can note issues with resources through deconfigured resources found in the specified P775 cecs.
 
 ~~~~
@@ -407,6 +443,8 @@ Since the warm node is of standby state, the admin will need to power up the P77
 
 (4) The admin can now update the LoadL resource configurations to add the new cec12 nodes, and remove bad CN octant f1c1lp25 to selected LoadL feature configuration files and resource pools. Please reference LoadL documentation for details.
 
+The admin will then want to remove the bad compute node octant f1c1lp25 from the LoadL "feature" configuration file.
+The admin may want to modify the feature configuration working with generated string, and then make sure the LoadL service and compute nodes pickup the new feature configuration file for cec12 nodes and remove the bad octant.
 
 ~~~~
         llconfig -N -h f1c1lp25  -d feature
@@ -424,7 +462,13 @@ Since the warm node is of standby state, the admin will need to power up the P77
 
 #### P775A+ Cold Swap Compute Node Scenario
 
+The P775A+ activity with P775 CN nodes/octants for the P775A+ cold compute node scenario is to make sure that we have a selection of P775A+ nodes are made available in the P775 cluster. These P775A+ nodes were initially validated at P775 system bring up, but are not currently active in the P775 cluster including LoadL application workload resource configuration. 
+This means that the cold P775A+ nodes need to be installed with proper diskless images so they can handle execution of applications working with LoadL configurations. 
+This scenario will require the P775 admin to activate these new P775A+ FIP available octants to be included as "hot" or warm compute node P775A+ resources being available for LoadL configuration.
 
+The understanding is that the customer should keep the LoadL workload resources under the maximum threshold specified by P775A+ process. 
+The customer may want to denote LoadL "features" resource pool configurations that can be used by the P775A+ available octants, and note selected features for partially restricted P775 octants where certain memory or CPU resources are tainted. 
+The P775 admin needs to make sure all P775A+ FIP defective octants are no longer being allocated with active LoadL resources. If bad P775 octants get fixed by IBM service in the P775 cluster, they can be added back into LoadL configuration.
 
 *  Admin has noted a failure with compute node (f1c1lp25) with bad octant (25) in cec1 where resources (HFI, memory, CPU)  have made the octant no longer is usable with the LoadL cluster. The P775 admin can note issues with resources through  deconfigured resources found in the specified P775 cecs.
 
@@ -451,6 +495,7 @@ available "cec12", and validate that all expected resources are avaialble.
 ~~~~
 
 (3) The admin needs to update all the cec12 node definitions  making sure they have the appropriate node attributes defined  for hardware control, xCAT MN/SN, and installation. The admin then needs setup the proper diskless installation environment  on the xCAT EMS and target xCAT SN, where all the compute nodes are installed to appropriate levels for HPC applications.
+The admin should reference the installation setup and execution specified in the   xCAT Hierarchical Cluster documentation in sections where they describe "Define and Install cluster Nodes".
 
 [Setting_Up_an_AIX_Hierarchical_Cluster]
 [Setting_Up_a_Linux_Hierarchical_Cluster]
@@ -475,9 +520,11 @@ available "cec12", and validate that all expected resources are avaialble.
 
 ### P775A+ (FIP) Login Node Implementation
 
+The P775A+ activity with P775 Login nodes/octants is to make sure that we have proper P775A+ nodes available in the P775 CEC that contains an available ethernet adapter, and is available to the same xCAT SN. As with compute nodes, the login nodes are diskless, so they contain octant resources of HFI, CPU and memory. But they do need to have and ethernet I/O resource be included in the octant configuration. There are multiple P775 login nodes in the cluster, so the plan is that the P775 administrator will instruct the users to use one the other login nodes, while they rebuild a new login node from an available P775A+ resource. Based on the login node failure, the admin will need to locate an P775A+ octant, and working with PE support move the proper I/O ethernet adapter resource to a P775+ octant. The admin executes xCAT "chvm" to logically allocate I/O resources to new designated P775A+ node. They will execute xCAT swapnodes command where you place the bad octant into fip_defective node group, and allocate new octant as the new login node definition if they are in the different CEC. The admin will need to see if the new login node requires a new ethernet "MAC" address to be used, and will install the new P775 login node from the appropriate xCAT SN with same OS diskless image that was used with the previous login node.
 
 #### Login node Replace Ethernet/HFI Scenario
 
+This P775+ scenario specifies the xCAT admin activity required to move or replace a bad octant being supported as a P775 working in the same P775 CEC. The expectation is that the xCAT admin has noted that there is a failure with both an ethernet adapter and that the octant (LPAR id 1) with P775 login node "logincec3n1". The P775 admin has identified an available P775A+ FIP octant 1 (LPAR id 5) xCAT node "cec3n5" in the same CEC "cec3" can be used to setup
 
     *  Admin has noted a failure with cec3 octant0 where communication is lost to HFI and ethernet on P775 login node "logincec3n1.
        It was found that node logincec3n1 seeing decongifured resources in octant 0 for cec3.
@@ -545,11 +592,14 @@ available "cec12", and validate that all expected resources are avaialble.
 
 ### P775A+ (FIP) xCAT Service Node Implementation
 
+The P775A+ activity with P775 xCAT SN nodes/octants is to make sure that we have proper P775A+ nodes available in the P775 CEC that contains an available I/O resources including an ethernet adapter, and SAS disk adapters. Since the xCAT SN is very prominent in the P775 cluster, the administrator needs to actively recover the xCAT SN very quickly. It would be advantageous to have the available P775A+ resources made available in the same P775 CEC as the current xCAT SNs. This will help the recovery where only one P775 cec will need to be brought down when looking to reorganize the I/O resources to a new P775A+ available resource. Since the xCAT SN CEC has most of the I/O resources, the complexity of the xCAT SN failure will require additional debug activity, and additional xCAT administrator tasks to recover the xCAT SN.
 
+The first task is to make sure that the current backup xCAT SN is working in the P775 cluster, and admin will execute the xCAT SN failover tasks, where the xCAT compute nodes are allocated over to the xCAT SN backup node. After you accomplish the recovery of the failed xCAT SN, you then want to reallocate the xCAT compute nodes back to their primary xCAT SN. This xCAT SN failover scenario is documented in the appropriate xCAT AIX/Linux Hierarchical Cluster documents.
 [Setting_Up_a_Linux_Hierarchical_Cluster]
 [Setting_Up_an_AIX_Hierarchical_Cluster]
 
 
+The recovery flow of the xCAT SN, is to first debug the issue of the xCAT SN, where it is best to recover the xCAT SN without walking through the P775A+ process. But if there is an issue with the P775 xCAT SN octant, the admin will need to work closely with the IBM PE service representative to understand the xCAT SN hardware failure. The P775 recovery is to power down the P775 CECs for both the failed xCAT SN and for the P775 CEC where the P775A+ available octant is located. The IBM PE then makes sure the appropriate physical I/O ethernet and disk resources are moved to the new P775A+ (FIP) available octant. The xCAT admin will execute the xCAT "chvm" command to allocate the I/O ethernet adapter and the SAS disk I/O resources to a new designated P775A+ node octant. The admin will execute xCAT "swapnodes" command where you place the bad octant into fip_defective node group, and allocate new P775A+ octant as the new xCAT SN node definition. Based on the xCAT SN hardware failure, the admin may need to do multiple tasks.
 
 For a new ethernet adapter, they will need to retrieve new ethernet MAC address for the xCAT SN. For a new replaced SAS disk, the xCAT admin will reinstall the xCAT SN using the same xCAT OS disk full image used by the previous xCAT SN octant. If the xCAT SN needs to be moved to a different P775 CEC, than the admin needs to make sure the VPD and the remote power attributes are reflected in the xCAT SN object. Once the new xCAT SN is properly up and running to the satisfaction of the xCAT administrator they can plan to execute the xCAT SN fail over tasks to move the xCAT compute nodes back to the rebuilt primary xCAT SN.
 
@@ -558,6 +608,7 @@ For a new ethernet adapter, they will need to retrieve new ethernet MAC address 
 
 #### xCAT Service Node Ethernet/HFI scenario in same CEC
 
+This P775A+ scenario specifies the xCAT admin activity required to move or replace a bad octant being supported as an xCAT SN working in the same P775 CEC. The expectation is that the xCAT admin has noted that there is a failure with both an ethernet adapter and that the octant 0 (LPAR id 1) with xCAT SN "xcatsn1" is not working. The P775 admin has identified an available P775A+ octant 1 (LPAR id 5) xCAT node "cec1n5" in the same CEC "cec1" can be used to setup
 
 *  Admin has noted a failure with cec1 octant0 where communication is lost to HFI and ethernet on xCAT SN "xcatsn1".
 It was found that xcatsn1 is seeing decongifured resources in octant 0 for cec1.
@@ -573,6 +624,7 @@ It was found that xcatsn1 is seeing decongifured resources in octant 0 for cec1.
 
 (2) Admin contacts IBM Service indicating that there is a bad xCAT SN octant where a PE person will be available to    physically move the I/O resources from octant 0 (LPARid 1) to octant 1 (LPARid 5) in cec1.
 (3) Admin will execute a LoadL drain any compute notes found on cec1 and temporarily make them unavailable to LoadL resources.  If the xcat SN is also the LoadL manager server, make sure that LoadL is properly working on the LoadL backup server.
+The admin will then shutdown the cec1 lpars "cec1nodes" and xCAT SN "xcatsn1", and then power off cec1.
 
 ~~~~
          llctl -h  cec1nodes drain     (drain CNs from LoadL)
@@ -643,6 +695,7 @@ After installing, start the hardware server manually if it doesn't start:
 
 #### xCAT Service Node Disk Replacement scenario on a Different CEC
 
+This P775A+ scenario specifies the xCAT admin activity required to move or replace a bad octant being supported as an xCAT SN working in a different P775 CEC. The expectation is that the xCAT admin has noted that there is a failure with both a disk,and that the octant 0 (LPAR id 1) with xCAT SN "xcatsn1" is not working in "cec1". The P775 admin identified an available P775A+ FIP octant 0 (LPAR id 1) with xCAT node "fipcec2n1" which is in a different CEC "cec2" that can be used to setup the xCAT SN.
 
     *  Admin has noted a failure with cec1 octant0 where communication is lost to HFI and the disk is bad on xCAT SN "xcatsn1".
         It was found that xCAT SN xcatsn1 is seeing deconfigured resources in octant 0 for cec1.
@@ -727,13 +780,17 @@ After installing, start the hardware server manually if it doesn't start:
 
 ### P775A+ GPFS I/O Node Implementation
 
+The P775A+ support for the P775 GPFS I/O server nodes and the P775 Disk Enclosure is executed directly by the IBM Service team working with GPFS service documentation. http://publib.boulder.ibm.com/epubs/pdf/a7604134.pdf
 
+The P775 admin should reference GPFS documentation on how to implement the installation and configuration of the GPFS I/O node and assorted disk configurations being used with the P775 cluster. Here is the location of GPFS Documentation. http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/index.jsp?topic=/com.ibm.cluster.gpfs.doc/gpfsbooks.html
 
+The P775 administrator may reference our xCAT integration with GPFS documentation below for guidance, but will need to work directly with the GPFS documentation working in the P775 cluster. [Setting_up_GPFS_in_a_Statelite_or_Stateless_Cluster]
 
 If an IO node fails, it will be redeployed where a Compute node was originally deployed, and the Compute node will be redeployed in the failing node position. In other words, the IO node and Compute node functions are swapped between physical hardware. If an IO node experiences a failure in a processor, it can be swapped with up to 7 Compute nodes in the same drawer before it needs to be redeployed outside of that drawer. In that case, the adapter cards and cables will also have to be redeployed. If there is an adapter card failure, the adapter card is serviced in the typical manner and does not fall within the domain of the FIP policy. If an adapter slot fails and there are no spares in the drawer, or there is no more Compute resource within the drawer to be swapped wit the IO node, the IO node, adapter cards and cables can be redeployed to the backup drawer. While disk failures fall into the category of Fail in place, they are managed in a different manner. Recovery is done in the software RAID function in GPFS. Once the number of failures reaches the Refresh Threshold, GPFS reports the problem as a serviceable event and IBM service can then be dispatched to repair the failures.
 
 #### GPFS I/O Node Replacement scenario in the same CEC
 
+This P775+ scenario specifies the xCAT admin activity required to replace the bad I/O octant being supported as a P775 working in the same P775 CEC. Octant 0 along with PCI slots containing SAS adapters defines an LPAR that run the GPFS VDisk code. Octant 1 can be defined as a backup for GPFS.The expectation is that the xCAT admin has noted that there is a failure with the octant 0 (LPAR id 1) with P775 Vdisk node "Iocec9n1". The P775 admin has identified an available P775A+ FIP octant 1 (LPAR id 5) xCAT node "cec9n5" in the same CEC "cec9" can be used to setup.
 
     *  Admin has noted a failure with cec9 octant0 on P775 I/O node " Iocec9n1. with bad octant in cec9 where resources (HFI, memory, CPU) have made the octant no
     longer is usable. The P775 admin can note issues with resources through deconfigured resources found in the specified P775 cecs.
@@ -764,6 +821,7 @@ If an IO node fails, it will be redeployed where a Compute node was originally d
 
 #### GPFS I/O Node replacement scenario on a different CEC
 
+This P775+ scenario specifies the xCAT admin activity required to replace the bad I/O octant being supported as a P775 working on a different P775 CEC. If there is adapter card failure and made the octant no longer is usable. And there are no spares in the drawer, or there is no more compute resource within the drawer to be swapped wit the IO node, the admin should consider to redeploye the IO node, adapter cards and cables to the backup drawer.
 
     *  Admin has noted a failure with cec9 octant0 on P775 I/O node "Iocec9n1. with adapter card failure. The P775 admin can note issues with resources
     through deconfigured resources found in the specified P775 cecs.
@@ -809,9 +867,11 @@ If an IO node fails, it will be redeployed where a Compute node was originally d
 
 ### Updating and Recovery of BPA/FSP Firmware
 
+The admin should plan to upgrade the firmware for both the Bulk Power Code (BPC), and the CEC firmware. This is accomplished by using the "rflash" xCAT command from the xCAT EMS. The admin should download the supported GFW from the IBM Fix central website, and place it in a directory that is available to be read by the xCAT EMS. The admin will use the "rinv" command to list the current firmware levels and location of the frames and CECs:
 
 #### BPC and GFW Update Scenario
 
+The admin needs to update the BPC and GFW at different times during the life of the P775 cluster. The support of power code and CEC GFW are required when mandatory updates are required to work with the P775 frames. The P775 power code update will usually be a disruptive activity, so the xCAT admin should plan this activity when the cluster can be taken down for maintenance. The support of GFW installation on the P775 CEC may be disruptive during the early stages of the P775 hardware support. It is good practice to check the state of the frame power code and the CEC firmware by executing the rinv command prior to and after the rflash command that executes the BPC and GFW updates to the P775 frame and cecs.
 
     The admin checks the current levels of the power code being used for the target P775 frame.
     The information provided back for the BPC will contain the following BPC power code data.
@@ -846,6 +906,7 @@ If an IO node fails, it will be redeployed where a Compute node was originally d
 ~~~~
 
 
+The admin checks in with the IBM service to see if they need to upgrade the P775 BPC power code or CEC GFW. If it is mandated the admin should schedule maintenance time on the P775 cluster to update firmware levels for the frame and cecs. The admin will download the latest supported release power code and GFW available from IBM Fix central. It is important that the admin read the "Release note" information provided with the power code and GFW releases. On occasion there may be a requirement to have a selected power code level that needs to be synchronized when doing an update for CEC firmware level. The admin places the new power code and GFW versions into a selected directory that is located on the xCAT EMS. The admin should power off all of the P775 cecs located on the P775 frame if they plan to upgrade the frame power code. The admin first executes the rflash command to upgrade the frame BPC power code (estimated 45-50 minutes)to completion. The admin now upgrades the GFW firmware level on the target P775 cecs (estimated 75-85 minutes) to completion. If there are issues during the firmware upgrades for power code and firmware, there is a recovery support in rflash that can be used to place the firmware to a previous level documented below.
 
     (1) rinv  command  was executed above
     (2) Admin creates a /tmp/fw directory on the xCAT EMS, where they can place GFW updateimages.
@@ -882,6 +943,7 @@ If an IO node fails, it will be redeployed where a Compute node was originally d
 
 #### BPC and GFW Recovery Scenario
 
+The admin executes firmware updates for BPC and GFW at different times during the life of the P775 cluster. At some point the admin may run into a firmware upgrade failure during the "rflash --activate disruptive" execution. When this happens the xCAT admin needs to run through a procedure to recover from this firmware failure. We anticipate that this flashing firmware failure will happen mostly with P775 cecs, so we have documented the GFW recovery procedure used to recover the P775 system when the firmware is referenced from the permanent side(P-side) instead of the expected temporary side (T-side) "Current Boot Side P/P" which is the expected behavior from the rflash firmware update.
 
     (1) Admin checks if the current power on side is permanent (P-side) with the rinv command:
 
@@ -937,6 +999,7 @@ If an IO node fails, it will be redeployed where a Compute node was originally d
 
 ### Replace hdisk configuration for GPFS nodes
 
+The P775 admin should reference the GPFS service documentation to replace or change GPFS disk I/O environment.
 
 ## Hardware Service Support Activities
 
@@ -948,9 +1011,11 @@ Recovery actions and procedures are performed after a hardware service action is
 
 ## Preparation Procedures
 
+The IBM Power 775 preparation procedures of hardware replacement will describe the procedures the admin need to implement ahead of the P775 hardware failures. It will provide procedures for preparation before hardware failures and hardware service actions. In a large cluster, when a hardware failure occurs in the system, the preparation action of some type takes place to make the system possible to recovery from the failing hardware. The expectation is that this section will continue to be updated with additional scenarios when more service and preparation information is known from our P775A+ and service activities. When a service action is performed, you must first consider if it will impact any nodes' function or performance. If it is determined that it will affect the function or performance, there may be a procedure that must be run to first prepare for the impact. Consideration is given on whether the node's function will be taken away during the service action. The following sub-sections describe what must be considered for each node type with respect to functional impacts.
 
 ### CEC Down Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of CEC down activities. The admin should first determine the types of nodes in the CEC. Then dump the processor speeds for each node in the CEC drawer and store them. The preparation procedures are different with the different types of node. For a compute node you want to preparation, the procedure is easy, and the steps only contained draining the jobs LoadLeveler and move the compute nodes from LoadL resource pool to make it can be used by LoadL again. But for an non-compute node, the procedure is a little bit complex. See the specified types of node preparation in the below sections.
 
     (1) Admin checks processor speeds for each node in the CEC drawer and store them
 
@@ -972,6 +1037,7 @@ Recovery actions and procedures are performed after a hardware service action is
 
 ### Compromised SuperNode Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of compromised superNode activities. When a superNode is going to be down, it is important to decide how to handle each node type in the superNode's CECs and act appropriately. Generally, a superNode is down because of an HFI network issue and not because of something that causes all of the CEC drawers associated with the superNode to go down. The admin should first determine the types of nodes in the CEC. The preparation procedures are different with the different types of node.
 
   * For a compute node you want to preparation, the procedure is easy, and the steps only contained draining the LoadLeveler jobs and move the compute nodes from LoadL resource pool
 
@@ -988,6 +1054,7 @@ reference the section of Login Node Preparation below.
 
 ### Frame Down Preparation ( Non Concurrency )
 
+This section provides the expected xCAT administrator tasks that is required for preparation of frame down activities. These activities are taken when both BPAs are having an issue where the connection of frames are lost.When a full frame of CEC drawers must come down, it is important to determine the types of nodes in the CEC. The preparation procedures are different with the different types of node.
 
 For each CEC drawer perform CEC Down Preparation by reference the section CEC Down Preparation. The admin may wish to perform the referenced node preparation steps for each node type rather than breaking it down by CEC drawer.
 
@@ -1003,6 +1070,7 @@ For each CEC drawer perform CEC Down Preparation by reference the section CEC Do
 
 ### Frame Down Preparation ( Concurrency )
 
+This section provides the expected xCAT administrator tasks that is required for preparation of frame down activities.These activities are taken when only one BPA need to be replaced. During the replacement of a BPCH, the IBM service representative will prompt the xCAT administrator to perform tasks so the new BPCH becomes managed.
 
     (1) Archive the xCAT database
 
@@ -1036,6 +1104,7 @@ For each CEC drawer perform CEC Down Preparation by reference the section CEC Do
 
 ### Frame Low Power Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of frame low power activities. Frame low power should only have a serious impact on the compute nodes or special utility nodes that require full processor speed. Storage nodes and other types of nodes should be able to absorb the impacts caused by lower power. However, if the frame has a customized node type that is susceptible to issues when the processor speed is less than maximum, it should be treated as a compute node.
 
 Admin should store some important data for later use.
 
@@ -1055,6 +1124,7 @@ For all compute nodes in the frame, admin should follow the procedure that Compu
 
 ### Filesystem Down Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of filesystem down activities. If the filesystem is coming down, Toolkit for Event Analysis and Logging (TEAL) product which monitor events and log failures using the Service Focal Point (SFP) through the HMC will alter the admin. Admin should use LoadLeveler to drain all jobs in the cluster, and use GPFS procedures for quiescing the filesystem.
 
     (1) The P775 admin should first "drain" the compute node octants f1c1ln from LoadL on cec1 if node is still active on a job,
        and then shutdown the bad octant. In most cases the LoadL environment may automatically execute this activity. The admin
@@ -1073,6 +1143,7 @@ For all compute nodes in the frame, admin should follow the procedure that Compu
 
 ### PCI Resource Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of PCI Resource activities. When a PCI resource (card, cable, interposer) is to be replaced, admin should consider the function it provides and the impact to the cluster of the loss of that function. The activities are different with the hardware types that connected to the PCI adapter.
 
 If the PCI resource is used to connect to a p775 disk enclosure, admin should go back to the hardware service table and look for that resource among the DE FRU Types and follow that procedure. Reference the GPFS service document http://publib.boulder.ibm.com/epubs/pdf/a7604134.pdf
 
@@ -1084,6 +1155,7 @@ If the PCI resource is used to connect to a disk enclosure other than a p775 dis
 
 ### Compute Node Preparation
 
+This section provides the expected xCAT administrator tasks that is required for compute node preparation activities. Before a service action that will impact a compute node, admin should use LoadLeveler to Drain jobs from compute nodes in that frame. If low power mode is entered before the nodes are drained, the administrator may wish to vacate the running jobs. Depending on the checkpoint policy, the jobs may have to restart from the beginning or after the most recent checkpoint.
 
     (1) The P775 admin should first "drain" the compute node octant f1c1lp25 from LoadL on cec1 if node is still active on a job. In most cases the LoadL environment may automatically execute this
     activity. The admin should then vacate "flush" this bad octant so it does not try to restart on the LoadL queue
@@ -1121,6 +1193,7 @@ If the PCI resource is used to connect to a disk enclosure other than a p775 dis
 
 ### Service Node Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of service node activities. Since the xCAT SN has most of the I/O resources and the complexity software configuration, xCAT admin should take more attention to the SN hardware failure. If there is a PCI adapter failure, admin should consider to move the SN to the backup compute node in the same CEC with other good PCI resource. If there is a harddisk failure, admin may consider to move the SN to to the backup CEC. Admin should run xCAT command snmove to have the compute nodes use the backup xCAT SN.
 
 
 ~~~~
@@ -1134,6 +1207,7 @@ If the PCI resource is used to connect to a disk enclosure other than a p775 dis
 
 ### Storage Node Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of storage node activities. Before a service action that will impact a storage node for GPFS, admin should assure that there is a backup node for that GPFS function that will provide access to the filesystem. If there is not, consider repairing the down backup node first. If there is no alternative to repairing this node, the filesystem will be coming down, admin should take the activities described in the section Filesystem Down Preparation.
 
     For setting up a GPFS I/O node, reference the document:
 [Setting_up_GPFS_in_a_Stateful_Cluster]
@@ -1142,6 +1216,7 @@ If the PCI resource is used to connect to a disk enclosure other than a p775 dis
 
 ### Login Node Preparation
 
+This section provides the expected xCAT administrator tasks that is required for preparation of login node activities. Before a service action that will impact a login node, admin should assure that there is a backup login node for users. If the backup, or other login node is down, consider repairing that node first. If it is not possible to repair the other login node(s) first, the cluster will become unavailable to users. Users should be informed, and jobs should be drained.
 
     For setting up a login node, refer xCAT document:
 [Setting_Up_IBM_HPC_Products_on_a_Statelite_or_Stateless_Login_Node]
@@ -1156,9 +1231,11 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 ## Recovery Procedures
 
+The IBM Power 775 recovery procedures of hardware replacement will describe the procedures of the P775 hardware recovered from hardware failures. It will provide procedures for recovery from hardware failures and hardware service actions. In a large cluster, when a hardware failure occurs in the system, a recovery action of some type takes place to allow the system to continue to function without the failing hardware. Although the intention is to provide enough spares at time of deployment to never have to repair these key components, the hardware replacement and repair are unavoidable. The principle of the recovery procedure of hardware replacement is that there is no need for the admin to rebuild the whole procedure of setting up a cluster after the hardware replacement, but only need to take necessary steps to recover back to the status before the hardware failure. The expectation is that this section will continue to be updated with additional scenarios when more service and recovery information is known from our P775A+ and service activities.
 
 ### Recover from A+ QCM failure
 
+This section provides the expected xCAT administrator tasks that is required for recovery from A+ QCM failure activities. The admin should first make the processors from deconfiguration status to the configuration status. This can be done with the ASMI (Advanced System Management Interface). This will make the hardware be awared by the firmware. Re-IPL cec is necessary to make this change active. The admin can use xCAT rpower command, and then the node whose QCM is replaced can be recovered. The recovery procedures are different with the different types of node. For a compute node you want to recovery, the procedure is easy, and the steps only contained booting the node and put it into LoadL resource pool to make it can be used by LoadL again. But for an non-compute node, the procedure is a little bit complex. The administrator should also move the nodes recovered from the xCAT node group called "fip_defective". You can use the xCAT chdef command to associate the nodes from the group.
 
     Aadmin should make the hardware which is replaced be known to the firmware.There are two ways to make the hardware configuration, first is
     use ASMI, the second is use xCAT command "rspconfig procdecfg=configure:processingunit:id". The steps below describes how to set the QCM
@@ -1202,6 +1279,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### Compute Node Scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with QCM failure. The expectation is that the xCAT admin has noted that the failure of the octant's QCM failure has been recovered. Administrator need to consider to rebuild a new computer node following the steps below.
 
     (1) If the node is a compute node, you need to boot the node first.
 
@@ -1231,6 +1309,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### Login node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with QCM failure. The expectation is that the xCAT admin has noted that the failure of the octant's QCM failure has been recovered. Administrator need to consider to rebuild a new login node following the steps below.
 
     (1) The admin can use lsvm to check the hardware resource of the compute node, assign the IO to the login node, and use chdef to remove the node from the group "fip_defective".
        Note that when running xCAT "chvm", you should make sure that the node is in "power off" status. You can use "rpower node1 state" to check the node status.
@@ -1258,6 +1337,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### Service node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with QCM failure. The expectation is that the xCAT admin has noted that the failure of the octant's QCM failure has been recovered. Administrator need to consider to rebuild a new service node following the steps below.
 
     (1) The admin can use lsvm to check the hardware resource of the compute node, assign the IO to the service node, and use chdef to remove the node from the group "fip_defective".
        Note that when running xCAT "chvm", you should make sure that the node is in "power off" status. You can use "rpower node1 state" to check the node status.
@@ -1298,6 +1378,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### GPFS I/O node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with QCM failure. The expectation is that the xCAT admin has noted that the failure of the octant's QCM failure has been recovered. Administrator need to consider to rebuild a new GPFS I/O node following the steps below.
 
     (1) If the node is a GPFS I/O node, you need to boot the node first.
 
@@ -1324,9 +1405,11 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 ### Recover from A+ HFI Hub failure
 
+This section provides the expected xCAT administrator tasks that is required for recovery from A+ HFI Hub failure activities. The HFI Hub includes switching function and the optical modules. The admin should only consider to rebuild the node. The recovery procedures are different with the different types of node. For a compute node you want to recovery, the procedure is easy, and the steps only contained booting the node and put it into LoadL resource pool to make it can be used by LoadL again. But for an non-compute node, the procedure is a little bit complex. The administrator should also move the nodes recovered from the xCAT node group called "fip_defective". You can use the xCAT chdef command to associate the nodes from the group.
 
 #### Compute node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with HFI Hub failure. The expectation is that the xCAT admin has noted that the failure of the octant's HFI Hub failure has been recovered. Administrator need to consider to rebuild a new computer node following the steps below.
 
     (1) If the node is a compute node, you need to boot the node first.
 
@@ -1349,6 +1432,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### Login node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with HFI Hub failure. The expectation is that the xCAT admin has noted that the failure of the octant's HFI Hub failure has been recovered. Administrator need to consider to rebuild a new login node following the steps below.
 
     (1) The admin can use lsvm to check the hardware resource of the compute node, assign the IO to the login node, and use chdef to remove the node from the group "fip_defective".
       Note that when running xCAT "chvm", you should make sure that the node is in "power off" status. You can use "rpower node1 state" to check the node status.
@@ -1376,6 +1460,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### Service node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with HFI Hub failure. The expectation is that the xCAT admin has noted that the failure of the octant's HFI Hub failure has been recovered. Administrator need to consider to rebuild a new service node following the steps below.
 
     (1) The admin can use lsvm to check the hardware resource of the compute node, assign the IO to the service node, and use chdef to remove the node from the group "fip_defective".
       Note that when running xCAT "chvm", you should make sure that the node is in "power off" status. You can use "rpower node1 state" to check the node status.
@@ -1416,6 +1501,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 #### GPFS I/O node scenario
 
+This P775+ scenario specifies the xCAT admin activity required recover a bad octant with HFI Hub failure. The expectation is that the xCAT admin has noted that the failure of the octant's HFI Hub failure has been recovered. Administrator need to consider to rebuild a new GPFS I/O node following the steps below.
 
     (1) If the node is a GPFS I/O node, you need to boot the node first.
 
@@ -1439,8 +1525,11 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 ### Frame Down Recovery Procedure ( Non Concurrency )
 
+This section provides the expected xCAT administrator tasks that is required for Frame and BPA recovery activities. The instructions provided below will try to correspond to selected IBM Frame/BPA HW service activities. The expectation is that this section will continue to be updated with additional scenarios when more service and recovery information is known from our service activities.
 
+The xCAT administrator should keep a close watch in regard to P775 Frame activities. It is important that the P775 admin read through the "High Performance Clustering using the 9125-F2C" (P775 Cluster) guide for more detailed Frame/BPA hardware knowledge. The P775 admin will reference P775 hardware events from the Service Focal Point (SFP) that are created on the Hardware Management Console (HMC), and then placed in the Teal tables in the xCAT DB on the xCAT EMS.
 
+The P775 admin activity will be based on the type of P775 Frame/BPA hardware failure. If the Frame needs to be powered down for the service event, this should be a scheduled event working with the IBM Service PE team. The xCAT admin needs to make sure that the P775 nodes located this frame are brought down in an orderly fashion.
 
     If the P775 frame brought down supports an xCAT service node (SN), you need to bring down the compute nodes being
     served by the xCAT SN. The admin can reference the xCAT SN recovery scenario that is listed in this document if they
@@ -1454,6 +1543,7 @@ xCAT only support the node types that are mentioned before, if there is another 
     the compute nodes from the LoadLeveler resource group and run applications without the compute nodes brought down.
 
 
+Once the Frame has been brought down for service, IBM Service makes the proper hardware updates. The xCAT admin will need to understand what Frame/BPA parts were replaced, to understand if any updates are needed to the xCAT data base. The admin checks the Frame rack status with "rpower frame1 state", and checks if there were changes made BPA ethernet environment or VPD (serial information) working with "lsslp frame1 -m -z". If there are updates found, the admin should execute the "chdef" command to update the Frame and BPA node attributes. The frame in most cases will be powered up to a reduced low power state where the rpower status indicates "Both BPAs at rack standby". There may be additional admin tasks to update BPA information related to the VPD and network communication based on the type of BPC failure. The admin will exit rack standby using "rpower" command, and the expected output for a functional P775 frame should indicate "Both BPAs at standby" The admin should check the current power code level using "rinv" and execute "rflash" command if the frame requires any power code updates. The P775 admin should execute the xCAT "rvitals frame1 rackenv" command to validate frame environment (power, water, temp) is working properly.
 
 When the frame is in a clean state, the admin should make sure that the hardware connections are properly made available for the P775 CECs with mkhwconn/lshwconn for both the lpar/fnm tool type on the frame. The admin should execute xCAT command "lsslp" to see if there are any updates for the the CECs that are located in the frame, and use "chdef" to update any attributes. The P775 admin may need to execute command "chnwsvrconfig" to make sure CNM data is properly loaded in the P775 CEC. The P775 admin may also want to check to see if the P775 CEC requires new GFW firmware loaded while the CECs are powered off. The P775 admin can now power up the P775 CECs and then bring up the xCAT SN, GPFS I/O Server, and all the remaining compute LPARs on the frame. The admin can now allocate all the compute LPARs back into the LoadL environment.
 
@@ -1601,6 +1691,7 @@ When the frame is in a clean state, the admin should make sure that the hardware
 
 ### BPA Down Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for Frame and BPA recovery activities. These activities are taken when only one BPA need to be replaced. If both BPAs are having an issue where the connection of frames are lost please refer to the section Frame Down Recovery Procedure( Non Concurrency ). The instructions provided below will try to correspond to selected IBM Frame/BPA HW service activities. The expectation is that this section will continue to be updated with additional scenarios when more service and recovery information is known from our service activities.
 
 Before replacing the BPCH, admin should first determine the IP address of the defective BPCH, then release the IP address (DHCP lease) of the BPCH and verify the IP address has been released.
 
@@ -1948,8 +2039,12 @@ Before replacing the BPCH, admin should first determine the IP address of the de
 
 ### Frame Low Power Recovery Procedure
 
+The xCAT administrator should keep a close watch in regard to P775 Frame activities. The P775 admin will reference P775 hardware events from the Service Focal Point (SFP) that are created on the Hardware Management Console (HMC), and then placed in the Teal tables in the xCAT DB on the xCAT EMS. 
 
+There are conditions with the BPC where there is a bad line connection that has placed P775 frame in to a "Frame Low Power State". This low power state may limit the CPU processing available to the P775 CECS, so the P775 admin needs to make a decision if the CECs can perform for properly for applications while the IBM PE fixes the BPC issue while the Frame and cecs continue to run. The admin should execute the xCAT rvitals and rpower commands to the frame to see if the power status and the rack environmental data looks appropriate.
+The P775 admin executes the "renergy" command to gain the environmental data for all the CECs located in the frame.
 
+The admin should synchronize with the IBM Service PE, to check out the rack environmental settings working with "rvitals" command to validate that the frame1 is in a good working state. The admin can execute rpower  to gain the status that both BPAs  are available at standby state. The P775 admin can also execute the "renergy" command to gain the environmental  data for all the CECs located in the frame.
 
 ~~~~
 
@@ -1963,7 +2058,9 @@ Before replacing the BPCH, admin should first determine the IP address of the de
 
 ### CEC Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for CEC/FSP recovery activities. The instructions provided below will try to correspond to selected IBM CEC/FSP HW service activities. The expectation is that this section will continue to be updated with additional scenarios when more service and recovery information is known from our service activities. The xCAT administrator should keep a close watch in regard to P775 Frame and CEC activities. It is important that the P775 admin read through the "High Performance Clustering using the 9125-F2C" (P775 Cluster) guide for more detailed CEC/FSP hardware knowledge. The P775 admin will reference P775 hardware events from the Service Focal Point (SFP) that are created on the Hardware Management Console (HMC), and then placed in the Teal tables in the xCAT DB on the xCAT EMS.
 
+The P775 admin activity will be based on the type of P775 CEC/FSP hardware failure. If the CEC needs to be powered down for the service event, this should be a scheduled event working with the IBM Service PE team. The xCAT admin needs to make sure that the P775 nodes located this CEC are brought down in an orderly fashion.
 
     If the P775 CEC brought down supports an xCAT service node (SN), you need to bring down the compute nodes being served
     by the xCAT SN. The admin can reference the xCAT SN recovery scenario that is listed in this document if they want to
@@ -1978,6 +2075,7 @@ Before replacing the BPCH, admin should first determine the IP address of the de
     compute nodes from the LoadLeveler resource group and run applications without the compute nodes brought down.
 
 
+Once the CEC has been brought down for service, IBM Service makes the proper hardware updates. The xCAT admin will need to know what CEC/FSP parts were replaced, to better understand if any updates are needed to the xCAT data base. The admin checks the CEC status with "rpower cec1 state", and checks if there were changes made FSP ethernet environment or VPD (serial information) working with "lsslp cec1 -m -z". There may be additional admin tasks to update CEC/FSP information related to the VPD and network communication. The admin should check the current LIC firmware level using "rinv" and execute "rflash" command if the frame requires any firmware updates.
 
 When the cec is in a clean state, the admin should make sure that the hardware connections are properly made available for the P775 CEC with mkhwconn/lshwconn for the lpar/fnm tool type. The P775 admin may need to execute command "chnwsvrconfig" to make sure CNM data is properly loaded in the CEC. The admin should execute the "renergy" command to the cec, and make sure the CEC environmental data is set properly. The admin should validate the CEC assigned I/O resources working with "lsvm" and if changes are required work with "chvm" command. The P775 admin can now power up the P775 CEC, and then bring up the xCAT SN, GPFS I/O Server, and compute LPARs on the cec. The admin can now allocate all the compute LPARs back into the LoadL environment.
 
@@ -2120,6 +2218,7 @@ When the cec is in a clean state, the admin should make sure that the hardware c
 
 ### PCI Resource Recovery
 
+This section provides the expected xCAT administrator tasks that is required for recovery from replacing a PCI resource. Admin should consider the function it provides and the impact to the cluster of the loss of that function, and how to recover the function after it has been repaired.
 
   * If the PCI resource is used to connect to a p775 disk enclosure, admin should go back to the hardware service table and look for that resource
 
@@ -2137,6 +2236,7 @@ o How do you test to be sure that the resource is visible to the operating syste
 
 ### Compute Node Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for recovery from hardware failure activities after the service activities. Admin should deploy OS to the node and issue LoadLeveler command to resume use of the compute nodes for jobs.
 
     (1) If the node is a compute node, you need to boot the node first.
 
@@ -2166,6 +2266,7 @@ o How do you test to be sure that the resource is visible to the operating syste
 
 ### Service Node Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for recovery service node from hardware failure activities. After a service action that impacts an xCAT service node, the admin should consider if the service node's Ethernet card or CEC drawer's DCCA was replaced, and consider to use the CEC Config Recovery Procedure. If the service node.s disk was replaced, admin should rebuild the service node image.
 *  If the hardware failure is about ethernet or DCCA, admin should implement the procedure of CEC Config Recovery Procedure. The service node can be rebuild in the same CEC by following the steps below:
 (1) Admin powers up cec1 to standby so resources can be seen. He executes lsvm cec1 to note octant resources. If changes are needed, admin executes lsvm on xCAT SN to produce output file, then updates file to represent proper I/O setting.
 Admin then executed inputs the file working with chvm command.
@@ -2266,6 +2367,7 @@ Admin then executed inputs the file working with chvm command.
 
 ### Storage Node Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for recovery GPFS I/O node from hardware failure activities. After a service action that impacts an xCAT storage node, the admin should consider to use GPFS to check accessibility to all disks to which the storage node is connected.
 
     *  For rebuilding a new GPFS I/O node, admin should use xCAT command rpower on. Then use command lsvm to check the hardware information.
     (1) Admin executes deploy the OS for the note octant first.
@@ -2291,6 +2393,7 @@ Admin then executed inputs the file working with chvm command.
 
 ### Login Node Recovery Procedure
 
+This section provides the expected xCAT administrator tasks that is required for recovery login node from hardware failure activities. After a service action that impacts an xCAT login node, the admin should log into the login node and determine if users operations can be performed properly.
 
     *  For rebuilding a new login node, admin should use xCAT command rpower on. Then use command lsvm to check the hardware information.
     (1) Admin executes deploy the OS for the note octant first.
@@ -2346,6 +2449,7 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 ### Swapping node images
 
+This section provides the expected xCAT administrator tasks that is required for swapping node images.In the EMS, xCAT admin can define several images, and deploy the image the one he prefer to the specified nodes. If he want to swap the image for a specified node, he can use xCAT command nimnodeset(for AIX) or nodeset(for Linux) to do it. After specifying the node image, the node need to be reinstall to use the new image.
 
     (1) Admin use xCAT command to specify the image to the node node1.
         For Linux, admin should excute nodeset
@@ -2377,7 +2481,9 @@ xCAT only support the node types that are mentioned before, if there is another 
 
 ### VPD card replacement recovery procedure
 
+This section provides the expected xCAT administrator tasks that is required for recovery activities after replacing VPD card.
 
+The VPD card is not concurrently maintainable within the CEC drawer. The CEC drawer in which the VPD card is being replaced must be powered down completely and 350 volts must be off.
 
 All other CEC drawers in the system can remain powered on. After a service action, the admin should use xCAT command to RE-IPL the CEC.
 
@@ -2385,6 +2491,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### System VPD Recovery procedure
 
+This section provides the expected xCAT administrator tasks that is required for System VPD Recovery procedure activities. After the System VPD anchor card is replaced, and the original System VPD is restored, admin need to restart ISNM to assure that the correct VPD information is in the CNM database.
 
     On AIX, admin executes chnwm to restart the ISNM:
 
@@ -2409,6 +2516,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### Verifying Processor Speeds
 
+This section provides the expected xCAT administrator tasks that is required for verifying processor speeds. After performing a service action that may impact processor speeds, admin should dump the processor speeds for each impacted node in the CEC drawer and compare them to values that you should have been instructed to store before the service action was performed. If the admin did not store the processor speeds before the service action, verify that they are set to the correct value. If the admin are not using energy management, this should be the maximum processor frequency.
 
     Admin checks processor speeds for each node in the CEC drawer and store them
 
@@ -2422,6 +2530,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### Verify D-link Repair
 
+This section provides the expected xCAT administrator tasks that is required for verifying D-link Repair. After a service action on a D-link, admin should perform these steps:
 
   * If the service action required a repair in a CEC drawer, first perform CEC Recovery Procedure.
   * Grep on the repaired D-link. Be sure that it is UP_OPERATIONAL.
@@ -2493,6 +2602,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### Verify LR-link Repair
 
+This section provides the expected xCAT administrator tasks that is required for verifying LR-link Repair. After a service action on a LR-link, admin should perform these steps:
 
     * If the service action required a repair in a CEC drawer, first perform CEC Recovery Procedure.
 
@@ -2512,6 +2622,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### Check for hardware problems
 
+This section provides the expected xCAT administrator tasks that is required for checking hardware problems activities. The xCAT command rinv retrieves hardware configuration information for firmware and deconfigured resources from the Service Processor for P775 CECs. The administrator can use it to check for any deconfigured resources (deconfig) for each P7 CEC node objects.
 
     Admin use rinv to see the deconfiguration hardware. With the flag -x the admin could get the html format result.
 
@@ -2524,9 +2635,11 @@ Admin should follow the procedure of CEC Recovery Procedure.
 ~~~~
 
 
+TEAL will monitor events and log failures using the Service Focal Point (SFP) through the HMC, and Integrated Switch Network Manager (ISNM) on the xCAT EMS with TEAL listeners. It will log all hardware failures and events in TEAL tables that are located in the xCAT data base on the xCAT EMS. The xCAT administrator can use TEAL commands to reference the different events and alerts found in the P775 cluster. When using TEAL, admin should wait 10 minutes for things to flush through the management subsystem. There are some sections admin could reference the TEAL and the ISNM documentation that is provided in the "High Performance clustering using the 9125-F2C" Cluster guide for more information.
 
 ### Verify File System
 
+This section provides the expected administrator tasks that is required for verifying file system. Admin can use GPFS commands to verify if the file system is in good state after the service activities implemented on the hardware failure. The GPFS command mmlsfs will display the current file system attributes. Depending on the configuration, additional information which is set by GPFS may be displayed.
 
 
 ~~~~
@@ -2559,6 +2672,7 @@ Admin should follow the procedure of CEC Recovery Procedure.
 
 ### Verify Disk Enclosure
 
+This section provides the expected administrator tasks that is required for verifying disk enclosure. Admin can use GPFS commands to verify if the disk enclosure is in good state after the service activities implemented on the hardware failure. The GPFS command below will display the information of the disk enclosure.
 
 
 ~~~~

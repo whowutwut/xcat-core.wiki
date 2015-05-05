@@ -26,6 +26,7 @@ Help us make the xCAT documentation better! Here's some tips on how to edit the 
 
 ## xCAT Documentation Goals
 
+The xCAT documentation has been converted to mediawiki format and reorganized. The goals of/reasons for this new format are: 
 
   * Organize the information better so it is easier to find the information you want, including the use of the wiki search feature 
   * Have each cookbook be more complete and self-contained, making use of transcluding and links to accomplish this 
@@ -41,6 +42,7 @@ You can post your document suggestions/corrections/additions to the [xCAT mailin
 
 ## Request Editor Access to the Wiki
 
+To get edit authority to the xCAT wiki: 
 
   1. [create a SourceForge account](https://sourceforge.net/account/registration/) if you don't already have one 
   2. go to the [xCAT Wiki](https://sourceforge.net/p/xcat/wiki/Main_Page/) and login with your SourceForge ID by clicking on the "Log In" link in the upper right hand corner. (This is necessary to do once in order for the sourceforge wiki to establish a user id for you, so we can give you editor access in the steps below.) 
@@ -203,6 +205,7 @@ A page can be included into another page (they call this [transcluding](http://m
 
 When two pages need to discuss the same material in the same way, they can share a section. This involves creating a third page and transcluding that page onto both pages. Please the details in [Pages with a common section](http://en.wikipedia.org/wiki/Wikipedia:Transclusion#Pages_with_a_common_section)
 
+The small "pagelets" that we have created for including into other pages are listed here for ease of editing: 
 
   * Headers: 
     * [Howto_Warning] 
@@ -281,6 +284,7 @@ When two pages need to discuss the same material in the same way, they can share
 
 ## Experimenting With Documentation
 
+TODO: This must be changed for MarkDown wiki.   mediawiki no longer supported 
 
 A couple pages have been created to experiment with the various aspects of mediawiki pages. Feel free to edit these pages to try something out: 
 
@@ -297,11 +301,15 @@ A couple pages have been created to experiment with the various aspects of media
 
 ## Converting Existing Cookbooks
 
+This is the third rendition of the xCAT cookbooks, created in June 2014, managed by Allura Wiki stored in SourceForge.  These were converted from the previous Mediawiki format.  Many manual changes were required after the initial automated conversion.  Please be patient while we continue this process and let us know if there are critical changes you need that are missing that still need to be made.
 
+The original xCAT cookbooks were written in ODT format and were converted to Mediawiki. 
 
 ## Converting Wiki Pages to HTML and PDFs
 
+The xCAT documentation is periodically converted to HTML and PDF and [stored on sourceforge for downloading](http://sourceforge.net/projects/xcat/files/doc), for use when you are working in a cluster environment that doesn't have internet access. 
 
+The xCAT command [getxcatdocs](https://sourceforge.net/p/xcat/xcat-core/ci/master/tree/xCAT-client/bin/getxcatdocs) is provided to download/convert all of the latest xCAT wiki docs to HTML and PDF. It is a stand-alone perl script that can be copied to and executed on any machine that has perl and is connected to the internet.  The conversion uses the Allura wiki API to download the markdown with curl, which is then converted to html and pdf using Pandoc and LaTex.  Before you can use the getxcatdocs command on your machine, you must install these packages, the following example runs on RHEL 6.x, the procedure on other Linux distributions might be slightly different. 
 
 + Setup OS repo and EPEL.  
 

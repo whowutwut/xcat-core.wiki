@@ -15,9 +15,11 @@ Table of Contents
 
 ## Overview
 
+The problem that we are addressing is sometimes the Service Nodes(SN) which are being used to install the compute nodes in a hierarchical cluster have not been updated with the current postscripts, syncfiles and images from the Management Node before the install. In the past, the admin has been left responsible for making sure the Service Node is up to date and to know what needs to be synchronized to the service nodes. 
 
 ### What to sync to the Service Nodes
 
+The design is to ensure that the following are updated on the Service Nodes: postscripts synclist files images needed for the compute node install Any additional files needed for that install ( otherpkgs, pkglists, etc) 
 
 ### Commands affected
 
@@ -35,3 +37,4 @@ updatenode new function would always sync everything. We have taken in account t
 
 ### Issues
 
+One issue is rsync cannot successfully sync a statelite image due to the way it links files and directories. This has been a limitation in xCAT and scp has been used. Example of error: rhsn: symlink has no referent: "/install/netboot/rhels6/ppc64/test_ramdisk_statelite/rootimg/.default/etc/sysconfig/network-scripts/ifup" rhsn: symlink has no referent: "/install/netboot/rhels6/ppc64/test_ramdisk_statelite/rootimg/.default/etc/sysconfig/network-scripts/ifdown" rhsn: symlink has no referent: "/install/netboot/rhels6/ppc64/test_ramdisk_statelite/rootimg/lib/modules/2.6.32-71.el6.ppc64/source" 

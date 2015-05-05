@@ -44,12 +44,14 @@ If not using Power 775 hardware, skip this section. In Power 775, there is a HFI
 
 Sync /etc/hosts to the diskless image for Power 775 
 
+This is used by the postscript hficonfig to configure all the HFI interfaces on the compute nodes. Setup a synclist file containing this line: 
 
 ~~~~ 
     
     /etc/hosts -> /etc/hosts
 ~~~~     
 
+The file can be put anywhere, but let's assume you name it /tmp/synchosts. 
 
 Make sure you have an OS image object in the xCAT database associated with your nodes and issue command: 
 
@@ -64,6 +66,7 @@ Make sure you have an OS image object in the xCAT database associated with your 
       /install/netboot/rhels6/ppc64/compute
 ~~~~     
 
+Then run the following command: 
   
 ~~~~   
     xdcp -i /install/netboot/rhels6/ppc64/compute/rootimg -F /tmp/synchosts

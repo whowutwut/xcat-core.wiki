@@ -1,3 +1,4 @@
+The following table is a summary of the Operating System versions and Hardware specifically tested by the xCAT development team and the version of xCAT that they were first made available. Other operating systems and hardware may work with xCAT but have not been explicitly tested by this team. Also, some key new functions are listed for each release. For a complete list of new functions, bug fixes, restrictions, and known problems, refer to the individual release notes. 
 
 
 **xCAT 2.8 Tested Operating Systems and Hardware Support**

@@ -15,9 +15,11 @@ An typical work flow of xCAT to support a newly released linux distribution is:
    (2) successfully provision RHEL7 computer nodes with the diskful,statelite and stateless mode. in the past experience, "genimage" needs special attention.
 
 3.  After the above 2 steps has been passed on the required platform(system P/X), transfer the test task to FVT  
+Other Design Considerations
 
  
 
+Other Design Considerations
 •    Required reviewers: xCAT ALL
 •    Required approvers: Li Guang Cheng
 •    Database schema changes: N/A

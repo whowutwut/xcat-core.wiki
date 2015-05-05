@@ -16,12 +16,14 @@ xCAT must provide an automatic install and setup process for bringing up DB2 on 
 
 ## 2\. Documentation
 
+The following documentation will be modified to describe this process: 
 
 [Setting_Up_DB2_as_the_xCAT_DB]
   
 
 ## 3\. Design
 
+To setup DB2 on the Service Nodes: 
 
 1\. The DB2 code must be installed from the db2 tarball 
 
@@ -30,7 +32,9 @@ xCAT must provide an automatic install and setup process for bringing up DB2 on 
 3\. The Service Node must be setup as a DB2 Client, using the db2sqlsetup script 
 
   
+To do this the following process will be followed: 
 
+The DB2 tarball will be extracted into a read/mountable directory on either the Management Node or some server that can be mounted by the Service Node after it is installed. The location will be put in a new site attribute called db2installloc. For example, 
 
 site.db2installloc = /mntdb2 , if on the Management Node 
 
@@ -38,6 +42,7 @@ site.db2installloc = servername:/mntdb2 , if on some other server
 
 In ether case, the db2 code will be extracted and placed in /mntdb2 
 
+The /mntdb2 directory will look something like this, where ese is the directory containing all the db2 install code. 
 
 ls /mntdb2 
 

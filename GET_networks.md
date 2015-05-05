@@ -24,6 +24,7 @@ xxxx:xxxx:xxxx:xxxx::/64 (network)
 
 Retrun network object xxx_xxx_xxx_0-255_255_255_0's attribute name and value. 
 
+Object name
 xxx_xxx_xxx_0-255_255_255_0
 
 gateway
@@ -51,6 +52,7 @@ Return the attribute name and value map which specified in the url request. For 
 
 ". 
 
+Object name
 xxx_xxx_xxx_0-255_255_255_0
 
 gateway

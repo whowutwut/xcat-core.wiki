@@ -1,3 +1,4 @@
+This file is based on /etc/puppet/modules/openstack/tests/site.pp with a few fixes for Grizzly. 
     
     import "nodes/*"
     

@@ -21,14 +21,17 @@ Table of Contents
 
 ## Overview
 
+The nfs-based statelite has some shortages that some persistent files like the log need to be accessed continually with plenty of communication data which causing the nfs performance issue, and also that the growing of the temporary files in node will eat up the ram space. Then xCAT figures out a function that enable a local hard disk for the statelite node so that the unimportant log files and temporary files can be put on the local disk to reduce the using of nfs network bandwidth and reduce the using of ram space. Also, a swap space could be enabled base on the local disk to facilitate the applications. 
 
 ## Interface
 
+Customer needs to manipulate two places to enable the local disk support. 
 
 ### Configure that how to partition the local disk
 
 Since the configuring of the local disk is a little complex, put it in a configuration file is a good choice. The configuration file is configured in the osimage attribute 'partitionfile' (linuximage.partitionfile). 
 
+The format of the configuration file: 
     
     enable=yes
     enablepart=no
@@ -56,6 +59,7 @@ Since the configuring of the local disk is a little complex, put it in a configu
     dev=/dev/sda2
     
 
+There are two global attributes 'enable' and 'enablepart' to control the enable and disable of the total function. 
 
   * enable: This feature only works when 'enable' set to 'yes'. If set to 'no', nothing will be done. 
   * enablepart: The partition action (refer to [disk] section) will be done only when 'enablepart=yes'. 
@@ -76,6 +80,7 @@ Since the configuring of the local disk is a little complex, put it in a configu
 
   * dev: The path of the partition file which will be used as the swap space. 
 
+To enable this function for the node base on a specific osimage, create the configuration file and set the path to the partitionfile for the osimage like following: 
     
     chdef -t osimage partitionfile=/tmp/cfglocaldisk
     
@@ -94,6 +99,7 @@ Since the configuring of the local disk is a little complex, put it in a configu
 
 ### Create the script 'localdisk' to perform the partitioning
 
+The code logic in the script: 
     
     Send a request command 'getpartition' to xcatd to get the partition configuration
     Parse the arguments which returned by 'getpartition' request
@@ -120,12 +126,14 @@ And add the entry in policy table to permit the running of this command from nod
 
 ### Add the binaries which are needed to perform the script 'localdisk'
 
+There are several binaries need to be injected to the initrd so that the partition script could be run. 
     
     parted mke2fs bc swapon swapoff chmod
     
 
 ### Perform the script 'localdisk'
 
+The partition script 'localdisk' will be run before the running of 'rc.statelite' which is using to configure the lite files. 
 
 ### Handle the litefile with option 'localdisk'
 

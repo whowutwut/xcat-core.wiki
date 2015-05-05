@@ -27,6 +27,7 @@ Because the databases that xCAT support (SQlite,MySQL,PostgreSQL,DB2) are not co
 
 ## 2\. Adding Tables, SQL script to xCAT
 
+The Table schema, and SQL scripts are added to the /opt/xcat/lib/perl/xCAT_schema directory by the Customer. xCAT will read all the *.pm files first and create the tables and then read all the *.sql files. The following naming conventions will be followed for both the *.pm and *.sql files. 
 
   
 1\. &lt;name&gt;_&lt;database&gt;.pm for Table Schema 
@@ -50,7 +51,9 @@ Each time the xcatd daemon is started on the Management Node, it will read all t
 
 xCAT is providing a script runsqlcmd (/opt/xcat/sbin) that will read all the *.sql files for the database it is currently using and all the *.sql files that work for all the databases and run the sql scripts. This script can be run from an rpm post process, or on the command line. 
 
+The Customer *.pm and *.sql files should have no order dependency. If an order is needed, then you can use the &lt;name&gt; of the file to determine the order as it will appear in a listed directory. For example you could name them (CNM1.sql , CNM2.sql) then when the directory is listed CNM1.pm would get processed before CNM2. The Customer should code the *.sql files such that they can be run multiple times without error. 
 
+To have the database setup at the end of the Customers application install, the post processing of the rpm should reload xcatd. 
    
 ~~~~ 
     On AIX: restartxcatd -r
@@ -69,6 +72,7 @@ See man page for  runsqlcmd.  http://xcat.sourceforge.net/man8/runsqlcmd.8.html
 
 xCAT needs to support Foreign Keys. All tables need to be created first, since Foreign keys create a relationship between a table with the Foreign key, and the table(s) that are pointed to by the Foreign Key(s). Those tables must already exist for the key to be created. 
 
+This relationship can be hierarchical, a table with a Foreign Key can point to a table with a Foreign keys. Also tables can have multiple Foreign keys pointing to multiple tables. 
 
 Because of the potential complexity of the Foreign Key setup, it was decided that the Foreign Keys should not be created and updated at Table Create time. They should be created after all the Tables exist, using an SQL script, as supported above, and the Alter Table command. Another factor is each database has its own rules on how to add, update and remove Foreign key, do it is best to put that control in the hands of the developer who is maintaining their tables. 
 
@@ -77,18 +81,22 @@ Because of the potential complexity of the Foreign Key setup, it was decided tha
 
 xCAT will use the db2 -tvf command to run the file as the xcatd instance. 
 
+The SQL would look something like this in the file: CNMalttable.db2.sql 
     
       alter table isnm_perf_lllink add foreign key ("perfID") REFERENCES isnm_perf  ("perfID") ON DELETE CASCADE;
     
 
 ## 4\. Change to update schema design
 
+Currently, checks are done on the Schema.pm file (updateschema) to see if any updates need to be done in the database (attribute added to tables, new keys) when a connect to a Table is done ( Table-&gt;new function). This causes the check to be done many times more than is necessary, since schemas are not updated that often. 
 
+The update schema function will be moved to run when xcatd is restarted, after we run the function to add any Customer defined tables. There will be a separate update schema function for DB2 database, since the process for updating is very different than the other databases. 
 
 ## 5\. Support for MySQL engines
 
 MySQL will only support Foreign Keys, if the database engine used to create the table is InnoDB. The current xCAT default for Table creation in Mysql is MyISAM. We will add support for a **engine** keyword in the schema to define what Engine you want to create the table with for MySQL. 
 
+The schema line should look like this 
 
 ~~~~
 %tabspec = ( 

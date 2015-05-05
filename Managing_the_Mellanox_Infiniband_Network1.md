@@ -51,6 +51,7 @@ Mount the Mellonax OFED ISO onto suggested target location on the xCAT MN accord
 
 ~~~~
 
+Take sles11 sp1 for x86_64 as an example:
 
 ~~~~
   mkdir -p /install/post/otherpkgs/sles11.1/x86_64/ofed/
@@ -59,6 +60,7 @@ Mount the Mellonax OFED ISO onto suggested target location on the xCAT MN accord
 
 ~~~~
 
+Take Ubuntu14.4.1 for p8le as an example:
 
 ~~~~
   mkdir -p /install/post/otherpkgs/ubuntu14.04.1/ppc64el/ofed
@@ -77,6 +79,7 @@ XCAT provides one sample postscript -- ** mlnxofed_ib_install** to install the M
 
 ~~~~
 
+The **mlnxofed_ib_install** invokes the perl script **mlnxofedinstall** from Mellonax OFED ISO. If you want to pass the argument of **mlnxofedinstall**, you set the argument to the environment variable **mlnxofed_options** which could be read by mlnxofed_ib_install. For example: PPE requires the 32-bit version of libibverbs, but the default mlnxofed_ib_install will remove all the old ib related packages at first including the 32-bit version of libibverbs. In this case, you can set the environment variable **mlnxofed_options=--force** when running the mlnxofed_ib_install. For diskfull, you should put the environment variable **mlnxofed_options=--force** in mypostscript.tmpl. myposcript.tmpl is in /opt/xcat/share/xcat/templates/mypostscript/ by default. When customize it, you should copy it into /install/postscripts/myposcript.tmpl:
 
 ~~~~
        mlnxofed_options='--force'
@@ -94,6 +97,7 @@ For diskless, you should put the variable before mlnxofed_ib_install in &lt;prof
 
 ### Install IB Drives during Node installation
 
+Copy the xCAT mlnxofed_ib_install script file to postscripts directory:
 
 ~~~~
  cp /opt/xcat/share/xcat/ib/scripts/Mellanox/mlnxofed_ib_install \ 
@@ -166,6 +170,7 @@ Edit your /install/custom/netboot/&lt;ostype&gt;/&lt;profile&gt;.pkglist and add
 ~~~~
 
 
+Take sles11 sp1 for x86_64 as an example:
 Edit the /install/custom/netboot/sles11.1/x86_64/compute/compute.sles11.1.x86_64.pkglist and add:
 
 ~~~~
@@ -197,6 +202,7 @@ NODESETSTATE=genimage /install/postscripts/mlnxofed_ib_install
 
 ~~~~
 
+Take sles11 sp1 for x86_64 as an example:
 Edit the /install/custom/netboot/sles/compute.postinstall and add:
 
 ~~~~
@@ -286,6 +292,7 @@ tabch switch=mswitch switches.sshusername=admin \
 
 ~~~~
 
+The switches table will look like this:
 
 ~~~~
 #switch,...,sshusername,sshpassword,switchtype,....  
@@ -300,6 +307,7 @@ If there is only one admin and one password for all the switches then put the en
 ~~~~
 
 
+The passwd table will look like this:
 
 ~~~~
     #key,username,password,cryptmethod,comments,disable
@@ -309,6 +317,7 @@ If there is only one admin and one password for all the switches then put the en
 
 ### Setup ssh connection to the Mellanox Switch
 
+To run commands like xdsh and script to the Mellanox Switch, we need to setup ssh to run without prompting for a password to the Mellanox Switch. To do this, first you must add a configuration file. *This configuration file is NOT needed for xCAT 2.8 and later*.
 
 ~~~~
     mkdir -p /var/opt/xcat/IBSwitch/Mellanox
@@ -318,6 +327,7 @@ If there is only one admin and one password for all the switches then put the en
 
 
 
+The file contains the following:
 
 ~~~~
     [main]
@@ -327,6 +337,7 @@ If there is only one admin and one password for all the switches then put the en
 ~~~~
 
 
+Then run the following:
 
 ~~~~
     rspconfig mswitch sshcfg=enable
@@ -363,6 +374,7 @@ Use the following command to consolidate the syslog to the Management Node or Se
 
 ### Configure xdsh for Mellanox Switch
 
+To run xdsh commands to the Mellanox Switch, you must use the --devicetype input flag to xdsh. In addition, for xCAT versions less than 2.8, you must add a configuration file, please see "**Setup ssh connection to the Mellanox Switch**" section.
 
 
 For the Mellanox Switch the --devicetype is "IBSwitch::Mellanox". See xdsh man page: http://xcat.sourceforge.net/man1/xdsh.1.html for details.
@@ -428,7 +440,9 @@ Interactive commands are not supported by xdsh. For interactive commands, use ss
 
 First, get http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-MIB.zip, unzip it. Copy the mib file MELLANOX-MIB.txt to /usr/share/snmp/mibs directory on the mn and sn (if the sn is the snmp trap destination.)
 
+Then,
 
+To configure, run:
 
 ~~~~
      monadd snmpmon
@@ -436,18 +450,21 @@ First, get http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-
 ~~~~
 
 
+To start monitoring, run:
 
 ~~~~
      monstart snmpmon <mswitch>
 ~~~~
 
 
+To stop monitoring, run:
 
 ~~~~
      monstop snmpmon <mswitch>
 ~~~~
 
 
+To deconfigure, run:
 
 ~~~~
      mondecfg snmpmon <mswitch>
@@ -470,6 +487,7 @@ Assume we have two hosts with UFM installed, called host1 and host2. First defin
 ~~~~
 
 
+Then exchange the SSH key so that it can run xdsh.
 
 ~~~~
      xdsh host1,host2 -K
@@ -495,6 +513,7 @@ Run the following command to make the UFM hosts to send the syslogs to the xCAT 
 ~~~~
 
 
+To test, run the following commands on the UFM hosts and see if the xCAT MN receives the new messages in /var/log/messages
 
 ~~~~
      logger xCAT "This is a test"
@@ -572,21 +591,25 @@ If it is not running, then run the following commands:
 
 ### Adapter Firmware Update
 
+The adapter firmware update process differs depending on whether running AIX or Linux. The general steps are the same, however, the commands to perform the upgrade are different since the firmware image is packaged differently. Please download the OFED IB adapter firmware from the Mellanox site http://www.mellanox.com/page/firmware_table_IBM .
 
 #### AIX OS image
 
+Obtain device id:
 
 ~~~~
      lscfg -vp -l iba*
 ~~~~
 
 
+Check current installed fw level:
 
 ~~~~
       lscfg -vp -l iba0 |grep ROM
 ~~~~
 
 
+Copy firmware to /etc/microcode.
 
 Burn new firmware on each ibaX:
 
@@ -613,18 +636,21 @@ Note: the above iba0 device id was used as an example only. it is not meant to i
 
 #### Linux OS image
 
+Obtain device id :
 
 ~~~~
         lspci | grep -i mel
 ~~~~
 
 
+Check current installed fw level:
 
 ~~~~
         mstflint -d 0002:01:00.0 q | grep FW
 ~~~~
 
 
+Copy or mount firmware to host:
 
 Burn new firmware on each ibaX:
 
@@ -653,9 +679,11 @@ Note: the above 0002:01:00.0 device location was used as an example only. it is 
 
 ### Mellanox Switch Firmware Upgrade
 
+This section provides manual procedure to help update the firmware for Mellanox Infiniband (IB) Switches. You can down load IB switch firmware like IB6131 (image-PPC_M460EX-SX_3.2.xxx.img) from the Mellanox website http://www.mellanox.com/page/firmware_table_IBM and place into your xCAT Management Node or server that can communicate to Flex IB6131 switch module. There are two ways to update the MLNX-OS switch package. This process works regardless if updating an internal PureFlex chassis Infiniband switch (IB6131 or for an external Mellanox switch.
 
 #### Update via Browser
 
+This method is straight forward if your switches are on the public network or your browser is already capable to tunnel to the private address. If neither is the case then you may prefer to use option two.
 
 After logging into the switch (id=admin, pwd=admin)
 
@@ -666,7 +694,9 @@ URL: scp://userid@fwhost/directoryofimage/imagename
 
 Select "Install Image"
 
+The image will then be downloaded to the switch and the installation process will begin.
 
+Once completed, the switch must be rebooted for the new package to be activated.
 
 
 
@@ -708,6 +738,7 @@ Verify that new IB image is loaded, then install the new showIB image on IB swit
        (you can paste in new IB image from "show image" to execute image install)
 
 
+Toggle boot partition to new IB image, verify image install is loaded , and that next boot setting is pointing to new IB image.
 
 ~~~~
         image boot next

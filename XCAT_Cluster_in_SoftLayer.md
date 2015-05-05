@@ -14,6 +14,7 @@ Table of Contents
 
 [Design_Warning](Design_Warning)
 
+The purpose of this feature is to support xCAT clusters with a SoftLayer cloud. This request is from GTS to provide opensource HPC Cloud offerings to their customers. 
 
 Here are the aspects of the propsal: 
 
@@ -27,7 +28,9 @@ Here are the aspects of the propsal:
 
 ## xCAT in SoftLayer
 
+The customer uses the SoftLayer portal to request the nodes and other elements of the cloud. 
 
+The customer installs the xCAT management node software on one of those nodes 
 
 A [new xCAT script](https://sourceforge.net/p/xcat/xcat-core/ci/master/tree/xCAT-SoftLayer/bin/getslnodes) calls the SL API to query the information for all the bare metal nodes in that softlayer account, and produces a stanza file that can be piped into mkdef -z. 
 
@@ -35,11 +38,13 @@ A [new xCAT script](https://sourceforge.net/p/xcat/xcat-core/ci/master/tree/xCAT
 
 An OS image is deployed to those nodes with the required HPC software stack. Additional software can be installed as needed. This assumes full-disk install on the nodes. We do not see a requirement for diskless node support at this time. 
 
+The end user documentation for using xCAT on SoftLayer is: [Using_xCAT_in_SoftLayer] 
 
 How do we do OS deployment? There are several options discussed in the following sections. 
 
 ### Use SoftLayer's Bare Metal OS Provisioning
 
+Through the softlayer portal, you can request that it put one of the following OSes on the nodes: centos/rhel, debian/ubuntu, freebsd, windows. If one of these is that OS you want, you can have SL do that and then just have xCAT manage OS upgrades, additional rpms, and HPC software through updatenode (ospkgs, otherpkgs). The drawback is that this can take SL 2 to 4 hours to complete provision the OS. 
 
 ### Have xCAT Provision the OS
 
@@ -61,6 +66,7 @@ SoftLayer has a pretty sophisticated private network that allows them to on-dema
       * after configuring the install nic with a static ip, genesis pings the mn until it can reach it. 
       * in the real OS, the nics are always configured in a bond (one for the private network and one for the public network) so that when the system is booted for real (after the autoyast config stage), the nics come up quickly. (This is what SL does when they install an os.) 
 
+The main changes/additions needed to support centos/rhel (in addition to the current sles support) are: 
 
   * for scripted install: 
     * tmpl file: use static ip info instead of dhcp, and set route for private network. See my compute.sles11.softlayer.tmp as an example. 
@@ -77,7 +83,9 @@ Investigate whether SuperMicro hardware has support to load the initrd over the 
 
 ## Hybrid xCAT SoftLayer Cluster
 
+There are many issues with trying to directly extend a customer's local cluster with additional nodes from a SoftLayer cloud. The largest issue is networking. The SL nodes will be on external networks not directly connected to the xCAT management node. 
 
+One thought was to investigate installing a service node in the SL cloud extension to manage those nodes, but the SN would need remote data base access to the xCAT management node, and that most likely will not have adequate performance across a remote network. 
 
 Another consideration is to introduce a new concept of xCAT "remote nodes": 
 

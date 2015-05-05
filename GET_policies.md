@@ -1,5 +1,6 @@
 Get the list of policies or the attributes of a specific policy.  
   
+Optional Parameters:  
 priority - specifies which policy to retrieves data for  
 field - the fields to retrieve for this policy. Any number of these can be used  
   

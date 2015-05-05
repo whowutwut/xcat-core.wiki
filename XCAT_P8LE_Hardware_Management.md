@@ -113,6 +113,7 @@ the nic information on MN for management network: eth2, 10.2.1.1/16
 
 Note: the management Node need NICs both for management network and service network. 
  
+The hardware discovery process will be: 
 ### Configure xCAT
 #### configure network table
 Normally, there will be at least two entries for the two subnet on MN in "networks" table after xCAT is installed. If not, pls run the following command to add networks in "networks" table.
@@ -121,6 +122,7 @@ Normally, there will be at least two entries for the two subnet on MN in "networ
 #makenetworks
 ~~~~
 
+To check the networks, use:
 
 ~~~~
 # tabdump networks
@@ -145,6 +147,7 @@ Update DHCP configuration file:
 ~~~~
 
 #### setup DNS
+To get the hostname/IP pairs copied from /etc/hosts to the DNS on the MN:
 * Ensure that /etc/sysconfig/named does not have ROOTDIR set
 * Set site.forwarders to your site-wide DNS servers that can resolve site or public hostnames. The DNS on the MN will forward any requests it can’t answer to these servers.
 ~~~~
@@ -161,6 +164,7 @@ nameserver 10.1.1.1
 ~~~~
 
 #### config passwd table
+To configure default password for FSP/BMCs
 
 ~~~~
 *#tabedit passwd
@@ -194,6 +198,7 @@ If the two pkgs haven’t installed yet, pls installed them first and then run t
 ### Predefine node
 
 #### Declare a dynamic range of addresses for discovery
+The dynamic range are used for assigning temporary IP adddress for FSP/BMCs and hosts:
 
 ~~~~
 #chdef -t network 10_1_0_0-255_255_0_0 dynamicrange="10.1.100.1-10.1.100.100"
@@ -203,6 +208,7 @@ If the two pkgs haven’t installed yet, pls installed them first and then run t
 ~~~~
 
 #### Predefine node for discovering
+The attributes for predefined node are scheduled by system admin. He shall make a plan that what ip address, bmc address, bmc password... can be used for the specified hosts with specified MTMS. 
 
 ~~~~
 #nodeadd node[001-100] groups=pkvm,all
@@ -225,6 +231,8 @@ Add the node/ip mapping into DNS:
 ~~~~
 
 #### Configure conserver
+The xCAT rcons command uses the conserver package to provide support for multiple read-only consoles on a single node and the console logging.
+To add or remove new nodes for conserver support:
 
 ~~~~
 #makeconservercf
@@ -236,14 +244,17 @@ Add the node/ip mapping into DNS:
 
 #### discovery FSP/BMCs
 
+The FSP/BMCs will automatically powered on once the physical machine is  powered on. Currently, we can use SLP to find all the FSPs for the p8 LE host:
 
 ~~~~
 #lsslp –s PBMC -w
 ~~~~
 
+The PBMC node will be like this:
 
 ~~~~
 # lsdef Server-8247-22L-SN01112CA
+Object name: Server-8247-22L-SN01112CA
  bmc=<fsp_ip1>,<fsp_ip2>
  groups=pbmc,all
  hidden=0
@@ -280,6 +291,7 @@ After the discovery finished, the hardware information will be updated to the pr
 
 ~~~~
 #lsdef node001
+Object name: node001
 arch=ppc64
 bmc=10.2.101.1
 bmcpassword=abc123
@@ -304,6 +316,7 @@ supportedarchs=ppc64
 
 ## Firmware updating for P8 LE machine
 
+The firmware updating process can be done during discovery or at a later time. The steps are:
 
 1. Download firmware file from Support Portal in IBM webpage(www.ibm.com). The firmware name is like this: 01SVXXX_XXX_XXX.rpm
 2. Extract the firmware img file from the rpm file.
@@ -379,6 +392,7 @@ If the machine is up and running, and have OS installed. You can use the followi
 
 
 ### Provisioning PowerKVM for p8 LE machine
+This is the process for setting up PowerKVM with xCAT
 
 #### create the osimage object
 
@@ -386,11 +400,13 @@ If the machine is up and running, and have OS installed. You can use the followi
  copycds /iso/ibm-powerkvm-2.1.1.0-22.0-ppc64-gold-201410191558.iso
 ~~~~
 
+Currently, copycds only support PowerKVM Release 2.1.1 Build 22 Gold, for other build, you need to use <-n> option to specify the distroname.
 
 ~~~~
  copycds /iso/ibm-powerkvm-2.1.1.0-18.1-ppc64-gold-201410141637.iso -n pkvm2.1.1
 ~~~~
  
+To check the osimage object created by copycds, run the following:
  
 ~~~~
    lsdef -t osimage
@@ -401,6 +417,7 @@ If the machine is up and running, and have OS installed. You can use the followi
 
 ##### Option 1: use node object updated by hardware discovery process
 
+The hardware discovery process have updated most of attributes for the specified node, you just need modify the following attributes:
 
 ~~~~
    chdef node001 tftpserver=10.1.1.1 conserver=10.1.1.1 nfsserver=10.1.1.1
@@ -408,6 +425,7 @@ If the machine is up and running, and have OS installed. You can use the followi
 
 ##### Option 2: define the node object and its attribute by yourself
 
+The following steps are needed if you don't have done hardware discovery.
 ###### Define node 
 
 ~~~~
@@ -435,6 +453,7 @@ Define IP address for the node
   makedns –n
 ~~~~
 
+Config DNS server, the resolv.conf file will be similar to:
  
 ~~~~
 cat /etc/resolv.conf
@@ -582,6 +601,7 @@ For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/
   initrd.gz  vmlinux
 ~~~~
 
+Then, copy the file /tmp/iso/install/initrd.gz to /install/<ubuntu-version>/ppc64el/install/netboot.
 
 ~~~~
   mkdir -p  /install/<ubuntu-version>/ppc64el/install/netboot
@@ -612,11 +632,13 @@ Set 'netboot' attribute to 'grub2'
   chdef vm1 netboot=grub2
 ~~~~
 
+Config password for root:
 
 ~~~~
 chtab key=system passwd.username=root passwd.password=xxxxxx
 ~~~~
 
+Create grub2 boot configuration file by running nodeset:
 
 ~~~~
 Ubuntu:
@@ -638,6 +660,7 @@ rpower vm1 boot
 ####Use console to monitor the installing process
 
 
+On the pkvm host, pls make sure firewalld service had been stopped.
 
 ~~~~
 chkconfig firewalld off
@@ -650,6 +673,7 @@ Note: Forwarding request to systemctl will disable firewalld.service.
   rm /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service
 ~~~~
 
+Then, run wvid vm1 on MN
 
 ~~~~
 wvid vm1
@@ -663,6 +687,7 @@ Besides we could use kimchi to monitor the installing process
  Then you could get the console
 ~~~~
 
+To use the text console
 ~~~~
 makeconservercf
 rcons vm1
@@ -670,6 +695,7 @@ rcons vm1
 
 ## Provisioning Ubuntu 14.x for powerNV
 
+The steps below are used to provisioning ubuntu LE for powerNV.
 
 ###Create ubuntu LE osimage object
 ~~~~
@@ -693,6 +719,7 @@ For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/
   ls /tmp/iso/install
   initrd.gz  vmlinux
 ~~~~
+Then, copy the file /tmp/iso/install/initrd.gz to /install/<ubuntu-version>/ppc64el/install/netboot.
 ~~~~
   mkdir -p  /install/<ubuntu-version>/ppc64el/install/netboot
   cp  /tmp/iso/install/initrd.gz  /install/<ubuntu-version>/ppc64/installel/netboot
@@ -703,12 +730,14 @@ For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/
 
 #### Option 1: use node object updated by hardware discovery process
 
+The hardware discovery process have updated most of attributes for the specified node, you just need modify the following attributes:
 ~~~~
    chdef node001 tftpserver=10.1.1.1 conserver=10.1.1.1 nfsserver=10.1.1.1
 ~~~~
 
 #### Option 2: define the node object and its attribute by yourself
 
+The following steps are needed if you don't have done hardware discovery.
 ##### Define node 
 ~~~~
    mkdef node001 groups=all,kvm cons=ipmi mgt=ipmi
@@ -735,6 +764,7 @@ Define IP address for the node
   makedns –n
 ~~~~
 
+Config DNS server, the resolv.conf file will be similar to:
  
 ~~~~
 cat /etc/resolv.conf

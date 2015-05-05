@@ -38,6 +38,7 @@ Table of Contents
 ## Introduction
 
 
+There are two monitoring infrastructures introduced in xCAT 2.0. The xCAT Monitoring Plug-in Infrastructure allows you to plug-in one or more third party monitoring software such as Ganglia, RMC, SNMP etc. to monitor the xCAT cluster. The xCAT Notification Infrastructure allows you to watch for the changes in xCAT database tables.
 
 ## Using xCAT Monitoring Plug-in Infrastructure
 
@@ -68,6 +69,7 @@ In xCAT, there are 8 commands available for monitoring purpose. They are:
 [monshow](http://xcat.sourceforge.net/man1/monshow.1.html) - Shows event data for monitoring.
 
 
+There are 2 ways you can configure the 3<sup>rd</sup> party software to monitor the xCAT cluster. The first way is to configure it on the nodes during the node deployment phase. The second is to configure it after the node is up and running.
 
 
 
@@ -85,6 +87,7 @@ In following example the nodes in group2 have dedicated monitoring server (monsv
 Figure 1. Monitoring servers for the nodes
 
 
+The noderes table looks like this for the above cluster.
 
 
 
@@ -113,6 +116,7 @@ end_xcat_table
 ### Install and enable monitoring
 
 
+The following sections how to install the different types of monitoring tools that are available. Where applicable place the software in the appropriate directories under /install for AIX or LINUX for installation during the rnetboot process. If you are configuring monitoring on a cluster where the nodes are already installed use the updatenode process.
 
 ## SNMP monitoring
 snmpmon is a monitoring plugin that helps to trap the SNMP alerts from varies sources to xCAT Management Node. Currently it supports Blade Center MM, RSAII, BMC, Mellanox IB Switch.
@@ -123,6 +127,7 @@ snmpmon is a monitoring plugin that helps to trap the SNMP alerts from varies so
  /usr/share/snmp/mibs/
 ~~~~
 
+The mib files for IBM blade center management modules (MM) and RSAII are packaged within the firmware updates. They can be found under IBM support page:
 
 
 ~~~~
@@ -141,6 +146,7 @@ Download file:
  ibm_fw_amm_bpet26k_anyos_noarch.zip
 ~~~~
 
+Then unzip the file and you will fine two mib files:
 
 ~~~~
  mmblade.mib and mmalert.mib
@@ -158,6 +164,7 @@ Download file:
  ibm_fw_rsa2_ggep30a_anyos_noarch.zip
 ~~~~
 
+Then unzip it and you will find the mib files:
 
 ~~~~
  RTRSAAG.MIB and RTALSERT.MIB
@@ -169,6 +176,7 @@ Download file:
  http://www.mellanox.com/related-docs/prod_ib_switch_systems/MELLANOX-MIB.zip
 ~~~~
 
+Then unzip it. You will find the mib file:
 
 ~~~~
  MELLANOX-MIB.txt
@@ -218,6 +226,7 @@ Use this command to stop snmpmon.
 ~~~~
 
 7. Set email recipients. When traps are received, they will be logged into the syslog on the Management Node (mn). The warning and critical alerts will be emailed to 'alerts' alias on the mn's mail system. By default, 'alerts' points to the root's mailbox, but you can have the emails sent to other recipients by modifying it.
+On the mn:
 
 ~~~~
   vi/etc/aliases
@@ -275,6 +284,7 @@ Now make the new email aliases in effect
 ~~~~
 
 But sometimes you want the trap handler filter out certain type of alerts. For example, when blades are rebooting you will get a lot of alerts and you do not want to be notified for these alerts.
+The filtering can be done by adding a row in the monsetting table with name equals to snmpmon and key equals to ignore. The value is a comma separated list that describes the contents in a trap.
 For example, to filter out any blade center mm traps from blade rro123b.
 
 ~~~~
@@ -283,6 +293,7 @@ For example, to filter out any blade center mm traps from blade rro123b.
 
 (The mib module name BLADESPPALT-MIB is optional in the command. spTrapBladeName can be found in the mm mib file or from your email notification.)
 
+The following example will filter out all power on/off/reboot alerts for any blades.
 
 
 ~~~~
@@ -292,6 +303,7 @@ For example, to filter out any blade center mm traps from blade rro123b.
    spTrapMsgText="System board (Sys Pwr Monitor) power on",spTrapMsgText="Blade reboot"
 ~~~~
 
+There are other keys and values for the monsetting table supported by snmpmon monitoring plug-in.
 For example, you can make user-defined commands to be run for certain traps by adding 'runcmd' key in the table.
 Use this command to list all the possible keywords.
 
@@ -392,6 +404,7 @@ http://www-933.ibm.com/eserver/support/fixes/fixcentral/pseriespkgoptions/ptf?fi
 
 Note On AIX, CSM client comes with the OS. The HMC will periodically bring the nodes into its own CSM cluster which wipes out the RMC domain set by the following process. To fix it, you need to get the CSM 1.7.1.4 or greater on the nodes. You also need the level of RSCT that works with this level of CSM. You need RSCT 2.5.3.0 or greater on AIX 6.1 and RSCT 2.4.12.0 or greater on AIX 5.3.
 
+The latest CSM can be found here:
 
 ~~~~
 http://www14.software.ibm.com/webapp/set2/sas/f/csm/download/home.html
@@ -447,6 +460,7 @@ Restart xcatd on each service node.
 
 
 5. Setup the xCAT hierarchy. If you are not using separate monitoring servers or have a flat cluster, skip this step. The monserver column of the noderes table is used to define a monitoring server for a node.
+The monserver is a comma separated pair of host name or ip addresses. The first one is the monitoring server name or ip known by the mn. The second one is the same host known by the node.
 
 ~~~~
   chdef -t node -o node5 monserver=9.114.46.47,192.168.52.118
@@ -466,6 +480,8 @@ Note: If the note is an HMC, the network for the MN and the HMC is often differe
 
 ~~~~
 
+The second command allows the RMC monitoring send the node reachability status monitoring to xCAT. You need to have RSCT 2.4.10.0 or greater on AIX 5.3 system or RSCT 2.5.2.0 or greater on AIX 6.1 for this feature to work.
+The third command enables performance monitoring only. Event monitoring will be disabled. To enable both, use -s [montype=event,perf]
 
 7. Create resources for the IBM.MngNode class to include each node managed by the management node.
 
@@ -517,6 +533,7 @@ If applicable, use xdsh command to check the nodes managed by the monitoring ser
 
 ~~~~
 
+The unit of sample interval is minute.
 For example:
 
 ~~~~
@@ -597,12 +614,14 @@ xCAT-rmc package ships a lot of predefined conditions, responses and sensors.  Y
  lssensor <name>     --- list a specific sensor
 ~~~~
 
+To start monitoring a condition, just associate it with a response.
 
 ~~~~
   startcondresp AnyNodeRealMemFree EmailRootAnyTime
 
 ~~~~
 
+The associations will be saved to file /var/log/rmcmon on mn and service nodes when monstop is issued, so that next time you use monstart command the associations will be preserved.
 
 You can create your own conditions, responses and sensors for monitoring or modify the existing ones. The useful commands are:
 
@@ -706,7 +725,9 @@ In a hierarchical cluster, sometimes a response cannot run on the sn. For exampl
 
 ~~~~
 
+Condition AnyNodeVarSpaceUsed_H is a hierarchical condition. It monitors condition AnyNodeVarSpaceUsed on the sn. To start monitoring a hierarchical condition, you need to associate it with a response that can handle hierarchical events.
   startcondresp AnyNodeVarSpaceUsed_H EmailRootAnyTime_H
+This way, if the /var file system on any compute node exceeds the limit, the event will be reported to the mn and emailed to root.
 
 For the shipped predefined conditions and responses, you can tell if it is hierarchical if its name ends with "_H".
 
@@ -727,6 +748,7 @@ You can use the following command to see the definition of the 4 attributes:
    lsrsrcdef -e IBM.Condition
 ~~~~
 
+To define a batch condition, use -b flag in mkcondition command.
 All predefined batch conditions have "_B" at end of the names. The same is true for the predefined responses. To start monitoring a batch condition, you need to associate it with a response that can handle batch events.
 
 ~~~~
@@ -767,6 +789,7 @@ xcatmon provides node status monitoring using fping on AIX andnmapon Linux. It a
 booting, netbooting, booted, discovering, configuring, installing, ping, standingby,powering-off, noping.
 ~~~~
 
+The appstatus is a comma-delimited list of application status on the node. For example:
 
 
 ~~~~
@@ -776,6 +799,7 @@ sshd=up,ftp=down,ll=down
 
 You can use monsetting table to specify what applications to check and how to check status for each application. To specify settings in the monsetting table, use 'xcatmon' as the name, 'apps' as the key and the value will be a list of comma separated list of application names. For each application, you can specify the port number that can be queried on and  the nodes to get the running status; or you can specify a command that can be called to get the node status. The command can be a command that can be run locally at the management node, or the service node for hierarchical cluster, or a command that can be run remotely on the nodes. If no applications are specified in the table, the default will check for the ssh status.
 
+The following is an example of the settings in the monsetting table:
 
 
  monsetting table
@@ -821,6 +845,7 @@ For commands specified by cmd and lcmd, the input of is a list of comma separate
 For the command specified by dcmd, no input is needed, the output can be a string.
 
 
+To enable xcatmon monitoring, perform the following steps:
 
 1. Add the monitoring plug-in in the 'monitoring' table, where 5 means that the nodes are pinged for status every 5 minutes:
 
@@ -871,6 +896,7 @@ xCAT provides two methods to monitor HPC application status in xCAT cluster, you
 
 #### Monitoring HPC application status with xcatmon
 
+This method is based on the existing xcatmon mechanism, you need to specify what applications to check and how to check status for each application in monsetting table, enable xcatmon monitoring on xCAT Management Node, then xcatmon will query the specified HPC application status every ping-interval and set appstatus and appstatustime for the corresponding nodes.
 
 
 For example:
@@ -902,6 +928,7 @@ end_xcat_table
 -->
 
 
+The sample scripts for lcmd and dcmd are listed below for your reference; you can customize these scripts according to your specific requirement. Please make sure the output of your lcmd script is in the format of <nodename>:<status_string>, so that xcatmon will handle it and set it to the corresponding node appstatus attribute automatically.
 
 
 lcmd script sample: /xcat/xcatmon/gpfs-quorum
@@ -999,7 +1026,10 @@ dcmd script sample: /xcat/xcatmon/lapi-pnsd
 
 #### Monitoring HPC application status with HPCbootstatus postscript
 
+This method uses xCAT postscript HPCbootstatus, it checks the initial application status during nodes first boot and reports the status to xcatd daemon on xCAT Management Node, so that you can see the initial status immediately.
+To run the status query script every time the node boots, you should specify HPCbootstatus in the node attribute postbootscripts. For diskfull nodes, this postscript will set up an entry in /etc/init.d on Linux system or /etc/inittab on AIX system to make sure it.s run in the sequent reboot after the installation.
 
+The location of HPCbootstatus postscript is under /install/postscripts.
 
 ## Ganglia monitoring
 
@@ -1028,6 +1058,7 @@ Download the software from:
 
 ~~~~
 
+Obtain the following rpms found under Ganglia monitoring core (Please note that the versions of the rpms might change and hence download them appropriately).
 
 ~~~~
  ganglia-gmetad-3.0.7-1.i386.rpm
@@ -1046,10 +1077,12 @@ Install the above rpms.
 
 Move PHP scripts to web server's directory. (AIX only)
 
+This section assumes you have IBM HTTP Server which supports PHP, SSL and XML.
 Ganglia-web is installed at /var/www/html/ganglia. You must move it to the directories servers by :::IBM HTTP Server. You can find the directory in the httpd.conf configuration file and in the line:
 
 DocumentRoot "/usr/IBM/HTTPServer/htdocs/en_US"
 
+Copy the files and set the right owner with:
 
 
 ~~~~
@@ -1083,6 +1116,7 @@ Point your browser at the ganglia scripts with the following URL:
 
 4.  Install Ganglia on the service node and the compute nodes.
 
+Copy ganglia-gmetad-3.0.7-1.i386.rpm and ganglia-gmond-3.0.7-1.i386.rpm to the /install/post/otherpkgs/<osver>/<arch> directory.
 
 Add ganglia-gmetad and ganglia-gmond to the service node's other packages profile (service.otherpkgs.pkglist) and save it to the /install/custom/<install|netboot>/os directory.
 
@@ -1172,6 +1206,7 @@ if you want to use PCP to monitor node status
 
 
 4. Install PCP on the service node and the compute nodes.
+Copy pcp-2.7.7-20080924.i386.rpm to the /install/post/otherpkgs/<osver>/<arch> directory.
 Add pcp to the service node's 'other packages' profile (service.otherpkgs.pkglist) and save it to the /install/custom/<install|netboot>/os directory.
 Add pcp to the compute node's 'other packages' profile (compute.otherpkgs.pkglist) and save it to /install/custom/<install|netboot>/os directory. Please refer to [Using_Updatenode].
 Install the service node and then compute nodes. Please refer to the [Setting_Up_a_Linux_Hierarchical_Cluster] for details.
@@ -1416,6 +1451,7 @@ on the compute nodes
 
 ~~~~
 
+The default username nagiosadmin, and the default password nagiosadmin.
 
 
 7. Customize the monitoring
@@ -1458,6 +1494,7 @@ If you want to stop the Nagios monitoring, run
 
 ~~~~
 
+This will stop all the Nagios daemons on the MN, SN and the nodes.
 
 
 If you want to remove the nodes from the Nagios configureation files, run
@@ -1479,6 +1516,7 @@ Figure 2. Data flow among xcatd, plug-in modules and 3rd party monitoring softwa
 
 
 
+To use this infrastructure to create your own plug-in module, create a Perl module and put it under /opt/xcat/lib/perl/xCAT_monitoring/directory. If the file name is xxx.pm then the package name will be xCAT_monitoring::xxx. The following is a list of subroutines that a plug-in module must implement:
 
 * start
 
@@ -1563,6 +1601,7 @@ If the file name specifies a Perl module, the package name must be xCAT_monitori
 
 If the file name specifies a command (written by any programming languages or scripts), when the interested database table changes, the info will be fed to the command through the standard input.
 
+The format of the data in the STDIN is as following:
 
 ~~~~
  action(a, u or d)
@@ -1578,6 +1617,7 @@ If the file name specifies a command (written by any programming languages or sc
  ...
 ~~~~
 
+The sample code can be found under /opt/xcat/lib/perl/xCAT_monitoring/samples/mycode.pmon an installed system.
 
 ## Managing Large Tables
 
@@ -1585,10 +1625,12 @@ If the file name specifies a command (written by any programming languages or sc
 
 ## Appendix 1: Migrating CSM to xCAT with RMC
 
+Customers upgrading CSM to xCAT with RMC (optional) 11/09 can be in the following scenarios (this is only necessary if you want to use RMC monitoring with xCAT):
 
 
 ### Using RSCT Peer Domain but are NOT upgrading LL to 11/09 Level (remain on 4/09 level)
 
+CSM came with rsct.core, rsct.basic etc. LL customers likely used it to create Peer Domain (Optional) and want to continue using it on that level of LL. Installing XCAT and RMC, will require customers to upgrade to 4/2009 level of rsct.basic to maintain their Peer Domains.
 
 Recommendations:Download CSM 1.7.1.x from http://www14.software.ibm.com/webapp/set2/sas/f/csm/download/home.html and install all the RSCT RPMs contained in that tarball. Then xCAT can be installed and it can use that version of RMC.
 

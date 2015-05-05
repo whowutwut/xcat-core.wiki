@@ -30,7 +30,9 @@ As computing clusters grow larger and larger, the ability to diagnose and inform
   * Filter alerts. 
   * Notify system administrators and others who consume and handle alerts. 
 
+This document will provide the minimal steps on how to install the Teal product on your xCAT management node. You will need to make modifications to the processes outlined here to take advantage of advanced LoadLeveler features and to set this up correctly for your environment according to the TEAL documentation. 
 
+These instructions are based on TEAL 1.1.0.0 (TEAL is only supported in xCAT hierarchical clusters at this time). If you are using a different version of TEAL, you may need to make adjustments to the information provided here. 
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster. **Note: the IBM DB2 database is required for Power 775 clusters.**
 
@@ -43,6 +45,7 @@ Before proceeding with these instructions, you should have the following already
 
 Download the Teal dependent rpm pyodbc, perl-Module-Load and teal rpm packages, and place them on your xCAT MN in a directory such as: /install/post/otherpkgs/&lt;os&gt;/&lt;arch&gt;/teal/. 
 
+Then run rpm to install: 
     
      cd /install/post/otherpkgs/&lt;os&gt;/&lt;arch&gt;/teal
      rpm -Uvh pyodbc*
@@ -50,6 +53,7 @@ Download the Teal dependent rpm pyodbc, perl-Module-Load and teal rpm packages, 
      rpm -Uvh teal*.rpm
     
 
+Currently, TEAL is only supported on Power 755 clusters. TEAL requires xCAT using the DB2 database. xCAT provides instructions to set up TEAL on your xCAT EMS in a Power 755 cluster in the following document: [Setup_for_Power_775_Cluster_on_xCAT_MN/#implementation-with-teal-on-xcat-mn-for-power-775-cluster](Setup_for_Power_775_Cluster_on_xCAT_MN/#implementation-with-teal-on-xcat-mn-for-power-775-cluster) Follow these instructions to set up TEAL on your xCAT management node. 
 
 ### Setting up TEAL GPFS collector nodes (optional)
 

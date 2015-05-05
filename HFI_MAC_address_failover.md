@@ -1,5 +1,6 @@
 {{:Design Warning}} 
 
+On AIX: 
 
 Before designing the workflow in xCAT, there are several statements we need to clarify: 
 
@@ -11,6 +12,7 @@ Before designing the workflow in xCAT, there are several statements we need to c
 
 \- The final and best solution is after NIM support HFI MAC address failover, which could help to deploy installation from any HFI interface, xCAT will interact with NIM only on all the HFI interfaces. Submitted one NIM feature to support HFI MAC address failover, the initial sizing for this feature is 1 py. 
 
+CMVC: 174621 NIM supports HFI MAC address failover 
 
   
 Work flow design: 
@@ -22,6 +24,7 @@ Work flow design:
       There is one naming convention here to define HFI networks.  Attribute "mgtifname" in networks table must be "hf&lt;x&gt;" for HFI networks.
     
 
+The reason for this naming convention is that some xCAT operations are not the same between ethernet and HFI, we need to distinguish if the client node is working on HFI or not. 
 
 If the client node ip is in a hfi network with the mgtifname as "hf&lt;x&gt;", we will suppose this node is working on HFI and other xCAT commands will take the activities for HFI. 
 
@@ -46,6 +49,7 @@ xcat2nim should determine if the client node ip is in hfi network or not. If tru
 
 \- getmacs's change The compute node might have ethernet adapters also. getmacs will get the HFI macs, besides ethernet macs. It is a question to decide which one should be written into xCAT db by default. 
 
+The answer is it depends on the network definition that the client ip belongs to. If the client node ip is in HFI network, then HFI mac will be written into xCAT db by default. Otherwise, ethernet mac will be written into xCAT db by default. 
     
        bash-3.2# getmacs node1
        node1: 
@@ -75,22 +79,27 @@ Another change in rnetboot is that it should determine if the client node ip is 
   
 
 
+On Linux: 
 
+There are also some statements that we should know before starts the topic: 
 
 1\. On each Octant, there will 256 HFI windows and up to 4 lpars. The first 4 windows will be allocated by phyp. So for each lpar, there will be at least (256-4)/4=63 windows/HFI MAC available. 2\. getmacs will only get the first 3 available HFI windows/MAC from net-c interface. 3\. Open firmware will firstly try to open the first available window and generate HFI MAC address, use this HFI MAC for bootp request and other stuff. OS will take this MAC to hf0. If OF failed to open the first window, it will open the second window and generate another HFI MAC address. OS will assign this MAC to hf0 too. If this window still failed, OF will open the next window, untill there are no available window assign to this lpar. 
 
 For example, getmacs gets three HFI MAC addresses: 02:00:02:00:00:04|02:00:02:00:00:05|02:00:02:00:00:06 
 
+Then later if OF cannot open the first two windows, the current HFI MAC addresses will be: 02:00:02:00:00:06|02:00:02:00:00:07|02:00:02:00:00:08 
 
 It is possible that all the three HFI MAC addresses got from getmacs are not valid while OF tried to use them. But xCAT will only work with the original three HFI MAC. In this case, user has to rerun getmacs to get the current valid HFI MAC addresses. 
 
 Design discussion: 
 
+The general idea to wrok with HFI MAC address failover is that we will use the same IP address/hostname to map the three HFI MAC addresses. So any one MAC can get the same IP address and hostname, this makes our implementation much simpler. 
 
 Following is the work flow on Linux: 
 
 1\. Define a compute node definition from HMC/DFM. 
 
+Comparing with booting over ethernet, following attributes should be set: intallnic - set to hf0, hf2, or hf4. generally it is setting to hf0. primarynic - set to hf0, hf2, or hf4. Generally it is setting to hf0. 
 
 2\. Issue "getmacs node1" to get three HFI addresses and write them into mac table. 
 

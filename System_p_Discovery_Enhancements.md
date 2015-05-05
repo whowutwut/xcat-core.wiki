@@ -28,7 +28,9 @@ When setting up a new cluster, you can use the xCAT commands [xcatsetup](http://
 
 If you want to discover and define older system p hardware, see the [previous version of this document](XCAT_System_p_Hardware_Management). 
 
+To use the DFM features of xCAT you need to download from IBM's Fix Central site and install: xCAT-dfm-*.rpm and ISNM-hdwr_svr-*.rpm (linux) or isnm.hdwr_svr (AIX). 
 
+This discovery section should be performed in the following place within the high level cluster setup flow: 
 
   1. Install the OS on the management node 
   2. Install and configure the xCAT prereqs and xCAT software on the management node 
@@ -91,6 +93,7 @@ Set [site](http://xcat.sourceforge.net/man5/site.5.html).dhcpinterfaces to the l
      chdef -t site clustersite dhcpinterfaces='mgmtnode|eth1,eth2,eth3,eth4;service|hf0'
     
 
+On AIX, you have to stop the bootp daemon before starting dhcp, because they listen on the same port number: 
     
     # Stop bootp from rebooting by commenting out the bootps line in /etc/inetd.conf file:
     #bootps dgram udp wait root /usr/sbin/bootpd bootpd /etc/bootptab
@@ -116,6 +119,7 @@ Look at the DHCP configuration file on the xCAT management node to ensure that i
 
 ### Power On and Configure the HMCs
 
+This section is TBD, but must cover: 
 
   * Manually collect MACs of HMCs and create database definitions manually (including the ipmi table) 
   * makedhcp hmc 
@@ -127,6 +131,7 @@ Look at the DHCP configuration file on the xCAT management node to ensure that i
 
 SLP gives xCAT a list of hardware components on the network, without telling it the physical location of each. This means that xCAT does not have a way to give each component a sensible name without getting a little bit of information from you: the mapping between the name you want each frame to have and its MTMS (machine type, model, and serial #). 
 
+To provide this information, first manually power on the frames. (If the frames are being powered on (EPO'ed), the BPAs will come up in rack standy mode. At this point there will not be any power to the CEC FSPs so they will not yet be able to be discovered. So we must first discover the frames, get them defined in the database, and make connections to them, so we can get them out of rack standby mode. This process will be accomplished in the next several sections.) 
 
 Have xCAT generate a stanza file of frame definitions (with MTMS) so you can easily give each one a name: 
     
@@ -141,7 +146,9 @@ Edit the stanza file to give the desired node name to each frame object, identif
 
 ### Use xcatsetup to Create Initial Definitions in the Database
 
+The [xcatsetup](http://xcat.sourceforge.net/man8/xcatsetup.8.html) command creates initial node definitions in the xCAT database, based on naming conventions and IP address ranges that you provide via a cluster configuration file. In a later step, xCAT will combine this information with the SLP information discovered on the service network to create a complete picture of your cluster hardware components. 
 
+Create a cluster config file with information about the hardware components that should be defined. Note that you are not only specifying the naming pattern for the HMCs, frames, and CECS, but also the permanent IP addresses you want the BPAs and FSPs to have. (When the BPAs and FSPs initially power on, they will get dynamic IP addresses from DHCP. Once you are done with this whole discovery chapter, DHCP will always give them the IP addresses you define in the cluster config file. We call these the "permanent" IP addresses.) For a detailed description of the cluster config file, see the [xcatsetup man page](http://xcat.sourceforge.net/man8/xcatsetup.8.html). Here's a sample config file: 
     
     # A small cluster config file for a single 2 frame bldg block.
     # Just the hmcs, frames, bpas, cecs, and fsps are created.
@@ -179,6 +186,7 @@ Run xcatsetup to create the initial node definitions:
     
     xcatsetup &lt;config-file-name&gt;
 
+This writes the following essential attributes to the database (more attributes are written, but these are the attributes that are necessary for running lsslp later on): 
 
   * frames: nodelist.node, nodelist.groups, ppc.nodetype, vpd.serial, vpd.mtm 
   * bpas: nodelist.node, nodelist.groups, ppc.nodetype, ppc.parent 
@@ -197,20 +205,24 @@ Now we are ready to discover the BPAs on the network, match them with the corres
     lsslp -s BPA -m -i 10.230.0.0,10.231.0.0 -w
     
 
+This will put the MAC for each BPA into the mac.mac attribute and temporarily store the dynamic IP address of each BPA object in the hosts.otherinterfaces attribute. You can confirm that by running: 
     
     lsdef -i mac,otherinterfaces bpa
     
 
+Configure DHCP with the permanent ip/mac pairs so that it will always give the BPAs their permanent IP address from now on: 
     
     makedhcp bpa
     
 
+To enable xCAT to connect to the BPAs, you must add the current passwords for the frame objects in the ppcdirect table. If the password for all of the frames is the same, you can set the username/password in the ppcdirect table using group entries: 
     
     chdef -t group frame passwd.HMC=xxx
     chdef -t group frame passwd.admin=yyy
     chdef -t group frame passwd.general=zzz
     
 
+Tell all of the BPAs to re-acquire their IP address from DHCP, so that they will receive the new permanent IP address that DHCP has been configured with: 
     
     rspconfig frame --resetnet
     
@@ -237,6 +249,7 @@ Verify the hardware control setup is correct for the frames:
 
 ### Power On the FSPs, Discover Them, Modify Network Information, and Connect
 
+Taking the frames out of rack standby will cause the FSPs to be powered on and they will get a dynamic DHCP IP address so that they can communicate on the network: 
     
     rpower frame exit_rackstandby
     
@@ -258,16 +271,19 @@ You can confirm these settings by running:
     lsdef -i mac,otherinterfaces fsp
     
 
+Configure DHCP with the permanent ip/mac pairs so that it will always give the FSPs their permanent IP address from now on: 
     
     makedhcp fsp
     
 
+To enable xCAT to connect to the FSPs, you must add the current passwords for the CEC objects in the ppcdirect table. If the password for all of the CECs is the same, you can set the username/password in the ppcdirect table using group entries: 
     
     chdef -t group cec passwd.HMC=xxx
     chdef -t group cec passwd.admin=yyy
     chdef -t group cec passwd.general=zzz
     
 
+Tell all of the FSPs to re-acquire their IP address from DHCP, so that they will receive the new permanent IP address that DHCP has been configured with: 
     
     rspconfig cec --resetnet
     

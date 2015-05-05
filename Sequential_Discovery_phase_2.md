@@ -32,6 +32,7 @@ If the -s|--skipbmcsetup is specified with nodediscoverstart command, the nodedi
 
 ## Furture consideration
 
+The current design of sequential discovery uses the groups=xxx with nodediscoverstart to inherit attributes from node groups, if the user needs to specify more node attributes for any new discovered node, the user could create node groups with the designated attributes, and specify the groups=xxx with nodediscoverstart the inherit the node attributes from the node group, this mechanism could work, but might be a little bit complex for the users, if we get customer requirements on simplifying this in the future, we could use the "free-form node attributes" with nodediscoverstart, like this: 
 
 nodediscoverstart &lt;noderange&gt; attr1=val1 attr2=val2 attr3=val3 ... 
 

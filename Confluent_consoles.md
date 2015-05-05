@@ -9,6 +9,7 @@ Table of Contents
 
 [Design_Warning](Design_Warning)
 
+Console support is provided via console plugins.  There are two types of plugins
 
 Python
 ====================================

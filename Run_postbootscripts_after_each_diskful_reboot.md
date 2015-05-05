@@ -1,7 +1,10 @@
 {{:Design Warning}} 
 
+This mini design is under construction at this time. I will attempt to complete this design very soon 
 
+This line item is intented to meet a new requirement to allow the admin to specify that all post boot scripts for a disk full node are to be run on every node reboot. 
 
+This is a rough outline of the changes that will be made. This design will be updated to contain more details about why each of the changes are needed and the impact of the change to meet the new requirement. 
 
   1. in post.xcat → save xcatdsklspost script to /opt/xcat - used to run pstbootscripts 
   2. in post.xcat → add a new flag REBOOT=TRUE to xcatinfo file - used to signal xcatpostinit1 to invoke to xcatdsklspost 
@@ -13,6 +16,7 @@
     2. if RUNBOOTSCRIPTS!='yes' - remove postbootscripts from mypostscript - only keep the postbootscript in mypostscript when RUNBOOTSCRIPTS is 'yes' 
 
   
+This is a list of all post.* files: 
 
   1. post.debian 
   2. post.esx 
@@ -33,6 +37,7 @@
   17. post.xcat 
 
   
+This is a list of post.* files which are currently using post.xcat: 
 
   1. post.rh 
   2. post.rh.iscsi 

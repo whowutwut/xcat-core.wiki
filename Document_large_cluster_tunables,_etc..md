@@ -40,6 +40,7 @@ Table of Contents
 
 xCAT supports clusters of all sizes. This document is a collection of hints, tips, and special considerations when working with large clusters, especially clusters with more than 128 nodes. 
 
+The information in this document should be viewed as example data only. Many of the suggestions are based on anecdotal experiences and may not apply to your particular environment. 
 
 Updates and new information are always welcomed, and may provide valuable help and insight to other xCAT users. Please leave comments, suggestions, and additional input in the "Discussion" tab of this wiki page. 
 
@@ -79,8 +80,10 @@ In very large networks, the ARP table can become overloaded, which can give the 
 
 ### Tuning ARP on Linux
 
+On Linux, you may see messages in your syslog /var/log/messages that you have ARP "neighbor table overflow" errors. This [web article](http://www.uwsg.iu.edu/hypermail/linux/net/0307.3/0004.html) discusses this issue, and includes some suggestions for adjusting ARP related parameters: 
 
   
+To temporarily change the parameters on Linux, run the following from the command line: 
     
      echo "512" &gt;/proc/sys/net/ipv4/neigh/default/gc_thresh1
      echo "2048" &gt;/proc/sys/net/ipv4/neigh/default/gc_thresh2
@@ -88,6 +91,7 @@ In very large networks, the ARP table can become overloaded, which can give the 
      echo "240" &gt;/proc/sys/net/ipv4/neigh/default/gc_stale_time
     
 
+To permanently change the parameters, add the following to /etc/sysctl.conf and reboot the Linux server: 
     
      net.ipv4.conf.all.arp_filter = 1
      net.ipv4.conf.all.rp_filter = 1
@@ -102,7 +106,9 @@ In very large networks, the ARP table can become overloaded, which can give the 
 
 ### Tuning ARP on AIX
 
+There are several ARP tuning values that can be set on AIX. Read the discussion on "ARP Cache Tuning" in the ["AIX Performance Guide"](http://publib.boulder.ibm.com/infocenter/aix/v7r1/topic/com.ibm.aix.prftungd/doc/prftungd/prftungd_pdf.pdf)
 
+The following are the default settings for ARP attributes in AIX 7.1: 
 
      arpqsize = 12 
      arpt_killc = 20 
@@ -111,6 +117,7 @@ In very large networks, the ARP table can become overloaded, which can give the 
 
 With these settings, the ARP table can hold 149 buckets (arptab_nb), with 7 entries per bucket (arptab_bsiz), for a total of 1043 entries. If a server connects to more than 1043 hosts concurrently, the system will purge an entry from the ARP table and replace it with a new request. Up to 12 requests (arpqsize) can be queued while this is processing. Entries will remain in the table for 20 minutes (arpt_killc). 
 
+Once you have determined the appropriate values for your cluster, you can change change the attributes by running the **no** command with the new values: 
     
      no -r –o arptab_nb=256
      no -r –o arptab_bsiz=8
@@ -121,6 +128,7 @@ You must reboot your server for these changes to take affect.
 
 ## Tuning AIX Network Attributes
 
+The following AIX attribute settings are recommended on all servers and compute nodes in large clusters: 
     
       no -p -o tcp_recvspace=524288
       no -p -o tcp_sendspace=524288
@@ -135,6 +143,7 @@ You must reboot your server for these changes to take affect.
 
 ## Tuning AIX ulimits
 
+On the Management Node and the Service Nodes, change the ulimit for root. Core is optional. You must log out and back in to take affect. 
     
     ulimit -m unlimited
     ulimit -n 102400
@@ -163,6 +172,7 @@ Verify:
 
 SLES: 
 
+The following memory lock and size limits are recommended for large HPC clusters. Set these values in /etc/sysconfig/ulimit: 
     
       HARDLOCKLIMIT="unlimited"
       SOFTLOCKLIMIT="unlimited"
@@ -173,6 +183,7 @@ SLES:
   
 RedHat: 
 
+The following memory lock limits are recommended for large HPC clusters. Set these values in /etc/security/limits.conf: 
     
       *               soft    memlock            unlimited
       *               hard    memlock            unlimited
@@ -229,6 +240,7 @@ If you are using RMC for cluster monitoring, you may need to increase the TCP/IP
 
 ### Linux
 
+To temporarily increase the TCP/IP buffer size on Linux, run the following from the command line: 
     
      echo 524288 &gt; /proc/sys/net/core/rmem_max
      echo 262144 &gt; /proc/sys/net/core/rmem_default
@@ -250,6 +262,7 @@ Note: To use larger values on Linux, increase both rmem_max and rmem_default in 
 
 ### AIX
 
+To temporarily increase the TCP/IP buffer size on AIX, run the following from the command line: 
     
      no -o udp_recvspace=262144
     
@@ -287,9 +300,11 @@ See the AIX documentation for detailed command usage information. Note: To use l
 
 See "IBM Tuning Guide for High Performance Computing Applications for IBM Power 6": &lt;http://www.ibm.com/developerworks/wikis/download/attachments/137167333/Power6_optimization.pdf?version=1&gt;
 
+This document contains recommended compiler options, discussion of using SMT (simultaneous multi-threading), running legacy executables, MPI performance optimizations, high performance libraries, and benchmark results. 
 
 ## Tuning for PE and LAPI
 
+The Parallel Environment Installation Guide includes information on tuning for network performance. The PE documents are available here: ["Parallel Environment (PE) Library"](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe.doc/pebooks.html)
 
 For PE 5.2.1, the following documentation provides the recommendations listed in this section. Review these documents for additional settings and detailed explanations: 
 
@@ -301,10 +316,12 @@ For PE 5.2.1, the following documentation provides the recommendations listed in
 
 ### Linux
 
+To enable more than 8 tasks in shared memory: 
     
      echo 268435456 &gt; /proc/sys/kernel/shmmax
     
 
+To avoid socket send and receive buffer overflow: 
     
      echo 1048576 &gt; /proc/sys/net/core/wmem_max
      echo 8388608 &gt; /proc/sys/net/core/rmem_max
@@ -313,16 +330,20 @@ For PE 5.2.1, the following documentation provides the recommendations listed in
      sysctl -w net.core.rmem_max=8388608
     
 
+To avoid datagram reassembly failures when MP_UDP_PACKET_SIZE is greater than the MTU: 
     
      echo 1048576 &gt; /proc/sys/net/ipv4/ipfrag_low_thresh
      echo 8388608 &gt; /proc/sys/net/ipv4/ipfrag_high_thresh
     
 
+To enable jumbo frames: 
     
      ifconfig eth&lt;x&gt; mtu 9000 up
     
 
+The switch must be configured with jumbo frame enabled. 
 
+To turn off interrupt coalescing on device eth0 on Power Linux: 
     
      ifdown eth0
      rmmod e1000
@@ -331,14 +352,17 @@ For PE 5.2.1, the following documentation provides the recommendations listed in
      ifconfig eth0
     
 
+The path to e1000.ko may vary with kernel level. 
 
 ### AIX
 
+To avoid socket send and receive buffer overflow: 
     
       no -o sb_max=8388608
     
 
   
+To turn off interrupt coalescing on device ent0 for better latency: 
     
       ifconfig ent0 detach
       chdev -l ent0 -a intr_rate= 0
@@ -347,6 +371,7 @@ For PE 5.2.1, the following documentation provides the recommendations listed in
   
 If your user applications are using large pages, see The PE 5.2.1 Operation and Use Guide: ["Using POE with AIX Large Pages"](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/topic/com.ibm.cluster.pe521j.opuse1.doc/am102_upoetech.html)
 
+On all compute nodes: 
     
      vmo -p -o lgpg_regions=64 -o lgpg_size=16777216
     
@@ -373,10 +398,12 @@ If your user applications perform better with Simultaneous Mult-Threading turned
 
 For a discussion of apache2 tuning, see the external web page: ["Apache Performance Tuning"](http://httpd.apache.org/docs/2.0/misc/perf-tuning.html)
 
+The default settings for Apache 2 on Red Hat and SLES may not allow enough simultaneous HTTP client connections to support the installation of more than about 50 nodes at a time. To enable greater scaling, the MaxClients and ServerLimit directives need to be increased from 150 to 1000. On Red Hat, change (or add) these directives in 
     
      /etc/httpd/conf/httpd.conf
     
 
+On SLES (with Apache2), change (or add) these directives in 
     
      /etc/apache2/server-tuning.conf
     
@@ -387,10 +414,12 @@ xCAT provides several settings that may affect the management performance in you
 
 ## Site Table Attributes
 
+The xCAT site table contains many global settings for your xCAT cluster. To display current values, run the command: 
     
       lsdef -t site -l
     
 
+This will only list those attributes that have been explicitly set in your site table. Many other attributes are supported. To list all possible attribute names, a brief description of each, and default values, run: 
     
       lsdef -t site -h
     
@@ -447,6 +476,7 @@ In addition to the site table settings, some xCAT commands provide options for t
 
 ## Consolidating xCAT Database Entries
 
+The xCAT database contains over 50 different tables, although for most clusters you only need entries in a small number of commonly used tables. The majority of the tables are keyed by the xCAT node name. For very large clusters, consolidating individual node entries into entries keyed by a nodegroup name can reduce the amount of information stored in the database, and make handling the data more manageable. 
 
 ### Nodegroup database entries
 

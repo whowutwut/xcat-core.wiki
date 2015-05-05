@@ -14,6 +14,7 @@ Note: this document needs updating! Post to the xCAT mailing list if you want to
   
 Follow the instructions in [XCAT_iDataPlex_Cluster_Quick_Start], but use the adaptations below. 
 
+The 1350 templates referred to in the above document likely won't apply to this environment, although they could be adapted. Or you can define the attributes explicitly as described in 
 [XCAT_iDataPlex_Advanced_Setup/#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery](XCAT_iDataPlex_Advanced_Setup/#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery).
  
 

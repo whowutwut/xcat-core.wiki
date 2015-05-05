@@ -107,7 +107,9 @@ For more information about name resolution in an xCAT Cluster, refer to the foll
 
 ## Scaling and HA Considerations
 
+The goal for the service nodes is to configure them such that we can have more than one in a building block and any node in that BB can be serviced by any service node in the BB.&nbsp; This way if we need better scaling within the BB, we can simply add more service nodes.&nbsp; And to provide HA we can simply have multiple service nodes and if one service node goes down, the other service nodes within the BB can pick up the load.&nbsp; For example, all service nodes within a BB have DHCP and/or NIM configured for all the compute nodes in the BB, and have all the same OS images on them.&nbsp; Thus when a compute node boots, it will broadcast PXE or bootp for a server, and whichever service node responds first can deploy the node. 
 
+The paragraph above states the ultimate goal, but there may be some services that can't be set up this way.&nbsp; In these cases, we may have to divide up responsibility of the compute nodes between the service nodes.&nbsp; But we want to limit the number of services we have to do this for, so we limit how much we have to fail over to another service node when one service node dies. 
 
 Also, not all services for a compute node have to be provided by the same service node.&nbsp; For example, TFTP can be served from one machine, DHCP from another, and NFS from another. 
 
@@ -120,6 +122,7 @@ Information about all the nodes in the whole cluster is kept in the xCAT DB on t
 
 ## Setting Up the Service Nodes
 
+The management node installs (or diskless boots) the service nodes and uses the servicenode postinstall script to set up the node as a service node. 
 
 ## Details for Specific Commands
 

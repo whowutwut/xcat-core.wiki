@@ -11,6 +11,7 @@ Table of Contents
 [Design_Warning](Design_Warning)
 
 ==Overview==
+Currently, xCAT supports to hack the initrd for stateful osimage that loading additional drivers from rpm packages. The usage procedure is: 
 # Set the rpm path to driverupdatesrc attribute for the osimage <osimg1>; 
 # Set the name drivers to netdrivers attribute for the osimage <osimg1>. 
 # Run 'nodeset osimage=osimg1' command, the drivers from driverupdatesrc will be injected to initrd of the <osimg1>.
@@ -31,7 +32,9 @@ If we define an "osdistroupdate" object which has an updated kernel package, lin
 ===Generate the Initrd for Stateful Osimage Separately===
 A new command 'geninitrd' is added to regenerate initrd for stateful osimage.
  geninitrd <osimage>
+The updated driver names are specified in osimage.netdrivers. The value could be comma separated driver names or key word 'allupdate' that update all the drivers from driver rpms.
 
+The search paths for driver rpms include: osimage.driverupdatesrc, (osimage.osupdatename + osdistroupdate.dirpath). The drivers in osimage.driverupdatesrc has higher priority. If there are multiple osdistroupdate in the osimage.osupdatename, the drivers in the later one has the higher priority.
 
 ===Run nodeset to Avoid Initrd Update===
 A new flag '--noupdateinitrd' is added for nodeset command to avoid the initrd update.
@@ -43,6 +46,7 @@ If '''--noupdateinitrd''' is specified, the nodeset will avoid the initrd and ke
 A new plugin 'geninitrd.pm' will be added to handle the 'geninitrd' command. In the geninitrd::preprocess_request(), if 'sharedtftp' is not set to yes or 1, the command request will be dispatched to all the service node. In the process_request(), the osimage information will be gotten from tables to know what's the os distro (rh, sles ...), then call the insert_dd() function in the anaconda.pm or sles.pm according to the distro type to update the initrd.
 
 ===='''How to Search the Driver RPMs'''====
+The os update distro is defined as xCAT obj type 'osdistroupdate', it can be set to the attribute 'osupdatename' of osimage to specify the update distro list.
 
 If set the 'osimg1->osupdatename = osup1,osup2' (refer to osimage table), that means osup1 and osup2 are two os update distros with type 'osdistroupdate'. And if osup1->dirpath = /osup1/, and osup2->dirpath = /osup2/ (refer to table osdistroupdate), that means if run 'geninitrd',  the paths '/osup1' and '/osup2'  will be searched to get the rpm packages which name match the format 'kernerl-*.rpm'. 
 
@@ -51,16 +55,20 @@ Plus the original search path 'linuximage.driverupdatesrc', there will be two pl
 e.g. for driver bnx2.ko, if it existed in osup1, osup2 and driverupdatesrc, the one in driverupdatesrc will be used.
 
 ===='''How to Update the Initrd'''====
+The original initrd will be copied from e.g. /install/rhels6.3/x86_64/ to /tftpboot/xcat/osimage/rhels6.3-x86_64-install-compute/ first and inject the drivers from the driver rpms base on the value of osimage.netdrivers.
 
 * If the value of osimage.netdrivers is comma separated driver names, drivers in the list will be injected to initrd.
 * If the value of osimage.netdrivers is key word 'allupdate', all the drivers from driver rpms will be injected to initrd.
 
 ===='''How to Update the Linux Kernel'''====
+The latest Linux kernel in the kernel-*.rpm from update distro will be searched and copied to the /tftpboot/xcat/osimage/<osimage name>/ when running the geninitrd command against an osimage.
 
+Code will not compare that which Linux kernel is the latest one if there are multiple os update distros in osimage.osupdatename. The kernel in the last one which listed in the osimage.osupdatename will be copied to /tftpboot/xcat/osimage/rhels6.3-x86_64-install-compute/ and used as the latest kernel for initrd.
 
 e.g. if osimg1->osupdatename = osup1,osup2, the kernel from osup2 will be used.
 
 ===The Nodeset --noupdateinitrd Flag===
+The '''--noupdateinitrd''' argument will be passed from netboot method plugin like xnba.pm to destiny.pm and then passed to anaconda.pm or sles.pm. In the anaconda.pm and sles.pm, if '''--noupdateinitrd''' is specified, nodeset will avoid the initrd and kernel copying from /install/rhels6.3/x86_64/ to /tftpboot/xcat/osimage/rhels6.3-x86_64-install-compute/
 
 ==A Work Flow of How to Use Geninitrd and Nodeset Command to Avoid the Initrd Update for Every Nodeset run==
 
@@ -84,6 +92,7 @@ If the osimage does not have an OS update nor a custom driver defined,  then the
 
 ===Customer runs the "nodeset <noderange> osimage=<osimage> --noupdateinitrd"  command to updates the boot files for the nodes which are using the updated stateful osimage===
 
+The "--noupdateinitrd" flag will prevent nodeset from overwriting the existing vmlinuz and initrd files in /tftpboot/xcat/osimages/<osimages>
 
 == Other Design Considerations ==
 

@@ -29,6 +29,7 @@ As there's the requirement to install packages in SDK DVD during SLES11 DVD inst
 
 ### Full Install
 
+Two extra steps if you want use this feature. 
     
     1. Run "copycds" with SDK DVD's iso. (e.g. copycds /iso/SLE-11-SP1-SDK-DVD-ppc64-GM-DVD1.iso)
     2. Prepare a autoyast config file under /install/custom/...,it should originate from compute.sdk.sles11.tmpl, 
@@ -39,6 +40,7 @@ _**Note:** Do make sure the SDK DVD's version matches the installtion DVD, if yo
 
 ### Statelite/Stateless Install
 
+The only thing you need to do is to run "copycds" command with SDK DVD's iso. 
 
 ## What Should Developer Know
 

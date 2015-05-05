@@ -5,6 +5,7 @@ Some of the HPC products require additional AIX packages that may not be part of
 ~~~~
     
 
+To list the contents of your lpp_source, you can use: 
  
 ~~~~   
       nim -o showres <lpp_source_name>

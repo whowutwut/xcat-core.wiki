@@ -24,6 +24,7 @@ Table of Contents
 
 ## Overview
 
+The main intent for this feature is the following scenario: you have a cluster with 100 nodes all on the Ethernet switch. A user requests 10 nodes from the cluster, but wants to run some sensitive things on the 10 nodes, so wants them isolated from the other 90 nodes. So as part of scheduling these 10 nodes for this user, you want to create a VLAN for these 10 nodes that is separate from the LAN the other 90 nodes are on.
 
 xCAT has provided the following commands to do the VLAN creation and manipulation in the **xCAT-vlan** package.
 
@@ -32,12 +33,14 @@ xCAT has provided the following commands to do the VLAN creation and manipulatio
   * lsvlan
   * rmvlan
 
+These VLAN functions are supported for stand-alone nodes as well as virtual machines such as KVMs.
 
 
 
 
 ## Install the package
 
+The xCAT-vlan package is shipped with xcat-core in xCAT 2.9.1 and later. You can install it using the package installation tool for the os. 
 
 For RHEL:
 
@@ -74,6 +77,7 @@ For example:
 ~~~~
 
 
+This means port 42 of switch1 is connected to port 50 of switch2. And switch1 can be accessed using SNMP version 3 and switch 2 can be accessed using SNMP version 2.
 
 Note: The **username** and the **password** on the switches table are NOT the same as SSH user name and password. You have to configure SNMP on the switch for these parameters and then fill up this table. Please use **tabdump switches -d** command to find out the meaning of each column.
 
@@ -105,6 +109,7 @@ For xCAT-vlan 2.7.5 and later versions, it supports creating vlans for other net
 ~~~~
 
 
+The interface eth1 is for the application network on node1, node2 and node3. Note that there are two rows for each node. One is for the management network and the other is for the application network. The value for **switch.interface** for management network can be empty, the word "primary" or "primary:ethx".
 
 
 
@@ -120,6 +125,7 @@ You can use **snmpwalk**/**snmpget** and **snmpset** commands on the mn to check
 
 ### 4\. Define the VLAN subnet and mask pattern
 
+The **site** table keys called "vlannets" and "vlanmasks" will be used to define a range of networks that can be used to define vlans. The format is a regular expression:
 
 For example:
 
@@ -129,6 +135,7 @@ For example:
 ~~~~
 
 
+This means that the network for the vlan id 5 will be 10.5.0.0 and the mask is 255.255.255.0.
 
 However, user can also customize a vlan network and netmask using -t and -m flags on mkvlan command.
 
@@ -168,6 +175,7 @@ If you are going to include KVM clients in the VLANs, set the site table key "us
 
 For standalone nodes, VLAN can be created while the nodes are running or down.
 
+To make a private vlan for stand-alone nodes for the management network:
 
 ~~~~
        mkvlan -n node1,node2,node3
@@ -251,11 +259,13 @@ You can use the **chvlan** command to add or remove nodes to/from an existing vl
 
 For standalone nodes, just run the command while the node are running or not. For example:
 
+To add
 
 ~~~~
       chvlan 3 -n node4,node5
 ~~~~
 
+To remove
 
 ~~~~
       chvlan 3 -n node4,node5 -d
@@ -292,10 +302,12 @@ For example:
     chvlan 3 -n node4,node5 -i eth1
 ~~~~
 
+There is no need to specify -i flag for removing nodes from a vlan.
 
 
 ##Remove a VLAN
 
+The '''rmvlan''' command removes the given vlan ID from the cluster. It removes the vlan id from all the swithces involved, deconfigures the nodes so that vlan adaptor (tag) will be remved, cleans up /etc/hosts, DNS and database tables for the given vlan.
 
 For example:
 
@@ -305,9 +317,11 @@ For example:
 
 ## VLAN Security
 
+To make the vlan more secure, the root guard and the bpdu guard are enabled for each ports within the vlan by mkvlan and chvlan command. This way it guards the topology changes on the switch by the hackers who hack the STP. However, when the vlan is removed by the rmvlan and the chvlan (-d) commands, the root guard and the bpdu guard are not disabled because the code cannot tell if the guards were enabled by the admin or not. If you want to remove the gurads after the vlan is removed, you need to use the switch command line interface to do so. Please refer to the documents for the switch command line interfaces for details.
 
 ## Limitation
 
+Current xCAT-vlan package does not work on the following os distributions. More work will be done in the future releases. 
 
    * ubuntu
    * rhel7 and later

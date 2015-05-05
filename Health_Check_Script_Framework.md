@@ -9,6 +9,7 @@ Table of Contents
 
 {{:Design Warning}} 
 
+This design summarizes new function for xCAT to provide an infrastructure for running “health-check” scripts for cluster nodes. 
 
 NOTE: This is just a quick capture of design thoughts which may not be consistent or even possible to implement as written. Everything here is subject to change and redesign. 
 

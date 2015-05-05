@@ -11,6 +11,8 @@ XCAT MN HA Configuration using Corosync/Pacemaker
 In this example, we will be configuring a 2 xCAT MN  cluster using share-data NFS mount; We use SQLlite as DB;We use static IP to provision nodes, so we do not use dhcp service;There is no service node in this example.
 
 1, Prepare hosts
+The NFS SERVER IP is: c902f02x44  10.2.2.44
+The NFS shares are /disk1/install,/etc/xcat,/root/.xcat,/root/.ssh/,/disk1/hpcpeadmin
 First xCAT Management node is:   chefha  10.2.2.235 
 Second xCAT Management node is:   cheftest    10.2.2.233
 Virtual IP:  10.2.2.150  chefcnvip
@@ -126,6 +128,7 @@ Remove the Virtual Alias IP
 [root@chefha ~]#ifconfig eth0:0 0.0.0.0 0.0.0.0
 
 10)
+Check and hange the policy table to allow the user to run commands:
 ]# chtab policy.priority=6 policy.name=hpcpeadmin policy.rule=allow
 ]# tabdump policy
 /#priority,name,host,commands,noderange,parameters,time,rule,comments,disable
@@ -175,6 +178,7 @@ Remove the Virtual Alias IP
 [root@chefha ~]#ifconfig eth0:0 0.0.0.0 0.0.0.0
 
 4, Install second xCAT MN node
+The installation steps are the exactly same with part 3 Install fist xCAT MN node; Using the same VIP with part3
 
 5, SSH Setup Across nodes chefha and cheftest
 
@@ -218,6 +222,7 @@ gpgcheck=0
 Generate a Security Key -
 
 First generate a security key for authentication for all nodes in the cluster-
+On one of the systems in the corosync cluster enter -
 
 ]#corosync-keygen
 
@@ -230,6 +235,7 @@ up by going to another console for the system and entering -
 ]#tar xvfj linux-2.6.32.8.tar.bz2
 ]#find .
 that should create enough i/o, needed for entropy.
+Then you need to copy that file to all of your nodes and put it in /etc/corosync/
 with user=root, group=root and mode 0400.
 
 ]#chmod 400 /etc/corosync/authkey
@@ -302,10 +308,12 @@ Errors found during check: config not valid
 7, Customize corosync/pacemaker configuration for xCAT
 Please be aware that you need to apply ALL the configuration at once. You cannot pick and choose which pieces to put in, and you cannot put some in now, and some later. Don't execute individual commands, but use crm configure edit instead. 
 
+Check that both cheftest and chetha are standby state now:
 [root@chefha ~]# crm status 
 Last updated: Wed Aug 13 22:57:58 2014 
 Last change: Wed Aug 13 22:40:31 2014 via cibadmin on chefha 
 Stack: classic openais (with plugin) 
+Current DC: cheftest - partition with quorum 
 Version: 1.1.8-7.el6-394e906 
 2 Nodes configured, 2 expected votes 
 14 Resources configured. 
@@ -468,10 +476,12 @@ Now cheftest and chefha status are standby, let us online chefha
 Last updated: Mon Aug  4 23:16:44 2014
 Last change: Mon Aug  4 23:13:09 2014 via crmd on cheftest
 Stack: classic openais (with plugin)
+Current DC: chefha - partition with quorum
 Version: 1.1.8-7.el6-394e906
 2 Nodes configured, 2 expected votes
 12 Resources configured.
 Node cheftest: standby
+Online: [ chefha ]
  Resource Group: XCAT_GROUP
      xCATmnVIP  (ocf::heartbeat:IPaddr2):       Started chefha
      INSTALLFS  (ocf::heartbeat:Filesystem):    Started chefha
@@ -491,6 +501,7 @@ dummy  (ocf::heartbeat:Dummy): Started chefha
 [root@cheftest /]# lsdef -t site -l
 Unable to open socket connection to xcatd daemon on localhost:3001.
 Verify that the xcatd daemon is running and that your SSL setup is correct.
+Connection failure: IO::Socket::INET: connect: Connection refused at /opt/xcat/lib/perl/xCAT/Client.pm line 217.
 
 [root@cheftest /]# ssh chefha "lsxcatd -v"
 Version 2.8.4 (git commit 7306ca8abf1c6d8c68d3fc3addc901c1bcb6b7b3, built Mon Apr 21 20:48:59 EDT 2014)
@@ -502,12 +513,14 @@ Version 2.8.4 (git commit 7306ca8abf1c6d8c68d3fc3addc901c1bcb6b7b3, built Mon Ap
 Last updated: Mon Aug 4 23:19:33 2014 
 Last change: Mon Aug 4 23:19:40 2014 via crm_attribute on cheftest 
 Stack: classic openais (with plugin) 
+Current DC: chefha - partition with quorum 
 Version: 1.1.8-7.el6-394e906 
 2 Nodes configured, 2 expected votes 
 12 Resources configured. 
 
 
 Node chefha: standby 
+Online: [ cheftest ] 
 
 Resource Group: XCAT_GROUP 
 xCATmnVIP (ocf::heartbeat:IPaddr2): Started cheftest 
@@ -516,6 +529,7 @@ ETCXCATFS (ocf::heartbeat:Filesystem): Started cheftest
 ROOTXCATFS (ocf::heartbeat:Filesystem): Started cheftest 
 NFSlock_xCAT (lsb:nfslock): Started cheftest 
 xCAT (lsb:xcatd): Started cheftest 
+Clone Set: clone_named [named] 
 Started: [ cheftest ] 
 Stopped: [ named:1 ] 
 

@@ -37,6 +37,7 @@ Table of Contents
 
 ## Introduction
 
+This mini-design discusses how to use xCAT/OpenStack-Chef-Cookbook to set up clouds. OpenStack-Chef-Cookbooks is from https://github.com/stackforge/ . We can get one overview from the doc 
     
      http://www.joinfu.com/2013/05/working-with-the-openstack-code-review-and-ci-system-chef-edition/
      https://wiki.openstack.org/wiki/Chef/GettingStarted
@@ -44,6 +45,7 @@ Table of Contents
 
 We will integrate the xCAT/OpenStack-chef-Cookbook to set up clouds, and make the setup more easier, and more automatically. 
 
+This doc discusses the procedure including xCAT MN installation, chef-server/chef-client installation and clouds deployment. And the "Internal" section will discuss the implementations. We'll have the following assumption: 
 
   * All the nodes have an external network that has internet connection and a internal network. 
   * The OpenStack controller will not be the same as the xCAT management node. This is due to the conflict of OpenStack DHCP and xCAT DHCP server. 
@@ -55,6 +57,7 @@ We'd like to divide it into following two functions:
 
 ## Terminology
 
+The following terms will be used in this document: 
 
 **xCAT Management node**: xCAT Management node is used to manage one or more clouds cluster. And it's used to do hardware control, install OS on other nodes, software maintenance, cloud deployment and so on. 
 
@@ -70,6 +73,7 @@ We'd like to divide it into following two functions:
 
 ## Example of Networking Planning
 
+OpenStack networking is a little complicated. There are several use cases in the OpenStack-Network(quantum) document. You can get more info from the following link: 
     
      http://docs.openstack.org/grizzly/openstack-network/admin/content/use_cases.html
     
@@ -85,6 +89,7 @@ In this part, I would like to introduce the network Planning for our solution. W
 
 From the above example figure, the xCAT management node is known as 'mgt', the chef-server node names are chefserver01-chefserver10, the chef-client node names are cloudAnode001-couldAnode240, and the domain will be 'clusters.com'. All the nodes are not in the figure. 
 
+There are 3 networks: 
 
 1\. Management network: is shared by the xCAT management, chef management and OpenStack management. 
 
@@ -96,6 +101,7 @@ From the above example figure, the xCAT management node is known as 'mgt', the c
 
 ### Prepare the Management Node for xCAT-OpenStack Installation
 
+OS provision of xCAT management node 
 
 ### Install xCAT-OpenStack on the Management Node
 
@@ -104,6 +110,7 @@ install xCAT-OpenStack meta-meta and its prerequisite packages
      yum install xCAT-OpenStack
     
 
+The following will be in the packages: 
 
 1) the schema definition for cloud/clouds tables 
 
@@ -172,6 +179,7 @@ For example:
       mkdef -t  cloud -o &lt;cloud_name&gt;  controller=oscn2 ......
     
 
+Currently, most of the attributes in clouds table are for nova-network. The attributes publicnet,novanet,mgtnet,vmnet will not be used in Quantum. There is a discussion about it later. 
 
 2 generate the cloud data 
 
@@ -184,6 +192,7 @@ generate the environment files/databag files on xCAT MN (The command will be dis
 
 ### Set the node's roles in the cfgmgt table
 
+The &lt;roles_value&gt; could be allinone-compute, os-compute-single-controller, os-compute-networker, os-compute-worker. These 4 roles are typical. 
     
      chdef oscn2 roles=&lt;roles_value&gt;
     
@@ -216,12 +225,14 @@ When finishing this step, on the chef-server node, we will have completed that
     7. assign the environment name to the chef-client nodes
     
 
+Once the cookbooks/roles are uploaded on the chef-server, the users can run the following command to see which roles can be used: 
     
      xdsh &lt;chef-server_node&gt; knife role list
     
 
 ### prepare the repository for chef-client nodes
 
+The chef-client nodes will be used to deploy OpenStack. 
 
 Prepare the repository for openstack on all the OpenStack node(also the chef-client nodes) 
 
@@ -231,6 +242,7 @@ For Ubuntu, it need to add the openstack repository on ubuntu into the /etc/apt/
 
 ### Deploy OpenStack
 
+There are 2 solutions to setup the OpenStack: 
 
   * Make the OpenStack setup at the end of the OS provision. install/deploy the &lt;controller&gt; at first, and then install/deploy the &lt;network_node&gt;, and install/deploy the &lt;compute_node&gt; at last. 
   * At first, install all the OpenStack nodes(chef-client node) OS. And then use _updatenode_ command to deploy OpenStack. 
@@ -292,6 +304,7 @@ output message to each node for debug. When -V, it will output all the messages 
 
 ### Add New Attributes to clouds Table
 
+Currently, the clouds table includes the following attributes. 
     
      #name,controller,publicnet,novanet,mgtnet,vmnet,adminpw,dbpwcomments,disable
     
@@ -300,6 +313,7 @@ But the attributes publicnet,novanet,mgtnet,vmnet are for OpenStack nova-network
 
 Remove the attribute publicnet,novanet,mgtnet,vmnet,adminpw,dbpwcomments firstly, we may add it again in the clouds table. Currently, I don't want to add them once. 
 
+The following attribute may be added into the clouds table: 
 
   1. controller -- The controller of the OpenStack cloud 
   2. hostip -- The host IP is in openstack management network on the controller node. It's always the rabbitmq's host IP and nova_metadata_ip. 
@@ -312,6 +326,7 @@ Remove the attribute publicnet,novanet,mgtnet,vmnet,adminpw,dbpwcomments firstly
   9. tenant_network_type -- (It's not using now and default in the template files.) Type of network to allocate for tenant networks.The default value 'local' is useful only for single-box testing and provides no connectivity between hosts. You MUST either change this to 'vlan' and configure network_vlan_ranges below or change this to 'gre' and configure tunnel_id_ranges below in order for tenant networks to provide connectivity between hosts. 
   10. bridge_mappings -- (In the first step, I would not add it into clouds table, but it's important. Do it later.) -- not using. 
 
+The following attributes will be in the environment template files: 
     
     developer_mode, db_bind_interface, mq_bind_interface, identity_bind_interface, image_api_bind_interface, image_registry_bind_interface, 
     dashboard_use_ssl,  nova_metadata_ip, rabbit_host_ip, network_api_bind_interface, external_network_bridge_interface, allow_overlapping_ips,
@@ -340,12 +355,14 @@ What are your ideas&nbsp;?
 
 1 Add some templates for environment file. We can support the "per-tenant Router with Private network" at first. 
 
+The environment template will be located in /opt/xcat/share/xcat/openstack_environments. These files will be packed into the xCAT-OpenStack-xxx.rpm . 
 
 2 Add a new command to generate the environment files according to the clouds table, data_bags file 
     
         /opt/xcat/sbin/makeclouddata
     
 
+This command will run on the xCAT MN. 
 
 ### Add one new postscript to &nbsp;: /install/postscripts/loadclouddata
     
@@ -355,9 +372,11 @@ What are your ideas&nbsp;?
      4. assign the roles to the &lt;chef-client-node&gt; on the &lt;chef-server-node&gt;
     
 
+This script will run on &lt;chef-server&gt; . The script could upload the cookbooks/roles/environment files, may be not only for OpenStack. 
 
 And I would like to make this script default for OpenStack. So the default cookbooks,roles and environment directories are in the /install/openstack-chef-repo/, the environment files are &lt;cloudname&gt;.rb . 
 
+The roles will be from cfgmgt.roles for &lt;chef-client-node&gt;, and the enviornment_name will be the cloud. cloudname for &lt;chef-client-node&gt; . The two attribute will be put into the mypostscript.tmpl. The script will invoke the knife command to assign the roles/environment_name to the chef-client. Such as: 
     
      knife node run_list add rhcn2.ppd.pok.ibm.com "role[single-compute]"
      knife exec -E 'nodes.transform("chef_environment:_default") { |n| n.chef_environment("production") }'

@@ -45,6 +45,7 @@ xCAT Kit support replaces the Linux IBM HPC Integration Support (xCAT-IBMhpc) pr
 
 ## Introduction
 
+This document contains specific information for using IBM Product software kits in an xCAT cluster. For general use of software kits with xCAT Linux OS images, see: [Using_Software_Kits_in_OS_Images]
 
 It is important to first understand the concepts, commands, and procedures presented in that document in order to apply the specific details listed here. For most IBM products, you will simply follow the general procedures in working with kits.
 
@@ -69,7 +70,9 @@ Using an HPC software Kit: [IBM_HPC_Software_Kits](IBM_HPC_Software_Kits)
 
 ### Obtaining the Kits
 
+Complete kits for some product software is shipped on the product distribution media.  For other software, only partial kits may be available.
 
+The partial product kits are avalable from the [FixCentral](http://www-933.ibm.com/support/fixcentral/) download site. To download a kit from FixCentral:
 
       http://www-933.ibm.com/support/fixcentral/
       Select the Product Group "Cluster Software"  &lt;continue&gt;
@@ -90,11 +93,13 @@ A partial kit is a tar file that contains everything except for the actual produ
 
 See the specific product sections below for detailed information on each supported IBM product.
 
+This document will be updated as more IBM products develop kits for their products and make them available for use in xCAT clusters.
 
 ### General Instructions for all HPC Kits
 
 Again, be sure you understand all of the information, concepts, and processes for general use of software kits with xCAT Linux OS images documented in: [Using_Software_Kits_in_OS_Images]
 
+This is a quick overview of the commands you will use to add kits to your xCAT cluster and use them in your Linux OS images. Please read the specific product sections below for any exceptions or additions to this process for a particular product.
 
   * Obtain your IBM HPC product kits
   * If your kits are partial kits, obtain our IBM HPC product packages and build complete kits by combining the partial kit with the product packages:
@@ -187,9 +192,11 @@ See [IBM_HPC_Software_Kits#Switching_stateful_systems](IBM_HPC_Software_Kits/#sw
 
 #### Completing the kit build for a partial kit
 
+Typically, a software kit will contain all of the product package files. However, in some instances, software kits may be delivered as _partial or incomplete kits, and will not include all of the product rpms. You will then need to obtain your product packages and license through your reqular distribution channels, download them to a server along with the incomplete kit, and run the **buildkit addpkgs** command to build a complete kit that can be used by xCAT.
 
 **Note**: The software license package will be available from the product media. If you download product software it will not include the license package. When completing a partial KiT you must make sure to include the license package when you "addpkgs" to the partial Kit.
 
+The file name of the kit tarfile will indicate if it is a partial kit. For example, if the name of your product kit tarfile is something like:
 
     product-version-Linux.NEED_PRODUCT_PKGS.tar.bz2
 
@@ -213,6 +220,7 @@ If your product packages are for a newer version or release than what you see sp
 
 **Note**: Basically, the latest partial kit available online will work until there is a newer version available.
 
+To build a complete kit with the new software you can provide the new version and/or release of the software on the **buildkit** command line.
 
      buildkit addpkgs &lt;kit.NEED_PRODUCT_PKGS.tar.bz2&gt; --pkgdir &lt;product package directory&gt; --kitversion &lt;new version&gt; --kitrelease &lt;new release&gt;
 
@@ -253,6 +261,7 @@ Normally, you will only have one version of a kitcomponent present in your xCAT 
 
 And, running a new genimage for your previously built compute diskless image will upgrade the pperte-1.3.0.1 rpm to pperte-1.3.0.2, and will install the new ppe_rte_1302 rpm without removing the previous ppe_rte_1301 rpm.
 
+To remove the previous version of the PE RTE product files from the osimage, you will need to manaully remove the rpms. In the example above, this would be something like:
 
 ~~~~
       chroot /install/netboot/rhels6/x86_64/compute/rootimg rpm -e ppe_rte_1302
@@ -271,6 +280,7 @@ In this example, when building a diskless image for the first time, or when depl
 
 #### Starting PE on cluster nodes
 
+The PNSD daemon is started from xinetd on your compute nodes. This daemon should start automatically at node boot time. Verify that xinetd is running on your nodes and that your PNSD daemon is active.
 
 #### POE hostlist files
 
@@ -353,6 +363,7 @@ GPFS software kits are available for Linux GPFS 3.5.0.7 and newer releases on Sy
 For Linux GPFS 3.5.0.6 and older releases on System x and for AIX or Linux on System p, use the xCAT HPC Integration Support: [IBM_HPC_Stack_in_an_xCAT_Cluster](IBM_HPC_Stack_in_an_xCAT_Cluster)
 
 
+The GPFS kit requires the addition of the GPFS portability layer package to be added to it. This rpm must be built at your site on a server that matches the architecture and kernel version of all OS images that will be using this kit.
 
 Follow this procedure before using the GPFS kit that you received:
 
@@ -396,6 +407,7 @@ No special procedures are required for using the XLC/XLF kit. If you received an
 
 ### Toolkit for Event Analysis and Logging (TEAL)
 
+Teal software kits are available for Linux Teal 1.2.0.1 and newer releases on System X.
 
 For older Linux releases on System x, and for AIX or System P, use the xCAT HPC Integration Support: [IBM_HPC_Stack_in_an_xCAT_Cluster]
 
@@ -520,6 +532,7 @@ If you are interested in digging deeper into exactly where specific function has
 
 ### Removing IBM HPC Integration Support from an Existing OS Image Definition
 
+The previous xCAT IBM HPC Integration Support was provided as a set of sample files to help you install a product into your OS image definition. It was designed to be highly flexible and customizable, allowing you to change any of the support you needed to. Therefore, removing this support from an existing OS image definition will be extremely dependent on your environment, the procedures you used to add the product(s) to your OS image definition, and any customizations you applied after adding the products. The removal process will also become much more complicated if you used the IBM HPC Integration support for all or several IBM HPC products, and only want to remove that support for some of those products while leaving support for others still in the image definition.
 
 Again, we HIGHLY recommend if at all possible that you create brand new OS image definitions to use with the HPC software kits instead of trying to migrate an existing image!
 
@@ -528,6 +541,7 @@ Again, we HIGHLY recommend if at all possible that you create brand new OS image
 
 #### Removing all IBM HPC Integration Support from an image
 
+To remove all suport from your image, first find all of the files referenced by the OS image definition:
 
 ~~~~
       lsdef -t osimage -o <image> -l
@@ -565,11 +579,13 @@ Again, we HIGHLY recommend if at all possible that you create brand new OS image
   * If it is a custom file created to support your unique environment, determine if it references any IBM HPC Integration files or custom copies of those files. Remove or replace any of those references as required, .
 
 
+Test all of your changes by running a genimage for diskless images, or (if possible) installing a test fulldisk node to ensure the base osimage definition is correct and does not contain errors.
 
 If your test succeeds, you may then follow the procedures for adding HPC software kits and kitcomponents to your OS image definitions.
 
 #### Removing IBM HPC Integration Support for one or more products from an image
 
+To remove IBM HPC Integration for some, but not all, products from your image, first find all of the files referenced by the OS image definition:
 
 ~~~~
       lsdef -t osimage -o <image> -l
@@ -587,11 +603,13 @@ If your test succeeds, you may then follow the procedures for adding HPC softwar
 
      Remove all references to any files or function associated with the product you wish to remove. Again, you may need to repeat this process traversing several levels of referenced files, creating custom copies of any intermediate xCAT files as necessary and ensuring the traversal calls are modified accordingly.
 
+Test all of your changes by running a genimage for diskless images, or (if possible) installing a test fulldisk node to ensure the base osimage definition is correct and does not contain errors.
 
 If your test succeeds, you may then follow the procedures for adding HPC software kits and kitcomponents to your OS image definitions.
 
 ### Switching diskless systems
 
+To upgrade a diskless system.
 
 1) Create a new xCAT osimage.
 
@@ -609,6 +627,7 @@ As mentioned above, you will have to create new osimages and update them with th
 
 However, with stateful nodes, it is possible to update the nodes without having to re-deploy them right away.
 
+To upgrade a stateful system without having to do a new node deployment.
 
 1) Create a new xCAT osimage using the same OS distribution as the osimage currently running on the node.
 

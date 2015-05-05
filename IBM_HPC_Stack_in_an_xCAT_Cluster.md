@@ -40,11 +40,13 @@ xCAT integration support for these products includes the following sample files:
   * Linux statelite xCAT litefile table entries 
   * Postscripts to customize the HPC product in a diskless image or on a running node 
 
+This support will use xCAT to do basic product installation and configuration into stateless or statelite diskless images or into statefull nodes. The support is provided as sample files only. Before using this support, you should review all files first and modify them to conform to your environment. 
 
 It is the intention of this implementation to only provide compute node runtime environments for the HPC products. Full compilers, development environment toolkits, and LoadLeveler scheduler software are typically not installed on compute nodes to reduce image sizes. If you require any additional software on your compute nodes, copy the sample files provided and add the desired software packages, configuration scripts, or whatever else you may need. 
 
 In addition to compute nodes, clusters normally also require other "infrastructure" nodes such as xCAT service nodes, GPFS I/O servers, LoadLeveler central manager, resource managers, region managers, and scheduler nodes, login nodes for users to access the cluster, compile jobs, and use development toolkits, and other nodes that may play unique roles in your environment. Each of these types of nodes will have its own unique software, configuration, and tuning requirements, which may not all be currently addressed by the instructions provided in this documentation. You can use the procedures outlined here and sample files provided with xCAT to create and modify additional install images, software package lists, customization scripts, etc., to build custom installations for each of these different types of nodes in your cluster. 
 
+These instructions do NOT include information on installing and configuring support for Infiniband or any other network products. For using IB in your xCAT cluster, see the xCAT documentation: [Managing_the_Infiniband_Network] 
 
 Note: With xCAT 2.6, the filenames for all Redhat support files shipped in the xCAT-IBMhpc rpm were changed from *.rhel6.* to *.rhels6.* to correspond with the rest of xCAT Redhat support. This documentation uses the *.rhels6.* names in all examples. 
 

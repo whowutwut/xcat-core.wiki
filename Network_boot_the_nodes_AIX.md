@@ -14,6 +14,7 @@ As a workaround, after your nodes have been installed and rebooted, use xCAT to 
       updatenode <noderange> -S  installp_flags="-agQXY"
 ~~~~
 
+This will correctly install the failed packages since SRC should now be active on your nodes.
 
 
 GPFS installation documentation advises having all your nodes running and installed with the GPFS lpps before creating your GPFS cluster.  However, with very large clusters, you may choose to only have your main GPFS infrastructure nodes up and running, create your cluster, and then add your compute nodes later.  If so, only install and boot those nodes that are critical to configuring your GPFS cluster and bringing your GPFS filesystems online.  You can network boot the compute nodes later and add them to your GPFS configuration using the mmaddnode command.

@@ -21,6 +21,7 @@ Table of Contents
 
 ## Overview
 
+This document describes the principles and practices to implement the REST API interface for xCAT. The rest api framework has been determined, the implementated resources are the good examples for new developers to implement new resources. 
 
 ## Add New Resource
 
@@ -43,7 +44,9 @@ Table of Contents
 
 ### Definition of Resource
 
+The definition for all the resource is stored in the restapi.pl::%URIdef which is a perl hash that includes the resource descriptions, URI format, supported methods and the usage information for each resource. 
 
+The format and principles to define a resource in the %URIdef: 
     
     
      |--node - Resource Group
@@ -66,6 +69,7 @@ Table of Contents
 
 ### The Output Format of Requests
 
+The prerequisite to implement the correct output format is that the 'error/errorcode' returned by the xcatd xml response should be valid and correct. If it's not, the xCAT team should fix it. 
 
 #### **When an Error occurs during the operation (i.e. there's error/errorcode in the output of xcat xml response):**
 
@@ -138,6 +142,7 @@ If the output is not object related, put all the output in a list (array):
 
   * **For the PUT/DELETE methods**
 
+There will be no output for operations that succeed. (We made this decision because the output for them is always not formatted, and no program will read it if xcat indicates the operation has succeeded.) 
 
   * **For POST methods**
 
@@ -185,6 +190,7 @@ Since POST methods can either be creates or general actions, there is not as muc
     {\n   \"node1\":{\n      \"Fan 1A Tach\":\"3219 RPM\",\n      \"Fan 4B Tach\":\"2720 RPM\",\n      \"Fan 3B Tach\":\"2560 RPM\",\n      \"Fan 4A Tach\":\"3330 RPM\",\n      \"Fan 2A Tach\":\"3256 RPM\",\n      \"Fan 1B Tach\":\"2592 RPM\",\n      \"Fan 3A Tach\":\"3145 RPM\",\n      \"Fan 2B Tach\":\"2592 RPM\"\n   }\n}
     
 
+The file formatmsg.pl 
     
     # cat formatmsg.pl
       #! /usr/bin/perl

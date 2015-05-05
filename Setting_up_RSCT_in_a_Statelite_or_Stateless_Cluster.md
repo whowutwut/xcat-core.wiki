@@ -16,6 +16,7 @@ Table of Contents
 
 ## Overview
 
+This document assumes that you have already purchased your RSCT product, have the Linux rpms available, and are familiar with the RSCT documentation: [http://publib.boulder.ibm.com/infocen.../rsctbooks.html](http://publib.boulder.ibm.com/infocenter/clresctr/vxrx/index.jsp?topic=/com.ibm.cluster.rsct.doc/rsctbooks.html)
 
 
 For HPC clusters, RSCT support is optional:
@@ -24,6 +25,7 @@ For HPC clusters, RSCT support is optional:
   * RSCT can be installed by customers that wish to use the RMC plugin option of the xCAT monitoring support. See the xCAT document for more information: [Monitoring_an_xCAT_Cluster].
 
 
+These instructions are based on RSCT 2.5.5. If you are using a different version of of this product, you may need to make adjustments to the information provided here.
 
 Before proceeding with these instructions, you should have the following already completed for your xCAT cluster:
 

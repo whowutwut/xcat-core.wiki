@@ -19,6 +19,7 @@ Table of Contents
 
 ## Overview
 
+This is the mini-design of supporting internet/local official distribution repository for other packages installation on the ubuntu compute node. The Ubuntu iso only contains the basic packages which used for OS installation(657MB), it can not satisfy the otherpkg installtion on compute node. Ubuntu has many official distribution repository mirrors on the internet, so compute node can use the official distribution repository mirror for the other pakcages installation. 
 
 If want to use ospkglist file method to install packages, before adding package name into this file, should ensure the package is contained in the ubuntu iso. All packages that does not contained in the ubuntu iso should use otherpkg method to install. 
 
@@ -38,6 +39,7 @@ Use the otherpkgdir attribute in linuximage table to save the internet repositor
     chdef -t osimage &lt;osimage name&gt; otherpkgdir="/install/ubuntu12.04.1/x86_64/,http://us.archive.ubuntu.com/ubuntu/ precise main"
     
 
+The first directory is a repository on MN, the method of creating local repository on management node will be introduced in the Ubuntu quick start document. The second one is a official mirror URL on the internet. the _precise_ means the suite for the ubuntu version. the _main_ means the base component which will be used. 
 
   * create an otherpkglist file, /install/custom/install/ubuntu/compute.otherpkgs.pkglist. Add the packages' name into thist file. And modify the otherpkglist attribute for osimage object. 
     
@@ -46,6 +48,7 @@ Use the otherpkgdir attribute in linuximage table to save the internet repositor
 
 ### compute node can not access internet
 
+There are 2 scenarios: 
 
 1\. The management node can access the internet 
 
@@ -66,6 +69,7 @@ Use the otherpkgdir attribute in linuximage table to save the internet repositor
 
 ## Internal Implementation
 
+Only the internet distribution mirror includes some code modification, the local repository on the management node use the current process. 
 
 ### stateful
 

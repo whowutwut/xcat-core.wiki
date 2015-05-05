@@ -32,6 +32,7 @@ Table of Contents
 
 ## Document Abstract
 
+This document provides an overview and an installation guide for xCAT on z/VM and Linux on System z. For technical support, please post your question(s) on the [mailing-list](https://lists.sourceforge.net/lists/listinfo/xcat-user). 
 
 **Note: The supported releases of z/VM are 6.2 and newer. A service contract is available for 6.2. For z/VM 6.3 an xCAT appliance is built in.**
 
@@ -42,6 +43,7 @@ Table of Contents
 
 ## Terminology
 
+This section outlines the terminology used within this document. 
 
   * **DirMaint**: CMS application that helps manage an installation's VM directory. 
   * **Ganglia**: _"Ganglia consists of two unique daemons (gmond and gmetad), a PHP-based web frontend and a few other small utility programs. Gmond is a multi-threaded daemon which runs on each cluster node you want to monitor. Gmetad is the daemon that monitors the other nodes by periodically polling them, parsing the collected XML, and saving all the numeric, volatile metrics to the round-robin databases."_ \- Ganglia Development Team 
@@ -57,6 +59,7 @@ Table of Contents
 
 ## Support on z/VM and Linux on System z
 
+This section provides a list of supported functionalities on xCAT for z/VM and Linux on System z. 
 
   
 
@@ -93,6 +96,7 @@ Table of Contents
 
 ## Design Architecture
 
+This section provides an architectural overview of xCAT on z/VM and Linux on System z. 
 
   
 
@@ -103,6 +107,7 @@ xCAT can be used to manage virtual servers spanning across multiple z/VM partiti
 
 ## Prerequisite
 
+This section details what is required before you setup xCAT on z/VM and Linux on System z. 
 
   
 
@@ -141,6 +146,7 @@ It is recommended that you have the following PROFILE EXEC on LNXMAINT 192 disk 
     end /* else */
     
 
+This statement in the PROFILE EXEC enables each virtual machine to IPL 100 upon startup. 
 
   
 For more information on how to setup z/VM, refer to [Virtualization Cookbook for SLES 11 SP1](http://www.redbooks.ibm.com/abstracts/sg247931.html?Open) or [Virtualization Cookbook for RHEL 6.0 on z/VM](http://www.redbooks.ibm.com/abstracts/sg247932.html). 
@@ -177,6 +183,7 @@ where the user profile, LNXDFLT, contains:
     LINK LNXMAINT 0192 0191 RR
     
 
+To install Linux onto this virtual server, we used the following parm file: 
     
     ramdisk_size=65536 root=/dev/ram1 ro init=/linuxrc TERM=dumb        
     HostIP=10.1.100.1 Hostname=gpok1.endicott.ibm.com          
@@ -194,6 +201,7 @@ where the user profile, LNXDFLT, contains:
   
 It is recommended that you use LVM for the install directory (/install), so you are not constrained by disk size. In our development environment, we allocated 4GB to the root filesystem (/) and the rest (17GB) into an LVM partition for /install. The xCAT MN is connected to NICDEF 0800 which uses VSW2, a layer 2 VSWITCH. If you plan to have your virtual machines use DHCP, each virtual server must be connected to a layer 2 VSWITCH. It is recommended that you create a layer 2 VSWITCH, which will allow virtual machines to communicate across LPARs and CECs. 
 
+The xCAT MN can run on any Linux distribution, SLES or RHEL. In our development environment, the xCAT MN was setup on SLES 11 SP1 with Server Base, Gnome, and X Windows packages installed. You need Gnome desktop in order to use VNC viewer. 
 
 ### System z Hardware Control Point
 
@@ -217,6 +225,7 @@ In our development environment, the zHCP has the following directory entry:
     MDISK 0100 3390 1 10016 EMC278
     
 
+To install Linux onto this virtual server, we used the following parm file: 
     
     ramdisk_size=65536 root=/dev/ram1 ro init=/linuxrc TERM=dumb        
     HostIP=10.1.100.2 Hostname=gpok1.endicott.ibm.com             
@@ -235,9 +244,11 @@ It is recommended that you mount the root filesystem (/) onto MDISK 0100. You do
 
 Since there are only a few privileged CP commands needed by the zHCP, it is possible to create a custom privilege class, instead of using ABCDG privilege classes. It is recommended that you create a custom privilege class (e.g. X) in order to mitigate possible threats to the z/VM system managed by the zHCP. See [XCAT_zVM_Setup/#installation-of-zhcp](XCAT_zVM_Setup/#installation-of-zhcp).
 
+The zHCP can run on any Linux distribution, SLES or RHEL. In our development environment, the zHCP was setup on SLES 10 SP3 with Server Base package installed. 
 
 ## Planning
 
+This section helps you plan the layout of the xCAT cloud environment. 
 
 You can find the configuration we used in our development environment below in the table. You should plan out how your cloud environment would be configured based on the examples given. 
 
@@ -263,6 +274,7 @@ You can find the configuration we used in our development environment below in t
 
 ## Installation of xCAT
 
+This section details how to install the xCAT management node. 
 
   
 
@@ -276,6 +288,8 @@ If you have a Red Hat Linux, follow the instructions below.
         
         # echo 0 > /selinux/enforce
 
+The command above will switch off enforcement temporarily, until you reboot the system.  
+To make it permanent, edit /etc/selinux/config and change SELINUX=enforcing to SELINUX=permissive. 
 
   3. Add the RHEL repository to yum
     * Create a repository file 
@@ -389,6 +403,7 @@ Ignore the warning messages (if any) about the keys and accept them.
 
 ### Finalizing Installation
 
+Continue with the following steps once you completed installing xCAT: 
 
   1. Add the xCAT commands to path 
         
@@ -398,6 +413,7 @@ Ignore the warning messages (if any) about the keys and accept them.
         
         # tabdump site
 
+The output should look similar to the following: 
         
         
         #key,value,comments,disable
@@ -460,6 +476,7 @@ or if you have a Red Hat Enterprise Linux 5.4 ISO:
 
 ## Installation of xCAT UI
 
+This section details the installation of the xCAT UI. The xCAT UI is supported on Google Chrome, Mozilla Firefox, and Opera. It is not fully supported on Microsoft Internet Explorer. Instructions on using the xCAT UI can be found in the [xCAT UI tutorial](http://xcat.sourceforge.net/pdf/xCAT-UI-Tutorial.pdf). You can also find videos showing how to use the xCAT UI on [YouTube](http://www.youtube.com/xcatuser). 
 
   
 
@@ -498,6 +515,7 @@ If you have a SUSE Linux, follow the instructions below.
 
 ### SSL Configuration
 
+This section details the configuration of SSL on the xCAT server. SSL stands for Secure Socket Layer, which is a security protocol for communications over networks. 
 
   
 
@@ -510,6 +528,7 @@ If you have a Red Hat Linux, follow the instructions below.
         
         # yum install mod_ssl openssl
 
+This will create the mod_ssl configuration file at /etc/httpd/conf.d/ssl.conf, which is included in the main Apache HTTP Server configuration file by default. 
 
   2. Restart Apache HTTP server 
         
@@ -551,6 +570,7 @@ If you have a SUSE Linux, follow the instructions below. You can find the follow
 
 ## Installation of zHCP
 
+This section details the installation of the zHCP. Before continuing, note that the user directory entry for the zHCP should be similar to the one below. 
     
     
     USER LNX2 PWD 512M 1G ABCDG
@@ -714,6 +734,7 @@ Perform the following steps to prepare a Linux virtual server for installation o
             VSMPROXY and ANY for the AF_SCLP request server
             
 
+The line `IUCV *SCLP` is required only for the AF_SCLP request server. Keep in mind that neither request servers nor worker servers can run with multiple CPUs defined. If you are applying service updates to an existing system, you may currently have less than 128M defined in your `USER name name` statement. IBM recommends that you increase this amount to at least 128M (Note that 512M is the maximum allowed).  
   
 
 
@@ -831,6 +852,7 @@ Keep in mind that neither request servers nor worker servers can run with multip
 
   6. Configure the VMCP module to load every time the system is booted. 
     * If you have Red Hat Enterprise Linux:  
+Create /etc/rc.modules and add the following line to the file: 
             
             modprobe vmcp
 
@@ -853,6 +875,7 @@ It is important to note that in an SSI cluster, the MACID (/opt/zhcp/conf/next_m
 
 ## Initializing Database
 
+This section details how to manage z/VM and Linux on System z using xCAT. 
 
   
 
@@ -959,6 +982,7 @@ Here, pokdev61 is the z/VM system name, zvm6.1 is the z/VM version, and gpok2.en
         1 object definitions have been created or modified.
         
 
+The node IP address should follow the rule you specified in the hosts table (step 4).  
   
 
 
@@ -1002,5 +1026,6 @@ Substitute xxx with the node range. For example, if you were to setup the SSH ke
         return code = 0
         
 
+The xdsh command will prompt you for a root password. It is the root password for the node or group you are trying to push the public SSH key to. It is recommended that you put nodes with the same root password into the same group. More importantly, the xdsh command will only work for nodes that are online. 
 
   17. Start using supported xCAT commands. At this point, you could use the xCAT UI to start managing your virtual servers. However, you should go through the [XCAT_zVM] document in order to understand the concepts and how the xCAT UI works in the background. You can find videos showing how to use the xCAT UI on [YouTube](http://www.youtube.com/xcatuser). 

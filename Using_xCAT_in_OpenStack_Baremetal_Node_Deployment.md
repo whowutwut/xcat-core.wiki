@@ -27,10 +27,12 @@ Assume that you have an xCAT cluster that has a management node (mn) and an Open
 
 **1\. Install OpenStack on the controller node**
 
+The OpenStack components can be installed by:
 
   * xCAT see [Deploying_OpenStack], or
   * DevStack see [Appendix:Using_DevStack_to_install_OpenStack](Using_xCAT_in_OpenStack_Baremetal_Node_Deployment/#appendix-using-devstack-to-install-openstack).
 
+This document assumes that the controller node will have all the OpenStack components (all-in-one). You can put the OpenStack compute host in a different node if you want.
 
 Please make sure that the OpenStack environment variable are setup in the shell so that you do not need to specify them on the command line. This is also needed by xCAT baremetal node registration and deployment. The following is an example:
 
@@ -51,12 +53,14 @@ Please make sure that the OpenStack environment variable are setup in the shell 
 
 **2\. Set up xCAT client on the controller and compute host**
 
+On the controller node and the compute host: first setup xCAT repository. Please refor to [Install_xCAT_on_the_Management_Node](XCAT_iDataPlex_Cluster_Quick_Start/#install-xcat-on-the-management-node) for how to setup xCAT repository. Then install xCAT-client.
 
 ~~~~
      yum install perl-xCAT xCAT-client
 ~~~~
 
 
+Copy the xCAT root credentials to the nodes:
 
 ~~~~
      mkdir -p ~/.xcat
@@ -91,12 +95,14 @@ First, install xCAT-OpenStack-baremetal on mn and the compute host.
 ~~~~
 
 
+On the mn restart xcatd:
 
 ~~~~
       service xcatd restart
 ~~~~
 
 
+On the compute host and the controller node, comment out the following in /etc/nova/nova.conf file:
 
 ~~~~
      #firewall_driver = nova.virt.libvirt.firewall.IptablesFirewallDriver
@@ -129,6 +135,7 @@ Modify /etc/nova/nova/conf. Make sure the following entries are in the file.
 ~~~~
 
 
+On the controller node, create baremetal database nova_bm:
 
 ~~~~
       mysql -p<password> -e "CREATE DATABASE nova_bm"
@@ -137,12 +144,14 @@ Modify /etc/nova/nova/conf. Make sure the following entries are in the file.
 
 ~~~~
 
+On the controller, create tables for nova_bm database:
 
 ~~~~
       nova-baremetal-manage db sync
 ~~~~
 
 
+On both controller and the compute host, add the following in the /usr/bin/nova-compute file. This will add the xCAT baremetal driver path to OpenStack.
 
 ~~~~
       sys.path.append("/opt/xcat/lib/python/")   #add this before the line if name_
@@ -190,7 +199,9 @@ xCAT has several [node discovery](XCAT_iDataPlex_Cluster_Quick_Start/#node-defin
   * mac
   * hwinv
 
+The node's BMC ip address, user name and password are saved in the **ipmi** table. For other types of hardware, please find the relevant topics from [XCAT_Documentation].
 
+Once nodes are discovered, you will assign a static ip address to the node in /etc/hosts on the xCAT management network and run the following commands to setup DNS and dhcp for the nodes
 
 ~~~~
      makehosts
@@ -229,6 +240,7 @@ Here is an example:
 ~~~~
 
 
+Then run opsaddbmnode command:
 
 ~~~~
       opsaddbmnode <node_name> -s <compute_host_name>
@@ -242,6 +254,7 @@ or
 ~~~~
 
 
+This command runs OpenStack **nova baremetal-node-create** command under the cover to register the node in nova_bm database. You can run the following OpenStack command to make sure that the node is properly registered in OpenStack.
 
 ~~~~
       nova baremetal-node-list
@@ -265,6 +278,7 @@ xCAT supports stateless, stateful and statelite images. The admin can help the u
 ~~~~
 
 
+The following command list a specific image in details.
 
 ~~~~
       lsdef -t osimage -o <image_name>
@@ -284,6 +298,7 @@ or
 ~~~~
 
 
+This command runs **glance image-create** under the cover to register the image in OpenStack. You can use the following OpenStack to make sure that the image is properly registered in OpenStack.
 
 ~~~~
       glance image-list
@@ -303,6 +318,7 @@ Now the cloud is setup for the user. The user can acquire the baremetal nodes th
 ~~~~
 
 
+Then request a node.
 
 ~~~~
       nova boot --flavor 200 --image image_name mynode --nic net-id=<id>

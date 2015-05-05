@@ -68,8 +68,7 @@ The database tar files that are available on the xCAT web site may contain multi
     NOTE: This support will be available in xCAT 2.6 and beyond.
 
 
-[[include ref=Power_775_Cluster_on_MN]]
-
+[Power_775_Cluster_on_MN](Power_775_Cluster_on_MN)
 ## Defining Cluster Nodes
 
 Note: At this point your hardware components should be defined in the xCAT database.
@@ -876,8 +875,7 @@ It will run the AIX extendvg, mirrorvg, bosboot, and bootlist commands.
 
 [NOTE] you should get the MAC information for the service node firstly. After finishing the OS provision for service node, and create the connections between the hdwr_svr on the service node and the non-sn-CEC, you can get the MAC information for the compute node.
 
-[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
-
+[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
 ### Create NIM client &amp; group definitions
 
 You can use the xCAT xcat2nim command to automatically create NIM machine and group definitions based on the information contained in the xCAT database. By doing this you synchronize the NIM and xCAT names so that you can use the same target names when running either an xCAT or NIM command.
@@ -1145,12 +1143,10 @@ xCAT AIX stateless/statelite compute nodes need to mount NFS directories from th
 
 ### Create a diskless image
 
-[[include ref=Create_an_AIX_Diskless_Image]]
-
+[Create_an_AIX_Diskless_Image](Create_an_AIX_Diskless_Image)
 ### Update the image - SPOT
 
-[[include ref=Update_the_image_-_SPOT]]
-
+[Update_the_image_-_SPOT](Update_the_image_-_SPOT)
 
 
 
@@ -1226,8 +1222,7 @@ In Power 775 DFM environment, all the hardware control commands are sent to the 
 
 ### Gather MAC information for the node boot adapters
 
-[[include ref=Gather_MAC_information_for_the_node_boot_adapters]]
-
+[Gather_MAC_information_for_the_node_boot_adapters](Gather_MAC_information_for_the_node_boot_adapters)
 ### Define xCAT groups (optional)
 
 XCAT supports both static and dynamic node groups. See the section titled "xCAT node group support" in the "xCAT2 Top Doc" document for details on using xCAT groups.

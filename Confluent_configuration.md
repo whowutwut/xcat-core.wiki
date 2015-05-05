@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]]
-
+[Design_Warning](Design_Warning)
 Organization
 ============
 In xCAT 2, there are two configuration schemes, 'table' and 'objdef'.  For confluent, converge the two models.  The result is something that resembles objdef, but with dot-delimited names to help organize data and provide a way to map 'tabedit' behavior as desired.  Also, rename and consolidate concepts for more understandable use. For example:

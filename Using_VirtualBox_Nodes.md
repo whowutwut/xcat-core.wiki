@@ -1,5 +1,4 @@
-[[include ref=Howto_Warning]]
-
+[Howto_Warning](Howto_Warning)
 [TOC]
 
 ## Using VirtualBox Nodes

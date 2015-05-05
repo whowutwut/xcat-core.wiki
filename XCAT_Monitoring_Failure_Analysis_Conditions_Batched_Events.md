@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]]
-
+[Design_Warning](Design_Warning)
 [TOC]
 
 ##Integrate xCAT with event logging software

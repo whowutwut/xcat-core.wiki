@@ -1,5 +1,4 @@
-[[include ref=Howto_Warning]]
-
+[Howto_Warning](Howto_Warning)
 [TOC]
 
 ## Serial Console Settings

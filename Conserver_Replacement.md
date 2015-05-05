@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]]
-
+[Design_Warning](Design_Warning)
 Some thoughts from jarrod about our own replacement for conserver: 
 
   * IPv6 support 

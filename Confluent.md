@@ -1,5 +1,4 @@
-[[include ref=Design_Warning]]
-
+[Design_Warning](Design_Warning)
 Intent
 =====
 Confluent is a codebase with a few goals in mind, servig to augment xCAT 2.x series and potentially serve in place of xCAT-server in xCAT3

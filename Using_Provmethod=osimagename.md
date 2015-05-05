@@ -81,10 +81,8 @@ Also, check to see if the default exclude list excludes all files and directorie
 
 Make sure nothing is excluded in the exclude list that you need on the node. For example, if you require perl on your nodes, remove the line "./usr/lib/perl5*". 
 
-[[include ref=Install_OS_Updates]] 
-
-[[include ref=Install_Additional_Packages]] 
-
+[Install_OS_Updates](Install_OS_Updates)
+[Install_Additional_Packages](Install_Additional_Packages)
 ### Set up a postinstall script (optional)
 
 Postinstall scripts for diskless images are analogous to postscripts for diskfull installation. The postinstall script is run by genimage near the end of its processing. You can use it to do anything to your image that you want done every time you generate this kind of image. In the script you can install rpms that need special flags, or tweak the image in some way. There are some examples shipped in /opt/xcat/share/xcat/netboot/&lt;distro&gt;. If you create a postinstall script to be used by genimage, then point to it in your osimage definition. For example: 

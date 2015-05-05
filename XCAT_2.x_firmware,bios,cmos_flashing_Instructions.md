@@ -1,5 +1,4 @@
-[[include ref=Howto_Warning]]
-
+[Howto_Warning](Howto_Warning)
 For an alternative method for flashing firmware, see also [Updating_Firmware_with_Bootable_Media_Creator]. 
 
 [TOC]

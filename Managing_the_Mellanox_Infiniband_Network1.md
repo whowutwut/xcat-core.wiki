@@ -286,10 +286,10 @@ If your target Mellanox IB adapter has 2 ports, and you plan to give port ib0 4 
 
   * Add the login user name and password to the switches table:
 
+
 ~~~~
 tabch switch=mswitch switches.sshusername=admin \
    switches.sshpassword=admin switches.switchtype=MellanoxIB
-
 ~~~~
 
 The switches table will look like this:
@@ -322,7 +322,7 @@ To run commands like xdsh and script to the Mellanox Switch, we need to setup ss
 ~~~~
     mkdir -p /var/opt/xcat/IBSwitch/Mellanox
     cd /var/opt/xcat/IBSwitch/Mellanox
-    cp /opt/xcat/share/xcat/ib/scripts/Mellanox/config .
+    cp /opt/xcat/share/xcat/devicetype/IBSwitch/Mellanox/config .
 ~~~~
 
 

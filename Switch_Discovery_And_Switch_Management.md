@@ -44,7 +44,7 @@ A new command called switchdiscover will be introduced in xCAT 2.10 release to s
 
        switchdiscover   [-v| --version]
 
-       switchdiscover [noderange] [-i adpt[,adpt..]][-w][-r|-x|-z][-n][-s scan_methods]
+       switchdiscover [noderange|--range ip_ranges][-s scan_methods][-r|-x|-z][-n][-w]
 
        noderange   The switches which the user want to discover.
                    If the user specify the noderange, this command will just return the switches in
@@ -55,14 +55,13 @@ A new command called switchdiscover will be introduced in xCAT 2.10 release to s
                    attributes for the switches defined.
 
 
-       -i          The adapters the command will search through. (defaults to all available adapters).
-
        -h          Display usage message.
 
        -n          Only display and write the newly discovered switches.
 
        --range     Specify one or more IP ranges. 
-                   It accepts multiple formats. For example, 192.168.1.1/24, 40-41.1-2.3-4.1-100.
+                   It accepts multiple formats, it can also a list of ip addreses or an ip range.
+                   For example, 192.168.2.1, 192.168.1.1/24, 40-41.1-2.3-4.1-100.
                    If the range is huge, for example, 192.168.1.1/8,  switchdiscover may take a 
                    very long time for node scan.
                    So the range should be exactly specified.

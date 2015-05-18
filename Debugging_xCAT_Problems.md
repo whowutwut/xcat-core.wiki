@@ -291,7 +291,7 @@ For diskfull, the kickstart configuration and installed packages will be gotten 
 
 The installation configuration file /install/autoinst/&lt;node&gt;
 
-This file will be generated for diskfull installation after the running of 'nodeset &lt;node&gt; install'.
+This file will be generated for diskfull installation after the running of 'nodeset <nodename> osimage=<osimage>'.
 
 Check the following part to work out possible problems:
 

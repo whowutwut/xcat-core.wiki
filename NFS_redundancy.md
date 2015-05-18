@@ -160,9 +160,9 @@ The litetree table controls where the initial content of the files in the litefi
 
 Linux statelite nodes need to mount the rootimg from the service nodes, to provide high availability NFS capacity, the external NFS server should serve the rootimg for the Linux statelite nodes. 
 
-1\. Before running _nodeset &lt;node_name&gt; statelite_, change the nodes attribute nfsserver to the hostname or ip address of the external NFS server. 
+1\. Before running _nodeset <nodename> osimage=<osimagename>_, change the nodes attribute nfsserver to the hostname or ip address of the external NFS server. 
 
-2\. After _nodeset &lt;node_name&gt; statelite_ is run, sync the rootimg directory to the external NFS server, here is an example: 
+2\. After _nodeset <nodename> osimage=<osimagename>_ is run, sync the rootimg directory to the external NFS server, here is an example: 
 
 _rsync -az /install/netboot/rhels5.5/ppc64/compute 9.114.47.101:/install/netboot/rhels5.5/ppc64/_
 

@@ -121,7 +121,7 @@ If you have newer updates to some of your operating system packages that you wou
     cp <your new openssl rpm>  .
     createrepo .
     chdef -t osimage rhels6.3-x86_64-netboot-compute pkgdir=/install/rhels6/x86_64,/install/osupdates/rhels6.3/x86_64 
-
+Note:If the objective node is not installed by xCAT,please make sure the correct osimage pkgdir attribute so that you could get the correct repository data. 
  
 ### Install Additional non-OS rpms 
 [Install_Additional_Packages](Install_Additional_Packages)

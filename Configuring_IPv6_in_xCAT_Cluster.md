@@ -164,7 +164,7 @@ The postscript **confignics** can configure the IPv4 and IPv6 addresses and gate
 
 The "-s" flag specified with confignics indicates that the installation nic should be setup as static configuration using the information in the nics table. 
     
-     nodeset ipv6cn1 osimage=xxx
+     nodeset ipv6cn1 osimage=<osimagename>
      rpower ipv6cn1 reset
     
 
@@ -294,7 +294,7 @@ The postscript **confignics** can configure the IPv4 and IPv6 addresses for the 
      chdef dx360m3n06 -p postscripts=confignics
     
     
-     nodeset ipv6cn1 osimage=xxx
+     nodeset ipv6cn1 osimage=<osimagename>
      rpower ipv6cn1 reset
 ~~~~    
 
@@ -372,7 +372,7 @@ To setup the routes on the compute nodes during operating system provisioning:
 
 ~~~~    
      chdef ipv6cn1 -p postscripts=setroute
-     nodeset ipv6cn1 osimage
+     nodeset ipv6cn1 osimage=<osimagename>
      rpower ipv6cn1 reset
 ~~~~    
 

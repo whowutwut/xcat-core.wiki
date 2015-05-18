@@ -5,9 +5,8 @@ Table of Contents
 - [How To Capture Image from the Running Diskful Linux Node](#how-to-capture-image-from-the-running-diskful-linux-node)
   - [Prepare one diskful Linux node](#prepare-one-diskful-linux-node)
   - [Prepare the configuration files](#prepare-the-configuration-files)
-    - [The .pkglist, .exlist and .postinstall files](#the-pkglist-exlist-and-postinstall-files)
-    - [The exlist file](#the-exlist-file)
-- [Define the osimage object (Optional)](#define-the-osimage-object-optional)
+- [Define the osimage object](#define-the-osimage-object)
+    - [Customize the osimage](#customize-the-osimage)
 - [Run imgcapture](#run-imgcapture)
 - [The usage of imgcapture and examples](#the-usage-of-imgcapture-and-examples)
 - [Generate stateless/statelite images](#generate-statelessstatelite-images)
@@ -36,42 +35,27 @@ The diskful Linux node to be captured must be managed by the xCAT MN, and the re
 
 ### Prepare the configuration files
 
+## Define the osimage object
 
-
-#### The .pkglist, .exlist and .postinstall files
-
-The following files will be used by the **imgcapture** command. And, they work the same as when genimage command is running. Refer to [Deploying Stateless Nodes](XCAT_iDataPlex_Cluster_Quick_Start/#deploying-stateless-nodes) to see how to configure these files.
+The image to be captured needs to be associated with one specific osimage object, you can use the existing osimage objects, or you can use the following command to create a new osimage <osimagename>
 
 ~~~~
-  <profile>.<osver>.<arch>.pkglist
-  <profile>.<osver>.<arch>.exlist
-  <profile>.<osver>.<arch>.postinstall
+    mkdef -t osimage -o <osimgname> attr1=val1 attr2=val2 ...
 ~~~~
 
-#### The exlist file
 
-The file is named:
+#### Customize the osimage
 
-~~~~
-   <profile>.<osver>.<arch>.imgcapture.exlist file
-~~~~
+The pkglist, postinstall and exlist files are the major attributes could be customized for the osimage to be captured, they work the same as when genimage command is running. Refer to [Deploying Stateless Nodes](XCAT_iDataPlex_Cluster_Quick_Start/#deploying-stateless-nodes) to see how to configure these files.
 
 During **imgcapture** is running, the user might need to exlude some files/directories from the image to be captured.
 
-xCAT provides the &lt;profile&gt;.&lt;osver&gt;&lt;arch&gt;.imgcapture.exlist configuration file, the user can add any files/directories into this file.
+xCAT provides the exlist configuration file, the user can add any files/directories into this file.
 
-For example, there's one directory (/root/test/), which should be excluded from the image to be captured, the user can add the following line into the &lt;profile&gt;.&lt;osver&gt;.&lt;arch&gt;.imgcapture.exlist file:
+For example, there's one directory (/root/test/), which should be excluded from the image to be captured, the user can add the following line into the exlist file:
 
 ~~~~
      ./root/test*
-~~~~
-
-## Define the osimage object (Optional)
-
-If the image to be captured needs to be associated with one specific osimage object, you can use the existing osimage objects, or you can use the
-
-~~~~
-    chdef -t osimage -o <osimgname> .... command to set the attributes for <osimgname>.
 ~~~~
 
 ## Run imgcapture
@@ -111,20 +95,6 @@ For more info about liteimg, please refer to the manpage of liteimg.
 ## Set the node status ready for network boot
 
 Run nodeset to set the node status ready for network boot.
-
-~~~~
-     nodeset node1 netboot
-~~~~
-
-
-Or:
-
-~~~~
-     nodeset node1 statelite
-~~~~
-
-
-Or:
 
 ~~~~
      nodeset node1 osimage=<osimagename>

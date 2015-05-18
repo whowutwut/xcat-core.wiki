@@ -2,36 +2,50 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [**Use the driver update disk**](#use-the-driver-update-disk)
-- [**DB Table Regular Expression Example**](#db-table-regular-expression-example)
-- [Understanding the chain table](#understanding-the-chain-table)
-  - [Task Type](#task-type)
-  - [Run Task List During Discovery](#run-task-list-during-discovery)
-  - [Run Task List to Configure a Node](#run-task-list-to-configure-a-node)
-- [Automatically Deploying Nodes After Discovery](#automatically-deploying-nodes-after-discovery)
-- [**Manually setup the node attributes instead of using the templates or switch discovery**](#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery)
-- [Updating Node Firmware](#updating-node-firmware)
-- [Using ASU to Update CMOS, uEFI, or BIOS Settings on the Nodes](#using-asu-to-update-cmos-uefi-or-bios-settings-on-the-nodes)
-  - [Download ASU](#download-asu)
-  - [Determine CMOS Settings for Your Server Model](#determine-cmos-settings-for-your-server-model)
-  - [Run ASU Out-of-Band](#run-asu-out-of-band)
-  - [Manually Install ASU on the Nodes](#manually-install-asu-on-the-nodes)
-  - [Add ASU to Your Node Image](#add-asu-to-your-node-image)
-  - [Run ASU Via the Genesis Boot Kernel](#run-asu-via-the-genesis-boot-kernel)
-- [Adding Drivers to the Genesis Boot Kernel](#adding-drivers-to-the-genesis-boot-kernel)
-- [**Configuring Secondary Adapters**](#configuring-secondary-adapters)
-- [Build a Compressed Image](#build-a-compressed-image)
-  - [**Build aufs on Your Sample Node**](#build-aufs-on-your-sample-node)
-  - [**Check Memory Usage**](#check-memory-usage)
-- [Network Boot Flows](#network-boot-flows)
-  - [Network Installation of a x86_64 Stateful Node Using Kickstart](#network-installation-of-a-x86_64-stateful-node-using-kickstart)
-  - [Network Installation of a x86_64 Stateful Node using Autoyast](#network-installation-of-a-x86_64-stateful-node-using-autoyast)
-  - [Network Boot of a x86_64 Stateless (RAMdisk) Node](#network-boot-of-a-x86_64-stateless-ramdisk-node)
-  - [Network Boot of a Statelite (NFS root) Node](#network-boot-of-a-statelite-nfs-root-node)
-  - [Network Deployment Diskful Windows Compute Node Using WinPE](#network-deployment-diskful-windows-compute-node-using-winpe)
-- [**Appendix A: Network Table Setup Example**](#appendix-a-network-table-setup-example)
-- [**Appendix B: Migrate your Management Node to a new Service Pack of Linux**](#appendix-b-migrate-your-management-node-to-a-new-service-pack-of-linux)
-- [**Appendix C: Install your Management Node to a new Release of Linux**](#appendix-c-install-your-management-node-to-a-new-release-of-linux)
+  - [**Use the driver update disk**](#use-the-driver-update-disk)
+  - [**DB Table Regular Expression Example**](#db-table-regular-expression-example)
+  - [Understanding the chain table](#understanding-the-chain-table)
+    - [Task Type](#task-type)
+      - [runcmd](#runcmd)
+      - [runimage](#runimage)
+      - [osimage](#osimage)
+      - [shell](#shell)
+      - [standby](#standby)
+    - [Run Task List During Discovery](#run-task-list-during-discovery)
+    - [Run Task List to Configure a Node](#run-task-list-to-configure-a-node)
+  - [Configure Raid Arraies](#configure-raid-arraies)
+    - [Steps to Set Up Runimage](#steps-to-set-up-runimage)
+    - [The Example of runme.sh for ipr Raid Setup](#the-example-of-runmesh-for-ipr-raid-setup)
+- [!/bin/bash](#binbash)
+- [IBM(c) 2015 EPL license http://www.eclipse.org/legal/epl-v10.html](#ibmc-2015-epl-license-httpwwweclipseorglegalepl-v10html)
+- [Get all disks which are formatted in JOBD functions](#get-all-disks-which-are-formatted-in-jobd-functions)
+- [Format all the jbod disk to 'Advanced Function' format](#format-all-the-jbod-disk-to-advanced-function-format)
+- [Get all available IOAs](#get-all-available-ioas)
+- [Exit if there's no available IOA](#exit-if-theres-no-available-ioa)
+  - [Automatically Deploying Nodes After Discovery](#automatically-deploying-nodes-after-discovery)
+  - [**Manually setup the node attributes instead of using the templates or switch discovery**](#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery)
+  - [Updating Node Firmware](#updating-node-firmware)
+  - [Using ASU to Update CMOS, uEFI, or BIOS Settings on the Nodes](#using-asu-to-update-cmos-uefi-or-bios-settings-on-the-nodes)
+    - [Download ASU](#download-asu)
+    - [Determine CMOS Settings for Your Server Model](#determine-cmos-settings-for-your-server-model)
+    - [Run ASU Out-of-Band](#run-asu-out-of-band)
+    - [Manually Install ASU on the Nodes](#manually-install-asu-on-the-nodes)
+    - [Add ASU to Your Node Image](#add-asu-to-your-node-image)
+    - [Run ASU Via the Genesis Boot Kernel](#run-asu-via-the-genesis-boot-kernel)
+  - [Adding Drivers to the Genesis Boot Kernel](#adding-drivers-to-the-genesis-boot-kernel)
+  - [**Configuring Secondary Adapters**](#configuring-secondary-adapters)
+  - [Build a Compressed Image](#build-a-compressed-image)
+    - [**Build aufs on Your Sample Node**](#build-aufs-on-your-sample-node)
+    - [**Check Memory Usage**](#check-memory-usage)
+  - [Network Boot Flows](#network-boot-flows)
+    - [Network Installation of a x86_64 Stateful Node Using Kickstart](#network-installation-of-a-x86_64-stateful-node-using-kickstart)
+    - [Network Installation of a x86_64 Stateful Node using Autoyast](#network-installation-of-a-x86_64-stateful-node-using-autoyast)
+    - [Network Boot of a x86_64 Stateless (RAMdisk) Node](#network-boot-of-a-x86_64-stateless-ramdisk-node)
+    - [Network Boot of a Statelite (NFS root) Node](#network-boot-of-a-statelite-nfs-root-node)
+    - [Network Deployment Diskful Windows Compute Node Using WinPE](#network-deployment-diskful-windows-compute-node-using-winpe)
+  - [**Appendix A: Network Table Setup Example**](#appendix-a-network-table-setup-example)
+  - [**Appendix B: Migrate your Management Node to a new Service Pack of Linux**](#appendix-b-migrate-your-management-node-to-a-new-service-pack-of-linux)
+  - [**Appendix C: Install your Management Node to a new Release of Linux**](#appendix-c-install-your-management-node-to-a-new-release-of-linux)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -99,17 +113,16 @@ Genesis when running on the node sends 'get_task/get_next_task' request to xcatd
 
 xCAT supports following types of task which could be set in the chain:
 
+#### runcmd
 ~~~~
-
    runcmd=<cmd>
 ~~~~
 
 Currently only the 'bmcsetup' command is officially supplied by xCAT to run to configure the bmc of the compute node. You can find the 'bmcsetup' in /opt/xcat/share/xcat/netboot/genesis/x86_64/fs/bin/. You also could create your command in this directory and adding it to be run by 'runcmd=&lt;you cmd&gt;'.
 
-~~~~
-    runcmd=bmcsetup
-~~~~
+e.g.     runcmd=bmcsetup
 
+#### runimage
 ~~~~
    runimage=<URL>
 ~~~~
@@ -123,8 +136,8 @@ URL is a string which can be run by 'wget' to download the image from the URL. T
 
 The image.tgz should can be uncompressed by 'tar xvf image.tgz'. And image.tgz should include a file named 'runme.sh' which is a script to initiate the running of the image. Note: You could try to run 'wget http://$MASTER/image.tgz' manually to make sure the path has been set correctly.
 
+#### osimage
 ~~~~
-
    osimage=<image name> or (install/netboot)
 ~~~~
 
@@ -135,11 +148,11 @@ This task is used to specify that the compute node should run the OS deployment 
 ~~~~
 
 
-  * shell
+#### shell
 
 Make the genesis gets into the shell for admin to log in and run command.
 
-  * standby
+#### standby
 
 Make the genesis gets into standby and waiting for the task from chain. If the compute node gets into this state, any new task set to chain.currstate will be run immediately.
 
@@ -167,6 +180,68 @@ Run the 'nodeset' command to set the tasks for the compute node and 'rpower rese
 In this example, the runimage will be run first, and then the &lt;rhels6.3-x86_64-install-compute&gt; will be deployed to the node.
 
 During nodeset your request is put into the **currstate** attribute. The **chain** attribute is not used. The task in the **currstate** attribute will be passed to genesis and executed. If additional tasks are defined in the **currchain** attribute, these tasks will be run after the tasks in the **currstate** attribute are run.
+
+## Configure Raid Arraies 
+In many modern new compute machines, the disks in the machines have been formatted to RAID oriented format that you must create raid array for the disks manually before using them. Then how to configure raid unattendedly for hundreds of machines turns to be a problem. In xCAT, you can use the 'runimage' facility which introduced in the previous section to configure raid in the hardware discovery procedure or with separated manual steps.
+
+Following example shows how to use '''runimage''' facility to create raid0 array for each disk on a Power OPAL machine. You can customize the '''runme.sh' script to achieve your requirement. For the x86 machine, you can workout a similar runme.sh script for the corresponding machine.
+
+IBM has offerred the tool '''iprconfig' for raid configuratioin in IBM power machine. To leverage this tool, xCAT enabled it in xCAT genesis.ppc64 so that you admin can use genesis.ppc64 to configure raid.
+
+'''runimage''' is a facility which running in genesis to copy and run an image from xCAT management node. We add the code that configure raid into 'runme.sh', then execute the 'runimage' will perform the raid configuration steps which we added in 'runme.sh'.
+
+### Steps to Set Up Runimage 
+~~~~
+mkdir -p /install/runimage
+cd /install/runimage
+edit ./runme.sh with following example script
+chmod 755 runme.sh
+tar cvf setupipr.tar .
+nodeset <node> runimage=http://<MN IP>/install/runimage/setupipr.tar,shell
+rsetboot <node> net
+rpower <node> on
+~~~~
+
+### The Example of runme.sh for ipr Raid Setup
+This example script will find out all disks, then format them to raid-oriented format and create raid0 array for each disk.
+
+~~~~
+#!/bin/bash
+# IBM(c) 2015 EPL license http://www.eclipse.org/legal/epl-v10.html
+
+# Get all disks which are formatted in JOBD functions
+jbod_disks=`iprconfig -c show-jbod-disks | grep "^sd[a-z]\+.*Active" | awk '{print $1}' | sort`
+
+# Format all the jbod disk to 'Advanced Function' format
+for disk in $jbod_disks; do
+    echo "Format disk [$disk] for Advanced Function to be ready for raid array creating."
+    `iprconfig -c format-for-raid $disk`
+done
+
+# Get all available IOAs
+ioas=`iprconfig -c show-ioas | grep "^sg[0-9]\+.*Operational" | awk '{print $1}' | sort`
+
+# Exit if there's no available IOA
+if [ -z "$ioas" ]; then
+    echo "Error: No available IOA found."
+    exit 0
+fi
+
+for ioa in $ioas; do
+    # Figure out all available disks for the IOA
+    disks=`iprconfig -c query-raid-create $ioa | grep "^sg[0-9]\+.*Active" | awk '{print $1}'`
+
+    # Create arraies:
+    # Create raid0 for each of active disks
+    for disk in $disks; do
+        # Create a raid 0 for each disk
+        echo "Create raid 0 array with device /dev/$disk."
+        `iprconfig -c raid-create -r 0 /dev/$disk >/dev/null`
+    done
+done
+
+~~~~
+
 
 ## Automatically Deploying Nodes After Discovery
 
@@ -934,4 +1009,3 @@ First backup critical xCAT data to another server so it will not be loss during 
 After the OS install:
 
   * Proceed to to setup the xCAT MN as a new xCAT MN using the instructions in this document.
-

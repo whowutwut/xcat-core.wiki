@@ -122,28 +122,26 @@ Install the node
 
   
 To create a netboot image: 
-
+   
 ~~~~ 
-cd /opt/xcat/share/xcat/netboot/centos  
-./genimage -i eth0 -n e1000,bnx2 -o centos5.2 -p compute  
-cd /install/netboot/centos5.2/x86_64/compute/rootimg/etc/  
-cp fstab fstab.ORIG  
-vi fstab 
-~~~~
-    
-add these lines:
-
+    genimage centos5.2-x86_64-netboot-compute
+    cd /install/netboot/centos5.2/x86_64/compute/rootimg/etc/
+    cp fstab fstab.ORIG
+    vi fstab
 ~~~~
 
-compute_x86_64 / tmpfs rw 0 1  
-none /tmp tmpfs defaults,size=10m 0 2  
-none /var/tmp tmpfs defaults,size=10m 0 2  
+add these lines: 
+  
+~~~~  
+    compute_x86_64 / tmpfs rw 0 1
+    none /tmp tmpfs defaults,size=10m 0 2
+    none /var/tmp tmpfs defaults,size=10m 0 2
+~~~~
+
+and then run the following commands:
+
 ~~~~    
-
-Now run these commands
-
-~~~~
-packimage -o centos5.2 -p compute -a x86_64  
-nodeset (nodename) netboot  
-rpower (nodename) boot 
+    packimage centos5.2-x86_64-netboot-compute
+    nodeset (nodename) osimage=centos5.2-x86_64-netboot-compute
+    rpower (nodename) boot
 ~~~~

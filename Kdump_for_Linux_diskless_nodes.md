@@ -39,12 +39,8 @@ Create one fake command (**fsck.nfs**) which always return _true_, if "fsck.nfs"
 
 Update code for 
     
-     nodeset &lt;nr&gt; osimage=&lt;imgname&gt;
+     nodeset <noderange> osimage=<osimagename>
     
-
-or 
-    
-     nodeset &lt;nr&gt; netboot/statelite
     
 
 If the _dump_ attribute is set for the corresponding image, then put the kernel parameter 

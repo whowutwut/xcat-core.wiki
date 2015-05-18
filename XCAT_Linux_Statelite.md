@@ -1183,7 +1183,7 @@ If you want the node to boot with a RAMdisk-based image instead of the NFS-base 
 
 ### Run liteimg command
 
-The liteimg command will modify your statelite image (the image that genimage just created) by creating a series of links. Once you are satisfied your image contains what you want it to, run liteimg &lt;imagename&gt;, or liteimg -o &lt;os&gt; -a &lt;arch&gt; -p &lt;profile&gt; -t &lt;rootfstype&gt;. "-t &lt;rootfstype&gt;" is optional, there're two options for -t: **ramdisk** and **nfs**. If "-t &lt;rootfstype&gt;" is not specified, it is equivalent to -t nfs. For example:
+The liteimg command will modify your statelite image (the image that genimage just created) by creating a series of links. Once you are satisfied your image contains what you want it to, run liteimg <osimagename>:
 
 ~~~~
     liteimg rhels6-ppc64-statelite-compute

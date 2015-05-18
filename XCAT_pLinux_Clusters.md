@@ -396,20 +396,10 @@ After exchanging ssh key, following command should work.
 
 ### Remove an image
 
-If you want to remove an image, rmimage is used to remove the Linux stateless or statelite image from the file system. It is better to use this command than just remove the filesystem yourself, because it also remove appropriate links to real files system that may be distroyed on your Management Node, if you just use the rm -rf command.
-
-
-You can specify the &lt;os&gt;, &lt;arch&gt; and &lt;profile&gt; value to the rmimagecommand:
+If you want to remove an image, rmimage could be used to remove the Linux stateless or statelite image from the file system. It is better to use this command than just remove the filesystem yourself, because it also remove appropriate links to real files system that may be distroyed on your Management Node, if you just use the rm -rf command.
 
 ~~~~
-    rmimage -o <os> -a <arch> -p <profile>
-~~~~
-
-
-Or, you can specify one imagename to the command:
-
-~~~~
-    rmimage <imagename>
+    rmimage <osimagename>
 ~~~~
 
 

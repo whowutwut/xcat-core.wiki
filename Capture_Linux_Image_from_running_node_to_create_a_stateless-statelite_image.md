@@ -31,10 +31,10 @@ There're many available capture utility candidates, including **cpio**, **tar**,
     
 
   * Use the _xdcp_ command to copy the _rootimg.gz_ file from the specified diskful node to the MN. 
-  * Extract the contents of _rootimg.gz_ to _/install/netboot/&lt;osver&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg_
-  * Perform the _genimage_ command on the _/install/netbot/&lt;osver&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg_ directory 
-  * Run the _packimage_ or _liteimg_ command 
-  * Run the _nodeset &lt;nr&gt; statelite/netboot_ command 
+  * Extract the contents of rootimg.gz to /install/netboot/<osver>/<arch>/<profile>/rootimg
+  * Run the command genimage <imagename> 
+  * Run the packimage or liteimg command 
+  * Run the _nodeset <noderange> osimage=<osimage> 
 
 ## xCAT Interface
 
@@ -70,7 +70,7 @@ Some files/directories should be excluded when capturing the diskful Linux image
 
   * Use _xdsh_ and the command above to capture and generate the image on the specified diskful node. 
   * Use _xdcp_ to copy the _/tmp/rootimg.gz_ file from the specified diskful node 
-  * Extract the contents of _rootimg.gz_ to the _/install/netboot/&lt;osver&gt;/&lt;arch&gt;/&lt;profile&gt;/rootimg_ directory on MN. 
+  * Extract the contents of rootimg.gz to the /install/netboot/<osver>/<arch>/<profile>/rootimg directory on MN. 
   * Create the directories excluded when capturing the image 
     
      /tmp/
@@ -81,9 +81,9 @@ Some files/directories should be excluded when capturing the diskful Linux image
 
 The next steps will be documented. 
 
-  * Run the _genimage_ command with the_&lt;osver&gt;_, _&lt;arch&gt;_, _&lt;profile&gt;_ option. 
-  * Run the _liteimg_/_packimage_ command 
-  * Run the _nodeset &lt;nr&gt; statelite/netboot_ command 
+  * Run the genimage <osimage> command
+  * Run the liteimg/packimage command 
+  * Run the nodeset <noderange> osimage=<osimagename>
 
 ## Notes
 

@@ -99,7 +99,7 @@ Now you will reinstall the nodes to pick up all changes
 
 ~~~~
 
-nodeset <noderange>  netboot (diskless)  or install (diskfull)
+nodeset <noderange> osimage=<osimagename>
 ~~~~
 
 Use your normal command to install the nodes (rinstall,rnetboot,etc).

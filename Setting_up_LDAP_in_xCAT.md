@@ -784,11 +784,8 @@ Set to start LDAP in the servicenode table after install , if not already set.
   
 
     
-    cd /opt/xcat/share/xcat/netboot/fedora
-    ./geninitrd -i eth0 -n tg3,bnx2,sunrpc,lockd,nfs,nfs_acl -o fedora8 -p service
-    
-    
-    nodeset rra000 netboot
+    genimage <osimagename>
+    nodeset rra000 osimage=<osimagename>
     rpower rra000 boot
     
 
@@ -808,7 +805,7 @@ Set to start LDAP in the servicenode table after install , if not already set.
   
 
     
-    nodeset rra000 install
+    nodeset rra000 osimage=<osimagename>
     rpower rra000 reset
     
 
@@ -1013,17 +1010,16 @@ If using diskless:
   
 
     
-    cd /opt/xcat/share/xcat/netboot/fedora
-    ./geninitrd -i eth0 -n tg3,bnx2,sunrpc,lockd,nfs,nfs_acl -o fedora8 -p compute
-    packimage -o fedora8 -p compute -a x86_64
-    nodeset rra001a netboot
+    genimage <osimagename>
+    packimage <osimagename>
+    nodeset rra001a osimage=<osimagename>
     rpower rra001a boot
     
 
   
 If diskfull: 
     
-      nodesetup rra0001a install
+      nodeset rra0001a osimage=<osimagename>
       rpower rra001a reset
     
 

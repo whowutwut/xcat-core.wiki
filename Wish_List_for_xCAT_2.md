@@ -190,6 +190,9 @@ We want to hear your requirements and input on the roadmap. New features can be 
   * Add a lock attribute to nodes. When it is set, don't allow any cmds that will change the node (rpower off, nodeset, etc.), or even change its db attributes (except unsetting lock). Query cmds will still be allowed when the node is locked. This has been requested by pcm and by https://sourceforge.net/p/xcat/feature-requests/145/ . 
   * DFM enhancement - get more information about the PCI adapters, like the ports number and speed of the network cards. 
   * Full support for non-default http port.  We have site.httpport attribute, and nodeset uses this for setting /tftpboot and bootparams, but it is not used anywhere else in the xCAT code.  Some places that will need to be addressed:  full-disk install templates, postscripts, and anywhere else we do wget or other httpd access.
+  * refine the node status: adding more granular status, and [bug 3980](https://sourceforge.net/p/xcat/bugs/3980/)
+  * Support flow control in HA environment, see [bug 4031](https://sourceforge.net/p/xcat/bugs/4031/)
+  * genimage should adjust process the same with updatenode, see [bug 3681](https://sourceforge.net/p/xcat/bugs/3681/)
 
 ## Candidates for xCAT 2.10 or Later
 

@@ -85,6 +85,17 @@ Table of Contents
     - [Configure node boot from network](#configure-node-boot-from-network)
     - [Reboot the node to start the provisioning process](#reboot-the-node-to-start-the-provisioning-process-1)
   - [Energy Management](#energy-management)
+  - [Configure Raid Arrays](#configure-raid-arrays)
+    - [Steps to Set Up Runimage](#steps-to-set-up-runimage)
+    - [The Example of runme.sh for IBM Power Raid Setup](#the-example-of-runmesh-for-ibm-power-raid-setup)
+- [!/bin/bash](#binbash)
+- [IBM(c) 2015 EPL license http://www.eclipse.org/legal/epl-v10.html](#ibmc-2015-epl-license-httpwwweclipseorglegalepl-v10html)
+- [Get all disks which are formatted in JOBD functions](#get-all-disks-which-are-formatted-in-jobd-functions)
+- [Format all the jbod disk to 'Advanced Function' format](#format-all-the-jbod-disk-to-advanced-function-format)
+- [Get all available IOAs](#get-all-available-ioas)
+- [Exit if there's no available IOA](#exit-if-theres-no-available-ioa)
+    - [Monitor the Raid Configuration Process](#monitor-the-raid-configuration-process)
+- [xdsh p8le-42l iprconfig -c show-config](#xdsh-p8le-42l-iprconfig--c-show-config)
   - [Appendix A: Installing other packages with Ubuntu official mirror](#appendix-a-installing-other-packages-with-ubuntu-official-mirror)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -820,6 +831,95 @@ and to set the
 * CPU frequency
 
 xCAT offers the command 'renergy' to manipulate the Energy related features for Power Server. Refer to the man page of [renergy](http://xcat.sourceforge.net/man1/renergy.1.html) to get the detail of usage.
+
+
+## Configure Raid Arrays 
+In many new compute machines, the disks in the machines have been formatted to RAID oriented format in manufactory that admin must create raid array for the disks manually before using them. Then how to configure raid in unattended way for hundreds of machines turns to be a problem. In xCAT, you can use the **runimage** facility to configure raid in the hardware discovery procedure or with separated manual steps.
+
+Following example shows how to use **runimage** facility manually to create raid0 array for each disk in a Power OPAL machine. You can customize the **runme.sh** script to achieve your real requirement. For the x86 machine, you can workout a similar runme.sh script for your corresponding case.
+
+IBM has offered a tool **iprconfig** to configure raid for IBM power machine. To leverage this tool, xCAT enabled it in xCAT genesis.ppc64 so that admin can use genesis.ppc64 to configure raid.
+
+**runimage** is a facility which will be run in genesis to copy and run an image from xCAT management node. We add the code logic that configure raid into 'runme.sh', then leverage the 'runimage' mechanism to perform the raid configuration flow which we added in 'runme.sh'.
+
+### Steps to Set Up Runimage 
+~~~~
+mkdir -p /install/runimage
+cd /install/runimage
+edit ./runme.sh with your raid configuration script
+chmod 755 runme.sh
+tar cvf setupipr.tar .
+nodeset <node> runimage=http://<MN IP>/install/runimage/setupipr.tar,shell
+rsetboot <node> net
+rpower <node> on
+~~~~
+
+### The Example of runme.sh for IBM Power Raid Setup
+This example script will find out all disks, then format them to raid-oriented format and create raid0 array for each disk.
+
+~~~~
+#!/bin/bash
+# IBM(c) 2015 EPL license http://www.eclipse.org/legal/epl-v10.html
+
+# Get all disks which are formatted in JOBD functions
+jbod_disks=`iprconfig -c show-jbod-disks | grep "^sd[a-z]\+.*Active" | awk '{print $1}' | sort`
+
+# Format all the jbod disk to 'Advanced Function' format
+for disk in $jbod_disks; do
+    disklist="$disklist $disk"
+done
+echo "Format disk [$disklist] for Advanced Function to be ready for raid array creating."
+`iprconfig -c format-for-raid $disklist`
+
+# Get all available IOAs
+ioas=`iprconfig -c show-ioas | grep "^sg[0-9]\+.*Operational" | awk '{print $1}' | sort`
+
+# Exit if there's no available IOA
+if [ -z "$ioas" ]; then
+    echo "Error: No available IOA found."
+    exit 0
+fi
+
+for ioa in $ioas; do
+    # Figure out all available disks for the IOA
+    disks=`iprconfig -c query-raid-create $ioa | grep "^sg[0-9]\+.*Active" | awk '{print $1}'`
+
+    # Create arraies:
+    # Create raid0 for each of active disks
+    for disk in $disks; do
+        # Create a raid 0 for each disk
+        echo "Create raid 0 array with device /dev/$disk."
+        `iprconfig -c raid-create -r 0 /dev/$disk >/dev/null`
+    done
+done
+
+~~~~
+
+### Monitor the Raid Configuration Process
+The process to format disk to 'Advanced Function' (raid-oriented format) will cost tens of minutes or hours. During this period, you can use xCAT **xdsh** command to monitor the progress of raid configuration.
+
+The output of running **iprconfig** command to display the raid configuration for node p8le-42l. You can parse the output to automitcally minitor the process.
+
+~~~~
+#xdsh p8le-42l iprconfig -c show-config
+p8le-42l: Name   PCI/SCSI Location         Description               Status
+p8le-42l: ------ ------------------------- ------------------------- -----------------
+p8le-42l:        0001:08:00.0/0:            PCI-E SAS RAID Adapter    Operational
+p8le-42l:        0001:08:00.0/0:0:0:0       Advanced Function Disk    Active
+p8le-42l: sda    0001:08:00.0/0:0:12:0      Physical Disk             5% Formatted
+p8le-42l: sdb    0001:08:00.0/0:0:13:0      Physical Disk             5% Formatted
+p8le-42l: sdc    0001:08:00.0/0:0:14:0      Physical Disk             5% Formatted
+p8le-42l:        0001:08:00.0/0:0:1:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:2:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:3:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:4:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:5:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:6:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:7:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:8:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:10:0      Enclosure                 Active
+p8le-42l:        0001:08:00.0/0:0:9:0       Enclosure                 Active
+~~~~
 
 
 ## Appendix A: Installing other packages with Ubuntu official mirror

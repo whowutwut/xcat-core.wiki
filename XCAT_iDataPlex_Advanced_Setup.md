@@ -13,15 +13,17 @@ Table of Contents
       - [standby](#standby)
     - [Run Task List During Discovery](#run-task-list-during-discovery)
     - [Run Task List to Configure a Node](#run-task-list-to-configure-a-node)
-  - [Configure Raid Arraies](#configure-raid-arraies)
+  - [Configure Raid Arrays](#configure-raid-arrays)
     - [Steps to Set Up Runimage](#steps-to-set-up-runimage)
-    - [The Example of runme.sh for ipr Raid Setup](#the-example-of-runmesh-for-ipr-raid-setup)
+    - [The Example of runme.sh for IBM Power Raid Setup](#the-example-of-runmesh-for-ibm-power-raid-setup)
 - [!/bin/bash](#binbash)
 - [IBM(c) 2015 EPL license http://www.eclipse.org/legal/epl-v10.html](#ibmc-2015-epl-license-httpwwweclipseorglegalepl-v10html)
 - [Get all disks which are formatted in JOBD functions](#get-all-disks-which-are-formatted-in-jobd-functions)
 - [Format all the jbod disk to 'Advanced Function' format](#format-all-the-jbod-disk-to-advanced-function-format)
 - [Get all available IOAs](#get-all-available-ioas)
 - [Exit if there's no available IOA](#exit-if-theres-no-available-ioa)
+    - [Monitor the Raid Configuration Process](#monitor-the-raid-configuration-process)
+- [xdsh p8le-42l iprconfig -c show-config](#xdsh-p8le-42l-iprconfig--c-show-config)
   - [Automatically Deploying Nodes After Discovery](#automatically-deploying-nodes-after-discovery)
   - [**Manually setup the node attributes instead of using the templates or switch discovery**](#manually-setup-the-node-attributes-instead-of-using-the-templates-or-switch-discovery)
   - [Updating Node Firmware](#updating-node-firmware)
@@ -181,20 +183,20 @@ In this example, the runimage will be run first, and then the &lt;rhels6.3-x86_6
 
 During nodeset your request is put into the **currstate** attribute. The **chain** attribute is not used. The task in the **currstate** attribute will be passed to genesis and executed. If additional tasks are defined in the **currchain** attribute, these tasks will be run after the tasks in the **currstate** attribute are run.
 
-## Configure Raid Arraies 
-In many modern new compute machines, the disks in the machines have been formatted to RAID oriented format that you must create raid array for the disks manually before using them. Then how to configure raid unattendedly for hundreds of machines turns to be a problem. In xCAT, you can use the 'runimage' facility which introduced in the previous section to configure raid in the hardware discovery procedure or with separated manual steps.
+## Configure Raid Arrays 
+In many new compute machines, the disks in the machines have been formatted to RAID oriented format in manufactory that admin must create raid array for the disks manually before using them. Then how to configure raid in unattended way for hundreds of machines turns to be a problem. In xCAT, you can use the **runimage** facility which introduced in the previous section to configure raid in the hardware discovery procedure or with separated manual steps.
 
-Following example shows how to use '''runimage''' facility to create raid0 array for each disk on a Power OPAL machine. You can customize the '''runme.sh' script to achieve your requirement. For the x86 machine, you can workout a similar runme.sh script for the corresponding machine.
+Following example shows how to use **runimage** facility manually to create raid0 array for each disk in a Power OPAL machine. You can customize the **runme.sh** script to achieve your real requirement. For the x86 machine, you can workout a similar runme.sh script for your corresponding case.
 
-IBM has offerred the tool '''iprconfig' for raid configuratioin in IBM power machine. To leverage this tool, xCAT enabled it in xCAT genesis.ppc64 so that you admin can use genesis.ppc64 to configure raid.
+IBM has offered a tool **iprconfig** to configure raid for IBM power machine. To leverage this tool, xCAT enabled it in xCAT genesis.ppc64 so that admin can use genesis.ppc64 to configure raid.
 
-'''runimage''' is a facility which running in genesis to copy and run an image from xCAT management node. We add the code that configure raid into 'runme.sh', then execute the 'runimage' will perform the raid configuration steps which we added in 'runme.sh'.
+**runimage** is a facility which will be run in genesis to copy and run an image from xCAT management node. We add the code logic that configure raid into 'runme.sh', then leverage the 'runimage' mechanism to perform the raid configuration flow which we added in 'runme.sh'.
 
 ### Steps to Set Up Runimage 
 ~~~~
 mkdir -p /install/runimage
 cd /install/runimage
-edit ./runme.sh with following example script
+edit ./runme.sh with your raid configuration script
 chmod 755 runme.sh
 tar cvf setupipr.tar .
 nodeset <node> runimage=http://<MN IP>/install/runimage/setupipr.tar,shell
@@ -202,7 +204,7 @@ rsetboot <node> net
 rpower <node> on
 ~~~~
 
-### The Example of runme.sh for ipr Raid Setup
+### The Example of runme.sh for IBM Power Raid Setup
 This example script will find out all disks, then format them to raid-oriented format and create raid0 array for each disk.
 
 ~~~~
@@ -214,9 +216,10 @@ jbod_disks=`iprconfig -c show-jbod-disks | grep "^sd[a-z]\+.*Active" | awk '{pri
 
 # Format all the jbod disk to 'Advanced Function' format
 for disk in $jbod_disks; do
-    echo "Format disk [$disk] for Advanced Function to be ready for raid array creating."
-    `iprconfig -c format-for-raid $disk`
+    disklist="$disklist $disk"
 done
+echo "Format disk [$disklist] for Advanced Function to be ready for raid array creating."
+`iprconfig -c format-for-raid $disklist`
 
 # Get all available IOAs
 ioas=`iprconfig -c show-ioas | grep "^sg[0-9]\+.*Operational" | awk '{print $1}' | sort`
@@ -242,6 +245,31 @@ done
 
 ~~~~
 
+### Monitor the Raid Configuration Process
+The process to format disk to 'Advanced Function' (raid-oriented format) will cost tens of minutes or hours. During this period, you can use xCAT **xdsh** command to monitor the progress of raid configuration.
+
+The output of running **iprconfig** command to display the raid configuration for node p8le-42l. You can parse the output to automitcally minitor the process.
+
+~~~~
+#xdsh p8le-42l iprconfig -c show-config
+p8le-42l: Name   PCI/SCSI Location         Description               Status
+p8le-42l: ------ ------------------------- ------------------------- -----------------
+p8le-42l:        0001:08:00.0/0:            PCI-E SAS RAID Adapter    Operational
+p8le-42l:        0001:08:00.0/0:0:0:0       Advanced Function Disk    Active
+p8le-42l: sda    0001:08:00.0/0:0:12:0      Physical Disk             5% Formatted
+p8le-42l: sdb    0001:08:00.0/0:0:13:0      Physical Disk             5% Formatted
+p8le-42l: sdc    0001:08:00.0/0:0:14:0      Physical Disk             5% Formatted
+p8le-42l:        0001:08:00.0/0:0:1:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:2:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:3:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:4:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:5:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:6:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:7:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:8:0       Advanced Function Disk    Active
+p8le-42l:        0001:08:00.0/0:0:10:0      Enclosure                 Active
+p8le-42l:        0001:08:00.0/0:0:9:0       Enclosure                 Active
+~~~~
 
 ## Automatically Deploying Nodes After Discovery
 

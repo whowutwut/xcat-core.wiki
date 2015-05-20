@@ -30,5 +30,6 @@ Table of Contents
 
 ## Key Bug fixes
 
+* Changed the parameter name which used to pass REST API authentication account. The old parameter names: 'userName:password', the new parameter names: 'userName:userPW'. Refer to the bug [4671](https://sourceforge.net/p/xcat/bugs/4671/)
 
 ## Restrictions and Known Problems

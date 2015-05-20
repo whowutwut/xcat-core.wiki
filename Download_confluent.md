@@ -2,19 +2,23 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-  - [Download Confluent](#download-confluent)
+  - [Download](#download)
     - [confluent](#confluent)
     - [confluent-dep](#confluent-dep)
-  - [Installing confluent](#installing-confluent)
+  - [Install](#install)
+    - [Installing RPMS](#installing-rpms)
+- [rpm -ihv /root/confluent/*.rpm](#rpm--ihv-rootconfluentrpm)
+    - [Using configured yum repo](#using-configured-yum-repo)
 - [yum install xCAT-confluent](#yum-install-xcat-confluent)
+  - [Appendix A: Building confluent from source RPMS](#appendix-a-building-confluent-from-source-rpms)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-**Disclaimer**
-The documentation and packaging methodology is still a work in progress.
+***Disclaimer: The documentation and packaging methodology is still a work in progress.***
 
 
-##Download Confluent
+##Download
+
 
 ###confluent
 
@@ -29,7 +33,7 @@ The latest confluent packages are provided for your convenience at: [confluent](
 
 ###confluent-dep
 
-Confluent dependency packages are provided for your convenience at: [confluent-dep](https://sourceforge.net/projects/xcat/files/confluent-dep/). 
+The latest confluent dependency packages are provided for your convenience at: [confluent-dep](https://sourceforge.net/projects/xcat/files/confluent-dep/). 
 
 ** You have the following choices: **
 
@@ -38,9 +42,8 @@ Confluent dependency packages are provided for your convenience at: [confluent-d
 + add the confluent.repo file to your yum repository (/etc/yum.repos.d) 
 
 
-*If the OS/architecture you are looking for is not provided under confluent-dep, please 
-send an email to the xcat-users mailing list: <mailto:xcat-users@lists.sourceforge.net>*
-
+***If the OS/architecture you are looking for is not provided under confluent-dep, please 
+send an email to the xcat-users mailing list: <mailto:xcat-users@lists.sourceforge.net>***
 
 
 Example: **rhels7.1** on **ppc64le**.  
@@ -58,19 +61,30 @@ Go to <https://sourceforge.net/projects/xcat/files/confluent-dep/rh7/ppc64le/>
 ~~~~
 &nbsp;
 
-##Installing confluent
+##Install
 
+
+###Installing RPMS
+
+**If you plan to install confluent using yum, skip to the next step.**
+
+On the management node, place the downloaded rpms in a single directory and install using the following command:
+
+~~~~
+If /root/confluent/ contains the confluent and confluent-deps rpms: 
+# rpm -ihv /root/confluent/*.rpm
+~~~~
+
+&nbsp;
+###Using configured yum repo
 
 xCAT 2.9.1 began shipping a new rpm: **xCAT-confluent**.
-
 Use the following commands to install xCAT-confluent and its confluent dependencies:
 
 ~~~~
-
 # yum install xCAT-confluent
 ~~~~
 &nbsp;
-
 For convenience, it may be helpful to add the confluent paths into your system path:
 
 ~~~~
@@ -78,3 +92,9 @@ CONFLUENTROOT=/opt/confluent
 export PATH=$CONFLUENTROOT/bin:$PATH
 export MANPATH=$CONFLUENTROOT/share/man:$MANPATH
 ~~~~
+
+
+&nbsp;
+## Appendix A: Building confluent from source RPMS
+
+TODO

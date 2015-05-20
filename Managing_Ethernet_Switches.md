@@ -53,7 +53,7 @@ Please also note that --devicetype is used here. xCAT ships the following switch
 ~~~~
              * BNT 
              * Cisco 
-             * Juniper 
+             * Jun (for Juniper) 
 ~~~~
 
 If you have different type of switches, you can either use the general flag

@@ -146,7 +146,7 @@ When accessing using the REST API, the certificate CA must be specified and the 
  
 ~~~~   
     curl -X GET --cacert /root/ca-cert.pem 'https://<FQDN of xCAT MN>/xcatws/nodes?userName=root& \
-      password=cluster'
+      userPW=cluster'
 ~~~~    
 
 ### Extend the Timeout of Web Server
@@ -166,7 +166,12 @@ Some operations like 'create osimage' (copycds) need a long time (longer than 3 
 
 The REST API calls need to provide a username and password. When this request is passed to xcatd, it will first verify that this user/pw is in the xCAT [passwd](http://xcat.sourceforge.net/man5/passwd.5.html) table, and then xcatd will look in the [policy](http://xcat.sourceforge.net/man5/policy.5.html) table to see if that user is allowed to do the requested operation. 
 
-You can use the root userid for your API calls, but we recommend you create a new userid (for example wsuser) for the APi calls and give it the specific privileges you want it to have: 
+The account which key is **xcat** will be used for the REST API authentication. The username and password should be passed in with the attirbutes: 
+    userName: Pass the username of the account 
+    userPW:   Pass the password of the account (xCAT 2.10)
+    password: Pass the password of the account (xCAT earlier than 2.10)
+
+You can use the root userid for your API calls, but we recommend you create a new userid (for example wsuser) for the API calls and give it the specific privileges you want it to have.
 
 #### Use root Account
 
@@ -210,13 +215,13 @@ Run a test request to see if everything is working:
  
 ~~~~   
     curl -X GET --cacert /root/ca-cert.pem \
-     'https://<xcat-mn-host>/xcatws/nodes?userName=<user>&password=<password>'
+     'https://<xcat-mn-host>/xcatws/nodes?userName=<user>&userPW=<password>'
 ~~~~
 
 or if you did not set up the certificate: 
 
 ~~~~    
-    curl -X GET -k 'https://<xcat-mn-host>/xcatws/nodes?userName=<user>&password=<password>'
+    curl -X GET -k 'https://<xcat-mn-host>/xcatws/nodes?userName=<user>&userPW=<password>'
 ~~~~
 
 You should see some output that includes your list of nodes. 
@@ -252,7 +257,7 @@ Follow the steps in [WEB Service Setup](WS_API#set-up-the-web-service-for-rest-a
 The general format of the URL used in the REST API call is: 
 
 ~~~~
-    https://<FQDN of xCAT MN>/xcatws/<resource>?userName=<user>&password=<pw>&<parameters>
+    https://<FQDN of xCAT MN>/xcatws/<resource>?userName=<user>&userPW=<pw>&<parameters>
 ~~~~
 
 where: 
@@ -266,7 +271,7 @@ Example:
 
 ~~~~    
     curl -X GET --cacert /root/ca-cert.pem \
-     'https://<FQDN of xCAT MN>/xcatws/nodes?userName=root&password=cluster'
+     'https://<FQDN of xCAT MN>/xcatws/nodes?userName=root&userPW=cluster'
 ~~~~
 
 #### **Access Token**
@@ -276,7 +281,7 @@ xCAT also supports to use the Access Token to replace the using of username+pass
 ~~~~    
     # curl -X POST --cacert /root/ca-cert.pem \
         'https://<FQDN of xCAT MN>/xcatws/tokens?pretty=1' -H Content-Type:application/json --data \
-        '{"userName":"root","password":"cluster"}'
+        '{"userName":"root","userPW":"cluster"}'
      {
         "token":{
           "id":"5cabd675-bc2e-4318-b1d6-831fd1f32f97",
@@ -421,7 +426,7 @@ Normally you will make REST API calls from your code. You can use any language t
    
 ~~~~ 
     /opt/xcat/ws/xcatws-test.pl
-    ./xcatws-test.pl -m GET -u "https://127.0.0.1/xcatws/nodes?userName=root&password=cluster"
+    ./xcatws-test.pl -m GET -u "https://127.0.0.1/xcatws/nodes?userName=root&userPW=cluster"
 ~~~~    
 
 #### An Example Script of How to Use curl to Test Your xCAT REST API Service
@@ -442,7 +447,7 @@ But for exploration and experimentation, you can make API calls from your browse
 To make an API call from your browser, use the desired URL from this document. To simplify the test step, all the examples for the resources uses 'curl -k' to use insecure http connection and use the 'username+password' to authenticate the user. 
 
 ~~~~    
-    curl -X GET -k 'https://myserver/xcatws/nodes?userName=xxx&password=xxx&pretty=1'
+    curl -X GET -k 'https://myserver/xcatws/nodes?userName=xxx&userPW=xxx&pretty=1'
 ~~~~
 
 #### Examples of making an API call using curl:
@@ -450,27 +455,27 @@ To make an API call from your browser, use the desired URL from this document. T
 ** To query resources:**
   
 ~~~~  
-    curl -X GET -k 'https://xcatmnhost/xcatws/nodes?userName=xxx&password=xxx&pretty=1'
+    curl -X GET -k 'https://xcatmnhost/xcatws/nodes?userName=xxx&userPW=xxx&pretty=1'
 ~~~~
 
 ** To change attributes of resources:**
 
 ~~~~    
-    curl -X PUT -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&password=xxx' \
+    curl -X PUT -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&userPW=xxx' \
        -H Content-Type:application/json --data '{"room":"hi","unit":"7"}'
 ~~~~
 
 ** To run an operation on a resource:**
  
 ~~~~   
-    curl -X POST -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&password=xxx' \
+    curl -X POST -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&userPW=xxx' \
        -H Content-Type:application/json --data '{"groups":"wstest"}'
 ~~~~
 
 **To delete a resource:**
 
 ~~~~
-    curl -X DELETE -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&password=xxx'
+    curl -X DELETE -k 'https://xcatmnhost/xcatws/nodes/{noderange}?userName=xxx&userPW=xxx'
 ~~~~
 
 

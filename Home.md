@@ -34,8 +34,11 @@ xCAT is Extreme Cluster/Cloud Administration Toolkit, xCAT offers complete manag
   * [For The xCAT Developers](For_The_xCAT_Developer)
   * [xCAT members](https://sourceforge.net/p/xcat/_members)
   * [xCAT Users](Xcat_users) 
+  * [Confluent Project](Confluent_Main)
 
 ## Security Notices
+
+  * [VENOM vulnerability](VENOM vulnerability)
   * [RC4 Bar Mitzvah Attack for SSL/TLS](RC4 Bar Mitzvah Attack)
   * [OpenSSL 1.0.2 ClientHello sigalgs DoS](OpenSSL 1.0.2 ClientHello sigalgs DoS)
   * [FREAK Attack CVE-2015-0204](FREAK Attack)

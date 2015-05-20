@@ -4,7 +4,6 @@ Table of Contents
 
 - [News](#news)
 - [Getting Started with Confluent](#getting-started-with-confluent)
-- [Confluent Design](#confluent-design)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -14,17 +13,23 @@ Table of Contents
   * Apr 1, 2015: [Confluent 1.1](Confluent_1.1_Release_Notes/) released.
 
 </div>
+&nbsp;
+
+Confluent is a new codebase with a few goals in mind:  
+
++ Augment xCAT 2.x series 
++ Potentially serve in place of xCAT-server for the next generation of xCAT
 
 
 ## Getting Started with Confluent
 
-- [Download/Install confluent](Download_confluent)
-- [Configuring and using confluent](Configuration_confluent)
+For xCAT 2.9.1 and later, the use of confluent is **in conjunction with xCAT**.  
+The following documentation assumes that xCAT is already installed and configured on the management node. 
+
+- [Download/Install Confluent](Download_confluent)
+- [Configuring and using Confluent](Configuration_confluent)
+- [Confluent mini-designs](Confluent)
 
 
-## Confluent Design 
-
-The following page contains information and links to other pages regarding confluent and design goals. [Confluent](Confluent)
-**Disclaimer:** The content may change at any time and may not contain the 'up-to-date' latest information. 
 
 

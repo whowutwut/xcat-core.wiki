@@ -425,7 +425,7 @@ Here's a checklist of what should be done for each new release of xCAT, for exam
   * This must be edited and fixed when we release 2.9, first major git release.
     * If this is a major release, change the "stable" sym link in https://sourceforge.net/projects/xcat/files/yum/, https://sourceforge.net/projects/xcat/files/ubuntu/, and https://sourceforge.net/projects/xcat/files/aix/ to point to the 2.4 subdir. Easiest way to create the sym links is to ssh to SF:
     * ssh -t &lt;your-SF-id&gt;,xcat@shell.sf.net create # this takes a while to start
-    * Once logged in, cd to /home/frs/project/x/xc/xcat/. The linux files are under the yum subdir, the ubuntu files are under the ubuntu subdir, and the aix files under the aix subdir.
+    * Once logged in, cd to /home/frs/project/xcat/. The linux files are under the yum subdir, the ubuntu files are under the ubuntu subdir, and the aix files under the aix subdir.
   * Tag the release in GIT - for example, run from any machine that has git access:
     * git checkout 2.8
     * git tag -a 2.8.4 -m 'xCAT 2.8.4 release'

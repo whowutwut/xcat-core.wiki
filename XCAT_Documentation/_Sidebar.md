@@ -73,4 +73,5 @@ xCAT environments.
   * [Using xCAT in SoftLayer](Using_xCAT_in_SoftLayer) 
   * [Setting Up Zones](Setting_Up_Zones) 
   * [Using xCAT in Docker Image](xCAT_Docker_Image)
+  * [Confluent Project](Confluent_Main)
 

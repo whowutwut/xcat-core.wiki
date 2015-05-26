@@ -24,6 +24,7 @@ Table of Contents
   * See "set the kernel options which will be persistent the installed system" section of [Installing_Stateful_Linux_Nodes](https://sourceforge.net/p/xcat/wiki/Installing_Stateful_Linux_Nodes/) for Details.
 
 * CentOS 7.1 support on x86_64, the CentOS 7.1 is also named as CentOS-7 (1503).
+* non-osimage features have been deprecated in xCAT 2.10, you could not run nodeset <nodename> install|netboot|statelite for RHEL, SLES and Ubuntu nodes any more.  See documentation [Convert Non-osimage Based System To Osimage Based System](Convert_Non-osimage_Based_System_To_Osimage_Based_System) for more details on how to convert to osimage based configuration.
 
 ## Test Environment
      

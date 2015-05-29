@@ -38,6 +38,7 @@ xCAT is Extreme Cluster/Cloud Administration Toolkit, xCAT offers complete manag
 
 ## Security Notices
 
+  * [Logjam vulnerability](Logjam vulnerability)
   * [VENOM vulnerability](VENOM vulnerability)
   * [RC4 Bar Mitzvah Attack for SSL/TLS](RC4 Bar Mitzvah Attack)
   * [OpenSSL 1.0.2 ClientHello sigalgs DoS](OpenSSL 1.0.2 ClientHello sigalgs DoS)

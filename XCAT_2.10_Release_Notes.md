@@ -15,16 +15,20 @@ Table of Contents
 ## New Function and Changes in Behavior
 
 * cuda installation support for ubuntu 14.04.2 on PowerNV
-  * diskfull and diskless
-  * support 2 kinds of cuda package set, the cudaruntime package set(for compute node only) and cudafull package set.
+    * diskfull and diskless
+    * support 2 kinds of cuda package set, the cudaruntime package set(for compute node only) and cudafull package set.
 
   
 * Support the user specified persistent kernel options for diskful nodes in "addkcmdline" attribute of node and osimage object definition.
-  * supported on Ubuntu, Redhat and SLES. 
-  * See "set the kernel options which will be persistent the installed system" section of [Installing_Stateful_Linux_Nodes](https://sourceforge.net/p/xcat/wiki/Installing_Stateful_Linux_Nodes/) for Details.
+    * supported on Ubuntu, Redhat and SLES. 
+    * See "set the kernel options which will be persistent the installed system" section of [Installing_Stateful_Linux_Nodes](https://sourceforge.net/p/xcat/wiki/Installing_Stateful_Linux_Nodes/) for Details.
 
 * CentOS 7.1 support on x86_64, the CentOS 7.1 is also named as CentOS-7 (1503).
 * non-osimage features have been deprecated in xCAT 2.10, you could not run nodeset <nodename> install|netboot|statelite for RHEL, SLES and Ubuntu nodes any more.  See documentation [Convert Non-osimage Based System To Osimage Based System](Convert_Non-osimage_Based_System_To_Osimage_Based_System) for more details on how to convert to osimage based configuration.
+* Support deploy Little-Endian operating systems on Power 8 PowerVM LPARs with the 830 firmware:
+    * RHEL 7.1 LE (Diskful and diskless)
+    * SLES 12 LE (Diskful and diskless)
+    * Ubuntu 15.04 LE (Diskful)
 
 ## Test Environment
      

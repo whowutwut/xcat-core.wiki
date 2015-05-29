@@ -615,8 +615,10 @@ For **ubuntu 14.04.2**, pls download the mini.iso from "http://ports.ubuntu.com/
 Then, copy the file /tmp/iso/install/initrd.gz to /install/<ubuntu-version>/ppc64el/install/netboot.
 
 ~~~~
+
   mkdir -p  /install/<ubuntu-version>/ppc64el/install/netboot
   cp  /tmp/iso/install/initrd.gz  /install/<ubuntu-version>/ppc64el/install/netboot
+
 ~~~~
 
 ####Prepare grub2 and dhcpd configurations

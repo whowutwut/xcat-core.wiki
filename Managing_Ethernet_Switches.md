@@ -2,9 +2,11 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
 
-- [Overview](#overview)
-- [Running Remote Commands in Parallel](#running-remote-commands-in-parallel)
-  - [How to Add New Switch Types](#how-to-add-new-switch-types)
+  - [Overview](#overview)
+  - [Discovering Switches](#discovering-switches)
+- [lsdef -t switch switch_10_4_25_1](#lsdef--t-switch-switch_10_4_25_1)
+  - [Running Remote Commands in Parallel](#running-remote-commands-in-parallel)
+    - [How to Add New Switch Types](#how-to-add-new-switch-types)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -15,36 +17,93 @@ Table of Contents
 
 When managing Ethernet switches, the admin often logs into the switches one by one using SSH or Telnet and runs the switch commands. However, it becomes time consuming when there are a lot of switches in a cluster. In a very large cluster, the switches are often identical and the configurations are identical. It helps to configure and monitor them in parallel from a single command. 
 
-For managing Mellanox switches, see the following: [Managing_the_Mellanox_Infiniband_Network]. 
+For managing Mellanox IB switches, see the following: [Managing_the_Mellanox_Infiniband_Network]. 
 
-For managing Qlogic switches , see the following: [Managing_the_Infiniband_Network] 
+For managing Qlogic IB switches , see the following: [Managing_the_Infiniband_Network] 
+
+## Discovering Switches
+
+From xCAT 2.10, you can use switchdiscover command to discover the switches that are attaches to the neighboring subnets on a xCAT management node. The syntax of the command is:
+
+~~~~
+    switchdiscover [noderange|--range ip_ranges][-s scan_methods][-r|-x|-z][-w]
+~~~~
+
+where the scan methods can be lldp or nmap. The default is lldp. 
+For example:
+
+~~~~
+    # switchdiscover -s nmap --range 10.4.25.0/24,192.168.0.0/24
+    Discovering switches using nmap...
+    ip              name                    vendor                  mac
+    ------------    ------------            ------------            ------------
+    192.168.0.131   switch_192_168_0_131    Mellanox Technologie    00:02:C9:AA:00:53
+    10.4.25.1       switch_10_4_25_1        Juniper networks        2C:6B:F5:00:11:22
+~~~~
+
+If -w flag is specified, the command will write the discovered switches into xCAT databases. It looks like this. 
+
+~~~~
+# lsdef -t switch switch_10_4_25_1
+Object name: switch_10_4_25_1
+    comments=Juniper networks
+    groups=switch
+    ip=10.4.25.1
+    mgt=switch
+    nodetype=switch
+    switchtype=Jun
+~~~~
+
+The ip address is stored in the hosts table. You can run the following command to add the ip addresses in the /etc/hosts 
+
+~~~~
+    makehosts
+~~~~
+
+The discovery process works with the following 4 kind of switches:
+
+* Mellanox (IB and Ethernet switches)
+* Cisco
+* BNT
+* Juniper
+
+The switchdiscover command can display the output in xml format, stanza forma and normal list format. Please see the man pages for this command for details.  
 
 ## Running Remote Commands in Parallel
 
 From xCAT 2.8, you can use xdsh to run parallel commands on Ethernet switches. The following shows how to configure xCAT to run xdsh on the switches: 
 
-1. Install xCAT 2.8 and later versions. 
-2. Configure the switch to allow ssh or telnet. This varies for switch to switch. Please refer to the switch command references to find out how to do it. 
-3. Add the switch name in the **nodelist** table. 
+1. Configure the switch to allow ssh or telnet. This varies for switch to switch. Please refer to the switch command references to find out how to do it. 
+
+2. Add the switch in xCAT DB. Please refer to the "Discovering Switches" section if you want xCAT to discover and define the switches for you.
     
 ~~~~
-       mkdef bntc125 groups=switch
+       mkdef bntc125 groups=switch mgt=switch ip=10.4.25.1 nodetype=switch switchtype=BNT
 ~~~~  
   
-4. Put the ssh or telnet username and password in the **switches** table. 
+3. Set the ssh or telnet username an d password. 
  
 ~~~~   
-       tabch switches.switch=bntc125 switches.sshusername=<name> \
-             switches.sshpassword=<passwd> \
-             switches.protocol=<ssh|telnet>
+       chdef -t switch -o bntc125 switches.sshusername=admin \
+             switches.sshpassword=password \
+             switches.protocol=ssh
+     or 
+       chdef -t switch -o bntc125 switches.sshusername=admin \
+         switches.sshpassword=password \
+         switches.protocol=telnet
 ~~~~
+If there are a lot of switches and they have the same user name and password for ssh or telnet connection, you can put them in the passwd table keyed by 'switch'. You can use the comments attribute to describe it is for ssh to telnet. The blank means ssh. 
 
-**Note:If it is for telnet, add tn: in front of the username.  For example: tn:admin**
+~~~~
+    #key,username,password,cryptmethod,authdomain,comments,disable
+    "system","root","cluster",,,,
+    "switch","admin","password",,,,
+~~~~
     
-5. Run xdsh command 
+4. Run xdsh command 
 
 ~~~~    
- xdsh bntc125 --devicetype EthSwitch::BNT "enable;configure terminal;vlan 3;end;show vlan"
+    xdsh bntc125 --devicetype EthSwitch::BNT "enable;configure terminal;vlan 3;end;show vlan"
 ~~~~    
 
 Please note that you can run multiple switch commands, they are separated by comma. 
@@ -54,6 +113,7 @@ Please also note that --devicetype is used here. xCAT ships the following switch
              * BNT 
              * Cisco 
              * Jun (for Juniper) 
+             * Mellanox (for IB and Ethernet switches)
 ~~~~
 
 If you have different type of switches, you can either use the general flag
@@ -115,7 +175,7 @@ For any new switch types that's not supported by xCAT yet, you can use the gener
 The only problem is that the page break is not handled well when the command output is long. To remove the page break, you can add a switch command that sets the terminal length to 0 before all other commands. 
 
 ~~~~    
- xdsh <switch_names> --devicetype EthSwitch "command-to-set-term-length-to-0;cmd1;cmd2..."
+     xdsh <switch_names> --devicetype EthSwitch "command-to-set-term-length-to-0;cmd1;cmd2..."
 ~~~~    
 
      where command-to-set-term-length-to-0 is the command 
@@ -138,9 +198,9 @@ The new configuration  file will look like this:
 ~~~~    
       # cat /var/opt/xcat/EthSwitch/XXX/config
       [main]
-      ssh-setup-command=command-to-set-term-length-to-0;
+      ssh-setup-command=
       [xdsh]
-      pre-command=;
+      pre-command=command-to-set-term-length-to-0;
       post-command=NULL
 ~~~~    
 

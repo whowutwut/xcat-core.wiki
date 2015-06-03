@@ -28,6 +28,8 @@ Table of Contents
 - [Changes to xCAT *.spec files](#changes-to-xcat-spec-files)
 - [Building and Releasing xCAT](#building-and-releasing-xcat)
   - [Building xCAT core](#building-xcat-core)
+    - [Building xCAT core from xcat-core git repository](#building-xcat-core-from-xcat-core-git-repository)
+    - [Building xCAT core on IBM build server](#building-xcat-core-on-ibm-build-server)
   - [Building xCAT deps](#building-xcat-deps)
   - [Releasing xCAT](#releasing-xcat)
   - [To Create a New GIT Branch](#to-create-a-new-git-branch)
@@ -387,7 +389,81 @@ All changes to the xCAT *.spec files should be done by the core xCAT team. Submi
 
 ### Building xCAT core
 
-The core xCAT RPMs are built and uploaded to sourceforge using the buildcore.sh script, which is in the toplevel of the xCAT GIT repository. The comments at the beginning of [buildcore.sh](https://http://sourceforge.net/p/xcat/xcat-core/ci/master/tree/buildcore.sh) summarize the requirements that the build machine must have to be able to run the build, and they also describe all of the options that can be passed to the script. The xcat build machines for linux (RHEL/SLES), ubuntu, and aix have the following .bashrc/.kshrc aliases and functions defined to make it easier to run the correct buildcore.sh script:
+The core xCAT RPMs are built and uploaded to sourceforge using the buildcore.sh script, which is in the toplevel of the xCAT GIT repository. The comments at the beginning of [buildcore.sh](https://http://sourceforge.net/p/xcat/xcat-core/ci/master/tree/buildcore.sh) summarize the requirements that the build machine must have to be able to run the build, and they also describe all of the options that can be passed to the script. 
+
+#### Building xCAT core from xcat-core git repository
+
+You could build your own xcat-core tarball from the xcat-core code repository, here is the procedure:
+
+Note: this only works on Redhat family(RHEL, CentOS, Fedora) for now. You could login as root or non-root to run the procedure.
+
+1. Make sure the following packages are installed the machine
+
+~~~~
+
+    git
+    rpm-build
+    expect
+    createrepo
+    perl-Time-HiRes
+    perl-DBI
+
+~~~~
+
+2. Fetch the xcat-core git repository
+
+~~~~
+
+    git clone git://git.code.sf.net/p/xcat/xcat-core xcat-core
+
+~~~~
+
+3. Build xcat-core tarball
+
+~~~~
+
+    cd xcat-core
+    ./buildcore.sh BUILDALL=1 UP=0 RPMSIGN=0
+
+    # the $HOME/xcatbuild/devel/core-rpms-snap.tar.bz2 is the resulting xcat-core tarball
+
+~~~~
+
+
+4. Copy the core-rpms-snap.tar.bz2 to the xCAT management node
+
+~~~~
+
+    scp $HOME/xcatbuild/devel/core-rpms-snap.tar.bz2 xcatmn:/root/xcat/build/
+
+~~~~
+
+5. Setup the yum/zypper repository on the xCAT management node
+
+~~~~
+
+    cd /root/xcat/build/
+    tar jxvf core-rpms-snap.tar.bz2
+    cd xcat-core
+    ./mklocalrepo.sh
+
+~~~~
+
+7. Install or update xCAT
+
+You should also setup the xcat-dep repository according to the procedure in [Install_xCAT_on_the_Management_Node](Install_xCAT_on_the_Management_Node)
+
+~~~~
+
+    yum --nogpgcheck install xCAT
+    or
+    yum --nogpgcheck update "*xCAT*"
+
+~~~~
+
+#### Building xCAT core on IBM build server
+
+The xcat build machines for linux (RHEL/SLES), ubuntu, and aix have the following .bashrc/.kshrc aliases and functions defined to make it easier to run the correct buildcore.sh script:
 
   * buildxcat - builds the devel (trunk/git master) of xcat
   * buildxcat27 - builds the 2.7 branch of xcat

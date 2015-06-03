@@ -29,7 +29,7 @@ From xCAT 2.10, you can use switchdiscover command to discover the switches that
     switchdiscover [noderange|--range ip_ranges][-s scan_methods][-r|-x|-z][-w]
 ~~~~
 
-where the scan methods can be lldp or nmap. The default is lldp. 
+where the scan methods can be lldp or nmap. The default is nmap. 
 For example:
 
 ~~~~

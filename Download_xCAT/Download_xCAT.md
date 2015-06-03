@@ -3,6 +3,8 @@
 
 For changes in each release, see the **[Release_Notes]**. 
 
+**Note:** starting from xCAT 2.10, you could build the xcat-core tarball from xcat-core git code repository on your own machine, see [building xcat-core from xcat-core git repository](XCAT_Developer_Guide/#building-xcat-core-from-xcat-core-git-repository) for more details
+
 ## Latest Released (Stable) xCAT
 
 This is the latest version of xCAT that has been tested thoroughly. 

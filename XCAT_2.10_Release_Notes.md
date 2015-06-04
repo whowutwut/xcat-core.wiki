@@ -29,6 +29,13 @@ Table of Contents
     * RHEL 7.1 LE (Diskful and diskless)
     * SLES 12 LE (Diskful and diskless)
     * Ubuntu 15.04 LE (Diskful)
+* discover bmc using nmap, will get bmc list after discovery.
+
+* Customized partitionfile is supported on Ubuntu, see [customize-the-disk-partitioning-optional](https://sourceforge.net/p/xcat/wiki/Installing_Stateful_Linux_Nodes/#customize-the-disk-partitioning-optional) for details.
+
+* User will be notified on the invalid noderes.netboot attribute and recommended the valid ones. 
+
+
 
 ## Test Environment
      
@@ -36,5 +43,7 @@ Table of Contents
 ## Key Bug fixes
 
 * Changed the parameter name which used to pass REST API authentication account. The old parameter names: 'userName:password', the new parameter names: 'userName:userPW'. Refer to the bug [4671](https://sourceforge.net/p/xcat/bugs/4671/)
+
+* running "mknb ppc64" or installing pcm causes ppc64le boots to fail. Right now, the dhcp statement have been moved to makedhcp rather than nodeset for mgt equal petitboot, grub2, yaboot and nimol.[4622](https://sourceforge.net/p/xcat/bugs/4622/)
 
 ## Restrictions and Known Problems

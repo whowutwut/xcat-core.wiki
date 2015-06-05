@@ -423,7 +423,7 @@ Note: this only works on Redhat family(RHEL, CentOS, Fedora) for now. You could 
 ~~~~
 
     cd xcat-core
-    ./buildcore.sh BUILDALL=1 UP=0 RPMSIGN=0
+    ./buildcore.sh
 
     # the $HOME/xcatbuild/devel/core-rpms-snap.tar.bz2 is the resulting xcat-core tarball
 

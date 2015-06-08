@@ -29,10 +29,7 @@ Table of Contents
     * RHEL 7.1 LE (Diskful and diskless)
     * SLES 12 LE (Diskful and diskless)
     * Ubuntu 15.04 LE (Diskful)
-* discover bmc using nmap, will get bmc list after discovery.
-
 * Customized partitionfile is supported on Ubuntu, see [customize-the-disk-partitioning-optional](https://sourceforge.net/p/xcat/wiki/Installing_Stateful_Linux_Nodes/#customize-the-disk-partitioning-optional) for details.
-
 * User will be notified on the invalid noderes.netboot attribute and recommended the valid ones. 
 
 

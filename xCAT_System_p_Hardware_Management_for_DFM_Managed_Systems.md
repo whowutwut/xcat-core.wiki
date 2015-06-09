@@ -92,26 +92,34 @@ Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=
     Product Group:      Cluster Software
     Product:            direct FSP management plug-in for xCAT
     
-
+  * xCAT-dfm RPM
 And 
     
     Product Group:      Cluster Software
     Product:            IBM High Performance Computing (HPC) Hardware Server
 
-  * xCAT-dfm RPM
+  
 **[RH7.1 ppc64le]:** 
   * HARDWARESVR-1.2.0.0-powerLE-Linux
 **[RH on ppc64]:**
   * HARDWARESVR-1.2.0.0-power-Linux
 **[RH on x86_64]:**
   * HARDWARESVR-1.2.0.0-x86_64-Linux-RHEL6
+**[ubuntu14.04.x ppc64le]:**
+  * HARDWARESVR-1.2.0.0-powerLE-ubuntu
 
-The downloaded packages contain the installable rpm which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package: 
+The downloaded packages contain the installable rpm/deb which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package: 
 
+**[For RH]:**
 If you followed the xCAT documentation to install xCAT on the mgmt node, you should already have the yum repositories set up to pull in whatever xCAT dependencies and distro RPMs are needed (libstdc++, libgcc, openssl, etc.). 
     
     yum install xCAT-dfm-*.rpm ISNM-hdwr_svr-*.rpm
     
+**[For ubuntu]:**
+
+Use the following command to install dfm and hdwr_svr:
+
+    dpkg -i xcat-dfm-*.ppc64el.deb isnm-hdwr-svr-*.ppc64el.deb
 
 ## Discovering and Defining New PowerLinux Hardware
 

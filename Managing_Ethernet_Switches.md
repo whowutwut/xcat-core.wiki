@@ -5,6 +5,7 @@ Table of Contents
   - [Overview](#overview)
   - [Discovering Switches](#discovering-switches)
 - [lsdef -t switch switch_10_4_25_1](#lsdef--t-switch-switch_10_4_25_1)
+    - [Installing and configuring lldpd](#installing-and-configuring-lldpd)
   - [Running Remote Commands in Parallel](#running-remote-commands-in-parallel)
     - [How to Add New Switch Types](#how-to-add-new-switch-types)
 
@@ -29,11 +30,12 @@ From xCAT 2.10, you can use switchdiscover command to discover the switches that
     switchdiscover [noderange|--range ip_ranges][-s scan_methods][-r|-x|-z][-w]
 ~~~~
 
-where the scan methods can be lldp or nmap. The default is nmap. 
+where the scan_methods can be nmap or lldp. The default is nmap. (nmap comes from most os distribution. lldp needs lldpd package. Please refer to "Running Remote Commands in Parallel" section for details.)
+
 For example:
 
 ~~~~
-    # switchdiscover -s nmap --range 10.4.25.0/24,192.168.0.0/24
+    # switchdiscover --range 10.4.25.0/24,192.168.0.0/24
     Discovering switches using nmap...
     ip              name                    vendor                  mac
     ------------    ------------            ------------            ------------
@@ -68,6 +70,21 @@ The discovery process works with the following 4 kind of switches:
 * Juniper
 
 The switchdiscover command can display the output in xml format, stanza forma and normal list format. Please see the man pages for this command for details.  
+
+### Installing and configuring lldpd
+If you want to use lldp scan method for the switchdiscover command, please make sure that lldpd is installed. lldpd comes with xcat-dep package. You can simply installed it from there using yum or zipper command. Or you can follow the instructions from http://vincentbernat.github.io/lldpd/installation.html to install it. 
+
+After the installation, please add the following line in the /etc/sysconfig/lldpd file. 
+
+~~~~
+LLDPD_OPTIONS="-c -s -e -f"
+~~~~
+
+Then you can start or stop the lldpd daemon using the service command. 
+
+~~~~
+    service lldpd start
+~~~~
 
 ## Running Remote Commands in Parallel
 

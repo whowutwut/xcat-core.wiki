@@ -29,6 +29,7 @@ Table of Contents
   * [supporting_persistent_kernel_cmdline_after_diskful_installation] (Yang Song)
   * [makedhcp_append_statement_automatically_rather_than_get_statement_from_nodeset] (Er Tao)
   * [Switch_Discovery_And_Switch_Management] (Ling)
+  * [ntp setup enhancements](ntp_enhancement) (Ling)
 
 ## xCAT 2.9.1 Mini-Designs
   * [Add_Extra_Parameters_for_confignics_Postscript] (Ling)

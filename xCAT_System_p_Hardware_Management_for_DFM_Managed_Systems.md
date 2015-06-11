@@ -91,22 +91,27 @@ Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=
     
     Product Group:      Cluster Software
     Product:            direct FSP management plug-in for xCAT
-    
-  * xCAT-dfm RPM
-And 
+    [RH7.1 ppc64le]:
+      * DFM-2.9.1.7-powerLE-Linux
+    [ubuntu14.04.x ppc64le:]
+      * DFM-2.9.1.7-powerLE-ubuntu
+    [RH on ppc64]:
+      * DFM-2.8.3.71-power-Linux
+    [RH on x86_64]:
+      * DFM-2.8.3.71-x86_64-Linux
+
     
     Product Group:      Cluster Software
     Product:            IBM High Performance Computing (HPC) Hardware Server
+    [RH7.1 ppc64le]: 
+      * HARDWARESVR-1.2.0.0-powerLE-Linux
+    [ubuntu14.04.x ppc64le]:
+      * HARDWARESVR-1.2.0.0-powerLE-ubuntu
+    [RH on ppc64]:
+      * HARDWARESVR-1.2.0.0-power-Linux
+    [RH on x86_64]:
+      * HARDWARESVR-1.2.0.0-x86_64-Linux-RHEL6
 
-  
-**[RH7.1 ppc64le]:** 
-  * HARDWARESVR-1.2.0.0-powerLE-Linux
-**[RH on ppc64]:**
-  * HARDWARESVR-1.2.0.0-power-Linux
-**[RH on x86_64]:**
-  * HARDWARESVR-1.2.0.0-x86_64-Linux-RHEL6
-**[ubuntu14.04.x ppc64le]:**
-  * HARDWARESVR-1.2.0.0-powerLE-ubuntu
 
 The downloaded packages contain the installable rpm/deb which has been tar-ed and zipped(compressed). After downloading these packages, uncompress, untar and install the hardware server package first and then do the same for the DFM package: 
 

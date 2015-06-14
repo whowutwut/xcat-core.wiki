@@ -24,6 +24,7 @@ Table of Contents
     - [syslog setup problems](#syslog-setup-problems)
     - [ssh key setup problem](#ssh-key-setup-problem)
     - [Otherpkgs install problems](#otherpkgs-install-problems)
+    - [Collect information and logs from the installer during os installation](#collect-information-and-logs-from-the-installer-during-os-installation)
     - [Syncing  files does not work](#syncing--files-does-not-work)
     - [Node status incorrect](#node-status-incorrect)
     - [updatenode problems](#updatenode-problems)
@@ -435,6 +436,71 @@ AIX: The packages listed in the installp_bundle and otherpkgs are not installed 
 
 Make sure the installp_bundle or otherpkgs has been configured to the nimimage. 1. Wirte into table nimimage. 2. Put as parameter for 'nimnodeset' command.
 Make sure the installp and rpm packages have been updated to the nimimage.
+
+### Collect information and logs from the installer during os installation
+OS installer is an initrd running to perform the os installation, such as anaconda on Redhat, autoyast on SLES and debian-installer on Ubuntu. Collecting Logs and other information from the installer or even accessing the installer would be quite helpful while looking into the installation problem. By setting the "site.xcatdebugmode" to "1" before running "nodeset", the administrator can inspect the installer with the following methods provided by xCAT:
+1) all the installation logs will be forwarded to the logserver(management node) from the installer, this is currently only available on Redhat and SLES.
+
+2) the ssh access to the installer is enabled, the admin can login into the installer thru:
+   (1) For SLES, the installation will halt after the ssh server is started, the console output shows:
+ 
+~~~~
+
+      ***  sshd has been started  ***
+
+
+      ***  login using 'ssh -X root@c910f02c01p23'  ***
+      ***  run 'yast' to start the installation  ***
+
+~~~~     
+   just as the message above suggests, the admin can open 2 sessions and run "ssh -X root@<node>" with the password "cluster" to login into the installer, then run "yast" to continue installation in one session and inspect the installation process in the installer in the other session. 
+
+   (2) For Redhat, the installation won't halt, just login into the installer with "ssh root@<node>".
+
+   (3) For Ubuntu, the installation will halt on the following message in the console:
+
+~~~~
+   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤ [!!] Continue installation remotely u   g SSH â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+   â”‚                                                                       â”‚
+   â”‚                               Start SSH                               â”‚
+   â”‚ To continue the installation, please use an SSH client to connect to  â”‚
+   â”‚ the IP address 9.114.34.82 and log in as the "installer" user. For    â”‚
+   â”‚ example:                                                              â”‚
+   â”‚                                                                       â”‚
+   â”‚    ssh installer@9.114.34.82                                          â”‚
+   â”‚                                                                       â”‚
+   â”‚ The fingerprint of this SSH server's host key is:                     â”‚
+   â”‚ bd:47:9f:d0:0a:3a:d1:d0:37:3a:20:d0:78:84:a8:07                       â”‚
+   â”‚                                                                       â”‚
+   â”‚ Please check this carefully against the fingerprint reported by your  â”‚
+   â”‚ SSH client.                                                           â”‚
+   â”‚                                                                       â”‚
+   â”‚                              <Continue>                               â”‚
+   â”‚                                                                       â”‚
+   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+
+~~~~ 
+  just as the message show, the admin can run "ssh installer@<node>" with the password "cluster" to login into the installer, the following message shows on login:
+
+~~~~      
+This is the network console for the Debian installer. 
+From here, you may start the Debian installer, or execute an interactive shell. 
+To return to this menu, you will need to log in again. 
+Network console option: 
+           Start installer 
+           Start installer (expert mode) 
+           Start shell                               
+~~~~
+
+  the admin can open 2 sessions and then select "Start installer" to continue installation in one session and select "Start shell" in the other session to inspect the installation process in the installer .
+
+Note: the postscript "syncfiles" won't work in the debug mode.
+
+3)  
+   
+    
+  
+
 
 ### Syncing  files does not work
 The files listed in the synclist are not synced to the node

@@ -298,6 +298,12 @@ On the docker host 'dhost1', create the new bridge 'mydocker0' and move the IP '
     ip addr add dev mydocker0 192.168.1.100/24
 ~~~~
 
+**Note**:To use the customized bridge, need to add "-b=mydocker0" for DOCKER_OPTS in docker configuration file, then restart docker service. The file will be like this:
+
+~~~~
+    DOCKER_OPTS="-b=mydocker0"
+~~~~
+
 ###Configure a static IP for the container
 Use the namespace mechanism to change the IP of container from docker host.
 

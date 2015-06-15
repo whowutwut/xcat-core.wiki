@@ -3,7 +3,7 @@
 Table of Contents
 
   - [Install xCAT on Management Node](#install-xcat-on-management-node)
-  - [Hardware discovery for P8 LE machines](#hardware-discovery-for-p8-le-machines)
+  - [MTMS based Hardware discovery for P8 LE machines](#mtms-based-hardware-discovery-for-p8-le-machines)
     - [Configure xCAT](#configure-xcat)
       - [configure network table](#configure-network-table)
 - [makenetworks](#makenetworks)
@@ -51,6 +51,28 @@ Table of Contents
 - [makeconsercf](#makeconsercf)
 - [rcons Server-8247-22L-SN01112CA](#rcons-server-8247-22l-sn01112ca)
 - [lsdef node001](#lsdef-node001)
+  - [Switch based hardware discovery for P8 LE machines](#switch-based-hardware-discovery-for-p8-le-machines)
+    - [Define switch information](#define-switch-information)
+- [nodeadd switch[1-4] groups=switch,all](#nodeadd-switch1-4-groupsswitchall)
+- [chdef switch1 ip=172.10.0.1](#chdef-switch1-ip1721001)
+- [tabch switch=switch1 switches.snmpversion=3 switches.username=xcat switches.password=passw0rd switches.auth=sha](#tabch-switchswitch1-switchessnmpversion3-switchesusernamexcat-switchespasswordpassw0rd-switchesauthsha)
+- [chdef –t group –o switch ip="|\D+(\d+)|172.10.0.(\$1+0)|"](#chdef-%E2%80%93t-group-%E2%80%93o-switch-ip%7C%5Cd%5Cd%7C172100%5C10%7C)
+- [tabch switch=switch switches.snmpversion=3 switches.username=xcat switches.password=passw0rd switches.auth=sha](#tabch-switchswitch-switchessnmpversion3-switchesusernamexcat-switchespasswordpassw0rd-switchesauthsha)
+    - [Define node switch:port information.](#define-node-switchport-information)
+- [chdef node001 switch=switch1 switchport=1](#chdef-node001-switchswitch1-switchport1)
+- [chdef -t group -o pkvm switch="|\D+(\d+).*|switch((((\$1-1)/40)+1))|" switchport="|\D+(\d+).*|((((\$1-1)%40)+1))|"](#chdef--t-group--o-pkvm-switch%7C%5Cd%5Cd%7Cswitch%5C1-1401%7C-switchport%7C%5Cd%5Cd%7C%5C1-11%7C)
+    - [Make sure your switch is configured correctly with snmp v3.](#make-sure-your-switch-is-configured-correctly-with-snmp-v3)
+  - [Sequential based hardware discovery for P8 LE machines](#sequential-based-hardware-discovery-for-p8-le-machines)
+    - [Initialize the discovery process](#initialize-the-discovery-process)
+- [nodediscoverstart noderange=node[001-010]](#nodediscoverstart-noderangenode001-010)
+    - [Power on the host sequential](#power-on-the-host-sequential)
+- [rpower Server-8247-22L-SN01112CA on](#rpower-server-8247-22l-sn01112ca-on)
+    - [Display information about the discovery process](#display-information-about-the-discovery-process)
+- [nodediscoverstatus](#nodediscoverstatus)
+    - [Show the nodes that have been discovered so far:](#show-the-nodes-that-have-been-discovered-so-far)
+- [nodediscoverls -t seq -l](#nodediscoverls--t-seq--l)
+    - [Stop the current sequential discovery process:](#stop-the-current-sequential-discovery-process)
+- [nodediscoverstop](#nodediscoverstop)
   - [Firmware updating for P8 LE machine](#firmware-updating-for-p8-le-machine)
   - [Provisioning OS for powerKVM and VMs](#provisioning-os-for-powerkvm-and-vms)
     - [Provisioning PowerKVM for p8 LE machine](#provisioning-powerkvm-for-p8-le-machine)
@@ -108,7 +130,7 @@ Table of Contents
 For xCAT installing on Rh or sles, pls reference https://sourceforge.net/p/xcat/wiki/XCAT_iDataPlex_Cluster_Quick_Start/#prepare-the-management-node-for-xcat-installation
 For xCAT installing on ubuntu, pls reference https://sourceforge.net/p/xcat/wiki/Ubuntu_Quick_Start/#install-xcat
 
-## Hardware discovery for P8 LE machines
+## MTMS based Hardware discovery for P8 LE machines
 
 Hardware discovery is used to configure the FSP/BMC and get the hardware configuration information for the physical machine. In this document, we use the following configuration as the example:
 
@@ -324,6 +346,80 @@ serial=10112CA
 statustime=10-15-2014 01:54:22
 supportedarchs=ppc64
 ~~~~
+
+## Switch based hardware discovery for P8 LE machines
+Switch based hardware discovery is little different with MTMS based hardware discovery. Admin need to specify the switch and swithport on which the host is connected in the node definition in "Predefine node section" above.
+
+###Define switch information
+
+~~~~
+#nodeadd switch[1-4] groups=switch,all  
+#chdef switch1 ip=172.10.0.1
+#tabch switch=switch1 switches.snmpversion=3 switches.username=xcat switches.password=passw0rd switches.auth=sha
+~~~~
+
+or use following commands to define a group of switches.
+
+~~~~
+#chdef –t group –o switch ip="|\D+(\d+)|172.10.0.(\$1+0)|"
+#tabch switch=switch switches.snmpversion=3 switches.username=xcat switches.password=passw0rd switches.auth=sha
+~~~~
+
+###Define node switch:port information.
+
+~~~~
+#chdef node001 switch=switch1 switchport=1
+~~~~
+
+or use following commands to add switches information to a group of nodes.
+
+~~~~
+# chdef -t group -o pkvm switch="|\D+(\d+).*|switch((((\$1-1)/40)+1))|" switchport="|\D+(\d+).*|((((\$1-1)%40)+1))|" 
+~~~~
+
+###Make sure your switch is configured correctly with snmp v3.
+For more information about switch based discovery and configuring the switches, pls reference “configure Ethernet Switches” section in https://sourceforge.net/p/xcat/wiki/XCAT_iDataPlex_Cluster_Quick_Start/#create-a-separate-file-system-for-install-optional
+
+After switch information is updated, go to section "Discovery nodes" to continue your node discovery. Switched based hardware does not discovery FSP/BMC, only discovery hosts. Directly rpower reset hosts and the discover process will start automatically. The hosts information will be updated after the discovery.
+
+## Sequential based hardware discovery for P8 LE machines
+This is a simple approach in which you give xCAT a range of node names to be given to the discovered nodes, and then you power the nodes on sequentially (usually in physical order), and each node is given the next node name in the noderange.
+
+###Initialize the discovery process
+
+~~~~
+#nodediscoverstart noderange=node[001-010]
+~~~~
+
+###Power on the host sequential
+
+If the order of hosts powered on is concerned, the admin need to power on the host manually one by one, otherwise, you can also use the following command to power on the host:
+
+~~~~
+#rpower Server-8247-22L-SN01112CA on
+~~~~
+
+###Display information about the discovery process
+
+There are additional nodediscover commands you can run during the discovery process. See their man pages for more details.
+
+~~~~
+#nodediscoverstatus
+~~~~
+
+###Show the nodes that have been discovered so far:
+
+~~~~
+#nodediscoverls -t seq -l
+~~~~
+
+###Stop the current sequential discovery process:
+
+~~~~
+#nodediscoverstop
+~~~~
+
+Note: The sequential discovery process will be stopped automatically when all of the node names in the node name pool are used up.
 
 ## Firmware updating for P8 LE machine
 

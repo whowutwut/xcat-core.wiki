@@ -496,8 +496,22 @@ Network console option:
 
 Note: the postscript "syncfiles" won't work in the debug mode.
 
-3)  
-   
+3)  a simple server is started in the installer, which listens to the port 3001 and executes the commands sent from the management node and returns the output as the response to the management.
+  
+The command "runcmdinstaller" can be used to send request to installer:
+
+~~~~
+Usage:
+
+   runcmdinstaller <node> "<command>"
+
+   make sure all the commands are quoted by ""
+
+
+example:
+   runcmdinstaller c910f03c01p03 "ls /tmp" 
+~~~~ 
+
     
   
 

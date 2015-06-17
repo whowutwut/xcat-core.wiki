@@ -94,7 +94,7 @@ Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=
     [RH7.1 ppc64le]:
       * DFM-2.9.1.7-powerLE-Linux
     [ubuntu14.04.x ppc64le:]
-      * DFM-2.9.1.7-powerLE-ubuntu
+      * DFM-2.9.1.7-powerLE-Linux-ubuntu
     [RH on ppc64]:
       * DFM-2.8.3.71-power-Linux
     [RH on x86_64]:
@@ -106,7 +106,7 @@ Download [DFM](http://www-933.ibm.com/support/fixcentral/swg/selectFixes?parent=
     [RH7.1 ppc64le]: 
       * HARDWARESVR-1.2.0.0-powerLE-Linux
     [ubuntu14.04.x ppc64le]:
-      * HARDWARESVR-1.2.0.0-powerLE-ubuntu
+      *  HARDWARESVR-1.2.0.0-powerLE-Linux-ubuntu
     [RH on ppc64]:
       * HARDWARESVR-1.2.0.0-power-Linux
     [RH on x86_64]:

@@ -88,5 +88,5 @@ This page is to place documentation on installing common cluster deployment soft
 
 ## Web Service API
 
-  * [Setup_of_Web_Service_API]]
+  * [[Setup_of_Web_Service_API]]
   * [[XCAT_REST_API_Development_Guideline]]

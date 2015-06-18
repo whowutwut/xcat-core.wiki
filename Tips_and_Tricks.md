@@ -51,7 +51,7 @@ if you want to erase all drives on all nodes that should be enough just change h
 
 ## Use `nodeset <nr> shell` Instead of a Recovery CD
 
-Why use a rescue CD when you can `nodeset <noderange> shell`? On the next boot, you should be able to psh, ssh, mount, vi, etc etc etc. The `nodeset <noderange> shell` command is like a builtin rescue CD for many nodes. 
+Why use a rescue CD when you can `nodeset <noderange> shell`? On the next boot, you should be able to `psh`, `ssh`, `mount`, `vi`, etc. The `nodeset <noderange> shell` command is like a builtin rescue CD for many nodes. 
 
 * * *
 

@@ -21,15 +21,13 @@ Table of Contents
 ## Setting the Time Zone of a Diskless Image
 
 ~~~~
+cat >/install/netboot/.......rootimg/etc/sysconfig/clock <<EOF
+ZONE="US/Mountain"
+UTC=true
+ARC=false
+EOF
 
-    cat >/install/netboot/.......rootimg/etc/sysconfig/clock <<EOF
-    ZONE="US/Mountain"
-    UTC=true
-    ARC=false
-    EOF
-
-    cp -f /usr/share/zoneinfo/MST7MDT /install/netboot/.......rootimg/etc/localtime
-
+cp -f /usr/share/zoneinfo/MST7MDT /install/netboot/.......rootimg/etc/localtime
 ~~~~
 
 The above will change the default to US/Mountain - MST7MDT time. 

@@ -20,7 +20,7 @@ Note: this page contains user-contributed information about using xCAT. While th
 ## Quick Starts
 
   * [xCAT Overview](https://sourceforge.net/p/xcat/wiki/HowTos/attachment/xCATOverview.pdf)
-  * [[Quick_Install_Tutorial]]covers migrating from xCAT 1.3 on standard 1U IPMI enabled machines 
+  * [[Quick_Install_Tutorial]] covers migrating from xCAT 1.3 on standard 1U IPMI enabled machines 
   * [Basic xCAT Install](Basic_Install) 
   * [xCAT Install utilizing an existing DHCP/DNS server](Basic_install_DHCP) 
   * [A Brief introduction to xCAT tables ](Intro_to_xCAT_Tables) 
@@ -42,12 +42,12 @@ Here are notes for deploying specific operating systems. Most of them (Like RH5)
   * [Fedora 10 + KVM Notes](Fedora10kvm) 
   * [Imaging (w/Partimage)](Partimage) 
   * [Custom Boot Targets](BootTarget) 
-  * [ISCSI_RHEL5.3_using_xCAT_software_initiator] 
+  * [[ISCSI_RHEL5.3_using_xCAT_software_initiator]]
   * [Add IB to stateless Image ](IB-stateless) 
   * [XCAT_Virtualization_with_KVM] (now on the Documentation page) 
   * [vSMP Foundation + xCAT ](XCAT_vSMP_Foundation) 
   * [Console Settings](Console) 
-  * [Custom_Node_Installation] 
+  * [[Custom_Node_Installation]] 
   * [[XCAT_on_Cisco_UCS_B-Series_Blades]]
   * [[XCAT_on_C-Series_Rack_mount_Servers]]
 

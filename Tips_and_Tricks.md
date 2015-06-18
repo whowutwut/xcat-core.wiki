@@ -22,13 +22,13 @@ Table of Contents
 
 ~~~~
 
-   <pre>cat >/install/netboot/.......rootimg/etc/sysconfig/clock <<EOF
+    cat >/install/netboot/.......rootimg/etc/sysconfig/clock <<EOF
     ZONE="US/Mountain"
     UTC=true
     ARC=false
     EOF
 
-    cp -f /usr/share/zoneinfo/MST7MDT /install/netboot/.......rootimg/etc/localtime</pre>
+    cp -f /usr/share/zoneinfo/MST7MDT /install/netboot/.......rootimg/etc/localtime
 
 ~~~~
 
@@ -41,7 +41,7 @@ The above will change the default to US/Mountain - MST7MDT time.
 This tip comes from Shadd, off of the xcat mailing list: its a quick and dirty way to wipe the hard drives in the cluster. 
 
 ~~~~
-  psh all dd if=/dev/urandom of=/dev/hda && dd if=/dev/zero of=/dev/hda 
+    psh all dd if=/dev/urandom of=/dev/hda && dd if=/dev/zero of=/dev/hda 
 ~~~~
 
 if you want to erase all drives on all nodes that should be enough just change hda to sda if it is scsi 
@@ -53,7 +53,7 @@ if you want to erase all drives on all nodes that should be enough just change h
 
 ## Use "nodeset &lt;nr&gt; shell" Instead of a Recovery CD
 
-Why use a rescue CD when you can "nodeset &lt;noderange&gt; shell"? On the next boot, you should be able to psh, ssh, mount, vi, etc etc etc. The "nodeset &lt;noderange&gt; shell" command is like a builtin rescue CD for many nodes. 
+Why use a rescue CD when you can `nodeset &lt;noderange&gt; shell`? On the next boot, you should be able to psh, ssh, mount, vi, etc etc etc. The `nodeset &lt;noderange&gt; shell` command is like a builtin rescue CD for many nodes. 
 
 * * *
 
@@ -62,13 +62,13 @@ Why use a rescue CD when you can "nodeset &lt;noderange&gt; shell"? On the next 
 
 ## Use lsdef to list node attributes
 
-All of the *def (object definition) commands know which tables all the attributes belong. And since they default to working with the node object type, **lsdef nodename** will list all the attributes that are set for this node in any table. 
+All of the `*def` (object definition) commands know which tables all the attributes belong. And since they default to working with the node object type, `lsdef $nodename` will list all the attributes that are set for this node in any table. 
 
 * * *
 
 ## Database Documentation
 
-An overview of all the tables can be viewed by running **man xcatdb** or by going to the [xCAT Database Man Pages](http://xcat.sf.net/man5/xcatdb.5.html). A description of a specific table is available using **man tablename** . 
+An overview of all the tables can be viewed by running `man xcatdb` or by going to the [xCAT Database Man Pages](http://xcat.sf.net/man5/xcatdb.5.html). A description of a specific table is available using **man tablename** . 
 
   
 

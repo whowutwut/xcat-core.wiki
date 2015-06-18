@@ -81,7 +81,7 @@ In all the node-related tables (except for the **nodelist** table), you can use 
 
 ## Install ESX 3.5
 
-[See here for tutorial ](ESX_3.5_&amp;_xCAT) 
+[See here for tutorial ](https://github.com/xcat2/xcat-core/wiki/ESX_3.5)
 
 ## Install Server Notes
 

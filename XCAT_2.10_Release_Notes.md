@@ -52,9 +52,9 @@
 
 ## Test Environment
 ###xCAT dependency package verified with this xCAT release: 
-* Linux:[xcat-dep-201506110324.tar.bz2](http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_Linux/xcat-dep-201506110324.tar.bz2/download)
+* Linux: xcat-dep-2.10-linux.tar.bz2
 
-* Ubuntu:[xcat-dep-ubuntu-snap20150611.tar.bz](http://sourceforge.net/projects/xcat/files/xcat-dep/2.x_Ubuntu/xcat-dep-ubuntu-snap20150611.tar.bz/download)  
+* Ubuntu: xcat-dep-2.10-ubuntu.tar.bz  
 
 ### Operating Systems which have been verified:
 * RHELS 6.7 

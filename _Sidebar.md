@@ -1,6 +1,9 @@
 <div style="float:right;margin:0 10px 10px 0" markdown="1">
 
 ## News
+  * Jul 30, 2015: [xCAT 2.10](XCAT_2.10_Release_Notes) released.
+  * Jul 30, 2015: xCAT migrates from sourceforge to github
+  * Jun 26, 2015: [xCAT 2.7.9](XCAT_2.7.9_Release_Notes) released.
   * Mar 20, 2015: [xCAT 2.9.1](XCAT_2.9.1_Release_Notes) released.
   * Dec 12, 2014: [xCAT 2.9](XCAT_2.9_Release_Notes) released.
   * Sep  5, 2014: [xCAT 2.8.5](XCAT_2.8.5_Release_Notes) released.

@@ -1,7 +1,7 @@
 Note: this wiki is only for designs, wish list, release notes and security notices, the xCAT user documentation is at [ReadTheDocs](http://xcat-docs.readthedocs.org/en/latest/)
 
 * [xCAT Designs](XCAT_2_Mini_Designs_for_New_Features)
-* [Wish List for xCAT](Wish_List_for_xCAT_2) 
+* [Wish List for xCAT](Wish_List_for_xCAT_2)
 
 ## Security Notices
 

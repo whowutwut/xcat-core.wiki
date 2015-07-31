@@ -1,7 +1,5 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 Table of Contents
-
+- [xCAT 2.11 Mini-Designs](#xcat-211-mini-designs)
 - [xCAT 2.10 Mini-Designs](#xcat-210-mini-designs)
 - [xCAT 2.9.1 Mini-Designs](#xcat-291-mini-designs)
 - [xCAT 2.9 Mini-Designs](#xcat-29-mini-designs)
@@ -18,8 +16,7 @@ Table of Contents
 - [xCAT 2.4 Mini-Designs](#xcat-24-mini-designs)
 - [xCAT 2.3 Mini-Designs](#xcat-23-mini-designs)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
+## xCAT 2.11 Mini-Designs
 
 ## xCAT 2.10 Mini-Designs
   * [Proposal_for_docker_Support_in_xCAT](Proposal_for_docker_Support_in_xCAT) (XiaoPeng)

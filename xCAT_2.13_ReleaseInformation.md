@@ -1,5 +1,15 @@
-&nbsp;
-## Some information and planned release dates for the xCAT 2.13 Release. 
+## New Function 
+
+### In Progress
+
+* OpenBMC Support (planned 2.13.6)
+* Nodeset Performance Improvements (planned 2.13.4)
+
+### Completed 
+
+* Garrison/Minsky Server Support (2.13.0)
+
+## Release Schedule 
 
 | Version       |  Date         | Release Notes | Issues |
 | ------------- | ------------- |---------------|-----------------|

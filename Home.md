@@ -2,8 +2,9 @@ Note: this wiki is only for designs, wish list, release notes and security notic
 
 ## General Release Information and Planning
 
-* [xCAT 2.13 Release Information](xCAT_2.13_ReleaseInformation)
-* Looking for [Previous Release Information](xCAT_Previous_ReleaseInformation)?
+* [xCAT 2.13](xCAT_2.13_ReleaseInformation) (current)
+* [xCAT 2.12](xCAT_2.12_ReleaseInformation) 
+* Looking for older releases? [Older Release Information](xCAT_Previous_ReleaseInformation) 
 
 ## Designs
 

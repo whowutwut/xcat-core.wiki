@@ -1,4 +1,11 @@
-Note: this wiki is only for designs, wish list, release notes and security notices, the xCAT user documentation is at [ReadTheDocs](http://xcat-docs.readthedocs.org/en/latest/)
+Note: this wiki is only for designs, wish list, release notes and security notices, the xCAT user documentation is at [ReadTheDocs](http://xcat-docs.readthedocs.io/)
+
+## General Release Information and Planning
+
+* [xCAT 2.13 Release Information](xCAT_2.13_ReleaseInformation)
+* Looking for [Previous Release Information](xCAT_Previous_ReleaseInformation)?
+
+## Designs
 
 * [xCAT Designs](XCAT 2 Mini Designs for New Features)
 * [Wish List for xCAT](Wish_List_for_xCAT_2)

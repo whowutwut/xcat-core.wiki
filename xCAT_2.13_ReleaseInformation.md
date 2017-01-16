@@ -1,6 +1,6 @@
 ## New Function 
 
-### In Progress
+### In plan...
 
 * OpenBMC Support (planned 2.13.6)
 * Nodeset Performance Improvements (planned 2.13.4)
